@@ -6,6 +6,14 @@ import androidx.compose.ui.semantics.liveRegion
 
 import com.telegramyou.app.ui.theme.centreOnScreen
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.boundsInRoot
 import com.telegramyou.app.ui.icons.Symbols
 import com.telegramyou.app.settings.hiddenLeadingTabs
 import com.telegramyou.app.settings.LocalGeekSettings
@@ -317,7 +325,32 @@ fun HomeScreen(
         }
     }
 
-    NavigationSuiteScaffold(navigationItems) {
+    var composeMenuExpanded by rememberSaveable { mutableStateOf(false) }
+    var composeMenuBounds by remember { mutableStateOf<Rect?>(null) }
+    var navigationCoordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
+    val dismissComposeMenu = if (tab == HomeTab.Chats && composeMenuExpanded) {
+        Modifier.pointerInput(Unit) {
+            awaitEachGesture {
+                val down = awaitFirstDown(pass = PointerEventPass.Initial)
+                val coordinates = navigationCoordinates?.takeIf { it.isAttached } ?: return@awaitEachGesture
+                val bounds = composeMenuBounds ?: return@awaitEachGesture
+                if (!bounds.contains(coordinates.localToRoot(down.position))) {
+                    // Handle the tap before the chat row or navigation item underneath it.
+                    down.consume()
+                    waitForUpOrCancellation(PointerEventPass.Initial)?.let { up ->
+                        up.consume()
+                        composeMenuExpanded = false
+                    }
+                }
+            }
+        }
+    } else {
+        Modifier
+    }
+    NavigationSuiteScaffold(
+        navigationItems,
+        modifier = Modifier.onGloballyPositioned { navigationCoordinates = it }.then(dismissComposeMenu)
+    ) {
     // Settings' large title folds into a small one as the page scrolls, the
     // way Android's own Settings does.
     // Search's does the same: the two are pages of the same kind.
@@ -386,6 +419,9 @@ fun HomeScreen(
             // pencil is a button with nowhere to go.
             if (tab != HomeTab.Chats) return@Scaffold
             ComposeFabMenu(
+                expanded = composeMenuExpanded,
+                onExpandedChange = { composeMenuExpanded = it },
+                modifier = Modifier.onGloballyPositioned { composeMenuBounds = it.boundsInRoot() },
                 onNewMessage = onComposeOpen,
                 onNewGroup = onNewGroup,
                 onNewChannel = onNewChannel,
@@ -1164,13 +1200,15 @@ private fun FolderTabs(
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun ComposeFabMenu(
+    expanded: Boolean,
+    onExpandedChange: (Boolean) -> Unit,
     onNewMessage: () -> Unit,
     onNewGroup: () -> Unit,
     onNewChannel: () -> Unit,
-    onJoinLink: () -> Unit
+    onJoinLink: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
-    var expanded by rememberSaveable { mutableStateOf(false) }
-    BackHandler(expanded) { expanded = false }
+    BackHandler(expanded) { onExpandedChange(false) }
     val items = listOf(
         Triple(Symbols.Edit, tr("New message", "Новое сообщение"), onNewMessage),
         Triple(Symbols.Group, tr("New group", "Новая группа"), onNewGroup),
@@ -1179,10 +1217,11 @@ private fun ComposeFabMenu(
     )
     FloatingActionButtonMenu(
         expanded = expanded,
+        modifier = modifier,
         button = {
             ToggleFloatingActionButton(
                 checked = expanded,
-                onCheckedChange = { expanded = it },
+                onCheckedChange = onExpandedChange,
                 modifier = Modifier.semantics {
                     traversalIndex = -1f
                     stateDescription = if (expanded) tr("Expanded", "Развёрнуто") else tr("Collapsed", "Свёрнуто")
@@ -1205,7 +1244,7 @@ private fun ComposeFabMenu(
         items.forEach { (icon, label, action) ->
             FloatingActionButtonMenuItem(
                 onClick = {
-                    expanded = false
+                    onExpandedChange(false)
                     action()
                 },
                 icon = { Icon(icon, contentDescription = null) },

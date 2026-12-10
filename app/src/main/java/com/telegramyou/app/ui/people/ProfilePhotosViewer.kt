@@ -15,7 +15,9 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.telegramyou.app.i18n.tr
 import com.telegramyou.app.telegram.TelegramRepository
+import com.telegramyou.app.telegram.model.ChatPreview
 import com.telegramyou.app.telegram.model.ProfilePhoto
+import com.telegramyou.app.telegram.model.ProfilePhotosPage
 import com.telegramyou.app.telegram.model.TelegramUser
 import com.telegramyou.app.ui.chat.PhotoPage
 import com.telegramyou.app.ui.chat.PlayerControlButton
@@ -25,20 +27,48 @@ import kotlinx.coroutines.CancellationException
 /** A contact's visible photos, loaded in Telegram's order as the pager advances. */
 @Composable
 internal fun ProfilePhotosViewer(user: TelegramUser, repository: TelegramRepository, onClose: () -> Unit) {
-    var photos by remember(user.id) { mutableStateOf<List<ProfilePhoto>>(emptyList()) }
-    var nextOffset by remember(user.id) { mutableStateOf<Int?>(0) }
-    var error by remember(user.id) { mutableStateOf(false) }
-    var retry by remember(user.id) { mutableIntStateOf(0) }
+    ProfilePhotosViewer(user.id, user.displayName, repository, onClose) { offset ->
+        repository.profilePhotos(user.id, offset)
+    }
+}
+
+/** Show the group's current photo at the best available resolution. */
+@Composable
+internal fun GroupPhotoViewer(chat: ChatPreview, repository: TelegramRepository, onClose: () -> Unit) {
+    ProfilePhotosViewer(chat.id, chat.title, repository, onClose) {
+        val path = try {
+            repository.chatPhoto(chat.id)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            null
+        } ?: chat.photoPath
+        ProfilePhotosPage(listOfNotNull(path?.let { ProfilePhoto(chat.id, fileId = null, path = it) }))
+    }
+}
+
+@Composable
+private fun ProfilePhotosViewer(
+    ownerId: Long,
+    title: String,
+    repository: TelegramRepository,
+    onClose: () -> Unit,
+    loadPage: suspend (Int) -> ProfilePhotosPage
+) {
+    var photos by remember(ownerId) { mutableStateOf<List<ProfilePhoto>>(emptyList()) }
+    var nextOffset by remember(ownerId) { mutableStateOf<Int?>(0) }
+    var error by remember(ownerId) { mutableStateOf(false) }
+    var retry by remember(ownerId) { mutableIntStateOf(0) }
     val pager = rememberPagerState { photos.size }
     var zoomed by remember(pager.currentPage) { mutableStateOf(false) }
     var controls by remember { mutableStateOf(true) }
 
-    LaunchedEffect(repository, user.id, pager.settledPage, retry) {
+    LaunchedEffect(repository, ownerId, pager.settledPage, retry) {
         error = false
         while (pager.settledPage >= photos.size - 3) {
             val offset = nextOffset ?: break
             try {
-                val page = repository.profilePhotos(user.id, offset)
+                val page = loadPage(offset)
                 photos = (photos + page.photos).distinctBy { it.id }
                 nextOffset = page.nextOffset?.takeIf { it > offset }
             } catch (cancelled: CancellationException) {
@@ -91,7 +121,7 @@ internal fun ProfilePhotosViewer(user: TelegramUser, repository: TelegramReposit
             if (controls || photos.isEmpty()) {
                 PlayerControlButton(Symbols.Close, tr("Close", "Закрыть"), onClose,
                     Modifier.align(Alignment.TopStart).statusBarsPadding().padding(12.dp).size(48.dp))
-                Text(user.displayName, Modifier.align(Alignment.TopCenter).statusBarsPadding()
+                Text(title, Modifier.align(Alignment.TopCenter).statusBarsPadding()
                     .padding(horizontal = 72.dp, vertical = 24.dp),
                     color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium)
                 if (photos.isNotEmpty()) {

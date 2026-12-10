@@ -55,12 +55,12 @@ wallpaper.
 - **Sign in** — phone, QR code, login email, two-step password. Tablets
   get a navigation rail.
 
-## Latest: 3.1
+## Latest: 3.2
 
-The media viewer gives its thumbnails a dark backdrop and uses the timeline
-for seeking. The picker uses lightweight previews for custom emoji and
-stickers. Unread mention and reaction buttons take you to their messages.
-See the [changelog](CHANGELOG.md).
+Chats give the composer and media more room, with clearer unread reaction
+controls and readable album captions. Group photos open full-screen, media
+tabs reopen with a compact profile header, and the first proxy is easier
+to add. See the [changelog](CHANGELOG.md).
 
 ## Screenshots
 

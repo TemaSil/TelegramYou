@@ -23,6 +23,18 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -56,6 +68,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionOnScreen
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.toSize
 import androidx.compose.ui.window.DialogWindowProvider
 import com.telegramyou.app.ui.motion.LocalReduceMotion
@@ -204,6 +218,21 @@ fun MediaGallery(
         androidx.activity.compose.BackHandler(enabled = captionOpen) { captionOpen = false }
 
         val current = items.getOrNull(pager.currentPage)
+        val showThumbnails = items.size > 1 && current?.contentType == MessageContentType.Photo
+        val strip = rememberLazyListState(initialFirstVisibleItemIndex = (pager.currentPage - 2).coerceAtLeast(0))
+        LaunchedEffect(showThumbnails, pager.currentPage, reduceMotion) {
+            if (showThumbnails) {
+                val index = (pager.currentPage - 2).coerceAtLeast(0)
+                if (reduceMotion) strip.scrollToItem(index) else strip.animateScrollToItem(index)
+            }
+        }
+        // Release the space occupied by the row as it goes away. The counter
+        // stays below the controls and the media itself stays centred.
+        val controlsInset by animateDpAsState(
+            targetValue = if (showThumbnails) 96.dp else 28.dp,
+            animationSpec = if (reduceMotion) snap() else MaterialTheme.motionScheme.fastSpatialSpec(),
+            label = "galleryControlsInset"
+        )
         var menu by remember(current?.id) { mutableStateOf(false) }
         var permissions by remember(current?.id) { mutableStateOf<MessagePermissions?>(null) }
         val host = remember { SnackbarHostState() }
@@ -317,7 +346,7 @@ fun MediaGallery(
                             chrome = chrome,
                             onToggleChrome = { chrome = !chrome },
                             closing = closing,
-                            galleryInset = if (items.size > 1) 96.dp else 28.dp
+                            galleryInset = controlsInset.coerceAtLeast(28.dp)
                         )
                     } else {
                         PhotoPage(
@@ -421,11 +450,17 @@ fun MediaGallery(
                         .background(Color.Black.copy(alpha = 0.6f))
                         .navigationBarsPadding()
                 ) {
-                    if (items.size > 1) {
-                        val strip = androidx.compose.foundation.lazy.rememberLazyListState(initialFirstVisibleItemIndex = (pager.currentPage - 2).coerceAtLeast(0))
-                        LaunchedEffect(pager.currentPage) {
-                            strip.animateScrollToItem((pager.currentPage - 2).coerceAtLeast(0))
-                        }
+                    AnimatedVisibility(
+                        visible = showThumbnails,
+                        enter = if (reduceMotion) EnterTransition.None else
+                            fadeIn(MaterialTheme.motionScheme.fastEffectsSpec()) +
+                                slideInVertically(MaterialTheme.motionScheme.fastSpatialSpec()) { it / 3 } +
+                                expandVertically(MaterialTheme.motionScheme.fastSpatialSpec()),
+                        exit = if (reduceMotion) ExitTransition.None else
+                            fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()) +
+                                slideOutVertically(MaterialTheme.motionScheme.fastSpatialSpec()) { it / 3 } +
+                                shrinkVertically(MaterialTheme.motionScheme.fastSpatialSpec())
+                    ) {
                         androidx.compose.foundation.lazy.LazyRow(
                             state = strip,
                             horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -441,7 +476,7 @@ fun MediaGallery(
                                     Modifier.size(48.dp).clip(MaterialTheme.shapes.small)
                                         .background(MaterialTheme.colorScheme.surfaceContainerHighest)
                                         .then(if (chosen) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, MaterialTheme.shapes.small) else Modifier)
-                                        .clickable { scope.launch { pager.animateScrollToPage(index) } })
+                                        .clickable(enabled = showThumbnails) { scope.launch { pager.animateScrollToPage(index) } })
                             }
                         }
                     }
@@ -564,10 +599,10 @@ private fun GalleryThumbnail(message: ChatMessage, description: String, modifier
     val path by produceState(message.photoPath ?: message.video?.thumbPath, message.id, message.photoPath, message.video?.thumbPath) {
         if (value == null) message.video?.thumbFileId?.let { value = repository.downloadFile(it) }
     }
-    Box(modifier, contentAlignment = Alignment.Center) {
-        if (path != null) AsyncImage(path, description, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+    Box(modifier.semantics { contentDescription = description }, contentAlignment = Alignment.Center) {
+        if (path != null) AsyncImage(path, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         else (message.photoMini ?: message.video?.mini)?.let { BlurredMini(it, Modifier.fillMaxSize()) }
-        if (message.contentType == MessageContentType.Video) Icon(Symbols.PlayArrowFilled, description,
+        if (message.contentType == MessageContentType.Video) Icon(Symbols.PlayArrowFilled, null,
             tint = Color.White, modifier = Modifier.size(18.dp))
     }
 }

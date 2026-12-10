@@ -11,6 +11,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.material3.TwoRowsTopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -19,6 +20,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import android.content.Intent
 import com.telegramyou.app.ui.icons.Symbols
 import com.telegramyou.app.notifications.ChatNotificationSettings
@@ -162,15 +164,20 @@ fun ChatInfoScreen(
     initialInfoPosition: Pair<Int, Int> = 0 to 0,
     onInfoPositionChanged: (Pair<Int, Int>) -> Unit = {},
     onOpenProfilePhotos: ((com.telegramyou.app.telegram.model.TelegramUser) -> Unit)? = null,
+    onOpenGroupPhoto: (() -> Unit)? = null,
     onOpenCommonGroups: (Long) -> Unit = {},
     commonGroupsContent: (@Composable (Long, Boolean) -> Unit)? = null
 ) {
     val chat = detail?.chat
-    val openAvatar = person?.user?.takeIf { it.hasProfilePhoto }?.let { user ->
-        onOpenProfilePhotos?.let { open -> { open(user) } }
+    val groupPhoto = chat?.isGroup == true && chat.photoPath != null
+    val openAvatar = if (groupPhoto) onOpenGroupPhoto else {
+        person?.user?.takeIf { it.hasProfilePhoto }?.let { user ->
+            onOpenProfilePhotos?.let { open -> { open(user) } }
+        }
     }
     val avatarAccessibility = if (openAvatar == null) Modifier else Modifier.semantics {
-        contentDescription = tr("View profile photos", "Открыть фотографии профиля")
+        contentDescription = if (groupPhoto) tr("View group photo", "Открыть фото группы")
+        else tr("View profile photos", "Открыть фотографии профиля")
     }
     val copyToClipboard = rememberTextCopier()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -196,10 +203,30 @@ fun ChatInfoScreen(
         snapshotFlow { infoList.firstVisibleItemIndex to infoList.firstVisibleItemScrollOffset }
             .collect { onInfoPositionChanged(it) }
     }
-    val collapse = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val collapsedHeight = TopAppBarDefaults.MediumAppBarCollapsedHeight
+    val density = LocalDensity.current
+    val titleLineHeight = MaterialTheme.typography.headlineSmall.lineHeight
+    val subtitleLineHeight = MaterialTheme.typography.bodyMedium.lineHeight
+    val expandedHeight = 200.dp + with(density) {
+        (titleLineHeight * 2).toDp() + subtitleLineHeight.toDp()
+    }
+    val collapsedOffset = with(density) { -(expandedHeight - collapsedHeight).roundToPx().toFloat() }
+    // Only the entry's starting page sets the initial header position.
+    // Paging between tabs keeps the existing app bar scroll state.
+    val startOnMedia = mediaContent != null && initialPage in 1..kinds.size
+    val collapse = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(
+        state = rememberTopAppBarState(
+            initialHeightOffsetLimit = collapsedOffset,
+            initialHeightOffset = if (startOnMedia) collapsedOffset else 0f
+        )
+    )
     val headerColors = TopAppBarDefaults.topAppBarColors()
     val headerColor by animateColorAsState(
-        targetValue = if (collapse.state.overlappedFraction > 0.01f) headerColors.scrolledContainerColor else headerColors.containerColor,
+        targetValue = if (maxOf(collapse.state.collapsedFraction, collapse.state.overlappedFraction) > 0.01f) {
+            headerColors.scrolledContainerColor
+        } else {
+            headerColors.containerColor
+        },
         animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
         label = "Profile header colour"
     )
@@ -362,10 +389,8 @@ fun ChatInfoScreen(
                             Text(chat?.title ?: tr("Info", "Информация"), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     },
-                    expandedHeight = 200.dp + with(androidx.compose.ui.platform.LocalDensity.current) {
-                        (MaterialTheme.typography.headlineSmall.lineHeight * 2).toDp() +
-                            MaterialTheme.typography.bodyMedium.lineHeight.toDp()
-                    },
+                    collapsedHeight = collapsedHeight,
+                    expandedHeight = expandedHeight,
                     navigationIcon = {
                         IconButton(onClick = onBack) { Icon(Symbols.ArrowBack, contentDescription = tr("Back", "Назад")) }
                     },

@@ -190,26 +190,29 @@ internal fun AlbumGrid(
         if (photos.size % 2 == 1) add(photos.take(1))
         addAll(photos.drop(photos.size % 2).chunked(2))
     }
-    Column(
-        verticalArrangement = Arrangement.spacedBy(2.dp),
-        modifier = Modifier.widthIn(min = 240.dp).clip(MaterialTheme.shapes.medium)
-    ) {
-        rows.forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.fillMaxWidth()) {
-                row.forEach { photo ->
-                    AlbumCell(
-                        photo = photo,
-                        wide = row.size == 1,
-                        onVisible = { onVisible(photo) },
-                        onOpen = { onOpen(photo) },
-                        onLongClick = onLongClick,
-                        modifier = Modifier.weight(1f)
-                    )
+    Column(modifier = Modifier.widthIn(min = 240.dp)) {
+        // Round the images as one grid without clipping the caption below.
+        Column(
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+            modifier = Modifier.clip(MaterialTheme.shapes.medium)
+        ) {
+            rows.forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.fillMaxWidth()) {
+                    row.forEach { photo ->
+                        AlbumCell(
+                            photo = photo,
+                            wide = row.size == 1,
+                            onVisible = { onVisible(photo) },
+                            onOpen = { onOpen(photo) },
+                            onLongClick = onLongClick,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
                 }
             }
         }
         photos.firstNotNullOfOrNull { writtenCaption(it).takeIf(String::isNotEmpty) }?.let { caption ->
-            Text(caption, color = captionColor, modifier = Modifier.padding(top = 6.dp))
+            Text(caption, color = captionColor, modifier = Modifier.padding(top = 8.dp))
         }
     }
 }

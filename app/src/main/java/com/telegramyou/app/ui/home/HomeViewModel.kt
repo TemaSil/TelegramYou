@@ -861,10 +861,15 @@ class HomeViewModel(
         if (loadingMore || folderId in exhaustedLists) return
         loadingMore = true
         viewModelScope.launch {
-            var more = false
-            attempt(tr("Could not load more chats", "Не удалось загрузить чаты")) { more = repository.loadMoreChats(folderId) }
-            if (!more) exhaustedLists += folderId
-            loadingMore = false
+            try {
+                var more = false
+                val loaded = attempt(tr("Could not load more chats", "Не удалось загрузить чаты")) {
+                    more = repository.loadMoreChats(folderId)
+                }
+                if (loaded && !more) exhaustedLists += folderId
+            } finally {
+                loadingMore = false
+            }
         }
     }
 

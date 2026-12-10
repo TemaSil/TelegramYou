@@ -2864,6 +2864,7 @@ class DemoTelegramClient(
         ChatPreview(
             3, "Design Circle", "New Figma dump in #files", "Yesterday",
             isGroup = true, unreadCount = 18, avatarColor = 33,
+            photoPath = "android.resource://${BuildConfig.APPLICATION_ID}/${R.drawable.ic_launcher_foreground}",
             // Somebody naming this account, not yet seen (2.9.1).
             unreadMentionCount = 1,
             folderIds = setOf(FOLDER_WORK)
@@ -3324,11 +3325,23 @@ class DemoTelegramClient(
             // the demo carries — so they open, and the gallery has three to
             // swipe through.
             demoMessage(33, 7, "Photos from the meetup", false, yesterday - 3600, "Pavel",
-                contentType = MessageContentType.Photo).copy(albumId = DEMO_ALBUM_ID, photoPath = DEMO_VIDEO_POSTER),
+                contentType = MessageContentType.Photo).copy(
+                    albumId = DEMO_ALBUM_ID,
+                    photoPath = DEMO_VIDEO_POSTER,
+                    forwardedFrom = "Android Developers — Material Design and Jetpack Compose Community"
+                ),
             demoMessage(34, 7, "", false, yesterday - 3600, "Pavel",
-                contentType = MessageContentType.Photo).copy(albumId = DEMO_ALBUM_ID, photoPath = DEMO_VIDEO_POSTER),
+                contentType = MessageContentType.Photo).copy(
+                    albumId = DEMO_ALBUM_ID,
+                    photoPath = DEMO_VIDEO_POSTER,
+                    forwardedFrom = "Android Developers — Material Design and Jetpack Compose Community"
+                ),
             demoMessage(35, 7, "", false, yesterday - 3600, "Pavel",
-                contentType = MessageContentType.Photo).copy(albumId = DEMO_ALBUM_ID, photoPath = DEMO_VIDEO_POSTER),
+                contentType = MessageContentType.Photo).copy(
+                    albumId = DEMO_ALBUM_ID,
+                    photoPath = DEMO_VIDEO_POSTER,
+                    forwardedFrom = "Android Developers — Material Design and Jetpack Compose Community"
+                ),
             demoMessage(36, 7, DEMO_FORWARDED_TEXT, false, yesterday - 1800, "Nadia")
                 .copy(forwardedFrom = "Android Developers"),
             demoMessage(40, 7, bom, false, yesterday, "Pavel").copy(

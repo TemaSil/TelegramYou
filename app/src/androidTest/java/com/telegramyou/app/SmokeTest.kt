@@ -608,6 +608,11 @@ class SmokeTest {
         tap(By.desc("Compose"))
         waitFor(By.text("New group"), "the FAB menu")
         screenshot("24-fab-menu")
+        tap(By.text("Settings"))
+        assertTrue("the FAB menu stayed after an outside tap", device.wait(Until.gone(By.text("New group")), STEP_TIMEOUT))
+        waitFor(By.text(GROUP_CHAT), "the chat list after dismissing the FAB menu")
+        tap(By.desc("Compose"))
+        waitFor(By.text("New group"), "the reopened FAB menu")
         tap(By.text("New group"))
         waitFor(By.text("Group name"), "the new group form")
         type(NEW_GROUP_NAME)
@@ -1269,9 +1274,7 @@ class SmokeTest {
         waitFor(By.text("Material Design"), "the chat list again")
         tap(By.desc("More"))
         tap(By.text("Proxy"))
-        waitFor(By.text("Use proxy"), "the proxy screen")
-        // By its description: the alpha's extended FAB publishes no text.
-        tap(By.desc("Add proxy"))
+        tap(By.text("Add proxy"))
         waitFor(By.text("Save and connect"), "the add-proxy sheet")
         // Server, port and secret, in that order down the sheet.
         val fields = device.findObjects(By.clazz("android.widget.EditText"))
@@ -1282,6 +1285,7 @@ class SmokeTest {
         device.waitForIdle(IDLE_TIMEOUT)
         tap(By.text("Save and connect"))
         waitFor(By.text("$PROXY_SERVER:443"), "the added proxy")
+        waitFor(By.text("Use proxy"), "the switch after adding a proxy")
         waitFor(By.textContains(" ms"), "the proxy's ping")
         screenshot("23-proxy")
     }
@@ -1337,7 +1341,7 @@ class SmokeTest {
         // The proxies are reachable before signing in — where Telegram is
         // blocked, nothing else on this screen works without one.
         tap(By.desc("Proxy"))
-        waitFor(By.text("Use proxy"), "the proxy screen from the login screen")
+        waitFor(By.text(Pattern.compile("Add proxy|Use proxy")), "the proxy screen from the login screen")
         device.pressBack()
         waitFor(By.text("Your phone"), "the login screen again")
         tap(By.text("Log in with a QR code"))
@@ -2726,6 +2730,7 @@ class SmokeTest {
             // kept in the view model they stayed English.
             waitFor(By.text("Все"), "the All tab in Russian")
             waitFor(By.textStartsWith("2 чата"), "the archive's line in Russian")
+            waitFor(By.text("История"), "the story label in Russian")
             screenshot("120-russian-chats")
             tap(By.text("Настройки"))
             waitFor(By.text("Оформление"), "the settings in Russian")
@@ -3890,14 +3895,14 @@ class SmokeTest {
             waitFor(By.text("Waiting for network…"), "the offline home title")
             screenshot("162-waiting-for-network")
             tap(By.text("Waiting for network…"))
-            waitFor(By.text("Use proxy"), "proxies from the offline title")
+            waitFor(By.text(Pattern.compile("Add proxy|Use proxy")), "proxies from the offline title")
             device.pressBack()
             waitFor(By.text("Waiting for network…"), "the offline state retained on return")
             app.demoClient?.simulateConnection(false)
             waitFor(By.text("Connecting…"), "the connection state in the home title")
             screenshot("154-connecting")
             tap(By.text("Connecting…"))
-            waitFor(By.text("Use proxy"), "the proxy page from the connection title")
+            waitFor(By.text(Pattern.compile("Add proxy|Use proxy")), "the proxy page from the connection title")
             screenshot("155-proxy-dark")
             app.demoClient?.simulateConnection(true)
             device.pressBack()
@@ -3906,7 +3911,7 @@ class SmokeTest {
             tap(By.desc("More"))
             waitFor(By.text("Dark theme"), "the home page using light colours")
             tap(By.text("Proxy"))
-            waitFor(By.text("Use proxy"), "the light proxy page")
+            waitFor(By.text(Pattern.compile("Add proxy|Use proxy")), "the light proxy page")
             screenshot("156-proxy-light")
             device.pressBack()
             app.appearance.setTheme(com.telegramyou.app.settings.ThemeChoice.Dark)
@@ -3920,10 +3925,10 @@ class SmokeTest {
                 app.demoClient?.simulateConnection(false, waitingForNetwork = true)
                 waitFor(By.text("Ожидание сети…"), "the Russian offline title")
                 tap(By.text("Ожидание сети…"))
-                waitFor(By.text("Использовать прокси"), "the Russian proxy controls")
+                waitFor(By.text(Pattern.compile("Добавить прокси|Использовать прокси")), "the Russian proxy controls")
                 screenshot("161-proxy-russian")
                 locales.applicationLocales = originalLocales ?: android.os.LocaleList.getEmptyLocaleList()
-                waitFor(By.text("Use proxy"), "the original app language restored")
+                waitFor(By.text(Pattern.compile("Add proxy|Use proxy")), "the original app language restored")
             }
         } finally {
             app.demoClient?.simulateConnection(true)
@@ -4085,6 +4090,8 @@ class SmokeTest {
         waitFor(poster, "the video in the media grid")
         tap(poster)
         waitFor(By.desc("Pause"), "the playing video")
+        assertTrue("the gallery thumbnails stayed on the video",
+            device.wait(Until.gone(By.descStartsWith("Item ")), STEP_TIMEOUT))
         tap(By.desc("Pause"))
         waitFor(By.desc("Play"), "the paused video")
         val bounds = device.findObject(By.desc("Video position")).visibleBounds
@@ -4227,6 +4234,11 @@ class SmokeTest {
         tapTopmost(By.text(GROUP_CHAT))
         waitFor(By.text("Info"), "the profile information tab")
         screenshot("146-profile-info")
+        tap(By.desc("View group photo"))
+        waitFor(By.desc("Close"), "the group photo viewer")
+        awaitPhotoScale("Photo", "Original size")
+        tap(By.desc("Close"))
+        waitFor(By.text("Info"), "the profile after closing the group photo")
         // Scrolling the information collapses the stock top bar. Tabs must
         // stay available without navigating to another screen.
         scrollDownTo(By.text("Shared media"))
@@ -4267,6 +4279,8 @@ class SmokeTest {
         tapTopmost(By.text(GROUP_CHAT))
         waitFor(By.text("Expressive-guidelines.pdf"), "the restored profile files tab")
         waitFor(By.selected(true).hasDescendant(By.text("Files")), "Files still selected in this profile")
+        assertFalse("the restored Files tab reopened with the expanded profile header",
+            device.hasObject(By.text("42 members")))
         screenshot("149-profile-restored")
         device.pressBack()
         backTo(By.text("Material Design"), "the chat list")
@@ -4884,10 +4898,18 @@ class SmokeTest {
         tap(By.text("Kotlin Night"))
         waitFor(By.text("What do you reach for first?"), "the group")
         scrollBackTo(By.text("Photos from the meetup"), "the album")
+        val source = By.textStartsWith("Forwarded from Android Developers — Material Design")
+        scrollBackTo(source, "the long source of the forwarded album")
+        val sourceBounds = device.findObject(source).visibleBounds
+        val albumPhoto = device.findObjects(By.desc("Photo")).firstOrNull { it.visibleBounds.top >= sourceBounds.top }
+        assertTrue("the forwarded album overlapped its source",
+            albumPhoto != null && sourceBounds.bottom <= albumPhoto.visibleBounds.top)
+        screenshot("60a-album-caption")
         tapTopmost(By.desc("Photo"))
         // Whichever photo the tap landed on — the album lays its cells out
         // by their shapes, so "topmost" is not always the first.
         waitFor(By.textEndsWith(" of 3"), "the gallery on one of the album's photos")
+        waitFor(By.descStartsWith("Item "), "the photo gallery thumbnails")
         screenshot("60-gallery")
         val opened = device.findObject(By.textEndsWith(" of 3")).text.substringBefore(" of").toInt()
         val width = device.displayWidth

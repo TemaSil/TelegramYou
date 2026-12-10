@@ -578,8 +578,8 @@ class TdLibTelegramClient(
      * saying it has nothing left to load — the ordinary end of a list, not a
      * failure.
      */
-    private suspend fun loadChatList(list: JSONObject): Boolean {
-        val engine = this.engine ?: return false
+    private suspend fun loadChatList(list: JSONObject, propagateFailure: Boolean = false): Boolean {
+        val engine = if (propagateFailure) requireEngine() else this.engine ?: return false
         return try {
             engine.send(
                 JSONObject()
@@ -589,6 +589,7 @@ class TdLibTelegramClient(
             )
             true
         } catch (e: TdLibException) {
+            if (propagateFailure && e.code != 404) throw e
             Log.d(TAG, "loadChats(${list.optString("@type")}): ${e.message}")
             false
         }
@@ -602,7 +603,7 @@ class TdLibTelegramClient(
             JSONObject().put("@type", "chatListFolder").put("chat_folder_id", folderId)
         }
         // The chats themselves arrive as updates and are published there.
-        return loadChatList(list)
+        return loadChatList(list, propagateFailure = true)
     }
 
     override suspend fun searchChats(query: String, limit: Int): List<ChatPreview> {

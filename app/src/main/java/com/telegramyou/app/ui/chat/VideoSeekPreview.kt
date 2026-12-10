@@ -82,7 +82,7 @@ internal fun VideoSeekPreview(path: String, positionMs: Long, modifier: Modifier
         frames.frame(bucket)?.let { value = it }
     }
     Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        modifier = modifier.width(112.dp).height(80.dp)) {
+        modifier = modifier.width(112.dp).height(56.dp)) {
         bitmap?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxWidth(), contentScale = ContentScale.Fit) }
     }
 }

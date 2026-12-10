@@ -51,6 +51,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
@@ -87,6 +88,8 @@ fun ProxyScreen(
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     val pageColor = MaterialTheme.colorScheme.surfaceContainerLow
+    val hasProxies = state.proxies.isNotEmpty()
+    val addProxy = tr("Add proxy", "Добавить прокси")
     state.errorMessage?.let { message ->
         LaunchedEffect(message) {
             snackbarHostState.showSnackbar(message)
@@ -111,15 +114,17 @@ fun ProxyScreen(
             )
         },
         floatingActionButton = {
-            ExtendedFloatingActionButton(
-                onClick = onAddOpen,
-                // Named explicitly: the alpha's extended button publishes an
-                // empty node, which TalkBack reads as "button" and UiAutomator
-                // cannot find — see the same fix on NewChatScreen.
-                modifier = Modifier.semantics { contentDescription = tr("Add proxy", "Добавить прокси") },
-                icon = { Icon(Symbols.Add, contentDescription = null) },
-                text = { Text(tr("Add proxy", "Добавить прокси")) }
-            )
+            if (hasProxies) {
+                ExtendedFloatingActionButton(
+                    onClick = onAddOpen,
+                    // Named explicitly: the alpha's extended button publishes an
+                    // empty node, which TalkBack reads as "button" and UiAutomator
+                    // cannot find — see the same fix on NewChatScreen.
+                    modifier = Modifier.semantics { contentDescription = addProxy },
+                    icon = { Icon(Symbols.Add, contentDescription = null) },
+                    text = { Text(addProxy) }
+                )
+            }
         }
     ) { padding ->
         LazyColumn(
@@ -127,36 +132,38 @@ fun ProxyScreen(
                 .fillMaxSize()
                 .background(pageColor)
                 .padding(padding),
-            contentPadding = PaddingValues(bottom = 96.dp)
+            contentPadding = PaddingValues(bottom = if (hasProxies) 96.dp else 0.dp)
         ) {
-            item {
-                ListItem(
-                    headlineContent = { Text(tr("Use proxy", "Использовать прокси")) },
-                    supportingContent = {
-                        Text(
-                            if (state.proxies.isEmpty()) tr("Add one to connect through it", "Добавьте прокси, чтобы подключаться через него")
-                            else if (state.isUsingProxy) tr("Telegram connects through the one chosen below", "Telegram подключается через выбранный ниже")
-                            else tr("Telegram connects directly", "Telegram подключается напрямую")
-                        )
-                    },
-                    trailingContent = {
-                        Switch(
-                            checked = state.isUsingProxy,
-                            onCheckedChange = onUseProxyChange,
-                            enabled = state.proxies.isNotEmpty()
-                        )
-                    },
-                    colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
-                )
-            }
-            if (!state.isLoading && state.proxies.isEmpty()) {
+            if (hasProxies) {
+                item {
+                    ListItem(
+                        headlineContent = { Text(tr("Use proxy", "Использовать прокси")) },
+                        supportingContent = {
+                            Text(
+                                if (state.isUsingProxy) tr("Telegram connects through the one chosen below", "Telegram подключается через выбранный ниже")
+                                else tr("Telegram connects directly", "Telegram подключается напрямую")
+                            )
+                        },
+                        trailingContent = {
+                            Switch(checked = state.isUsingProxy, onCheckedChange = onUseProxyChange)
+                        },
+                        colors = ListItemDefaults.colors(containerColor = pageColor)
+                    )
+                }
+            } else if (!state.isLoading) {
+                item {
+                    ListItem(
+                        headlineContent = { Text(addProxy) },
+                        trailingContent = { Icon(Symbols.Add, contentDescription = null) },
+                        colors = ListItemDefaults.colors(containerColor = pageColor),
+                        modifier = Modifier.clickable(role = Role.Button, onClick = onAddOpen)
+                    )
+                }
                 item {
                     Text(
                         tr(
-                            "No proxies yet. Add one, or paste a link someone shared — " +
-                                "tg://proxy and t.me/socks links fill the form by themselves.",
-                            "Прокси пока нет. Добавьте свой или вставьте ссылку, которой поделились, — " +
-                                "ссылки tg://proxy и t.me/socks заполняют форму сами."
+                            "Links starting with tg://proxy or t.me/socks fill in the form automatically.",
+                            "Ссылки, начинающиеся с tg://proxy или t.me/socks, заполняют форму автоматически."
                         ),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,

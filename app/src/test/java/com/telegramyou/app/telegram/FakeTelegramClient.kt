@@ -394,6 +394,7 @@ class FakeTelegramClient(
 
     override suspend fun loadMoreChats(folderId: Int?): Boolean {
         chatCalls += "loadMoreChats:$folderId"
+        failWith?.let { throw it }
         return hasMoreChats
     }
 

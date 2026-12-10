@@ -52,6 +52,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import com.telegramyou.app.ui.motion.LocalReduceMotion
 import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
@@ -123,6 +125,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -284,7 +287,7 @@ fun ChatScreen(
     music: NowPlaying = NowPlaying(),
     onMusicSeek: (Float) -> Unit = {},
     /** The mini player, under the header while something plays. */
-    musicBar: @Composable () -> Unit = {},
+    topPlaybackBars: @Composable (Modifier) -> Unit = {},
     /** The mini player, over the composer. */
     playerBar: @Composable () -> Unit = {},
     onFileOpened: () -> Unit = {},
@@ -826,6 +829,10 @@ fun ChatScreen(
     // Column pads by the keyboard less the bar), so the same lift puts the
     // capsule exactly on the keyboard.
     val composerLift = if (panelOpen) 0.dp else navBarHeight
+    var jumpButtonsHeight by remember { mutableIntStateOf(0) }
+    // Leave room to scroll the last message above the floating buttons when
+    // the panel raises the composer and the buttons into the conversation.
+    val jumpButtonsPadding = if (panelOpen) with(density) { jumpButtonsHeight.toDp() } else 0.dp
     BackHandler(enabled = panelOpen) {
         onExpressionsClose()
         onAttachmentSheetOpenChange(false)
@@ -1155,7 +1162,8 @@ fun ChatScreen(
             )
         }
     ) { padding ->
-        Column(
+        ChatContentLayout(
+            composerRoom = composerRoom + botPanelPadding + playerBarPadding + composerLift,
             modifier = Modifier
                 .fillMaxSize()
                 // Background before padding, and the order is the point. A
@@ -1189,26 +1197,33 @@ fun ChatScreen(
                 .windowInsetsPadding(WindowInsets.ime.exclude(WindowInsets(bottom = restingNav)))
                 .consumeWindowInsets(WindowInsets.navigationBars)
         ) {
-            musicBar()
-            if (state.savedTags.isNotEmpty()) {
-                SavedTagRow(
-                    tags = state.savedTags,
-                    selected = state.selectedTag,
-                    onSelect = onSavedTagSelected,
-                    onName = onSavedTagNaming,
-                    modifier = Modifier.padding(vertical = 6.dp)
+            val pinnedMessage = detail?.pinnedMessage
+            Column {
+                topPlaybackBars(
+                    if (pinnedMessage != null) {
+                        Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                    } else {
+                        Modifier
+                    }
                 )
+                if (state.savedTags.isNotEmpty()) {
+                    SavedTagRow(
+                        tags = state.savedTags,
+                        selected = state.selectedTag,
+                        onSelect = onSavedTagSelected,
+                        onName = onSavedTagNaming,
+                        modifier = Modifier.padding(vertical = 6.dp)
+                    )
+                }
             }
-            state.namingTag?.let { tag ->
-                SavedTagNameDialog(tag = tag, onSave = onSavedTagNamed, onDismiss = { onSavedTagNaming(null) })
-            }
-            detail?.pinnedMessage?.let { pinned ->
-                PinnedMessageBar(
-                    message = pinned,
-                    // Loaded or not: an old pinned message is fetched with the
-                    // history around it, the same way a search hit is.
-                    onClick = { onJumpToMessage(pinned.id) }
-                )
+            Box {
+                pinnedMessage?.let { pinned ->
+                    PinnedMessageBar(
+                        message = pinned,
+                        // An old pin is fetched with the history around it, like a search hit.
+                        onClick = { onJumpToMessage(pinned.id) }
+                    )
+                }
             }
 
             // The list and the composer share one Box, and that is what makes
@@ -1217,7 +1232,7 @@ fun ChatScreen(
             // chat background — a band, not something hovering over anything.
             // The list fills the Box now and the composer sits on top, so what
             // shows behind and around the capsule is the conversation.
-            Box(modifier = Modifier.weight(1f)) {
+            Box(modifier = Modifier.fillMaxWidth()) {
             if (state.search.isOpen && state.search.query.isNotBlank() && state.search.asList) {
                 // Results take the conversation's place rather than covering
                 // it. A panel over the messages would put two scrollable lists
@@ -1253,7 +1268,7 @@ fun ChatScreen(
                             start = 12.dp,
                             end = 12.dp,
                             top = 12.dp,
-                            bottom = composerRoom + 16.dp + botPanelPadding + playerBarPadding + composerLift
+                            bottom = composerRoom + 16.dp + botPanelPadding + playerBarPadding + composerLift + jumpButtonsPadding
                         ),
                         onOpen = { openNote = it },
                         onPhotoVisible = onPhotoVisible,
@@ -1278,7 +1293,7 @@ fun ChatScreen(
                         start = 16.dp,
                         end = 16.dp,
                         top = 16.dp,
-                        bottom = composerRoom + 16.dp + botPanelPadding + playerBarPadding + composerLift
+                        bottom = composerRoom + 16.dp + botPanelPadding + playerBarPadding + composerLift + jumpButtonsPadding
                     ),
                     // Bottom, as a list laid out from the bottom has by
                     // default: a short conversation sits on the composer.
@@ -1571,12 +1586,16 @@ fun ChatScreen(
             // list moves and for a moment after (2.0), as Telegram does: in
             // a long history the separators have scrolled away, and this is
             // how the reader knows when they are.
-            FloatingDay(
-                listState = listState,
-                messages = state.messages,
-                modifier = Modifier.align(Alignment.TopCenter),
-                onPickDate = { datePicking = true }
-            )
+            // In pinned conversations the inline day separators stay
+            // available without covering the first line below the pin.
+            if (pinnedMessage == null) {
+                FloatingDay(
+                    listState = listState,
+                    messages = state.messages,
+                    modifier = Modifier.align(Alignment.TopCenter),
+                    onPickDate = { datePicking = true }
+                )
+            }
             if (datePicking) {
                 JumpToDateDialog(
                     onPick = { dayStart ->
@@ -1635,71 +1654,72 @@ fun ChatScreen(
                         onAsList = { onSearchAsList(true) }
                     )
                 }
-                // Unseen mentions and reactions (2.9.1), as Telegram stacks
-                // them over the arrow down: each goes to the oldest, with
-                // how many there are.
-                UnreadJumps(
-                    mentions = if (state.canJumpToChatUnread) detail?.chat?.unreadMentionCount ?: 0 else 0,
-                    reactions = if (state.canJumpToChatUnread) detail?.chat?.unreadReactionCount ?: 0 else 0,
-                    onMention = { onNextUnread(false) },
-                    onReaction = { onNextUnread(true) },
-                    modifier = Modifier
-                        .align(Alignment.End)
-                        .padding(end = 16.dp, bottom = 4.dp)
-                )
-                // Back to the newest message, once the conversation has been
-                // scrolled away from it — with how many are unread on it,
-                // as Telegram does. Here, at the top of the composer's own
-                // column, so it always sits just above whatever the composer
-                // has grown to. It used to be anchored to the bottom corner
-                // of the list, which the floating composer now covers, and
-                // it was there and could not be seen.
-                AnimatedVisibility(
-                    visible = showJump,
-                    modifier = Modifier
-                        .align(Alignment.End)
-                        .padding(end = 16.dp, bottom = 4.dp),
-                    // Its room opens and closes with it (2.9.2), so the heart
-                    // and the @ stacked over it ride up and down rather than
-                    // jumping a button's height at once.
-                    enter = fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec()) +
-                        scaleIn(MaterialTheme.motionScheme.fastSpatialSpec()) +
-                        expandVertically(MaterialTheme.motionScheme.defaultSpatialSpec(), expandFrom = Alignment.Top),
-                    exit = fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()) +
-                        scaleOut(MaterialTheme.motionScheme.fastEffectsSpec()) +
-                        shrinkVertically(MaterialTheme.motionScheme.defaultSpatialSpec(), shrinkTowards = Alignment.Top)
+                Column(
+                    modifier = Modifier.align(Alignment.End).onSizeChanged { jumpButtonsHeight = it.height },
+                    horizontalAlignment = Alignment.End
                 ) {
-                    val unread = detail?.chat?.unreadCount ?: 0
-                    BadgedBox(
-                        badge = {
-                            // Primary, as the chat list counts: unread is not
-                            // an error, which is the badge's default colour.
-                            if (unread > 0) {
-                                Badge(
-                                    containerColor = MaterialTheme.colorScheme.primary,
-                                    contentColor = MaterialTheme.colorScheme.onPrimary
-                                ) { Text(if (unread > 99) "99+" else unread.toString()) }
-                            }
-                        }
+                    // Unseen mentions and reactions (2.9.1), as Telegram stacks
+                    // them over the arrow down: each goes to the oldest, with
+                    // how many there are.
+                    UnreadJumps(
+                        mentions = if (state.canJumpToChatUnread) detail?.chat?.unreadMentionCount ?: 0 else 0,
+                        reactions = if (state.canJumpToChatUnread) detail?.chat?.unreadReactionCount ?: 0 else 0,
+                        onMention = { onNextUnread(false) },
+                        onReaction = { onNextUnread(true) },
+                        modifier = Modifier.padding(end = 16.dp, bottom = 4.dp)
+                    )
+                    // Back to the newest message, once the conversation has been
+                    // scrolled away from it — with how many are unread on it,
+                    // as Telegram does. Here, at the top of the composer's own
+                    // column, so it always sits just above whatever the composer
+                    // has grown to. It used to be anchored to the bottom corner
+                    // of the list, which the floating composer now covers, and
+                    // it was there and could not be seen.
+                    AnimatedVisibility(
+                        visible = showJump,
+                        modifier = Modifier.padding(end = 16.dp, bottom = 4.dp),
+                        // Its room opens and closes with it (2.9.2), so the heart
+                        // and the @ stacked over it ride up and down rather than
+                        // jumping a button's height at once.
+                        enter = fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec()) +
+                            scaleIn(MaterialTheme.motionScheme.fastSpatialSpec()) +
+                            expandVertically(MaterialTheme.motionScheme.defaultSpatialSpec(), expandFrom = Alignment.Top),
+                        exit = fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()) +
+                            scaleOut(MaterialTheme.motionScheme.fastEffectsSpec()) +
+                            shrinkVertically(MaterialTheme.motionScheme.defaultSpatialSpec(), shrinkTowards = Alignment.Top)
                     ) {
-                        SmallFloatingActionButton(
-                            onClick = {
-                                if (state.isDetached) {
-                                    // The latest messages replace the stretch
-                                    // on screen, and the list starts at their
-                                    // end; there is nothing between to glide
-                                    // through.
-                                    onJumpToLatest()
-                                } else {
-                                    scope.launch { listState.animateScrollToItem(0) }
+                        val unread = detail?.chat?.unreadCount ?: 0
+                        BadgedBox(
+                            badge = {
+                                // Primary, as the chat list counts: unread is not
+                                // an error, which is the badge's default colour.
+                                if (unread > 0) {
+                                    Badge(
+                                        containerColor = MaterialTheme.colorScheme.primary,
+                                        contentColor = MaterialTheme.colorScheme.onPrimary
+                                    ) { Text(if (unread > 99) "99+" else unread.toString()) }
                                 }
-                            },
-                            // Flat, at the owner's request: it floats over the
-                            // conversation, not over a page, and a shadow on
-                            // the wallpaper read as a smudge under it.
-                            elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp)
+                            }
                         ) {
-                            Icon(Symbols.KeyboardArrowDown, contentDescription = tr("Jump to latest", "К последним"))
+                            SmallFloatingActionButton(
+                                onClick = {
+                                    if (state.isDetached) {
+                                        // The latest messages replace the stretch
+                                        // on screen, and the list starts at their
+                                        // end; there is nothing between to glide
+                                        // through.
+                                        onJumpToLatest()
+                                    } else {
+                                        scope.launch { listState.animateScrollToItem(0) }
+                                    }
+                                },
+                                // Flat, at the owner's request: it floats over the
+                                // conversation, not over a page, and a shadow on
+                                // the wallpaper read as a smudge under it.
+                                elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp)
+                            ) {
+                                Icon(Symbols.KeyboardArrowDown, contentDescription = tr("Jump to latest", "К последним"))
+                            }
                         }
                     }
                 }
@@ -2092,63 +2112,66 @@ fun ChatScreen(
             }
             }
             }
+        }
 
-            state.translation?.let { translation ->
-                TranslationDialog(
-                    translation = translation,
-                    onCopy = { text ->
-                        copyToClipboard(text)
-                        onTranslationDismissed()
-                    },
-                    onDismiss = onTranslationDismissed
-                )
-            }
+        state.namingTag?.let { tag ->
+            SavedTagNameDialog(tag = tag, onSave = onSavedTagNamed, onDismiss = { onSavedTagNaming(null) })
+        }
 
-            state.pendingDelete?.let { target ->
-                DeleteMessageDialog(
-                    message = target,
-                    onDismiss = onDeleteDismissed,
-                    onDelete = { forEveryone -> onDeleteConfirmed(target, forEveryone) }
-                )
-            }
+        state.translation?.let { translation ->
+            TranslationDialog(
+                translation = translation,
+                onCopy = { text ->
+                    copyToClipboard(text)
+                    onTranslationDismissed()
+                },
+                onDismiss = onTranslationDismissed
+            )
+        }
 
-            // One gallery for both: a photo or a video opens among the
-            // chat's others, a swipe apart. See MediaGallery.
-            (state.viewingPhoto ?: state.viewingVideo)?.let { opened ->
-                val gallery = remember(state.messages, opened) { galleryOf(state.messages, opened) }
-                MediaGallery(
-                    items = gallery,
-                    startId = opened.id,
-                    sourceTitle = state.detail?.chat?.title.orEmpty(),
-                    canReply = state.detail?.chat?.canReply != false,
-                    onMessageAction = onGalleryAction,
-                    transfers = state.transfers,
-                    onPage = onGalleryPage,
-                    onDismiss = {
-                        onPhotoClosed()
-                        onVideoClosed()
-                    }
-                )
-            }
+        state.pendingDelete?.let { target ->
+            DeleteMessageDialog(
+                message = target,
+                onDismiss = onDeleteDismissed,
+                onDelete = { forEveryone -> onDeleteConfirmed(target, forEveryone) }
+            )
+        }
 
-            state.reactingTo?.let { target ->
-                ReactionPicker(
-                    available = quickReactions,
-                    chosen = target.reactions.firstOrNull { it.isChosen }?.emoji,
-                    onDismiss = onReactionPickerDismissed,
-                    onPick = { emoji -> onReactionToggled(target, emoji) }
-                )
-            }
+        // One gallery for both: a photo or a video opens among the
+        // chat's others, a swipe apart. See MediaGallery.
+        (state.viewingPhoto ?: state.viewingVideo)?.let { opened ->
+            val gallery = remember(state.messages, opened) { galleryOf(state.messages, opened) }
+            MediaGallery(
+                items = gallery,
+                startId = opened.id,
+                sourceTitle = state.detail?.chat?.title.orEmpty(),
+                canReply = state.detail?.chat?.canReply != false,
+                onMessageAction = onGalleryAction,
+                transfers = state.transfers,
+                onPage = onGalleryPage,
+                onDismiss = {
+                    onPhotoClosed()
+                    onVideoClosed()
+                }
+            )
+        }
 
-            if (state.confirmingSelectionDelete) {
-                DeleteSelectionDialog(
-                    count = state.selection.count,
-                    actions = state.availableActions,
-                    onDismiss = onSelectionDeleteDismissed,
-                    onDelete = onSelectionDeleted
-                )
-            }
+        state.reactingTo?.let { target ->
+            ReactionPicker(
+                available = quickReactions,
+                chosen = target.reactions.firstOrNull { it.isChosen }?.emoji,
+                onDismiss = onReactionPickerDismissed,
+                onPick = { emoji -> onReactionToggled(target, emoji) }
+            )
+        }
 
+        if (state.confirmingSelectionDelete) {
+            DeleteSelectionDialog(
+                count = state.selection.count,
+                actions = state.availableActions,
+                onDismiss = onSelectionDeleteDismissed,
+                onDelete = onSelectionDeleted
+            )
         }
     }
 
@@ -2208,6 +2231,40 @@ fun ChatScreen(
     // being watched before it is sent.
     BackHandler(enabled = videoNoteLocked) { cancelVideoNote() }
     BackHandler(enabled = videoNotePreview != null) { deletePreviewedVideoNote() }
+}
+
+/**
+ * Lays out the header, pin, conversation and bottom panel. The panel is measured
+ * before the pin so it can keep its requested height while leaving room for
+ * the composer, including as the panel expands or collapses.
+ */
+@Composable
+private fun ChatContentLayout(
+    composerRoom: Dp,
+    modifier: Modifier,
+    content: @Composable () -> Unit
+) {
+    Layout(content = content, modifier = modifier) { (header, pin, conversation, panel), constraints ->
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val top = header.measure(loose)
+        val remaining = constraints.maxHeight - top.height
+        val composerHeight = composerRoom.roundToPx()
+        val picker = panel.measure(loose.copy(maxHeight = (remaining - composerHeight).coerceAtLeast(0)))
+        val pinned = pin.measure(loose.copy(maxHeight = remaining))
+        val roomAbovePanel = remaining - picker.height
+        val showPin = picker.height == 0 || pinned.height + composerHeight <= roomAbovePanel
+        val pinHeight = if (showPin) pinned.height else 0
+        val conversationHeight = roomAbovePanel - pinHeight
+        val body = conversation.measure(
+            loose.copy(minHeight = conversationHeight, maxHeight = conversationHeight)
+        )
+        layout(constraints.maxWidth, constraints.maxHeight) {
+            top.placeRelative(0, 0)
+            if (showPin) pinned.placeRelative(0, top.height)
+            body.placeRelative(0, top.height + pinHeight)
+            picker.placeRelative(0, constraints.maxHeight - picker.height)
+        }
+    }
 }
 
 /** See where it is called: the date pill that floats at the top while the conversation scrolls. */
@@ -2524,7 +2581,13 @@ private fun UnreadJumps(
 ) {
     Column(modifier, horizontalAlignment = Alignment.End) {
         AnimatedJump(mentions, Symbols.AlternateEmail, tr("Unread mentions", "Непрочитанные упоминания"), onMention)
-        AnimatedJump(reactions, Symbols.FavoriteFilled, tr("Unread reactions", "Непрочитанные реакции"), onReaction)
+        AnimatedJump(
+            reactions,
+            Symbols.FavoriteFilled,
+            tr("Unread reactions", "Непрочитанные реакции"),
+            onReaction,
+            containerColor = MaterialTheme.colorScheme.tertiaryContainer
+        )
     }
 }
 
@@ -2538,7 +2601,8 @@ private fun androidx.compose.foundation.layout.ColumnScope.AnimatedJump(
     count: Int,
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     label: String,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    containerColor: Color = FloatingActionButtonDefaults.containerColor
 ) {
     var shown by remember { mutableStateOf(count) }
     if (count > 0) shown = count
@@ -2551,12 +2615,18 @@ private fun androidx.compose.foundation.layout.ColumnScope.AnimatedJump(
             scaleOut(MaterialTheme.motionScheme.fastEffectsSpec()) +
             shrinkVertically(MaterialTheme.motionScheme.defaultSpatialSpec(), shrinkTowards = Alignment.Bottom)
     ) {
-        Box(Modifier.padding(top = 8.dp)) { UnreadJump(icon, shown, label, onClick) }
+        Box(Modifier.padding(top = 8.dp)) { UnreadJump(icon, shown, label, onClick, containerColor) }
     }
 }
 
 @Composable
-private fun UnreadJump(icon: androidx.compose.ui.graphics.vector.ImageVector, count: Int, label: String, onClick: () -> Unit) {
+private fun UnreadJump(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    count: Int,
+    label: String,
+    onClick: () -> Unit,
+    containerColor: Color
+) {
     BadgedBox(
         badge = {
             Badge(
@@ -2567,6 +2637,7 @@ private fun UnreadJump(icon: androidx.compose.ui.graphics.vector.ImageVector, co
     ) {
         SmallFloatingActionButton(
             onClick = onClick,
+            containerColor = containerColor,
             elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp)
         ) {
             Icon(icon, contentDescription = label)

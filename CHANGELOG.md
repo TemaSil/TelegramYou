@@ -9,6 +9,14 @@ where the rest lives. When a version is released, its notes go at the top
 here and its one-paragraph summary replaces the "Latest" section of
 README.md.
 
+## 3.2
+
+- 💬 **Chats give the composer and jump buttons more room.** The pinned banner can tuck away when a panel needs space, and the floating date leaves the text below a pin clear.
+- 🎬 **The gallery keeps video controls compact.** Thumbnails fold away on video, scrubbing uses a smaller preview, and album captions stay clear of rounded corners.
+- 👥 **Tap a group photo to open it full-screen.** Saved media tabs reopen with a compact profile header.
+- 🌐 **Tap Add proxy at the top to set up your first proxy.**
+- ✨ **Tap outside the compose menu to close it.** The Russian story label fits, and a failed chat page can be retried.
+
 ## 3.1
 
 - 🎬 **Media thumbnails and their counter have a dark backdrop.** Seek with the timeline; holding the video in place leaves playback alone.

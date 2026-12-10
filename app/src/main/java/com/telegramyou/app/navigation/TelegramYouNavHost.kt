@@ -248,17 +248,19 @@ fun TelegramYouNavHost(
     // Unless Appearance → Music puts the mini player back at the top, with
     // the voice bar, where it was until 1.6.7.
     val barLooks by appearance.settings.collectAsStateWithLifecycle()
-    val musicBar: @Composable () -> Unit = {
+    val topPlaybackBars: @Composable (Modifier) -> Unit = { voiceBarModifier ->
         androidx.compose.foundation.layout.Column {
             com.telegramyou.app.ui.music.VoiceBar(
                 state = voiceNow,
                 onToggle = { voice?.toggle() },
                 onSpeed = { voice?.cycleSpeed() },
-                onStop = { voice?.stop() }
+                onStop = { voice?.stop() },
+                modifier = voiceBarModifier
             )
             if (barLooks.miniPlayerOnTop) MiniPlayer(nowPlaying, musicActions, onOpen = { playerOpen = true })
         }
     }
+    val musicBar: @Composable () -> Unit = { topPlaybackBars(Modifier) }
     val playerBar: @Composable () -> Unit = {
         if (!barLooks.miniPlayerOnTop) MiniPlayer(nowPlaying, musicActions, onOpen = { playerOpen = true })
     }
@@ -746,7 +748,7 @@ fun TelegramYouNavHost(
                     },
                     music = nowPlaying,
                     onMusicSeek = { music?.seekTo(it) },
-                    musicBar = musicBar,
+                    topPlaybackBars = topPlaybackBars,
                     playerBar = playerBar,
                     onVoiceSeek = chatViewModel::onVoiceSeek,
                     onDocumentOpened = chatViewModel::onDocumentOpened,
@@ -1721,13 +1723,18 @@ fun TelegramYouNavHost(
             val mediaViewModel: SharedMediaViewModel = viewModel(factory = viewModelFactory)
             val profileChatId = profileEntry.arguments?.getLong(Route.Chat.ARG_CHAT_ID) ?: 0L
             var avatarViewerOpen by rememberSaveable { mutableStateOf(false) }
-            state.person.let { profile ->
-                if (avatarViewerOpen && profile != null) {
+            if (avatarViewerOpen) {
+                val chat = state.detail?.chat
+                val profile = state.person
+                if (chat?.isGroup == true) {
+                    com.telegramyou.app.ui.people.GroupPhotoViewer(chat, repository) { avatarViewerOpen = false }
+                } else if (profile != null) {
                     com.telegramyou.app.ui.people.ProfilePhotosViewer(profile.user, repository) { avatarViewerOpen = false }
                 }
             }
             ChatInfoScreen(
                 onOpenProfilePhotos = { avatarViewerOpen = true },
+                onOpenGroupPhoto = { avatarViewerOpen = true },
                 onOpenCommonGroups = { navController.navigateTo(Route.CommonGroups(it)) },
                 initialPage = profilePositions.page(profileChatId),
                 commonGroupsContent = { userId, active ->

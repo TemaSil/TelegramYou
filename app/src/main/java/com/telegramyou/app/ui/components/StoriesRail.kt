@@ -55,8 +55,14 @@ fun StoriesRail(
             // With a story of this account's up, the add entry says what it
             // does, and "My story" is the one that opens what was posted.
             val hasMine = stories.any { it.isMine }
+            val myStory = tr("My story", "История")
             stories.forEach { story ->
-                StoryOrb(story = story, addLabel = if (hasMine) tr("Add story", "Добавить") else tr("My story", "Моя история"), onClick = { onStoryClick(story) })
+                val label = when {
+                    story.isOwn && hasMine -> tr("Add story", "Добавить")
+                    story.isOwn || story.isMine -> myStory
+                    else -> story.authorName
+                }
+                StoryOrb(story = story, label = label, onClick = { onStoryClick(story) })
             }
         }
     }
@@ -64,7 +70,7 @@ fun StoriesRail(
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun StoryOrb(story: StoryItem, addLabel: String, onClick: () -> Unit) {
+private fun StoryOrb(story: StoryItem, label: String, onClick: () -> Unit) {
     val alpha by animateFloatAsState(
         targetValue = if (story.hasUnseen || story.isOwn) 1f else 0.72f,
         // Fading a seen story is a change of appearance, not of position,
@@ -114,7 +120,7 @@ private fun StoryOrb(story: StoryItem, addLabel: String, onClick: () -> Unit) {
         }
         Spacer(Modifier.height(6.dp))
         Text(
-            text = if (story.isOwn) addLabel else story.authorName,
+            text = label,
             style = MaterialTheme.typography.labelMedium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis

@@ -240,6 +240,21 @@ class HomeViewModelTest {
     }
 
     @Test
+    fun `a failed page can be retried without refreshing the list`() = runTest {
+        val (vm, client) = viewModel()
+        client.failWith = IllegalStateException("Network disconnected")
+        vm.onListEndReached(null)
+        advanceUntilIdle()
+        assertTrue(vm.uiState.value.errorMessage?.contains("Could not load more chats") == true)
+
+        client.failWith = null
+        client.hasMoreChats = true
+        vm.onListEndReached(null)
+        advanceUntilIdle()
+        assertEquals(2, client.chatCalls.count { it == "loadMoreChats:null" })
+    }
+
+    @Test
     fun `a refused mute is said in a snackbar rather than thrown`() = runTest {
         val (vm, client) = viewModel()
         client.failWith = IllegalStateException("CHAT_NOT_MODIFIED")
