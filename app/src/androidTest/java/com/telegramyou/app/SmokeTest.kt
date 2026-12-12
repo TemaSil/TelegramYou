@@ -4949,6 +4949,33 @@ class SmokeTest {
         // while hidden, and the first press goes to it — "Back callback
         // invoked on a hidden IME" in the log of the run that failed here.
         backTo(By.text("Photos from the meetup"), "the chat, the gallery closed")
+
+        // Record both directions at normal speed while the rest of the suite
+        // keeps system animations disabled. Use a fitted tile from the lower row.
+        val tile = checkNotNull(device.findObjects(By.desc("Photo")).maxByOrNull { it.visibleBounds.centerY() })
+        val bounds = tile.visibleBounds
+        val animationScale = device.executeShellCommand("settings get global animator_duration_scale").trim()
+        device.executeShellCommand("settings put global animator_duration_scale 1")
+        try {
+            val video = recordScreen(size = "720x1600")
+            try {
+                SystemClock.sleep(350)
+                device.click(bounds.centerX(), bounds.centerY())
+                waitFor(By.desc("Close"), "the reopened gallery")
+                SystemClock.sleep(400)
+                tap(By.desc("Close"))
+                waitFor(By.text("Photos from the meetup"), "the album after closing the viewer")
+                SystemClock.sleep(400)
+            } finally {
+                stopRecording(video, "60b-open-close-gallery")
+            }
+        } finally {
+            if (animationScale == "null" || animationScale.isBlank()) {
+                device.executeShellCommand("settings delete global animator_duration_scale")
+            } else {
+                device.executeShellCommand("settings put global animator_duration_scale $animationScale")
+            }
+        }
     }
 
     /**
@@ -5392,13 +5419,11 @@ class SmokeTest {
      * own screenrecord — as the shell, which may, into its own space; the
      * file is copied out through TestStorage after, as screenshots go.
      */
-    private fun recordScreen(): android.os.ParcelFileDescriptor =
+    private fun recordScreen(size: String = "1472x1766"): android.os.ParcelFileDescriptor =
         InstrumentationRegistry.getInstrumentation().uiAutomation
-            // Framed for the unfolded screen, a Pixel Fold's inner one at
-            // four-fifths: the phone before it stands in the middle, and the
-            // unfolded screen fills the frame rather than a phone-shaped
-            // letterbox. The emulator's encoder takes no side over 2048.
-            .executeShellCommand("screenrecord --size 1472x1766 --bit-rate 8000000 --time-limit 180 $VIDEO_ON_DEVICE")
+            // The default fits the unfolded Pixel Fold. Phone tests can use
+            // their own aspect ratio as long as both sides fit the encoder.
+            .executeShellCommand("screenrecord --size $size --bit-rate 8000000 --time-limit 180 $VIDEO_ON_DEVICE")
 
     private fun stopRecording(recording: android.os.ParcelFileDescriptor, name: String) {
         val automation = InstrumentationRegistry.getInstrumentation().uiAutomation

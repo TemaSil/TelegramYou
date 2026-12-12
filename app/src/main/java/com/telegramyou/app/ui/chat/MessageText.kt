@@ -264,12 +264,15 @@ private fun AlbumCell(
         val mini = item.photoMini
         if (mini != null && path == null) BlurredMini(mini, Modifier.fillMaxSize(), ContentScale.Fit)
         if (path != null) {
-            AsyncImage(
-                model = path,
-                contentDescription = tr("Photo", "Фото"),
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.fillMaxSize()
-            )
+            Box {
+                MediaPreviewBackdrop(path)
+                AsyncImage(
+                    model = path,
+                    contentDescription = tr("Photo", "Фото"),
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
         } else if (mini == null) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(

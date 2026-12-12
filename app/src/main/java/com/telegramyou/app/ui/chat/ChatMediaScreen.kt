@@ -518,6 +518,7 @@ internal fun VideoTile(
             video.mini?.let { BlurredMini(it, Modifier.fillMaxSize(), ContentScale.Fit) }
         }
         video.thumbPath?.let { poster ->
+            MediaPreviewBackdrop(poster)
             AsyncImage(
                 model = poster,
                 contentDescription = null,
@@ -590,7 +591,11 @@ internal fun MediaTile(
         color = MaterialTheme.colorScheme.surfaceContainerHighest,
         modifier = Modifier
             .aspectRatio(1f)
-            .mediaOrigin(message.id, corner = 0.dp)
+            .mediaOrigin(
+                message.id,
+                corner = 0.dp,
+                cropped = message.video == null && photoPreviewScale(message.photoAspect) == ContentScale.Crop
+            )
             .clickable(onClick = onClick)
     ) {
         // A video tile is the poster with a play badge on it. Without the
@@ -611,12 +616,16 @@ internal fun MediaTile(
                 )
             }
         } else {
-            AsyncImage(
-                model = path,
-                contentDescription = message.text.ifBlank { tr("Photo", "Фото") },
-                contentScale = photoPreviewScale(message.photoAspect),
-                modifier = Modifier.fillMaxSize()
-            )
+            Box {
+                val scale = photoPreviewScale(message.photoAspect)
+                if (scale == ContentScale.Fit) MediaPreviewBackdrop(path)
+                AsyncImage(
+                    model = path,
+                    contentDescription = message.text.ifBlank { tr("Photo", "Фото") },
+                    contentScale = scale,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
         }
     }
 }

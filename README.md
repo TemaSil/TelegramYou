@@ -55,11 +55,11 @@ wallpaper.
 - **Sign in** — phone, QR code, login email, two-step password. Tablets
   get a navigation rail.
 
-## Latest: 3.2.1
+## Latest: 3.2.2
 
-Chat previews show the full image and video frame, including in mixed albums.
-Photos sent as media are compressed for upload, and pinned messages fold away
-smoothly when the composer needs room. See the [changelog](CHANGELOG.md).
+Fitted photos and videos fill the space around each frame with a blurred copy
+of the image. The media viewer opens and closes smoothly from chat previews.
+See the [changelog](CHANGELOG.md).
 
 ## Screenshots
 

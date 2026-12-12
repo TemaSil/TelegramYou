@@ -20,7 +20,14 @@ class OpenFromBubbleTest {
         // A square photo full screen is 1000 wide; a 400 x 200 bubble crops
         // it, so the photo has to be 400 wide to cover it.
         val bubble = MediaFrame(100f, 900f, 400f, 200f)
-        assertEquals(0.4f, coverScale(1f, bubble, 1000f, 2000f), 0.0001f)
+        assertEquals(0.4f, scaleToOrigin(1f, bubble, 1000f, 2000f, cropped = true), 0.0001f)
+    }
+
+    @Test
+    fun `a fitted preview starts at the scale of the whole visible picture`() {
+        val squareCell = MediaFrame(100f, 900f, 400f, 400f)
+        // The tall photo actually occupies 200 × 400 inside the cell.
+        assertEquals(0.2f, scaleToOrigin(0.5f, squareCell, 1000f, 2000f, cropped = false), 0.0001f)
     }
 
     @Test

@@ -57,6 +57,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -137,7 +138,8 @@ fun VideoPage(
     onToggleChrome: (() -> Unit)? = null,
     /** The gallery is shrinking it back into its bubble; see PhotoPage. */
     closing: Boolean = false,
-    galleryInset: Dp = 0.dp
+    galleryInset: Dp = 0.dp,
+    onDismissProgress: ((Float) -> Unit)? = null
 ) {
     var ownChrome by remember { mutableStateOf(true) }
     val chromeShown = chrome ?: ownChrome
@@ -156,6 +158,7 @@ fun VideoPage(
     } else {
         0f
     }
+    SideEffect { onDismissProgress?.invoke(dragProgress) }
     val settle = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
     LaunchedEffect(closing) {
         if (closing && dragY != 0f) {
@@ -210,6 +213,7 @@ fun VideoPage(
     }
 
     LaunchedEffect(player, speed) { player?.setPlaybackSpeed(speed) }
+    LaunchedEffect(player, closing) { if (closing) player?.pause() }
 
     // Music pauses for a video watched full screen, and plays on after it is
     // closed; see AudioFocus.
@@ -272,7 +276,9 @@ fun VideoPage(
         modifier = Modifier
             .fillMaxSize()
             .onSizeChanged { viewport = it }
-            .background(Color.Black.copy(alpha = 1f - 0.92f * dragProgress))
+            .then(if (onDismissProgress == null) {
+                Modifier.background(Color.Black.copy(alpha = 1f - 0.92f * dragProgress))
+            } else Modifier)
             // One tap on the picture: every control away, and the system's
             // bars with them, so the video has the whole screen; another,
             // and they are back. An open caption closes first.

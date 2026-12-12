@@ -57,6 +57,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -107,7 +108,7 @@ import kotlinx.coroutines.launch
  * pans only once the photo is zoomed: zoomed out, a sideways drag belongs
  * to the gallery around it, to go to the next.
  *
- * `ContentScale.Fit`, not Crop: the bubble crops to keep the list tidy, and
+ * `ContentScale.Fit` also keeps the whole picture visible here, and
  * the whole point of opening it is to see the parts the bubble cut off.
  */
 @OptIn(ExperimentalMaterial3Api::class, androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
@@ -134,7 +135,8 @@ fun PhotoPage(
     onTap: (() -> Unit)? = null,
     /** Off in the gallery, which draws the caption itself over every page; see ViewerCaption. */
     showCaption: Boolean = true,
-    mini: String? = null
+    mini: String? = null,
+    onDismissProgress: ((Float) -> Unit)? = null
 ) {
     // Where the photo is and how big, and how far a drag has taken it towards
     // being let go. Both are remembered per photo rather than hoisted: a
@@ -163,6 +165,7 @@ fun PhotoPage(
     // The scrim thins and the photo shrinks together, so letting go halfway is
     // visibly halfway rather than a state the gesture cannot show.
     val scrim = 0.92f * (1f - progress)
+    SideEffect { onDismissProgress?.invoke(progress) }
     val dismissScale = 1f - progress * 0.2f
     LaunchedEffect(zoom.isZoomed) { onZoomChanged(zoom.isZoomed) }
     val settle = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
@@ -178,7 +181,7 @@ fun PhotoPage(
             .onSizeChanged { viewport = it }
             // Its own scrim, because the photo is the content rather than
             // something sitting on a surface.
-            .background(Color.Black.copy(alpha = scrim)),
+            .then(if (onDismissProgress == null) Modifier.background(Color.Black.copy(alpha = scrim)) else Modifier),
         contentAlignment = Alignment.Center
     ) {
         if (path == null) {
@@ -383,6 +386,7 @@ internal fun PhotoMessage(
                     )
                 }
             } else {
+                if (aspect < 0.45f || aspect > 1.9f) MediaPreviewBackdrop(path)
                 AsyncImage(
                     model = path,
                     contentDescription = if (!isMediaCaption(caption)) tr("Photo", "Фото") else caption,
@@ -571,6 +575,7 @@ internal fun VideoMessage(
         ) {
             video.mini?.let { BlurredMini(it, Modifier.fillMaxSize(), ContentScale.Fit) }
             video.thumbPath?.let { poster ->
+                if (video.aspect < 0.45f || video.aspect > 1.9f) MediaPreviewBackdrop(poster)
                 AsyncImage(
                     model = poster,
                     contentDescription = null,

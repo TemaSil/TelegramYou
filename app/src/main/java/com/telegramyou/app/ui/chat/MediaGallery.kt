@@ -47,6 +47,11 @@ import coil3.compose.AsyncImage
 import com.telegramyou.app.i18n.tr
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.FilledTonalIconButton
@@ -129,24 +134,13 @@ fun MediaGallery(
     if (items.isEmpty()) return
     val origins = LocalMediaOrigins.current
     val reduceMotion = LocalReduceMotion.current
-    // 0 is the photo where it sits in its bubble, 1 the photo full
-    // screen; see MediaTransition. Opened on the theme's spatial spring
-    // — Expressive's, with its overshoot, unless Less motion — and
-    // closed on the same, back into whichever photo is in view.
     val progress = remember { Animatable(0f) }
     var viewport by remember { mutableStateOf<Rect?>(null) }
     var closing by remember { mutableStateOf(false) }
+    val fullyOpen by remember { derivedStateOf { progress.value == 1f && !closing } }
     val scope = rememberCoroutineScope()
-    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
-    val close: () -> Unit = {
-        if (!closing) {
-            closing = true
-            scope.launch {
-                progress.animateTo(0f, spatial)
-                onDismiss()
-            }
-        }
-    }
+    val dismiss by rememberUpdatedState(onDismiss)
+    val close: () -> Unit = { closing = true }
 
     // Back is the dialog's to report; it closes the way a tap on Close does.
     Dialog(
@@ -201,8 +195,13 @@ fun MediaGallery(
             latestItems.getOrNull(pager.currentPage)?.let(latestOnPage)
         }
 
-        LaunchedEffect(viewport != null) {
-            if (viewport != null) progress.animateTo(1f, spatial)
+        LaunchedEffect(viewport != null, closing) {
+            if (closing) {
+                progress.animateTo(0f, tween(if (reduceMotion) 120 else 220, easing = FastOutSlowInEasing))
+                dismiss()
+            } else if (viewport != null) {
+                progress.animateTo(1f, tween(if (reduceMotion) 120 else 260, easing = LinearOutSlowInEasing))
+            }
         }
 
         // The controls, up or tapped away on a video (2.0); back with each
@@ -288,21 +287,22 @@ fun MediaGallery(
         // Where the page in view goes back to: taken when the close begins,
         // since the bubble may have moved while the gallery was open.
         val target = remember(current?.id, closing) {
-            current?.let { origins?.get(it.id) }
+            if (reduceMotion || closing && (zoomed || pager.isScrollInProgress)) null
+            else current?.let { origins?.get(it.id) }
         }
         val transition = MediaTransition(
-            origin = if (reduceMotion) null else target?.bounds,
+            origin = target,
             aspect = current?.let(::aspectOf) ?: 1f,
             viewport = viewport
         )
-        val backdrop = if (current?.contentType == MessageContentType.Video) 1f else PHOTO_SCRIM
+        var dragProgress by remember(current?.id) { mutableFloatStateOf(0f) }
 
         Box(
             Modifier
                 .fillMaxSize()
                 .onGloballyPositioned { viewport = Rect(it.positionOnScreen(), it.size.toSize()) }
                 .drawBehind {
-                    drawRect(Color.Black.copy(alpha = backdrop * progress.value.coerceIn(0f, 1f)))
+                    drawRect(Color.Black.copy(alpha = progress.value * (1f - 0.8f * dragProgress)))
                 }
         ) {
             Box(
@@ -319,7 +319,7 @@ fun MediaGallery(
             ) {
                 HorizontalPager(
                     state = pager,
-                    userScrollEnabled = !zoomed && !closing,
+                    userScrollEnabled = !zoomed && fullyOpen,
                     key = { page -> items[page].id },
                     modifier = Modifier
                         .fillMaxSize()
@@ -340,12 +340,13 @@ fun MediaGallery(
                             video = video,
                             title = writtenCaption(message),
                             transfer = video.fileId?.let { transfers[it] },
-                            active = page == pager.settledPage && !pager.isScrollInProgress && !closing,
+                            active = page == pager.settledPage && !pager.isScrollInProgress,
                             onClose = close,
                             showClose = false,
-                            chrome = chrome,
+                            chrome = chrome && fullyOpen,
                             onToggleChrome = { chrome = !chrome },
                             closing = closing,
+                            onDismissProgress = { if (page == pager.currentPage) dragProgress = it },
                             galleryInset = controlsInset.coerceAtLeast(28.dp)
                         )
                     } else {
@@ -356,6 +357,7 @@ fun MediaGallery(
                             onDismiss = close,
                             onZoomChanged = { if (page == pager.currentPage) zoomed = it },
                             closing = closing,
+                            onDismissProgress = { if (page == pager.currentPage) dragProgress = it },
                             showClose = false,
                             onTap = {
                                 if (captionOpen) captionOpen = false else chrome = !chrome
@@ -370,9 +372,9 @@ fun MediaGallery(
             // chat's photos as a pill — Expressive's containers rather than
             // white glyphs straight on the picture.
             androidx.compose.animation.AnimatedVisibility(
-                visible = chrome,
-                enter = androidx.compose.animation.fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec()),
-                exit = androidx.compose.animation.fadeOut(MaterialTheme.motionScheme.defaultEffectsSpec())
+                visible = chrome && fullyOpen,
+                enter = fadeIn(tween(100)),
+                exit = fadeOut(tween(80))
             ) {
             Box(Modifier.fillMaxSize()) {
             val shownCaption = items.getOrNull(pager.currentPage)
@@ -398,8 +400,7 @@ fun MediaGallery(
                 )
             }
             Row(
-                Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp)
-                    .graphicsLayer { alpha = progress.value.coerceIn(0f, 1f) },
+                Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
@@ -435,7 +436,6 @@ fun MediaGallery(
                 Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
-                    .graphicsLayer { alpha = progress.value.coerceIn(0f, 1f) }
             ) {
                 if (shownCaption.isNotEmpty()) {
                     ViewerCaption(
@@ -574,9 +574,6 @@ private const val CAPTION_DRAG = 48f
 private fun aspectOf(message: ChatMessage): Float =
     message.video?.takeIf { message.contentType == MessageContentType.Video }?.aspect
         ?: message.photoAspect
-
-/** PhotoPage's own scrim, matched outside the photo so the two meet unseen. */
-private const val PHOTO_SCRIM = 0.92f
 
 /** About a bubble's corners, which a photo in one is cut to. */
 private val ORIGIN_CORNER = 16.dp

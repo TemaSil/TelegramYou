@@ -9,6 +9,11 @@ where the rest lives. When a version is released, its notes go at the top
 here and its one-paragraph summary replaces the "Latest" section of
 README.md.
 
+## 3.2.2
+
+- **Fitted photos and videos use a blurred backdrop** based on the image itself.
+- **The viewer opens and closes from the preview** with the whole frame visible during the transition.
+
 ## 3.2.1
 
 - **Chat previews show the whole frame.** Screenshots and videos keep their proportions, and mixed albums show every photo and video.

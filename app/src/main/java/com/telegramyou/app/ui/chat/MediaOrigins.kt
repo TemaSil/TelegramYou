@@ -32,15 +32,15 @@ import androidx.compose.ui.unit.toSize
  * gallery is a dialog — a window of its own — and screen coordinates are
  * the ones the two share.
  */
-data class MediaOrigin(val bounds: Rect, val cornerPx: Float)
+data class MediaOrigin(val bounds: Rect, val cornerPx: Float, val cropped: Boolean)
 
 class MediaOrigins {
     private val bounds = HashMap<Long, MediaOrigin>()
 
     operator fun get(messageId: Long): MediaOrigin? = bounds[messageId]
 
-    internal fun put(messageId: Long, rect: Rect, cornerPx: Float) {
-        bounds[messageId] = MediaOrigin(rect, cornerPx)
+    internal fun put(messageId: Long, rect: Rect, cornerPx: Float, cropped: Boolean) {
+        bounds[messageId] = MediaOrigin(rect, cornerPx, cropped)
     }
 
     internal fun remove(messageId: Long) {
@@ -57,7 +57,7 @@ val LocalMediaOrigins = staticCompositionLocalOf<MediaOrigins?> { null }
  * place with it, and the gallery then closes into a fade instead.
  */
 @Composable
-internal fun Modifier.mediaOrigin(messageId: Long?, corner: Dp = 16.dp): Modifier {
+internal fun Modifier.mediaOrigin(messageId: Long?, corner: Dp = 16.dp, cropped: Boolean = false): Modifier {
     val origins = LocalMediaOrigins.current
     if (origins == null || messageId == null) return this
     val cornerPx = with(LocalDensity.current) { corner.toPx() }
@@ -71,31 +71,30 @@ internal fun Modifier.mediaOrigin(messageId: Long?, corner: Dp = 16.dp): Modifie
         if (visible.width + 0.5f < coordinates.size.width || visible.height + 0.5f < coordinates.size.height) {
             origins.remove(messageId)
         } else {
-            origins.put(messageId, Rect(coordinates.positionOnScreen(), coordinates.size.toSize()), cornerPx)
+            origins.put(messageId, Rect(coordinates.positionOnScreen(), coordinates.size.toSize()), cornerPx, cropped)
         }
     }
 }
 
-/**
- * MediaGallery's way in and out, for one page: the geometry of
- * OpenFromBubble put into Compose's terms. [origin] is where the page's
- * bubble is on the screen, or null — Less motion, or a bubble scrolled out
- * of the list — and then the page fades and settles from slightly smaller
- * instead. [viewport] is the gallery's own window on the screen.
- */
-internal class MediaTransition(origin: Rect?, private val aspect: Float, viewport: Rect?) {
+/** Moves the image between its preview and the viewer, or fades if the preview is off-screen. */
+internal class MediaTransition(
+    origin: MediaOrigin?,
+    private val aspect: Float,
+    viewport: Rect?
+) {
+    private val cropped = origin?.cropped == true
 
     /** The bubble in the gallery window's coordinates. */
-    private val local: MediaFrame? = if (origin == null || viewport == null) null else MediaFrame(
-        origin.left - viewport.left,
-        origin.top - viewport.top,
-        origin.width,
-        origin.height
+    private val local: MediaFrame? = if (origin == null || viewport == null || viewport.isEmpty) null else MediaFrame(
+        origin.bounds.left - viewport.left,
+        origin.bounds.top - viewport.top,
+        origin.bounds.width,
+        origin.bounds.height
     )
 
     fun scale(progress: Float, size: Size): Float {
-        val bubble = local ?: return blend(FADE_FROM_SCALE, 1f, progress)
-        return blend(coverScale(aspect, bubble, size.width, size.height), 1f, progress)
+        val bubble = local ?: return 1f
+        return blend(scaleToOrigin(aspect, bubble, size.width, size.height, cropped), 1f, progress)
     }
 
     /** How far the page's centre is from the window's, as a layer translation. */
@@ -125,11 +124,7 @@ internal class MediaTransition(origin: Rect?, private val aspect: Float, viewpor
         }
     }
 
-    /** Out of a bubble the picture is there from the first frame; otherwise it fades. */
+    /** Crossfade quickly from the visible chat preview when there is an anchor. */
     fun contentAlpha(progress: Float): Float =
-        if (local != null) 1f else progress.coerceIn(0f, 1f)
-
-    private companion object {
-        const val FADE_FROM_SCALE = 0.92f
-    }
+        (if (local != null) progress * 4f else progress).coerceIn(0f, 1f)
 }
