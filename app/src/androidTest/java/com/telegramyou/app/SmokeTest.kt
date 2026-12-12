@@ -772,7 +772,23 @@ class SmokeTest {
         tap(By.desc("Watch unseen for 15 minutes"))
         waitFor(By.textStartsWith("Unseen ·"), "the line saying it is unseen")
         screenshot("131-story-unseen")
-        tap(By.desc("Be seen again"))
+        val disableUnseen = By.desc("Be seen again")
+        val author = By.text(STORY_AUTHOR)
+        var toggledOff = false
+        repeat(3) {
+            if (toggledOff) return@repeat
+            if (device.hasObject(author) && !device.hasObject(disableUnseen)) tap(author)
+            val eye = device.wait(Until.findObject(disableUnseen), SHORT_WAIT)
+            if (eye != null) {
+                try {
+                    eye.click()
+                    toggledOff = true
+                } catch (_: StaleObjectException) {
+                    // The last frame can time out while the screenshot is written.
+                }
+            }
+        }
+        assertTrue("the story's unseen mode could not be turned off", toggledOff)
         // The story can run out and close while the test is in it; what is
         // checked is the setting, which the eye shows on opening it again.
         if (!device.wait(Until.hasObject(By.desc("Watch unseen for 15 minutes")), STEP_TIMEOUT)) {
@@ -4351,15 +4367,20 @@ class SmokeTest {
         tap(By.text("Music"))
         waitFor(By.text("No music here yet"), "an empty tab saying so")
 
-        // Past the tabs a phone's width shows, by swiping the pages as a
-        // person would: Music, Voice, Links.
-        repeat(2) {
-            device.swipe(
-                (device.displayWidth * 0.85).toInt(), device.displayHeight / 2,
-                (device.displayWidth * 0.15).toInt(), device.displayHeight / 2,
-                12
-            )
-            device.waitForIdle(IDLE_TIMEOUT)
+        // Swipe through both pages, waiting for each transition to settle.
+        for (page in listOf("Voice", "Links")) {
+            val selected = By.selected(true).hasDescendant(By.text(page))
+            repeat(2) {
+                if (device.hasObject(selected)) return@repeat
+                device.swipe(
+                    (device.displayWidth * 0.85).toInt(), device.displayHeight / 2,
+                    (device.displayWidth * 0.15).toInt(), device.displayHeight / 2,
+                    20
+                )
+                device.wait(Until.hasObject(selected), SHORT_WAIT)
+                device.waitForIdle(IDLE_TIMEOUT)
+            }
+            waitFor(selected, "the selected $page tab after swiping")
         }
         waitFor(By.text("m3.material.io"), "the link Noor sent")
         screenshot("76c-shared-links")
