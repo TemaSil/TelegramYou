@@ -2988,10 +2988,12 @@ class SmokeTest {
             device.wait(Until.hasObject(By.text("Pin")), SHORT_WAIT)
         }
         tap(By.text("Pin"))
+        waitFor(By.text("Pinned message"), "the pinned banner")
         repeat(3) {
             if (device.hasObject(By.text("Unpin"))) return@repeat
             try {
-                device.findObjects(sent).lastOrNull()?.longClick()
+                // The pinned banner shows the same text above the message bubble.
+                device.findObjects(sent).maxByOrNull { it.visibleBounds.centerY() }?.longClick()
             } catch (_: StaleObjectException) {
             }
             device.wait(Until.hasObject(By.text("Unpin")), SHORT_WAIT)
