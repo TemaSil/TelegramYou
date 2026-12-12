@@ -1963,10 +1963,15 @@ class SmokeTest {
      * conversation does: it opens as notes since 2.9.
      */
     private fun savedMessagesAsChat() {
-        if (device.wait(Until.hasObject(By.desc("Show as chat")), SHORT_WAIT) == true) {
-            tap(By.desc("Show as chat"))
-            waitFor(By.desc("Show as notes"), "Saved Messages as a chat")
+        val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as TelegramYouApp
+        if (app.geeks.settings.value.savedNotes) {
+            val showChat = By.desc("Show as chat")
+            val showNotes = By.desc("Show as notes")
+            waitFor(By.desc(Pattern.compile("Show as (chat|notes)")), "the Saved Messages view toggle")
+            if (device.hasObject(showChat)) tap(showChat)
+            waitFor(showNotes, "Saved Messages as a chat")
         }
+        waitFor(By.desc("Emoji, GIFs and stickers"), "the Saved Messages composer")
     }
 
     /** The demo chat's next line, now; this test runs in the app's process. */
@@ -2004,14 +2009,17 @@ class SmokeTest {
      */
     private fun scrollBackTo(selector: BySelector, what: String) {
         if (device.hasObject(selector)) return
-        val list = device.findObject(By.scrollable(true))
         // Small steps, and plenty of them. The demo chat adds a line every
         // twenty-five seconds, so by the time this test runs the video can be
         // a dozen messages above the fold — and a long stride can carry it
         // past between two checks, which is how this failed while finding it
         // perfectly well one run earlier.
         repeat(14) {
-            list?.scroll(Direction.UP, 0.4f)
+            try {
+                device.findObject(By.scrollable(true))?.scroll(Direction.UP, 0.4f)
+            } catch (_: StaleObjectException) {
+                // A message arriving can replace the accessibility node during the scroll.
+            }
             device.waitForIdle(IDLE_TIMEOUT)
             // A moment, not a glance: the list can still be settling after
             // the drag, and a check made mid-glide missed a line that was
