@@ -57,9 +57,10 @@ wallpaper.
 
 ## Latest: 3.2.2
 
-Fitted photos and videos fill the space around each frame with a blurred copy
-of the image. The media viewer opens and closes smoothly from chat previews.
-See the [changelog](CHANGELOG.md).
+🖼️ Fitted photos and videos fill the space around each frame with a blurred
+copy of the image. 🎬 The media viewer opens and closes smoothly from chat
+previews. This update also includes photo compression, mixed album fixes and
+a smoothly folding pinned banner from 3.2.1. See the [changelog](CHANGELOG.md).
 
 ## Screenshots
 
