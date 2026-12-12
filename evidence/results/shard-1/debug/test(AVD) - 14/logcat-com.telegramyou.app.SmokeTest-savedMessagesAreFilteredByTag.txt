@@ -1,0 +1,553 @@
+12-12 16:32:11.991  2389  2409 I TestRunner: started: savedMessagesAreFilteredByTag(com.telegramyou.app.SmokeTest)
+12-12 16:32:12.002  2389  2409 D UiDevice: Executing shell command: wm size reset
+12-12 16:32:12.043  2389  2409 D UiDevice: Executing shell command: wm density reset
+12-12 16:32:12.057  2389  2389 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.app.Activity$$ExternalSyntheticLambda0@9a3d0d1
+12-12 16:32:12.059  2389  2389 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@848cf12 in: DESTROYED
+12-12 16:32:12.072  2389  2409 D UiDevice: Executing shell command: cmd overlay enable-exclusive --user current --category com.android.internal.systemui.navbar.gestural
+12-12 16:32:12.124   501   855 W InputManager-JNI: Input channel object 'c6cffd7 com.telegramyou.app.debug/com.telegramyou.app.LauncherTeal (client)' was disposed without first being removed with the input manager!
+12-12 16:32:12.154  2908  2908 I idmap2d : Starting
+12-12 16:32:12.233  2389  2409 D UiDevice: Executing shell command: cmd overlay list --user current
+12-12 16:32:12.267  2389  2409 D UiDevice: Executing shell command: cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME
+12-12 16:32:12.291  2389  2409 D UiDevice: Executing shell command: am force-stop com.android.launcher3
+12-12 16:32:12.333   788   788 W OverviewProxyService: Service disconnected
+12-12 16:32:12.334   788   788 W OverviewProxyService: Binding died of 'ComponentInfo{com.android.launcher3/com.android.quickstep.TouchInteractionService}', try reconnecting
+12-12 16:32:12.336   788   788 W OverviewProxyService: Failed to connect on attempt 1 will try again in 1000ms
+12-12 16:32:12.353  2389  2409 D UiDevice: Executing shell command: am start -W -n com.android.launcher3/.uioverrides.QuickstepLauncher -a android.intent.action.MAIN -c android.intent.category.HOME
+12-12 16:32:12.360   985   985 D CarrierSvcBindHelper: onHandleForceStop: [com.android.launcher3]
+12-12 16:32:12.363   985   985 D CarrierSvcBindHelper: No carrier app for: 0
+12-12 16:32:12.378   325   325 I Zygote  : Process 2758 exited due to signal 9 (Killed)
+12-12 16:32:12.382   387   387 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 16:32:12.389   501  2288 I ImeTracker: com.android.launcher3:94314e8f: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-12 16:32:12.390   501  2288 I ImeTracker: com.android.launcher3:94314e8f: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 16:32:12.394   788   788 D OverviewProxyService: disconnectFromLauncherService bound?: true currentProxy: com.android.systemui.shared.recents.IOverviewProxy$Stub$Proxy@5f6022a disconnectReason: runnable: startConnectionToCurrentUser
+12-12 16:32:12.394   788   788 D OverviewProxyService: java.lang.Throwable
+12-12 16:32:12.394   788   788 D OverviewProxyService: 	at com.android.systemui.recents.OverviewProxyService.disconnectFromLauncherService(go/retraceme bb0c85583bc8cef368173602f8ea06d241ec8a7fed6aca80388046fe2c5dd77a:37)
+12-12 16:32:12.394   788   788 D OverviewProxyService: 	at com.android.systemui.recents.OverviewProxyService.internalConnectToCurrentUser(go/retraceme bb0c85583bc8cef368173602f8ea06d241ec8a7fed6aca80388046fe2c5dd77a:1)
+12-12 16:32:12.394   788   788 D OverviewProxyService: 	at com.android.systemui.recents.OverviewProxyService$$ExternalSyntheticLambda0.run(go/retraceme bb0c85583bc8cef368173602f8ea06d241ec8a7fed6aca80388046fe2c5dd77a:27)
+12-12 16:32:12.394   788   788 D OverviewProxyService: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-12 16:32:12.394   788   788 D OverviewProxyService: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-12 16:32:12.394   788   788 D OverviewProxyService: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-12 16:32:12.394   788   788 D OverviewProxyService: 	at android.os.Looper.loop(Looper.java:294)
+12-12 16:32:12.394   788   788 D OverviewProxyService: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-12 16:32:12.394   788   788 D OverviewProxyService: 	at java.lang.reflect.Method.invoke(Native Method)
+12-12 16:32:12.394   788   788 D OverviewProxyService: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-12 16:32:12.394   788   788 D OverviewProxyService: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-12 16:32:12.405   501  1728 W BinderNative: Uncaught exception from death notification
+12-12 16:32:12.405   501  1728 W BinderNative: java.lang.NullPointerException: connectionToken must not be null
+12-12 16:32:12.405   501  1728 W BinderNative: 	at java.util.Objects.requireNonNull(Objects.java:232)
+12-12 16:32:12.405   501  1728 W BinderNative: 	at com.android.server.input.InputManagerService.removeInputChannel(InputManagerService.java:785)
+12-12 16:32:12.405   501  1728 W BinderNative: 	at com.android.server.input.InputManagerService.removeSpyWindowGestureMonitor(InputManagerService.java:722)
+12-12 16:32:12.405   501  1728 W BinderNative: 	at com.android.server.input.InputManagerService.lambda$createSpyWindowGestureMonitor$0(InputManagerService.java:701)
+12-12 16:32:12.405   501  1728 W BinderNative: 	at com.android.server.input.InputManagerService.$r8$lambda$Mt881tcqqcot9EZ742slGd2gDvI(InputManagerService.java:0)
+12-12 16:32:12.405   501  1728 W BinderNative: 	at com.android.server.input.InputManagerService$$ExternalSyntheticLambda7.binderDied(R8$$SyntheticClass:0)
+12-12 16:32:12.405   501  1728 W BinderNative: 	at android.os.IBinder$DeathRecipient.binderDied(IBinder.java:319)
+12-12 16:32:12.405   501  1728 W BinderNative: 	at android.os.BinderProxy.sendDeathNotice(BinderProxy.java:704)
+12-12 16:32:12.411   501  1904 W InputManager-JNI: Input channel object '[Gesture Monitor] swipe-up (client)' was disposed without first being removed with the input manager!
+12-12 16:32:12.414   325   325 D Zygote  : Forked child process 2935
+12-12 16:32:12.434   501   777 W InputManager-JNI: Input channel object 'recents_animation_input_consumer (client)' was disposed without first being removed with the input manager!
+12-12 16:32:12.436   501  2756 W InputManager-JNI: Input channel object '6eeccfd com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher (client)' was disposed without first being removed with the input manager!
+12-12 16:32:12.459  2935  2935 I droid.launcher3: Using CollectorTypeCC GC.
+12-12 16:32:12.459  2935  2935 W droid.launcher3: Unexpected CPU variant for x86: x86_64.
+12-12 16:32:12.459  2935  2935 W droid.launcher3: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-12 16:32:12.471  2389  2409 D UiDevice: Executing shell command: settings put global heads_up_notifications_enabled 0
+12-12 16:32:12.478  2935  2935 E droid.launcher3: Not starting debugger since process cannot load the jdwp agent.
+12-12 16:32:12.515  2935  2935 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10112; state: ENABLED
+12-12 16:32:12.516  2935  2935 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10112; state: ENABLED
+12-12 16:32:12.521  2935  2935 D CompatibilityChangeReporter: Compat change id reported: 3400644; UID 10112; state: ENABLED
+12-12 16:32:12.539  2935  2935 D nativeloader: Configuring clns-shared-6 for other apk /system_ext/priv-app/Launcher3QuickStep/Launcher3QuickStep.apk. target_sdk_version=34, uses_libraries=, library_path=/system_ext/priv-app/Launcher3QuickStep/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.launcher3:/system_ext/priv-app/Launcher3QuickStep:/system/lib64:/system_ext/lib64
+12-12 16:32:12.544  2935  2935 V GraphicsEnvironment: Currently set values for:
+12-12 16:32:12.545  2935  2935 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-12 16:32:12.545  2935  2935 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-12 16:32:12.545  2935  2935 V GraphicsEnvironment: ANGLE GameManagerService for com.android.launcher3: false
+12-12 16:32:12.545  2935  2935 V GraphicsEnvironment: com.android.launcher3 is not listed in per-application setting
+12-12 16:32:12.545  2935  2935 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-12 16:32:12.550  2935  2935 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10112; state: ENABLED
+12-12 16:32:12.564  2389  2409 D UiDevice: Executing shell command: cmd uimode night yes
+12-12 16:32:12.594  2935  2964 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-12 16:32:12.598  2389  2409 D UiDevice: Executing shell command: pm grant com.telegramyou.app.debug android.permission.POST_NOTIFICATIONS
+12-12 16:32:12.600  2389  2409 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+12-12 16:32:12.604  2935  2935 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-12 16:32:12.604  2935  2935 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-12 16:32:12.608  2935  2935 D b/283944974: possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1080, 2400), windowInsets=WindowInsets{
+12-12 16:32:12.608  2935  2935 D b/283944974:     statusBars=Insets{left=0, top=63, right=0, bottom=0} max=Insets{left=0, top=63, right=0, bottom=0} vis=true
+12-12 16:32:12.608  2935  2935 D b/283944974:     navigationBars=Insets{left=0, top=0, right=0, bottom=63} max=Insets{left=0, top=0, right=0, bottom=63} vis=true
+12-12 16:32:12.608  2935  2935 D b/283944974:     captionBar=null max=null vis=false
+12-12 16:32:12.608  2935  2935 D b/283944974:     ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+12-12 16:32:12.608  2935  2935 D b/283944974:     systemGestures=Insets{left=78, top=63, right=78, bottom=84} max=Insets{left=78, top=63, right=78, bottom=84} vis=true
+12-12 16:32:12.608  2935  2935 D b/283944974:     mandatorySystemGestures=Insets{left=0, top=63, right=0, bottom=84} max=Insets{left=0, top=63, right=0, bottom=84} vis=true
+12-12 16:32:12.608  2935  2935 D b/283944974:     tappableElement=Insets{left=0, top=63, right=0, bottom=0} max=Insets{left=0, top=63, right=0, bottom=0} vis=true
+12-12 16:32:12.608  2935  2935 D b/283944974:     displayCutout=null max=null vis=false
+12-12 16:32:12.608  2935  2935 D b/283944974:     windowDecor=null max=null vis=false
+12-12 16:32:12.608  2935  2935 D b/283944974:     systemOverlays=null max=null vis=false
+12-12 16:32:12.608  2935  2935 D b/283944974:     
+12-12 16:32:12.608  2935  2935 D b/283944974:     roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=0, center=Point(0, 0)}, RoundedCorner{position=TopRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomLeft, radius=0, center=Point(0, 0)}]}
+12-12 16:32:12.608  2935  2935 D b/283944974:     privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(827, 0 - 1043, 63) rotation=0}
+12-12 16:32:12.608  2935  2935 D b/283944974:     displayShape=DisplayShape{ spec=-1893857183 displayWidth=1080 displayHeight=2400 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+12-12 16:32:12.608  2935  2935 D b/283944974:     suppressScrimTypes=navigationBars
+12-12 16:32:12.608  2935  2935 D b/283944974:     compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+12-12 16:32:12.608  2935  2935 D b/283944974:     compatIgnoreVisibility=false
+12-12 16:32:12.608  2935  2935 D b/283944974:     systemWindowInsetsConsumed=false
+12-12 16:32:12.608  2935  2935 D b/283944974:     stableInsetsConsumed=false
+12-12 16:32:12.608  2935  2935 D b/283944974:     displayCutoutConsumed=false
+12-12 16:32:12.608  2935  2935 D b/283944974:     }, density=2.625}]
+12-12 16:32:12.610  2935  2964 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-12 16:32:12.612  2935  2964 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-12 16:32:12.616  2935  2935 I DisplayController: (CTOR) perDisplayBounds - CachedDisplayInfo{size=Point(1080, 2400), cutout=Rect(0, 0 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1080, 2400), insets=Rect(0, 63 - 0, 63), availableSize=Point(1080, 2274), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 2400, 1080), insets=Rect(0, 63 - 0, 63), availableSize=Point(2400, 954), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1080, 2400), insets=Rect(0, 63 - 0, 63), availableSize=Point(1080, 2274), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 2400, 1080), insets=Rect(0, 63 - 0, 63), availableSize=Point(2400, 954), rotationHint=3}]
+12-12 16:32:12.631  2389  2409 D UiDevice: Pressing home button.
+12-12 16:32:12.662  2935  2961 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-12 16:32:12.672   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 16:32:12.672  2935  2961 I Gralloc4: mapper 4.x is not supported
+12-12 16:32:12.683  2935  2961 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-12 16:32:12.843  2935  2961 E FrameEvents: updateAcquireFence: Did not find frame.
+12-12 16:32:12.851  2935  2935 V Launcher: LauncherAppState initiated
+12-12 16:32:12.857  2935  2935 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10112; state: ENABLED
+12-12 16:32:12.861  2935  2935 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10112; state: ENABLED
+12-12 16:32:12.864  2935  2935 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10112; state: ENABLED
+12-12 16:32:12.866  2935  2935 D CompatibilityChangeReporter: Compat change id reported: 147798919; UID 10112; state: ENABLED
+12-12 16:32:12.884  2935  2935 D b/267448330: provider: ComponentInfo{com.android.quicksearchbox/com.android.quicksearchbox.SearchWidgetProvider}, paddedSizes: [382.09525x137.90475, 782.0952x57.142857], getMinMaxSizes: Rect(382, 57 - 782, 137)
+12-12 16:32:12.898  2935  2935 I OverviewComponentObserver: updateOverviewTargets: mIsHomeDisabled=false, isDefaultHomeNull=false, mIsDefaultHome=true
+12-12 16:32:12.906  2935  2967 D LoaderTask: loadWorkspace: loading default favorites
+12-12 16:32:12.910  2935  2935 D TaplTarget: Launcher.onNewIntent: Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=com.android.launcher3/.uioverrides.QuickstepLauncher }
+12-12 16:32:12.912  2935  2935 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10112; state: DISABLED
+12-12 16:32:12.914  2935  2935 W OpenGLRenderer: Unknown dataspace 0
+12-12 16:32:12.915   788   788 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-12 16:32:12.921  2935  2935 D b/254119092: TaskbarManager created
+12-12 16:32:12.921  2935  2935 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 16:32:12.922  2935  2935 D b/254119092: destroyExistingTaskbar: null
+12-12 16:32:12.922  2935  2935 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 16:32:12.922  2935  2935 D b/254119092: recreateTaskbar: isTaskbarEnabled=false [dp != null (i.e. mUserUnlocked)]=false FLAG_HIDE_NAVBAR_WINDOW=false dp.isTaskbarPresent=null
+12-12 16:32:12.922  2935  2935 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 16:32:12.924  2935  2935 I OverviewComponentObserver: updateOverviewTargets: mIsHomeDisabled=false, isDefaultHomeNull=false, mIsDefaultHome=true
+12-12 16:32:12.926  2935  2935 D b/254119092: Set mActivity=com.android.launcher3.uioverrides.QuickstepLauncher@652f1b6
+12-12 16:32:12.926  2935  2935 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 16:32:12.927  2935  2935 D b/254119092: destroyExistingTaskbar: null
+12-12 16:32:12.927  2935  2935 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 16:32:12.928  2935  2935 D b/254119092: recreateTaskbar: isTaskbarEnabled=false [dp != null (i.e. mUserUnlocked)]=true FLAG_HIDE_NAVBAR_WINDOW=false dp.isTaskbarPresent=false
+12-12 16:32:12.928  2935  2935 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 16:32:12.928  2935  2935 D TouchInteractionService: disposeEventHandlers: Reason: Initializing input monitor due to: onNavigationModeChanged()
+12-12 16:32:12.935  2935  2935 D TouchInteractionService: Touch service connected: user=0
+12-12 16:32:12.937   788   788 D OverviewProxyService: Overview proxy service connected
+12-12 16:32:12.938   788   788 D OverviewProxyService: OverviewProxyService connected, initializing overview proxy
+12-12 16:32:12.945  2935  2935 D TouchInteractionService: Touch service connected: user=0
+12-12 16:32:12.959  2935  2987 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-12 16:32:12.975  2935  2966 I ImeTracker: com.android.launcher3:4b544ed2: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-12 16:32:12.981  2935  2966 I ImeTracker: com.android.launcher3:4b544ed2: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-12 16:32:13.022  2935  2935 D TouchInteractionService: disposeEventHandlers: Reason: Initializing input monitor due to: TISBinder#onInitialize()
+12-12 16:32:13.023   501  2929 W InputManager-JNI: Input channel object '[Gesture Monitor] swipe-up (client)' was disposed without first being removed with the input manager!
+12-12 16:32:13.024  2935  2935 D TISBindHelper: TIS service connected
+12-12 16:32:13.145  2935  2967 D CompatibilityChangeReporter: Compat change id reported: 247079863; UID 10112; state: ENABLED
+12-12 16:32:13.203  2935  2967 D LoaderTask: loadWorkspace
+12-12 16:32:13.207  2935  2967 D LoaderTask: sanitizeData
+12-12 16:32:13.208  2935  2967 D LoaderTask: bindWorkspace
+12-12 16:32:13.208  2935  2967 D LoaderTask: sendFirstScreenActiveInstallsBroadcast
+12-12 16:32:13.495   501   518 I ActivityTaskManager: Displayed com.android.launcher3/.uioverrides.QuickstepLauncher for user 0: +1s158ms
+12-12 16:32:13.511   501  2929 I Process : Sending signal. PID: 2758 SIG: 9
+12-12 16:32:13.521   501   514 I ImeTracker: com.android.launcher3:cba5dfd9: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 16:32:13.521   501   514 I ImeTracker: com.android.launcher3:cba5dfd9: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 16:32:13.548   387   387 E BpTransactionCompletedListener: Failed to transact (-32)
+12-12 16:32:13.577   788   788 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-12 16:32:13.605   788   958 D KeyguardService: setOccluded(false)
+12-12 16:32:13.605   788   958 D KeyguardViewMediator: setOccluded(false)
+12-12 16:32:13.690   330  2581 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 2125952
+12-12 16:32:13.692   788   788 D KeyguardViewMediator: handleSetOccluded(false)
+12-12 16:32:13.718  2935  2935 D TaplTarget: Launcher.onNewIntent: Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.launcher3/.uioverrides.QuickstepLauncher (has extras) }
+12-12 16:32:13.733  2935  2967 D LoaderTask: step 1 complete
+12-12 16:32:13.763   788   788 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-12 16:32:13.850   447  2577 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-12 16:32:13.850   459   786 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-12 16:32:13.953  2935  2967 D LoaderTask: loadAllApps
+12-12 16:32:13.955  2935  2967 D LoaderTask: bindAllApps
+12-12 16:32:13.960  2935  2967 D LoaderTask: update icon cache
+12-12 16:32:13.960  2935  2967 D LoaderTask: save shortcuts in icon cache
+12-12 16:32:13.960  2935  2967 D LoaderTask: step 2 complete
+12-12 16:32:13.961  2935  2967 D LoaderTask: loadDeepShortcuts
+12-12 16:32:13.961  2935  2967 D LoaderTask: bindDeepShortcuts
+12-12 16:32:13.961  2935  2967 D LoaderTask: save deep shortcuts in icon cache
+12-12 16:32:13.961  2935  2967 D LoaderTask: step 3 complete
+12-12 16:32:13.971  2935  2967 D LoaderTask: load widgets
+12-12 16:32:13.973  2935  2967 D LoaderTask: bindWidgets
+12-12 16:32:13.974  2935  2967 D LoaderTask: save widgets in icon cache
+12-12 16:32:13.978  2935  2967 D LoaderTask: finish icon update
+12-12 16:32:13.980  2935  2967 D QuickstepModelDelegate: Successfully registered for launcher snapshot logging!
+12-12 16:32:13.980   501   569 W Binder  : Caught a RuntimeException from the binder stub implementation.
+12-12 16:32:13.980   501   569 W Binder  : java.lang.SecurityException: Need REGISTER_STATS_PULL_ATOM permission.: Neither user 10112 nor current process has android.permission.REGISTER_STATS_PULL_ATOM.
+12-12 16:32:13.980   501   569 W Binder  : 	at android.app.ContextImpl.enforce(ContextImpl.java:2332)
+12-12 16:32:13.980   501   569 W Binder  : 	at android.app.ContextImpl.enforceCallingOrSelfPermission(ContextImpl.java:2360)
+12-12 16:32:13.980   501   569 W Binder  : 	at com.android.server.stats.StatsManagerService.enforceRegisterStatsPullAtomPermission(StatsManagerService.java:644)
+12-12 16:32:13.980   501   569 W Binder  : 	at com.android.server.stats.StatsManagerService.registerPullAtomCallback(StatsManagerService.java:212)
+12-12 16:32:13.980   501   569 W Binder  : 	at android.os.IStatsManagerService$Stub.onTransact(IStatsManagerService.java:418)
+12-12 16:32:13.980   501   569 W Binder  : 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-12 16:32:13.980   501   569 W Binder  : 	at android.os.Binder.execTransact(Binder.java:1275)
+12-12 16:32:14.050   788   843 D SplashScreenView: Build android.window.SplashScreenView{6ff8ffb V.E...... ......ID 0,0-0,0}
+12-12 16:32:14.050   788   843 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-12 16:32:14.050   788   843 D SplashScreenView: Branding: view: android.view.View{fd0f818 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-12 16:32:14.056  2389  2409 D UiDevice: Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qcom.telegramyou.app.debug\E']].
+12-12 16:32:14.056  2389  2409 D UiDevice: Searching for node with selector: BySelector [PKG='\Qcom.telegramyou.app.debug\E'].
+12-12 16:32:14.081   387   387 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 16:32:14.090  2389  2389 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@69835b5 in: PRE_ON_CREATE
+12-12 16:32:14.109  2389  2389 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@69835b5 in: CREATED
+12-12 16:32:14.115  2389  2389 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@69835b5 in: STARTED
+12-12 16:32:14.117  2389  2389 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@69835b5 in: RESUMED
+12-12 16:32:14.492  2389  2409 D UiDevice: Searching for node with selector: BySelector [PKG='\Qcom.telegramyou.app.debug\E'].
+12-12 16:32:14.499  2389  2389 D AutofillManager: Fill dialog is enabled:false, hints=[]
+12-12 16:32:14.608  2389  2389 I ImeTracker: com.telegramyou.app.debug:eda75919: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-12 16:32:14.608  2389  2389 I ImeTracker: com.telegramyou.app.debug:eda75919: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-12 16:32:14.609  2389  2389 I ImeTracker: com.telegramyou.app.debug:56eb19c6: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-12 16:32:14.609  2389  2389 I ImeTracker: com.telegramyou.app.debug:56eb19c6: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-12 16:32:14.715   501   518 W ziparchive: Unable to open '/data/app/~~091FwSXACxLGuRXk-zFlRQ==/com.telegramyou.app.debug-IH4wSWgFEyiP09oM0Evd8g==/base.dm': No such file or directory
+12-12 16:32:14.722   501   518 I ActivityTaskManager: Displayed com.telegramyou.app.debug/com.telegramyou.app.LauncherTeal for user 0: +675ms
+12-12 16:32:14.728   501  2190 W InputManager-JNI: Input channel object '82a510c Splash Screen com.telegramyou.app.debug (client)' was disposed without first being removed with the input manager!
+12-12 16:32:14.739  2935  2966 I ImeTracker: com.android.launcher3:cbf7a145: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-12 16:32:14.739   501   569 I ImeTracker: com.android.launcher3:cbf7a145: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 16:32:15.064   501  2190 I ImeTracker: com.telegramyou.app.debug:41ad8a5d: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 16:32:15.064   501  2190 I ImeTracker: com.telegramyou.app.debug:41ad8a5d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 16:32:15.752   788   788 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 16:32:15.853   459   786 D BufferPoolAccessor2.0: bufferpool2 0x7a2af81754d8 : 0(0 size) total buffers - 0(0 size) used buffers - 93/97 (recycle/alloc) - 4/96 (fetch/transfer)
+12-12 16:32:15.853   459   786 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-12 16:32:15.856   447  2577 D BufferPoolAccessor2.0: bufferpool2 0x7666750dac88 : 0(0 size) total buffers - 0(0 size) used buffers - 94/102 (recycle/alloc) - 8/198 (fetch/transfer)
+12-12 16:32:15.856   447  2577 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-12 16:32:16.129  2389  2555 D EGL_emulation: app_time_stats: avg=71.24ms min=31.01ms max=403.50ms count=19
+12-12 16:32:17.183  2389  2555 D EGL_emulation: app_time_stats: avg=51.61ms min=32.13ms max=72.45ms count=19
+12-12 16:32:18.256  2389  2555 D EGL_emulation: app_time_stats: avg=52.68ms min=31.97ms max=68.59ms count=19
+12-12 16:32:19.310  2389  2555 D EGL_emulation: app_time_stats: avg=51.65ms min=34.33ms max=78.55ms count=19
+12-12 16:32:20.175  2389  2409 D UiDevice: Waiting 20000ms for SearchCondition[gone=BySelector [RES='\Qcom.android.launcher3:id/taskbar_view\E']].
+12-12 16:32:20.176  2389  2409 D UiDevice: Searching for node with selector: BySelector [RES='\Qcom.android.launcher3:id/taskbar_view\E'].
+12-12 16:32:20.311  2389  2555 D EGL_emulation: app_time_stats: avg=55.98ms min=31.34ms max=78.05ms count=17
+12-12 16:32:21.328  2389  2555 D EGL_emulation: app_time_stats: avg=51.98ms min=31.63ms max=66.70ms count=18
+12-12 16:32:22.344  2389  2555 D EGL_emulation: app_time_stats: avg=52.40ms min=32.59ms max=74.99ms count=18
+12-12 16:32:23.346  2389  2555 D EGL_emulation: app_time_stats: avg=51.83ms min=35.21ms max=75.90ms count=18
+12-12 16:32:24.110   501   501 I ResourceTimer: GetResourceValue count=4290 pvalues=1000,7000,11000,29000
+12-12 16:32:24.113   501   501 I ResourceTimer: RetrieveAttributes count=4447 pvalues=1000,1000,2000,7000
+12-12 16:32:24.367  2389  2555 D EGL_emulation: app_time_stats: avg=53.89ms min=36.07ms max=70.65ms count=18
+12-12 16:32:25.401  2389  2409 D UiDevice: Executing shell command: pm grant com.telegramyou.app.debug android.permission.POST_NOTIFICATIONS
+12-12 16:32:25.406  2389  2409 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+12-12 16:32:25.419  2389  2555 D EGL_emulation: app_time_stats: avg=49.73ms min=31.28ms max=66.03ms count=19
+12-12 16:32:25.428  2389  2409 D UiDevice: Waiting 4000ms for SearchCondition[hasObject=BySelector [TEXT='\QYour phone\E']].
+12-12 16:32:25.429  2389  2409 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 16:32:25.785   788   788 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 16:32:26.449  2389  2555 D EGL_emulation: app_time_stats: avg=52.94ms min=34.79ms max=69.35ms count=18
+12-12 16:32:27.494  2389  2555 D EGL_emulation: app_time_stats: avg=53.39ms min=34.13ms max=73.29ms count=19
+12-12 16:32:28.562  2389  2555 D EGL_emulation: app_time_stats: avg=51.88ms min=34.59ms max=67.95ms count=19
+12-12 16:32:29.598  2389  2555 D EGL_emulation: app_time_stats: avg=51.45ms min=36.28ms max=63.11ms count=19
+12-12 16:32:30.650  2389  2555 D EGL_emulation: app_time_stats: avg=52.94ms min=33.77ms max=79.58ms count=19
+12-12 16:32:31.275  2389  2409 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 16:32:31.681  2389  2555 D EGL_emulation: app_time_stats: avg=54.92ms min=35.06ms max=75.58ms count=18
+12-12 16:32:32.689  2389  2555 D EGL_emulation: app_time_stats: avg=50.28ms min=30.40ms max=72.54ms count=18
+12-12 16:32:33.085  2389  2416 W Notification: Bubbles work best with icons of TYPE_URI or TYPE_URI_ADAPTIVE_BITMAP. In the future, using an icon of this type will be required.
+12-12 16:32:33.125  1360  1579 D androidtc: Initializing SystemTextClassifier, type = System
+12-12 16:32:33.300   501   501 D FlashNotifController: requestStartFlashNotification
+12-12 16:32:33.300   501   501 I FlashNotifController: startFlashNotification: type=1, tag=android
+12-12 16:32:33.300   501   501 D FlashNotifController: Flash notification is disabled
+12-12 16:32:33.313   788   852 D PeopleSpaceWidgetMgr: No app widget ids returned
+12-12 16:32:33.352   788   853 D EGL_emulation: app_time_stats: avg=12543.27ms min=113.58ms max=24972.97ms count=2
+12-12 16:32:33.382   447   828 D NuPlayerDriver: NuPlayerDriver(0x7666b50cfd10) created, clientPid(788)
+12-12 16:32:33.384   788   852 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-12 16:32:33.395   788   852 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-12 16:32:33.403   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.media.omx@1.0::IOmx/default in either framework or device VINTF manifest.
+12-12 16:32:33.404   447   828 D MediaPlayerService: OMX service is not available
+12-12 16:32:33.417   447  3012 D GenericSource: FileSource remote
+12-12 16:32:33.431   501  2190 I MediaFocusControl: requestAudioFocus() from uid/pid 10117/788 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@cd28cc1 callingPack=com.android.systemui req=3 flags=0x0 sdk=34
+12-12 16:32:33.432   501  2190 I AudioService.FadeOutManager: unfadeOutUid() uid:10117
+12-12 16:32:33.712  2389  2555 D EGL_emulation: app_time_stats: avg=57.59ms min=34.72ms max=76.91ms count=17
+12-12 16:32:33.937   447  3011 I GenericSource: start
+12-12 16:32:33.961   788   788 D MediaRouter: onRestoreRoute() : route=RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-12 16:32:33.962   788   788 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-12 16:32:33.962   447  3017 D CCodec  : allocate(c2.android.vorbis.decoder)
+12-12 16:32:33.964   447  3017 I CCodec  : setting up 'default' as default (vendor) store
+12-12 16:32:33.969   447  3017 I CCodec  : Created component [c2.android.vorbis.decoder]
+12-12 16:32:33.970   447  3017 D CCodecConfig: read media type: audio/vorbis
+12-12 16:32:33.970   447  3017 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-12 16:32:33.970   447  3017 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-12 16:32:33.970   447  3017 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-12 16:32:33.970   447  3017 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-12 16:32:33.970   447  3017 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-12 16:32:33.970   447  3017 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-12 16:32:33.971   447  3017 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-12 16:32:33.971   447  3017 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-12 16:32:33.971   447  3017 D CCodecConfig: c2 config diff is Dict {
+12-12 16:32:33.971   447  3017 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-12 16:32:33.971   447  3017 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 32768
+12-12 16:32:33.971   447  3017 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-12 16:32:33.971   447  3017 D CCodecConfig:   string input.media-type.value = "audio/vorbis"
+12-12 16:32:33.971   447  3017 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-12 16:32:33.971   447  3017 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-12 16:32:33.971   447  3017 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+12-12 16:32:33.971   447  3017 D CCodecConfig: }
+12-12 16:32:33.972   447  3017 D MediaCodec: flushMediametrics
+12-12 16:32:33.972   447  3017 D CCodec  : [c2.android.vorbis.decoder] buffers are bound to CCodec for this session
+12-12 16:32:33.973   447  3017 D CCodecConfig: no c2 equivalents for durationUs
+12-12 16:32:33.977   447  3017 D CCodecConfig: no c2 equivalents for csd-1
+12-12 16:32:33.977   447  3017 D CCodecConfig: no c2 equivalents for flags
+12-12 16:32:33.977   447  3017 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 70000
+12-12 16:32:33.978   447  3017 W Codec2Client: query -- param skipped: index = 1107298332.
+12-12 16:32:33.978   447  3017 D CCodec  : encoding statistics level = 0
+12-12 16:32:33.978   447  3017 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-12 16:32:33.978   447  3017 D CCodec  :   int32_t bitrate = 70000
+12-12 16:32:33.978   447  3017 D CCodec  :   int32_t channel-count = 1
+12-12 16:32:33.978   447  3017 D CCodec  :   int32_t max-input-size = 32768
+12-12 16:32:33.978   447  3017 D CCodec  :   string mime = "audio/vorbis"
+12-12 16:32:33.978   447  3017 D CCodec  :   int32_t sample-rate = 48000
+12-12 16:32:33.978   447  3017 D CCodec  : }
+12-12 16:32:33.978   447  3017 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-12 16:32:33.978   447  3017 D CCodec  :   int32_t channel-count = 1
+12-12 16:32:33.978   447  3017 D CCodec  :   string mime = "audio/raw"
+12-12 16:32:33.978   447  3017 D CCodec  :   int32_t sample-rate = 48000
+12-12 16:32:33.978   447  3017 D CCodec  :   int32_t channel-mask = 1
+12-12 16:32:33.978   447  3017 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-12 16:32:33.978   447  3017 D CCodec  : }
+12-12 16:32:33.978   447  3017 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-12 16:32:33.978   447  3017 I MediaCodec: MediaCodec will operate in async mode
+12-12 16:32:33.978   447  3016 D MediaCodec: keep callback message for reclaim
+12-12 16:32:33.979   447  3017 W Codec2Client: query -- param skipped: index = 1342179345.
+12-12 16:32:33.979   447  3017 W Codec2Client: query -- param skipped: index = 2415921170.
+12-12 16:32:33.980   459   826 D BufferPoolAccessor2.0: bufferpool2 0x7a2af81754d8 : 0(0 size) total buffers - 0(0 size) used buffers - 93/97 (recycle/alloc) - 4/96 (fetch/transfer)
+12-12 16:32:33.980   459   826 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7a2af81754d8 cached: 0/0M, 0/0% in use; allocs: 97, 96% recycled; transfers: 96, 96% unfetched
+12-12 16:32:33.981   447  3017 D CCodecBufferChannel: [c2.android.vorbis.decoder#852] Created input block pool with allocatorID 16 => poolID 22 - OK (0)
+12-12 16:32:33.982   447  2585 D BufferPoolAccessor2.0: bufferpool2 0x7666750dac88 : 0(0 size) total buffers - 0(0 size) used buffers - 94/102 (recycle/alloc) - 8/198 (fetch/transfer)
+12-12 16:32:33.983   447  2585 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7666750dac88 cached: 0/0M, 0/0% in use; allocs: 102, 92% recycled; transfers: 198, 96% unfetched
+12-12 16:32:33.983   447  3017 I CCodecBufferChannel: [c2.android.vorbis.decoder#852] Created output block pool with allocatorID 16 => poolID 33 - OK
+12-12 16:32:33.983   447  3017 D CCodecBufferChannel: [c2.android.vorbis.decoder#852] Configured output block pool ids 33 => OK
+12-12 16:32:33.987   459  3018 D SimpleC2Component: Using output block pool with poolID 33 => got 33 - 0
+12-12 16:32:34.026   383   563 D AudioFlinger: Client defaulted notificationFrames to 12512 for frameCount 25024
+12-12 16:32:34.031   383   563 D AF::TrackHandle: OpPlayAudio: track:64 usage:5 not muted
+12-12 16:32:34.035   383   563 D audioserver: FGS Logger Transaction failed
+12-12 16:32:34.035   383   563 D audioserver: -129
+12-12 16:32:34.051   447  3015 D AudioTrack: getTimestamp_l(24): device stall time corrected using current time 320543818549
+12-12 16:32:34.193   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(31)
+12-12 16:32:34.246   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(26)
+12-12 16:32:34.384   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(30)
+12-12 16:32:34.756  2389  2555 D EGL_emulation: app_time_stats: avg=58.38ms min=42.04ms max=85.07ms count=17
+12-12 16:32:34.833   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(52)
+12-12 16:32:34.904   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(50)
+12-12 16:32:35.347  2389  2409 D UiDevice: Waiting 4000ms for SearchCondition[hasObject=BySelector [TEXT='allow']].
+12-12 16:32:35.347  2389  2409 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 16:32:35.427   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(61)
+12-12 16:32:35.427   447  3015 D AudioTrack: stop(24): called with 82980 frames delivered
+12-12 16:32:35.517   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(11)
+12-12 16:32:35.750   788   788 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 16:32:35.756  2389  2555 D EGL_emulation: app_time_stats: avg=57.16ms min=36.10ms max=87.08ms count=17
+12-12 16:32:35.877   501   569 I MediaFocusControl: abandonAudioFocus() from uid/pid 10117/788 clientId=android.media.AudioManager@cd28cc1
+12-12 16:32:35.877   788  3009 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-12 16:32:35.877   788  3009 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-12 16:32:35.877   447  2209 D NuPlayerDriver: reset(0x7666b50cfd10) at state 6
+12-12 16:32:35.880   459   825 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-12 16:32:35.882   459   825 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-12 16:32:35.886   447  3017 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-12 16:32:35.896   447  3016 D MediaCodec: flushMediametrics
+12-12 16:32:35.897   447  3011 D NuPlayerDriver: notifyResetComplete(0x7666b50cfd10)
+12-12 16:32:35.900   447  3016 W AMessage: failed to post message as target looper for handler 0 is gone.
+12-12 16:32:35.901   383   488 D audioserver: FGS Logger Transaction failed
+12-12 16:32:35.902   383   488 D audioserver: -129
+12-12 16:32:35.919   383   488 D audioserver: FGS Logger Transaction failed
+12-12 16:32:35.919   383   488 D audioserver: -129
+12-12 16:32:36.803  2389  2555 D EGL_emulation: app_time_stats: avg=52.75ms min=37.69ms max=61.75ms count=19
+12-12 16:32:37.823  2389  2555 D EGL_emulation: app_time_stats: avg=51.09ms min=36.54ms max=74.49ms count=18
+12-12 16:32:38.837  2389  2555 D EGL_emulation: app_time_stats: avg=51.13ms min=34.26ms max=71.89ms count=18
+12-12 16:32:38.841   330  2581 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 2355520
+12-12 16:32:38.988   447  2577 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-12 16:32:39.013   459   786 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-12 16:32:39.860  2389  2555 D EGL_emulation: app_time_stats: avg=52.25ms min=31.74ms max=70.62ms count=18
+12-12 16:32:40.102  2389  2409 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 16:32:40.907  2389  2555 D EGL_emulation: app_time_stats: avg=51.60ms min=34.70ms max=67.97ms count=18
+12-12 16:32:40.990   447  2577 D BufferPoolAccessor2.0: bufferpool2 0x7666750dcf38 : 0(0 size) total buffers - 0(0 size) used buffers - 93/101 (recycle/alloc) - 8/198 (fetch/transfer)
+12-12 16:32:40.990   447  2577 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-12 16:32:41.013   459   786 D BufferPoolAccessor2.0: bufferpool2 0x7a2af81754d8 : 0(0 size) total buffers - 0(0 size) used buffers - 94/97 (recycle/alloc) - 3/96 (fetch/transfer)
+12-12 16:32:41.013   459   786 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-12 16:32:41.078   501   518 I GnssLocationProvider: WakeLock acquired by handleDownloadPsdsData()
+12-12 16:32:41.082   501  3021 E GnssPsdsDownloader: No Long-Term PSDS servers were specified in the GnssConfiguration
+12-12 16:32:41.970  2389  2555 D EGL_emulation: app_time_stats: avg=52.39ms min=34.72ms max=79.69ms count=19
+12-12 16:32:42.986  2389  2555 D EGL_emulation: app_time_stats: avg=50.61ms min=35.42ms max=67.21ms count=18
+12-12 16:32:43.574  2389  2409 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QMaterial Design\E']].
+12-12 16:32:43.577  2389  2409 D UiDevice: Searching for node with selector: BySelector [TEXT='\QMaterial Design\E'].
+12-12 16:32:44.021  2389  2555 D EGL_emulation: app_time_stats: avg=50.95ms min=34.03ms max=73.38ms count=19
+12-12 16:32:45.056  2389  2555 D EGL_emulation: app_time_stats: avg=50.91ms min=36.85ms max=80.96ms count=18
+12-12 16:32:45.758   788   788 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 16:32:46.064  2389  2555 D EGL_emulation: app_time_stats: avg=50.27ms min=30.71ms max=75.52ms count=18
+12-12 16:32:46.629  2389  2409 D UiDevice: Waiting 10000ms for SearchCondition[gone=BySelector [TEXT='reply']].
+12-12 16:32:46.639  2389  2409 D UiDevice: Searching for node with selector: BySelector [TEXT='reply'].
+12-12 16:32:47.089  2389  2555 D EGL_emulation: app_time_stats: avg=51.63ms min=34.10ms max=70.21ms count=18
+12-12 16:32:48.099  2389  2555 D EGL_emulation: app_time_stats: avg=51.72ms min=31.05ms max=75.54ms count=18
+12-12 16:32:49.144  2389  2555 D EGL_emulation: app_time_stats: avg=52.32ms min=36.28ms max=64.38ms count=18
+12-12 16:32:49.178  2389  2409 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [DESC='\QMore\E']].
+12-12 16:32:49.179  2389  2409 D UiDevice: Searching for node with selector: BySelector [DESC='\QMore\E'].
+12-12 16:32:49.541  2389  2409 D UiDevice: Retrieving node with selector: BySelector [DESC='\QMore\E'].
+12-12 16:32:49.656  2389  2409 D UiObject2: Clicking on (1006, 147).
+12-12 16:32:49.660  2389  2409 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@20738; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(975, 116 - 1038, 179); boundsInWindow: Rect(975, 116 - 1038, 179); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: More; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-12 16:32:49.666  2935  2935 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=1006.0, y[0]=147.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=336153, downTime=336153, deviceId=-1, source=0x1002, displayId=0, eventId=-785521217 }
+12-12 16:32:49.683  2935  2935 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=1006.0, y[0]=147.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=336174, downTime=336153, deviceId=-1, source=0x1002, displayId=0, eventId=-962613754 }
+12-12 16:32:49.702   383   563 D audioserver: FGS Logger Transaction failed
+12-12 16:32:49.702   383   563 D audioserver: -129
+12-12 16:32:49.709  2389  2409 W GestureController: Gestures took longer than expected (48ms >> 16ms), device might be in a busy state.
+12-12 16:32:49.728   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(11)
+12-12 16:32:49.887   383   488 D audioserver: FGS Logger Transaction failed
+12-12 16:32:49.887   383   488 D audioserver: -129
+12-12 16:32:50.044   501   569 I ImeTracker: com.telegramyou.app.debug:c4999ffc: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 16:32:50.045   501   569 I ImeTracker: com.telegramyou.app.debug:c4999ffc: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 16:32:50.160  2389  2555 D EGL_emulation: app_time_stats: avg=69.74ms min=34.57ms max=166.94ms count=14
+12-12 16:32:50.551  2389  2409 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QSaved Messages\E']].
+12-12 16:32:50.552  2389  2409 D UiDevice: Searching for node with selector: BySelector [TEXT='\QSaved Messages\E'].
+12-12 16:32:50.726  2389  2409 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QSaved Messages\E'].
+12-12 16:32:50.906  2389  2409 D UiObject2: Clicking on (898, 672).
+12-12 16:32:50.907  2389  2409 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@241d5; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(760, 646 - 1037, 699); boundsInWindow: Rect(760, 646 - 1037, 699); packageName: com.telegramyou.app.debug; className: android.widget.TextView; text: Saved Messages; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-12 16:32:50.970  2935  2935 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=898.0, y[0]=672.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=337401, downTime=337401, deviceId=-1, source=0x1002, displayId=0, eventId=-959471444 }
+12-12 16:32:50.983  2935  2935 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=898.0, y[0]=672.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=337474, downTime=337401, deviceId=-1, source=0x1002, displayId=0, eventId=-262602846 }
+12-12 16:32:51.000   383   563 D audioserver: FGS Logger Transaction failed
+12-12 16:32:51.000   383   563 D audioserver: -129
+12-12 16:32:51.006  2389  2409 W GestureController: Gestures took longer than expected (97ms >> 16ms), device might be in a busy state.
+12-12 16:32:51.007  2389  2409 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [DESC='\QTag Ideas\E']].
+12-12 16:32:51.008  2389  2409 D UiDevice: Searching for node with selector: BySelector [DESC='\QTag Ideas\E'].
+12-12 16:32:51.020   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(34)
+12-12 16:32:51.069  2389  2555 D EGL_emulation: app_time_stats: avg=575.47ms min=87.40ms max=1063.53ms count=2
+12-12 16:32:51.114  2389  2389 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@e973a3e
+12-12 16:32:51.131   501  1043 W InputManager-JNI: Input channel object 'f2a0b6d Pop-Up Window (client)' was disposed without first being removed with the input manager!
+12-12 16:32:51.145  2389  2409 W UiDevice: Skipping null root node for window: AccessibilityWindowInfo[title=Pop-Up Window, displayId=0, id=24, taskId=13, type=TYPE_APPLICATION, layer=0, region=SkRegion((633,210,1069,1008)), bounds=Rect(633, 210 - 1069, 1008), focused=true, active=true, pictureInPicture=false, transitionTime=336428, hasParent=false, isAnchored=false, hasChildren=false]
+12-12 16:32:51.147  2389  2409 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@11202; boundsInParent: Rect(0, 0 - 436, 798); boundsInScreen: Rect(633, 210 - 1069, 1008); boundsInWindow: Rect(633, 210 - 1069, 1008); packageName: com.telegramyou.app.debug; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/content; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-12 16:32:51.149  2389  2409 W ByMatcher: Skipping null child (0 of 1)
+12-12 16:32:51.151  2389  2409 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@11202; boundsInParent: Rect(0, 0 - 436, 798); boundsInScreen: Rect(633, 210 - 1069, 1008); boundsInWindow: Rect(633, 210 - 1069, 1008); packageName: com.telegramyou.app.debug; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/content; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-12 16:32:51.155  2389  2409 W ByMatcher: Skipping null child (0 of 1)
+12-12 16:32:51.224  2389  2555 D EGL_emulation: app_time_stats: avg=63.32ms min=38.92ms max=95.74ms count=16
+12-12 16:32:51.249   501  1043 I ImeTracker: com.telegramyou.app.debug:848cbb79: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 16:32:51.250   501  1043 I ImeTracker: com.telegramyou.app.debug:848cbb79: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 16:32:51.301   383   488 D audioserver: FGS Logger Transaction failed
+12-12 16:32:51.302   383   488 D audioserver: -129
+12-12 16:32:51.358  2389  2409 D UiDevice: Searching for node with selector: BySelector [DESC='\QTag Ideas\E'].
+12-12 16:32:51.666  2389  2395 I amyou.app.debug: JIT allocated 51KB for compiled code of void com.telegramyou.app.ui.home.HomeScreenKt.HomeScreen(kotlin.jvm.functions.Function2, com.telegramyou.app.ui.home.HomeUiState, com.telegramyou.app.ui.home.HomeTab, kotlin.jvm.functions.Function1, com.telegramyou.app.settings.AppearanceSettings, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, java.lang.Long, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, com.telegramyou.app.ui.home.SearchActions, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, com.telegramyou.app.telegram.accounts.Accounts, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, com.telegramyou.app.ui.profile.ProfileLooksActions, androidx.compose.runtime.Composer, int, int, int, int, int, int, int, int)
+12-12 16:32:51.666  2389  2395 I amyou.app.debug: Compiler allocated 6496KB to compile void com.telegramyou.app.ui.home.HomeScreenKt.HomeScreen(kotlin.jvm.functions.Function2, com.telegramyou.app.ui.home.HomeUiState, com.telegramyou.app.ui.home.HomeTab, kotlin.jvm.functions.Function1, com.telegramyou.app.settings.AppearanceSettings, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, java.lang.Long, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, com.telegramyou.app.ui.home.SearchActions, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, com.telegramyou.app.telegram.accounts.Accounts, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, com.telegramyou.app.ui.profile.ProfileLooksActions, androidx.compose.runtime.Composer, int, int, int, int, int, int, int, int)
+12-12 16:32:51.832  2389  2395 I amyou.app.debug: Method exceeds compiler instruction limit: 20368 in void com.telegramyou.app.ui.chat.ChatScreenKt.ChatScreen(com.telegramyou.app.ui.chat.ChatUiState, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function4, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, com.telegramyou.app.music.NowPlaying, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.F
+12-12 16:32:51.929   501  1403 W AppSearchIcing: icing-search-engine.cc:283: Error: 5, Message: Failed to find DocumentId by key: android$com.telegramyou.app.debug/com.telegramyou.app.debug, chat_6;Key not found 15605870786096735823 in DynamicTrieKeyMapper /data/system_ce/0/appsearch/icing/document_dir/key_mapper_dir/key_mapper.
+12-12 16:32:52.053  2389  2395 I amyou.app.debug: JIT allocated 107KB for compiled code of kotlin.Unit com.telegramyou.app.navigation.TelegramYouNavHostKt.TelegramYouNavHost$lambda$48$0$0$11$3$0$1$1(com.telegramyou.app.ui.chat.ChatViewModel, kotlin.jvm.functions.Function0, androidx.compose.runtime.State, androidx.navigation.NavHostController, com.telegramyou.app.settings.GeekSettings, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function4, long, com.telegramyou.app.music.MusicPlayer, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlinx.coroutines.CoroutineScope, com.telegramyou.app.telegram.TelegramRepository, kotlin.jvm.functions.Function1, androidx.compose.runtime.State, androidx.compose.runtime.Composer, int)
+12-12 16:32:52.053  2389  2395 I amyou.app.debug: JIT allocated 78KB for stack maps of kotlin.Unit com.telegramyou.app.navigation.TelegramYouNavHostKt.TelegramYouNavHost$lambda$48$0$0$11$3$0$1$1(com.telegramyou.app.ui.chat.ChatViewModel, kotlin.jvm.functions.Function0, androidx.compose.runtime.State, androidx.navigation.NavHostController, com.telegramyou.app.settings.GeekSettings, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function4, long, com.telegramyou.app.music.MusicPlayer, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlinx.coroutines.CoroutineScope, com.telegramyou.app.telegram.TelegramRepository, kotlin.jvm.functions.Function1, androidx.compose.runtime.State, androidx.compose.runtime.Composer, int)
+12-12 16:32:52.053  2389  2395 I amyou.app.debug: Compiler allocated 15MB to compile kotlin.Unit com.telegramyou.app.navigation.TelegramYouNavHostKt.TelegramYouNavHost$lambda$48$0$0$11$3$0$1$1(com.telegramyou.app.ui.chat.ChatViewModel, kotlin.jvm.functions.Function0, androidx.compose.runtime.State, androidx.navigation.NavHostController, com.telegramyou.app.settings.GeekSettings, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function4, long, com.telegramyou.app.music.MusicPlayer, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlinx.coroutines.CoroutineScope, com.telegramyou.app.telegram.TelegramRepository, kotlin.jvm.functions.Function1, androidx.compose.runtime.State, androidx.compose.runtime.Composer, int)
+12-12 16:32:52.184  2389  2409 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [DESC='\QTag Ideas\E']].
+12-12 16:32:52.184  2389  2409 D UiDevice: Searching for node with selector: BySelector [DESC='\QTag Ideas\E'].
+12-12 16:32:52.190  2389  2409 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [DESC='\QTag Ideas\E']].
+12-12 16:32:52.190  2389  2409 D UiDevice: Searching for node with selector: BySelector [DESC='\QTag Ideas\E'].
+12-12 16:32:52.196  2389  2409 D UiDevice: Retrieving node with selector: BySelector [DESC='\QTag Ideas\E'].
+12-12 16:32:52.203  2389  2409 D UiObject2: Clicking on (151, 310).
+12-12 16:32:52.204  2389  2409 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@6f7f2ba6; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(32, 268 - 270, 352); boundsInWindow: Rect(32, 268 - 270, 352); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: Tag Ideas; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-12 16:32:52.222  2935  2935 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=151.0, y[0]=310.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=338696, downTime=338696, deviceId=-1, source=0x1002, displayId=0, eventId=-246298003 }
+12-12 16:32:52.231  2935  2935 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=151.0, y[0]=310.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=338722, downTime=338696, deviceId=-1, source=0x1002, displayId=0, eventId=-133290447 }
+12-12 16:32:52.241   383   563 D audioserver: FGS Logger Transaction failed
+12-12 16:32:52.241   383   563 D audioserver: -129
+12-12 16:32:52.262  2389  2409 W GestureController: Gestures took longer than expected (58ms >> 16ms), device might be in a busy state.
+12-12 16:32:52.263  2389  2409 D UiDevice: Waiting 20000ms for SearchCondition[gone=BySelector [TEXT='\QGrab us a table by the window\E']].
+12-12 16:32:52.263  2389  2409 D UiDevice: Searching for node with selector: BySelector [TEXT='\QGrab us a table by the window\E'].
+12-12 16:32:52.290  2389  2555 D EGL_emulation: app_time_stats: avg=80.35ms min=27.78ms max=189.55ms count=13
+12-12 16:32:52.320  2389  2395 I amyou.app.debug: JIT allocated 81KB for compiled code of kotlin.Unit com.telegramyou.app.ui.chat.ChatScreenKt.ChatScreen$lambda$239$0(com.telegramyou.app.telegram.model.ChatDetail, androidx.compose.foundation.layout.WindowInsets, boolean, kotlin.jvm.functions.Function3, com.telegramyou.app.ui.chat.ChatUiState, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, float, kotlin.jvm.functions.Function1, boolean, kotlin.jvm.functions.Function0, float, float, float, float, kotlin.jvm.functions.Function1, java.util.Map, androidx.compose.ui.platform.SoftwareKeyboardController, androidx.compose.foundation.lazy.LazyListState, kotlin.jvm.functions.Function1, boolean, androidx.compose.runtime.MutableState, com.telegramyou.app.ui.chat.ChatScreenKt$ChatScreen$keyboardBack$1$1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, com.telegramyou.app.music.NowPlaying, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function4, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, java.util.Map, java.util.Set, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, java.util.List, kotlinx.coroutines.CoroutineScope, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.ui.platform.UriHandler, com.telegramyou.app.telegram.model.WebAppTheme, long, androidx.compose.runtime.MutableState, androidx.compose.material3.SnackbarHostState, androidx.compose.ui.focus.FocusRequester, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, com.telegramyou.app.telegram.model.ReplyKeyboard, boolean, kotlin.jvm.functions.Function1, androidx.compose.runtime.MutableState, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.runtime.MutableIntState, kotlin.jvm.functions.Function1, boolean, kotlin.jvm.functions.Function0, androidx.compose.runtime.MutableIntState, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, androidx.compose.runtime.MutableState, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.MutableState, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.MutableIntState, androidx.compose.runtime.MutableIntState, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, androidx.compose.runtime.MutableState, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, com.telegramyou.app.ui.chat.VoiceRecorder, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, boolean, kotlin.jvm.functions.Function0, boolean, kotlin.jvm.functions.Function0, android.content.Context, androidx.activity.compose.ManagedActivityResultLauncher, com.telegramyou.app.ui.chat.VideoNoteRecorder, androidx.lifecycle.LifecycleOwner, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, a
+12-12 16:32:52.320  2389  2395 I amyou.app.debug: JIT allocated 85KB for stack maps of kotlin.Unit com.telegramyou.app.ui.chat.ChatScreenKt.ChatScreen$lambda$239$0(com.telegramyou.app.telegram.model.ChatDetail, androidx.compose.foundation.layout.WindowInsets, boolean, kotlin.jvm.functions.Function3, com.telegramyou.app.ui.chat.ChatUiState, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, float, kotlin.jvm.functions.Function1, boolean, kotlin.jvm.functions.Function0, float, float, float, float, kotlin.jvm.functions.Function1, java.util.Map, androidx.compose.ui.platform.SoftwareKeyboardController, androidx.compose.foundation.lazy.LazyListState, kotlin.jvm.functions.Function1, boolean, androidx.compose.runtime.MutableState, com.telegramyou.app.ui.chat.ChatScreenKt$ChatScreen$keyboardBack$1$1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, com.telegramyou.app.music.NowPlaying, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function4, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, java.util.Map, java.util.Set, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, java.util.List, kotlinx.coroutines.CoroutineScope, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.ui.platform.UriHandler, com.telegramyou.app.telegram.model.WebAppTheme, long, androidx.compose.runtime.MutableState, androidx.compose.material3.SnackbarHostState, androidx.compose.ui.focus.FocusRequester, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, com.telegramyou.app.telegram.model.ReplyKeyboard, boolean, kotlin.jvm.functions.Function1, androidx.compose.runtime.MutableState, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.runtime.MutableIntState, kotlin.jvm.functions.Function1, boolean, kotlin.jvm.functions.Function0, androidx.compose.runtime.MutableIntState, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, androidx.compose.runtime.MutableState, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.MutableState, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.MutableIntState, androidx.compose.runtime.MutableIntState, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, androidx.compose.runtime.MutableState, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, com.telegramyou.app.ui.chat.VoiceRecorder, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, boolean, kotlin.jvm.functions.Function0, boolean, kotlin.jvm.functions.Function0, android.content.Context, androidx.activity.compose.ManagedActivityResultLauncher, com.telegramyou.app.ui.chat.VideoNoteRecorder, androidx.lifecycle.LifecycleOwner, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, andr
+12-12 16:32:52.320  2389  2395 I amyou.app.debug: Compiler allocated 24MB to compile kotlin.Unit com.telegramyou.app.ui.chat.ChatScreenKt.ChatScreen$lambda$239$0(com.telegramyou.app.telegram.model.ChatDetail, androidx.compose.foundation.layout.WindowInsets, boolean, kotlin.jvm.functions.Function3, com.telegramyou.app.ui.chat.ChatUiState, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, float, kotlin.jvm.functions.Function1, boolean, kotlin.jvm.functions.Function0, float, float, float, float, kotlin.jvm.functions.Function1, java.util.Map, androidx.compose.ui.platform.SoftwareKeyboardController, androidx.compose.foundation.lazy.LazyListState, kotlin.jvm.functions.Function1, boolean, androidx.compose.runtime.MutableState, com.telegramyou.app.ui.chat.ChatScreenKt$ChatScreen$keyboardBack$1$1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, com.telegramyou.app.music.NowPlaying, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function4, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, java.util.Map, java.util.Set, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, java.util.List, kotlinx.coroutines.CoroutineScope, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.ui.platform.UriHandler, com.telegramyou.app.telegram.model.WebAppTheme, long, androidx.compose.runtime.MutableState, androidx.compose.material3.SnackbarHostState, androidx.compose.ui.focus.FocusRequester, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, com.telegramyou.app.telegram.model.ReplyKeyboard, boolean, kotlin.jvm.functions.Function1, androidx.compose.runtime.MutableState, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.runtime.MutableIntState, kotlin.jvm.functions.Function1, boolean, kotlin.jvm.functions.Function0, androidx.compose.runtime.MutableIntState, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, androidx.compose.runtime.MutableState, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.MutableState, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.MutableIntState, androidx.compose.runtime.MutableIntState, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, androidx.compose.runtime.MutableState, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, com.telegramyou.app.ui.chat.VoiceRecorder, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, boolean, kotlin.jvm.functions.Function0, boolean, kotlin.jvm.functions.Function0, android.content.Context, androidx.activity.compose.ManagedActivityResultLauncher, com.telegramyou.app.ui.chat.VideoNoteRecorder, androidx.lifecycle.LifecycleOwner, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, androi
+12-12 16:32:52.402  2389  2395 I amyou.app.debug: Method exceeds compiler instruction limit: 20368 in void com.telegramyou.app.ui.chat.ChatScreenKt.ChatScreen(com.telegramyou.app.ui.chat.ChatUiState, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function4, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, com.telegramyou.app.music.NowPlaying, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.F
+12-12 16:32:52.463   383   488 D audioserver: FGS Logger Transaction failed
+12-12 16:32:52.463   383   488 D audioserver: -129
+12-12 16:32:52.466  2389  2409 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@239d6; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 389 - 1080, 2400); boundsInWindow: Rect(0, 389 - 1080, 2400); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-12 16:32:52.466  2389  2409 W ByMatcher: Skipping null child (0 of 4)
+12-12 16:32:52.584  2389  2409 W ByMatcher: Skipping null child (2 of 4)
+12-12 16:32:52.589  2389  2409 W ByMatcher: Skipping null child (3 of 4)
+12-12 16:32:52.620  2389  2409 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@239d6; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 389 - 1080, 2400); boundsInWindow: Rect(0, 389 - 1080, 2400); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-12 16:32:52.621  2389  2409 W ByMatcher: Skipping null child (0 of 4)
+12-12 16:32:52.623  2389  2409 W ByMatcher: Skipping null child (2 of 4)
+12-12 16:32:52.624  2389  2409 W ByMatcher: Skipping null child (3 of 4)
+12-12 16:32:52.635  2389  2409 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QColor tokens & springs\E']].
+12-12 16:32:52.635  2389  2409 D UiDevice: Searching for node with selector: BySelector [TEXT='\QColor tokens & springs\E'].
+12-12 16:32:53.019  2376  2385 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-12 16:32:53.020  2376  2385 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-12 16:32:53.020  2376  2385 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-12 16:32:53.020  2376  2385 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-12 16:32:53.020  2376  2385 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-12 16:32:53.020  2376  2385 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-12 16:32:53.021  2376  2385 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-12 16:32:53.021  2376  2385 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-12 16:32:53.021  2376  2385 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-12 16:32:53.021  2376  2385 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-12 16:32:53.054  2616  2630 I AbstractFileContentProvider: file '/storage/emulated/0/googletest/test_outputfiles/127-saved-tag.png': found
+12-12 16:32:53.133  2389  2409 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [DESC='\QName this tag\E']].
+12-12 16:32:53.133  2389  2409 D UiDevice: Searching for node with selector: BySelector [DESC='\QName this tag\E'].
+12-12 16:32:53.144  2389  2409 D UiDevice: Retrieving node with selector: BySelector [DESC='\QName this tag\E'].
+12-12 16:32:53.149  2389  2409 D UiObject2: Clicking on (354, 310).
+12-12 16:32:53.150  2389  2409 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@24139; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(323, 279 - 386, 342); boundsInWindow: Rect(323, 279 - 386, 342); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: Name this tag; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-12 16:32:53.178  2935  2935 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=354.0, y[0]=310.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=339642, downTime=339642, deviceId=-1, source=0x1002, displayId=0, eventId=-32908886 }
+12-12 16:32:53.200  2935  2935 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=354.0, y[0]=310.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=339691, downTime=339642, deviceId=-1, source=0x1002, displayId=0, eventId=-431930558 }
+12-12 16:32:53.206   383   563 D audioserver: FGS Logger Transaction failed
+12-12 16:32:53.206   383   563 D audioserver: -129
+12-12 16:32:53.231  2389  2409 W GestureController: Gestures took longer than expected (81ms >> 16ms), device might be in a busy state.
+12-12 16:32:53.301   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(4)
+12-12 16:32:53.437  2389  2555 D EGL_emulation: app_time_stats: avg=125.90ms min=23.98ms max=607.99ms count=9
+12-12 16:32:53.438   383   488 D audioserver: FGS Logger Transaction failed
+12-12 16:32:53.438   383   488 D audioserver: -129
+12-12 16:32:53.486   501   569 I ImeTracker: com.telegramyou.app.debug:220188e: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 16:32:53.486   501   569 I ImeTracker: com.telegramyou.app.debug:220188e: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 16:32:54.012  2389  2409 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QName this tag\E']].
+12-12 16:32:54.012  2389  2409 D UiDevice: Searching for node with selector: BySelector [TEXT='\QName this tag\E'].
+12-12 16:32:54.021  2389  2409 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [CLASS='\Qandroid.widget.EditText\E']].
+12-12 16:32:54.021  2389  2409 D UiDevice: Searching for node with selector: BySelector [CLASS='\Qandroid.widget.EditText\E'].
+12-12 16:32:54.028  2389  2409 D UiDevice: Retrieving node with selector: BySelector [CLASS='\Qandroid.widget.EditText\E'].
+12-12 16:32:54.032  2389  2409 D UiObject2: Setting text to 'Plans'.
+12-12 16:32:54.034  2389  2409 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QSave\E']].
+12-12 16:32:54.034  2389  2409 D UiDevice: Searching for node with selector: BySelector [TEXT='\QSave\E'].
+12-12 16:32:54.041  2389  2409 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QSave\E'].
+12-12 16:32:54.046  2389  2409 D UiObject2: Clicking on (821, 1465).
+12-12 16:32:54.046  2389  2409 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@271ab; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(781, 1439 - 861, 1492); boundsInWindow: Rect(781, 1439 - 861, 1492); packageName: com.telegramyou.app.debug; className: android.widget.TextView; text: Save; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-12 16:32:54.072  2935  2935 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=821.0, y[0]=1465.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=340539, downTime=340539, deviceId=-1, source=0x1002, displayId=0, eventId=-9381936 }
+12-12 16:32:54.103  2935  2935 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=821.0, y[0]=1465.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=340593, downTime=340539, deviceId=-1, source=0x1002, displayId=0, eventId=-700680261 }
+12-12 16:32:54.110   383   563 D audioserver: FGS Logger Transaction failed
+12-12 16:32:54.110   383   563 D audioserver: -129
+12-12 16:32:54.127  2389  2389 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@e340b8
+12-12 16:32:54.138   501   569 W InputManager-JNI: Input channel object '83fbd76 com.telegramyou.app.debug/com.telegramyou.app.LauncherTeal (client)' was disposed without first being removed with the input manager!
+12-12 16:32:54.146  2389  2409 W GestureController: Gestures took longer than expected (98ms >> 16ms), device might be in a busy state.
+12-12 16:32:54.164   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(3)
+12-12 16:32:54.221   501   569 I ImeTracker: com.telegramyou.app.debug:707b9297: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 16:32:54.221   501   569 I ImeTracker: com.telegramyou.app.debug:707b9297: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 16:32:54.343  2389  2395 I amyou.app.debug: Method exceeds compiler instruction limit: 20368 in void com.telegramyou.app.ui.chat.ChatScreenKt.ChatScreen(com.telegramyou.app.ui.chat.ChatUiState, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function4, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, com.telegramyou.app.music.NowPlaying, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.F
+12-12 16:32:54.345   383   488 D audioserver: FGS Logger Transaction failed
+12-12 16:32:54.345   383   488 D audioserver: -129
+12-12 16:32:54.727  2389  2409 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [DESC='\QTag Plans\E']].
+12-12 16:32:54.727  2389  2409 D UiDevice: Searching for node with selector: BySelector [DESC='\QTag Plans\E'].
+12-12 16:32:54.736  2389  2409 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [DESC='\QName this tag\E']].
+12-12 16:32:54.736  2389  2409 D UiDevice: Searching for node with selector: BySelector [DESC='\QName this tag\E'].
+12-12 16:32:54.746  2389  2409 D UiDevice: Retrieving node with selector: BySelector [DESC='\QName this tag\E'].
+12-12 16:32:54.772  2389  2409 D UiObject2: Clicking on (357, 310).
+12-12 16:32:54.773  2389  2409 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@24139; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(326, 279 - 389, 342); boundsInWindow: Rect(326, 279 - 389, 342); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: Name this tag; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-12 16:32:54.790  2935  2935 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=357.0, y[0]=310.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=341266, downTime=341266, deviceId=-1, source=0x1002, displayId=0, eventId=-307450892 }
+12-12 16:32:54.805  2935  2935 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=357.0, y[0]=310.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=341295, downTime=341266, deviceId=-1, source=0x1002, displayId=0, eventId=-1060711931 }
+12-12 16:32:54.808   383   563 D audioserver: FGS Logger Transaction failed
+12-12 16:32:54.808   383   563 D audioserver: -129
+12-12 16:32:54.837  2389  2409 W GestureController: Gestures took longer than expected (63ms >> 16ms), device might be in a busy state.
+12-12 16:32:54.839  2389  2409 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [CLASS='\Qandroid.widget.EditText\E']].
+12-12 16:32:54.839  2389  2409 D UiDevice: Searching for node with selector: BySelector [CLASS='\Qandroid.widget.EditText\E'].
+12-12 16:32:54.879  2389  2555 D EGL_emulation: app_time_stats: avg=234.46ms min=22.90ms max=686.03ms count=6
+12-12 16:32:54.995  2389  2409 D UiDevice: Retrieving node with selector: BySelector [CLASS='\Qandroid.widget.EditText\E'].
+12-12 16:32:55.024   383   488 D audioserver: FGS Logger Transaction failed
+12-12 16:32:55.024   383   488 D audioserver: -129
+12-12 16:32:55.080   501  2190 I ImeTracker: com.telegramyou.app.debug:fee64932: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 16:32:55.080   501  2190 I ImeTracker: com.telegramyou.app.debug:fee64932: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 16:32:55.098   501  2190 D WifiNl80211Manager: Scan result ready event
+12-12 16:32:55.098   501  2190 D WifiNative: Scan result ready event
+12-12 16:32:55.098   501   718 D WificondScannerImpl: Filtering out 1 scan results.
+12-12 16:32:55.604  2389  2409 D UiObject2: Setting text to 'Ideas'.
+12-12 16:32:55.607  2389  2409 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QSave\E']].
+12-12 16:32:55.607  2389  2409 D UiDevice: Searching for node with selector: BySelector [TEXT='\QSave\E'].
+12-12 16:32:55.626  2389  2409 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QSave\E'].
+12-12 16:32:55.666  2389  2409 D UiObject2: Clicking on (821, 1465).
+12-12 16:32:55.666  2389  2409 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@28fb4; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(781, 1439 - 861, 1492); boundsInWindow: Rect(781, 1439 - 861, 1492); packageName: com.telegramyou.app.debug; className: android.widget.TextView; text: Save; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-12 16:32:55.687  2935  2935 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=821.0, y[0]=1465.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=342159, downTime=342159, deviceId=-1, source=0x1002, displayId=0, eventId=-67165248 }
+12-12 16:32:55.696  2935  2935 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=821.0, y[0]=1465.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=342187, downTime=342159, deviceId=-1, source=0x1002, displayId=0, eventId=-529365497 }
+12-12 16:32:55.708   383   563 D audioserver: FGS Logger Transaction failed
+12-12 16:32:55.708   383   563 D audioserver: -129
+12-12 16:32:55.722  2389  2409 W GestureController: Gestures took longer than expected (55ms >> 16ms), device might be in a busy state.
+12-12 16:32:55.724  2389  2389 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@7bbf3c4
+12-12 16:32:55.734   501  2190 W InputManager-JNI: Input channel object '41e6a6b com.telegramyou.app.debug/com.telegramyou.app.LauncherTeal (client)' was disposed without first being removed with the input manager!
+12-12 16:32:55.773   788   853 D EGL_emulation: app_time_stats: avg=11209.98ms min=110.97ms max=22309.00ms count=2
+12-12 16:32:55.774   788   788 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 16:32:55.793   501  2190 I ImeTracker: com.telegramyou.app.debug:645388e1: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 16:32:55.793   501  2190 I ImeTracker: com.telegramyou.app.debug:645388e1: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 16:32:55.882  2389  2555 D EGL_emulation: app_time_stats: avg=192.14ms min=49.55ms max=497.10ms count=5
+12-12 16:32:55.938   383   488 D audioserver: FGS Logger Transaction failed
+12-12 16:32:55.938   383   488 D audioserver: -129
+12-12 16:32:56.297  2389  2409 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [DESC='\QTag Ideas\E']].
+12-12 16:32:56.297  2389  2409 D UiDevice: Searching for node with selector: BySelector [DESC='\QTag Ideas\E'].
+12-12 16:32:56.309  2389  2409 D UiDevice: Executing shell command: settings put global heads_up_notifications_enabled 1
+12-12 16:32:56.323  2389  2409 D UiDevice: Setting orientation to natural.
+12-12 16:32:56.324  2935  2935 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10112; state: ENABLED
+12-12 16:32:56.324  2389  2409 D UiDevice: Waiting 2000ms for Condition[displayRotation=0, displayId=0].
+12-12 16:32:56.326  2389  2409 D UiDevice: Unfreezing rotation.
+12-12 16:32:56.328  2389  2409 I TestRunner: finished: savedMessagesAreFilteredByTag(com.telegramyou.app.SmokeTest)
