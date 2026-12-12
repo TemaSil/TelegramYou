@@ -9,6 +9,13 @@ where the rest lives. When a version is released, its notes go at the top
 here and its one-paragraph summary replaces the "Latest" section of
 README.md.
 
+## 3.2.1
+
+- **Chat previews show the whole frame.** Screenshots and videos keep their proportions, and mixed albums show every photo and video.
+- **Photos sent as media are compressed before upload.** Originals are available when sending as files.
+- **Pinned messages fold away smoothly** when the composer needs more space.
+- **Updated Compose, Kotlin and the Android build tools.**
+
 ## 3.2
 
 - 💬 **Chats give the composer and jump buttons more room.** The pinned banner can tuck away when a panel needs space, and the floating date leaves the text below a pin clear.

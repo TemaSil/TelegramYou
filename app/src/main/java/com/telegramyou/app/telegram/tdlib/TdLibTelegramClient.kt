@@ -3217,7 +3217,8 @@ class TdLibTelegramClient(
                 val media = draft.uris.map { uri ->
                     val video = draft.isVideo(uri)
                     AlbumItem(
-                        path = copyUriToCache(uri, "${if (video) "video" else "photo"}_${System.currentTimeMillis()}.${if (video) "mp4" else "jpg"}"),
+                        path = if (video) copyUriToCache(uri, "video_${System.currentTimeMillis()}.mp4")
+                        else preparePhoto(context, uri, uploadCache),
                         video = video,
                         spoiler = uri in draft.spoilered
                     )

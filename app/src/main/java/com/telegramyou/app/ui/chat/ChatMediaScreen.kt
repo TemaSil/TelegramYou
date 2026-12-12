@@ -501,7 +501,7 @@ private fun PlayableRow(
 
 /** A video's square in the grid: its poster, with a play badge over it. */
 @Composable
-private fun VideoTile(
+internal fun VideoTile(
     video: VideoContent,
     caption: String,
     transfer: FileTransfer?
@@ -514,11 +514,14 @@ private fun VideoTile(
                 contentDescription = if (caption.isBlank()) tr("Video", "Видео") else tr("Video, $caption", "Видео, $caption")
             }
     ) {
+        if (video.thumbPath == null) {
+            video.mini?.let { BlurredMini(it, Modifier.fillMaxSize(), ContentScale.Fit) }
+        }
         video.thumbPath?.let { poster ->
             AsyncImage(
                 model = poster,
                 contentDescription = null,
-                contentScale = ContentScale.Crop,
+                contentScale = ContentScale.Fit,
                 modifier = Modifier.fillMaxSize()
             )
         }
@@ -611,10 +614,7 @@ internal fun MediaTile(
             AsyncImage(
                 model = path,
                 contentDescription = message.text.ifBlank { tr("Photo", "Фото") },
-                // Crop, not Fit: a square tile showing a letterboxed photo is
-                // mostly container, and the grid is for finding a picture
-                // rather than for looking at one.
-                contentScale = ContentScale.Crop,
+                contentScale = photoPreviewScale(message.photoAspect),
                 modifier = Modifier.fillMaxSize()
             )
         }

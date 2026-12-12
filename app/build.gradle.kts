@@ -58,7 +58,7 @@ val buildNumber: Int =
  * with profiles, blocking, contacts and deleting chats; 1.3 the same day,
  * with the Appearance screen.
  */
-val appVersionName = "3.2"
+val appVersionName = "3.2.1"
 
 val localProperties = Properties().apply {
     val file = rootProject.file("local.properties")
@@ -152,11 +152,10 @@ val maskedApiHash: Pair<String, String> = run {
 
 android {
     namespace = "com.telegramyou.app"
-    // 37, not 36: Compose 1.12 is built against it and the AAR metadata check
-    // refuses anything lower. targetSdk stays at 35 deliberately — raising it
-    // opts the app into Android 16 behaviour changes, which is a separate
-    // decision from which components are available to compile against.
-    compileSdk = 37
+    // Compose UI 1.13.1 requires SDK 37.1. The target SDK controls runtime behavior separately.
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     // The languages the app speaks, listed for Android 13's per-app language
     // (Settings → Apps → TelegramYou → Language) from the values-* folders,
@@ -334,17 +333,8 @@ dependencies {
     // a plain JVM module that builds without the SDK.
     implementation(project(":core"))
 
-    // The newest BOM, because Material 3 Expressive requires it.
-    //
-    // Expressive is not public in any stable material3 — MaterialExpressiveTheme,
-    // MotionScheme and LoadingIndicator are all `internal` in 1.4.0, the newest
-    // stable there is. It is public only from the 1.5.0 pre-releases — the
-    // first beta since 8 October 2026 (2.1), after alpha29 — and what Compose
-    // core the beta declares, and so what actually runs, is in the Build
-    // workflow's "needs" and Resolved annotations.
-    // Hence compileSdk 37, AGP 9 and Gradle 9 as well: the whole stack moves
-    // together or not at all.
-    val composeBom = platform("androidx.compose:compose-bom:2026.09.00")
+    // The stable BOM aligns the Compose libraries used by Material 3 Expressive.
+    val composeBom = platform("androidx.compose:compose-bom:2026.12.00")
     implementation(composeBom)
     androidTestImplementation(composeBom)
 

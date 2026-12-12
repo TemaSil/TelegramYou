@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.activity.compose.BackHandler
 import com.telegramyou.app.ui.icons.Symbols
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.material3.BadgedBox
@@ -57,6 +58,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.animateFloatAsState
+import kotlin.math.roundToInt
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.fadeIn
@@ -901,12 +904,15 @@ fun ChatScreen(
         if (newest.isOutgoing || following) listState.animateScrollToItem(0)
     }
 
+    val mediaAlbums = remember(state.messages) { mediaAlbumsByMessage(state.messages) }
+
     // A jump: the list goes to the message once it is in the list. Straight
     // there rather than animated — from a stretch of the past there is no
     // path between here and there to animate along.
     LaunchedEffect(state.scrollTarget, state.messages) {
         val target = state.scrollTarget ?: return@LaunchedEffect
-        val index = state.messages.indexOfFirst { it.id == target }
+        val visibleId = mediaAlbums[target]?.first()?.id ?: target
+        val index = state.messages.indexOfFirst { it.id == visibleId }
         if (index < 0) return@LaunchedEffect
         listState.scrollToItem(listIndexOf(index, state.messages))
         onScrollTargetReached(target)
@@ -1196,7 +1202,7 @@ fun ChatScreen(
                 // consumed for what is inside.
                 .windowInsetsPadding(WindowInsets.ime.exclude(WindowInsets(bottom = restingNav)))
                 .consumeWindowInsets(WindowInsets.navigationBars)
-        ) {
+        ) { pinModifier ->
             val pinnedMessage = detail?.pinnedMessage
             Column {
                 topPlaybackBars(
@@ -1216,7 +1222,7 @@ fun ChatScreen(
                     )
                 }
             }
-            Box {
+            Box(pinModifier) {
                 pinnedMessage?.let { pinned ->
                     PinnedMessageBar(
                         message = pinned,
@@ -1307,16 +1313,9 @@ fun ChatScreen(
                     )
                     // Newest first, because item 0 is the bottom of the
                     // list; `index` stays the message's place in time.
-                    // Photos sent together draw once, as a grid, where the
-                    // album's first photo is; the others draw nothing.
-                    // Not remembered: this is the list's builder, not a
-                    // composition, and the pass over the window is cheap.
-                    val albums = messages
-                        .filter { it.albumId != null && it.contentType == MessageContentType.Photo }
-                        .groupBy { it.albumId }
-                        .filterValues { it.size > 1 }
+                    // An album is drawn once, at its first media item.
                     itemsIndexed(messages.asReversed(), key = { _, m -> m.id }) { fromNewest, message ->
-                        val album = message.albumId?.let { albums[it] }
+                        val album = mediaAlbums[message.id]
                         if (album != null && album.first().id != message.id) return@itemsIndexed
                         val index = messages.lastIndex - fromNewest
                         val previous = messages.getOrNull(index - 1)
@@ -1361,7 +1360,7 @@ fun ChatScreen(
                         // on a list of look-alike bubbles, where the eye
                         // would otherwise have to hunt for it.
                         val flash = remember(message.id) { Animatable(0f) }
-                        val lit = state.highlightedId == message.id
+                        val lit = state.highlightedId == message.id || album?.any { it.id == state.highlightedId } == true
                         val flashIn = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
                         val flashOut = MaterialTheme.motionScheme.slowEffectsSpec<Float>()
                         LaunchedEffect(lit) {
@@ -1507,8 +1506,11 @@ fun ChatScreen(
                                 onPhotoOpened = { onPhotoOpened(message) },
                                 onVideoOpened = { onVideoOpened(message) },
                                 album = album,
-                                onAlbumPhotoVisible = onPhotoVisible,
-                                onAlbumPhotoOpened = onPhotoOpened,
+                                onAlbumItemVisible = onPhotoVisible,
+                                onAlbumItemOpened = {
+                                    if (it.contentType == MessageContentType.Video) onVideoOpened(it)
+                                    else onPhotoOpened(it)
+                                },
                                 onMention = onMention,
                                 onHashtag = { tag ->
                                     onSearchOpenChange(true)
@@ -2242,9 +2244,20 @@ fun ChatScreen(
 private fun ChatContentLayout(
     composerRoom: Dp,
     modifier: Modifier,
-    content: @Composable () -> Unit
+    content: @Composable (Modifier) -> Unit
 ) {
-    Layout(content = content, modifier = modifier) { (header, pin, conversation, panel), constraints ->
+    val still = LocalReduceMotion.current
+    var fits by remember { mutableStateOf(true) }
+    val reveal by animateFloatAsState(
+        targetValue = if (fits) 1f else 0f,
+        animationSpec = tween(180),
+        label = "Pinned message"
+    )
+    val pinModifier = if (still) Modifier else Modifier.clipToBounds().graphicsLayer {
+        translationY = size.height * (reveal - 1f)
+        alpha = reveal
+    }
+    Layout(content = { content(pinModifier) }, modifier = modifier) { (header, pin, conversation, panel), constraints ->
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
         val top = header.measure(loose)
         val remaining = constraints.maxHeight - top.height
@@ -2253,15 +2266,19 @@ private fun ChatContentLayout(
         val pinned = pin.measure(loose.copy(maxHeight = remaining))
         val roomAbovePanel = remaining - picker.height
         val showPin = picker.height == 0 || pinned.height + composerHeight <= roomAbovePanel
-        val pinHeight = if (showPin) pinned.height else 0
-        val conversationHeight = roomAbovePanel - pinHeight
+        // Decide from the full height so a collapsing pin cannot trigger its own return.
+        fits = showPin
+        val fraction = if (!still) reveal else if (showPin) 1f else 0f
+        val pinHeight = (pinned.height * fraction).roundToInt()
+        // Keep the composer at full height even if the keyboard opens in one frame.
+        val conversationHeight = maxOf(roomAbovePanel - pinHeight, minOf(composerHeight, roomAbovePanel))
         val body = conversation.measure(
             loose.copy(minHeight = conversationHeight, maxHeight = conversationHeight)
         )
         layout(constraints.maxWidth, constraints.maxHeight) {
             top.placeRelative(0, 0)
-            if (showPin) pinned.placeRelative(0, top.height)
-            body.placeRelative(0, top.height + pinHeight)
+            body.placeRelative(0, top.height + roomAbovePanel - conversationHeight)
+            if (pinHeight > 0) pinned.placeRelative(0, top.height)
             picker.placeRelative(0, constraints.maxHeight - picker.height)
         }
     }

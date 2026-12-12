@@ -7,7 +7,6 @@ import android.graphics.Bitmap
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
-import android.util.Size
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -225,7 +224,7 @@ internal fun AttachmentTray(
                     AsyncImage(
                         model = uri,
                         contentDescription = tr("Photo ${index + 1}", "Фото ${index + 1}"),
-                        contentScale = ContentScale.Crop,
+                        contentScale = ContentScale.Fit,
                         modifier = Modifier.fillMaxSize()
                     )
                 } else {
@@ -341,7 +340,7 @@ private fun VideoFrame(uri: String, description: String) {
             .semantics { contentDescription = description }
     ) {
         frame?.let {
-            Image(it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            Image(it, contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
         }
         Surface(
             shape = CircleShape,
@@ -357,16 +356,18 @@ private fun VideoFrame(uri: String, description: String) {
 }
 
 private fun videoFrame(context: Context, uri: Uri): Bitmap? = try {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-        context.contentResolver.loadThumbnail(uri, Size(320, 320), null)
-    } else {
-        val retriever = MediaMetadataRetriever()
-        try {
-            retriever.setDataSource(context, uri)
+    val retriever = MediaMetadataRetriever()
+    try {
+        retriever.setDataSource(context, uri)
+        // The platform thumbnail API can crop to the requested square.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+            retriever.getScaledFrameAtTime(-1, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, 320, 320)
+                ?: retriever.frameAtTime
+        } else {
             retriever.frameAtTime
-        } finally {
-            retriever.release()
         }
+    } finally {
+        retriever.release()
     }
 } catch (_: Exception) {
     null

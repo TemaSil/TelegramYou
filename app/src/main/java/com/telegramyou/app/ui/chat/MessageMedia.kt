@@ -362,7 +362,7 @@ internal fun PhotoMessage(
                 .fillMaxWidth()
                 // Clamped: a panorama would otherwise be a sliver and a very
                 // tall photo would fill the screen on its own.
-                .aspectRatio(aspect.coerceIn(0.6f, 1.9f))
+                .aspectRatio(aspect.coerceIn(0.45f, 1.9f))
                 .mediaOrigin(originId)
                 .background(MaterialTheme.colorScheme.surfaceContainerHighest)
                 .combinedClickable(onClick = onOpen, onLongClick = onLongClick),
@@ -386,7 +386,7 @@ internal fun PhotoMessage(
                 AsyncImage(
                     model = path,
                     contentDescription = if (!isMediaCaption(caption)) tr("Photo", "Фото") else caption,
-                    contentScale = ContentScale.Crop,
+                    contentScale = ContentScale.Fit,
                     modifier = Modifier.fillMaxSize()
                 )
             }
@@ -557,7 +557,7 @@ internal fun VideoMessage(
                 // smaller rounded frame inside a band of bubble colour.
                 .mediaEdges(framed, bleedTop)
                 .fillMaxWidth()
-                .aspectRatio(video.aspect.coerceIn(0.6f, 1.9f))
+                .aspectRatio(video.aspect.coerceIn(0.45f, 1.9f))
                 .mediaOrigin(originId)
                 .background(MaterialTheme.colorScheme.surfaceContainerHighest)
                 .combinedClickable(onClick = onOpen, onLongClick = onLongClick)
@@ -569,12 +569,12 @@ internal fun VideoMessage(
                 .semantics(mergeDescendants = true) { contentDescription = label },
             contentAlignment = Alignment.Center
         ) {
-            video.mini?.let { BlurredMini(it, Modifier.fillMaxSize()) }
+            video.mini?.let { BlurredMini(it, Modifier.fillMaxSize(), ContentScale.Fit) }
             video.thumbPath?.let { poster ->
                 AsyncImage(
                     model = poster,
                     contentDescription = null,
-                    contentScale = ContentScale.Crop,
+                    contentScale = ContentScale.Fit,
                     modifier = Modifier.fillMaxSize()
                 )
             }
@@ -1164,7 +1164,11 @@ internal val MEDIA_SHAPE = RoundedCornerShape(20.dp)
  * below 12. Decoded once per [data] for as long as the bubble is composed.
  */
 @Composable
-internal fun BlurredMini(data: String, modifier: Modifier = Modifier) {
+internal fun BlurredMini(
+    data: String,
+    modifier: Modifier = Modifier,
+    contentScale: ContentScale = ContentScale.Crop
+) {
     val picture by produceState<ImageBitmap?>(null, data) {
         value = withContext(Dispatchers.Default) { decodeMini(data) }
     }
@@ -1172,7 +1176,7 @@ internal fun BlurredMini(data: String, modifier: Modifier = Modifier) {
         Image(
             bitmap = it,
             contentDescription = null,
-            contentScale = ContentScale.Crop,
+            contentScale = contentScale,
             filterQuality = FilterQuality.Medium,
             modifier = modifier
         )
@@ -1196,3 +1200,7 @@ private fun decodeMini(data: String): ImageBitmap? = try {
 
 /** How many pixels across a spoiler's own photo is decoded at, to be smoothed back up; see SpoilerCover. */
 private const val SPOILER_PIXELS = 24
+
+/** Preserve unusually tall screenshots and panoramas inside fixed grid cells. */
+internal fun photoPreviewScale(aspect: Float): ContentScale =
+    if (aspect in 0.6f..1.9f) ContentScale.Crop else ContentScale.Fit

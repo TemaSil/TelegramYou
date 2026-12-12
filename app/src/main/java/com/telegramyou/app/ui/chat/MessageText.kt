@@ -48,6 +48,8 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.telegramyou.app.telegram.model.ChatMessage
+import com.telegramyou.app.ui.media.FileTransfer
+import com.telegramyou.app.telegram.model.MessageContentType
 import com.telegramyou.app.telegram.model.EntityType
 import com.telegramyou.app.telegram.model.TextEntity
 import com.telegramyou.app.telegram.model.linkTarget
@@ -172,23 +174,34 @@ private fun CustomEmojiGlyph(id: Long, fallback: String) {
 /** A custom emoji's square in a line, in ems: a little over a letter, as Telegram draws them. */
 private const val CUSTOM_EMOJI_EM = 1.25f
 
+/** Index only the messages actually represented by a media grid. */
+internal fun mediaAlbumsByMessage(messages: List<ChatMessage>): Map<Long, List<ChatMessage>> =
+    buildMap {
+        messages.filter {
+            it.albumId != null && (it.contentType == MessageContentType.Photo ||
+                it.contentType == MessageContentType.Video && it.video != null)
+        }.groupBy { it.albumId }.values.forEach { album ->
+            if (album.size > 1) album.forEach { put(it.id, album) }
+        }
+    }
+
 /**
- * Photos sent together, as one grid in one bubble — Telegram's album. Two
+ * Photos and videos sent together, as one grid in one bubble — Telegram's album. Two
  * side by side, an odd one out across the top, square cells, and the
- * album's caption under them. Each cell asks for its own photo as it
- * appears and opens it on a tap, exactly as a single photo does.
+ * album's caption under them. Each cell requests its preview on sight and opens its own media on a tap.
  */
 @Composable
 internal fun AlbumGrid(
-    photos: List<ChatMessage>,
+    items: List<ChatMessage>,
+    transfers: Map<Int, FileTransfer>,
     onVisible: (ChatMessage) -> Unit,
     onOpen: (ChatMessage) -> Unit,
     captionColor: Color,
     onLongClick: () -> Unit = {}
 ) {
     val rows = buildList {
-        if (photos.size % 2 == 1) add(photos.take(1))
-        addAll(photos.drop(photos.size % 2).chunked(2))
+        if (items.size % 2 == 1) add(items.take(1))
+        addAll(items.drop(items.size % 2).chunked(2))
     }
     Column(modifier = Modifier.widthIn(min = 240.dp)) {
         // Round the images as one grid without clipping the caption below.
@@ -198,12 +211,13 @@ internal fun AlbumGrid(
         ) {
             rows.forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.fillMaxWidth()) {
-                    row.forEach { photo ->
+                    row.forEach { item ->
                         AlbumCell(
-                            photo = photo,
+                            item = item,
+                            transfers = transfers,
                             wide = row.size == 1,
-                            onVisible = { onVisible(photo) },
-                            onOpen = { onOpen(photo) },
+                            onVisible = { onVisible(item) },
+                            onOpen = { onOpen(item) },
                             onLongClick = onLongClick,
                             modifier = Modifier.weight(1f)
                         )
@@ -211,7 +225,7 @@ internal fun AlbumGrid(
                 }
             }
         }
-        photos.firstNotNullOfOrNull { writtenCaption(it).takeIf(String::isNotEmpty) }?.let { caption ->
+        items.firstNotNullOfOrNull { writtenCaption(it).takeIf(String::isNotEmpty) }?.let { caption ->
             Text(caption, color = captionColor, modifier = Modifier.padding(top = 8.dp))
         }
     }
@@ -219,29 +233,41 @@ internal fun AlbumGrid(
 
 @Composable
 private fun AlbumCell(
-    photo: ChatMessage,
+    item: ChatMessage,
+    transfers: Map<Int, FileTransfer>,
     wide: Boolean,
     onVisible: () -> Unit,
     onOpen: () -> Unit,
     onLongClick: () -> Unit,
     modifier: Modifier
 ) {
-    val path = photo.photoPath
+    val video = item.video?.takeIf { item.contentType == MessageContentType.Video }
+    val path = if (video != null) video.thumbPath else item.photoPath
     LaunchedEffect(path) { if (path == null) onVisible() }
     Surface(
         color = MaterialTheme.colorScheme.surfaceVariant,
         modifier = modifier
             .aspectRatio(if (wide) 16f / 9f else 1f)
-            .mediaOrigin(photo.id)
-            .combinedClickable(enabled = path != null, onClick = onOpen, onLongClick = onLongClick)
+            .mediaOrigin(item.id)
+            .combinedClickable(enabled = video != null || path != null, onClick = onOpen, onLongClick = onLongClick)
     ) {
-        val mini = photo.photoMini
-        if (mini != null) BlurredMini(mini, Modifier.fillMaxSize())
+        if (video != null) {
+            VideoTile(
+                video = video,
+                caption = writtenCaption(item),
+                transfer = video.fileId?.let { transfers[it] } ?: video.thumbFileId?.let { transfers[it] }
+            )
+            if (item.hasSpoiler) SpoilerCover(item.id, video.mini, path)
+            return@Surface
+        }
+
+        val mini = item.photoMini
+        if (mini != null && path == null) BlurredMini(mini, Modifier.fillMaxSize(), ContentScale.Fit)
         if (path != null) {
             AsyncImage(
                 model = path,
                 contentDescription = tr("Photo", "Фото"),
-                contentScale = ContentScale.Crop,
+                contentScale = ContentScale.Fit,
                 modifier = Modifier.fillMaxSize()
             )
         } else if (mini == null) {
@@ -254,6 +280,6 @@ private fun AlbumCell(
                 )
             }
         }
-        if (photo.hasSpoiler) SpoilerCover(photo.id, mini, path)
+        if (item.hasSpoiler) SpoilerCover(item.id, mini, path)
     }
 }

@@ -157,10 +157,10 @@ internal fun MessageBubble(
     onVideoOpened: () -> Unit,
     /** Files in flight, by id — usually empty. See ChatUiState.transfers. */
     transfers: Map<Int, FileTransfer>,
-    /** Every photo of this message's album when it leads one; see AlbumGrid. */
+    /** Every media item of this message's album when it leads one; see AlbumGrid. */
     album: List<ChatMessage>? = null,
-    onAlbumPhotoVisible: (ChatMessage) -> Unit = {},
-    onAlbumPhotoOpened: (ChatMessage) -> Unit = {},
+    onAlbumItemVisible: (ChatMessage) -> Unit = {},
+    onAlbumItemOpened: (ChatMessage) -> Unit = {},
     onMention: (String) -> Unit = {},
     onHashtag: (String) -> Unit = {},
     /** A checklist's task ticked or unticked (2.9.1). */
@@ -384,14 +384,12 @@ internal fun MessageBubble(
             !(showAvatar && !outgoing && isFirstInRun && sender != null)
         val frameless = message.replyToId == null && message.forwardedFrom == null &&
             message.commentCount == null && message.reactions.isEmpty() &&
-            message.linkPreview == null && when (message.contentType) {
+            message.linkPreview == null && if (album != null) {
+            album.all { writtenCaption(it).isEmpty() }
+        } else when (message.contentType) {
             // "Photo", "🎬 Video" and "GIF" are what a message with no caption
             // is called, not words anyone wrote; see writtenCaption.
-            MessageContentType.Photo -> if (album != null) {
-                album.all { writtenCaption(it).isEmpty() }
-            } else {
-                writtenCaption(message).isEmpty()
-            }
+            MessageContentType.Photo -> writtenCaption(message).isEmpty()
             MessageContentType.Video, MessageContentType.Animation ->
                 message.video != null && writtenCaption(message).isEmpty()
             else -> false
@@ -542,7 +540,17 @@ internal fun MessageBubble(
                     Spacer(Modifier.height(4.dp))
                 }
                 Box {
-                when (message.contentType) {
+                if (album != null) {
+                    AlbumGrid(
+                        items = album,
+                        transfers = transfers,
+                        onVisible = onAlbumItemVisible,
+                        onOpen = { if (isSelecting) onSelect() else onAlbumItemOpened(it) },
+                        onLongClick = onBubbleLongClick,
+                        captionColor = if (outgoing) MaterialTheme.colorScheme.onPrimary
+                        else MaterialTheme.colorScheme.onSurface
+                    )
+                } else when (message.contentType) {
                     MessageContentType.Sticker -> {
                         val sticker = message.sticker
                         if (sticker != null) {
@@ -587,16 +595,7 @@ internal fun MessageBubble(
                             Text(caption)
                         }
                     }
-                    MessageContentType.Photo -> if (album != null) {
-                        AlbumGrid(
-                            photos = album,
-                            onVisible = onAlbumPhotoVisible,
-                            onOpen = { if (isSelecting) onSelect() else onAlbumPhotoOpened(it) },
-                            onLongClick = onBubbleLongClick,
-                            captionColor = if (outgoing) MaterialTheme.colorScheme.onPrimary
-                            else MaterialTheme.colorScheme.onSurface
-                        )
-                    } else {
+                    MessageContentType.Photo -> {
                         PhotoMessage(
                             framed = !frameless,
                             bleedTop = mediaBleedsAtTop,

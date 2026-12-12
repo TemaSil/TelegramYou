@@ -1,5 +1,4 @@
-# ✨ More room for chats and media
-- 💬 Keep the composer and unread jump buttons within reach.
-- 🎬 Watch videos with compact controls and read unclipped album captions.
-- 👥 Open a group photo full-screen and return to shared media with a compact header.
-- 🌐 Add your first proxy right from the top of the list.
+# Chat media and pinned messages
+- See the whole frame in photo and video previews, including in mixed albums.
+- Photos sent as media are compressed for upload. Send as a file to keep the original.
+- The pinned banner folds away smoothly when the composer needs more room.

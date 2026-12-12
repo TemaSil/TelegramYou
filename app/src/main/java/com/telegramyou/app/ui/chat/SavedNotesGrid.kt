@@ -215,7 +215,7 @@ internal fun NotePicture(message: ChatMessage, onPhotoVisible: () -> Unit) {
     ) {
         mini?.let { BlurredMini(it, Modifier.fillMaxSize()) }
         if (path != null && !message.hasSpoiler) {
-            AsyncImage(model = path, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            AsyncImage(model = path, contentDescription = null, contentScale = if (message.video == null) ContentScale.Fit else ContentScale.Crop, modifier = Modifier.fillMaxSize())
         }
         if (message.video != null && message.contentType != MessageContentType.Photo) {
             Icon(

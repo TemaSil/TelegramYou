@@ -600,7 +600,10 @@ private fun GalleryThumbnail(message: ChatMessage, description: String, modifier
         if (value == null) message.video?.thumbFileId?.let { value = repository.downloadFile(it) }
     }
     Box(modifier.semantics { contentDescription = description }, contentAlignment = Alignment.Center) {
-        if (path != null) AsyncImage(path, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+        if (path != null) AsyncImage(
+            path, null, Modifier.fillMaxSize(),
+            contentScale = if (message.contentType == MessageContentType.Video) ContentScale.Fit else ContentScale.Crop
+        )
         else (message.photoMini ?: message.video?.mini)?.let { BlurredMini(it, Modifier.fillMaxSize()) }
         if (message.contentType == MessageContentType.Video) Icon(Symbols.PlayArrowFilled, null,
             tint = Color.White, modifier = Modifier.size(18.dp))

@@ -55,12 +55,11 @@ wallpaper.
 - **Sign in** — phone, QR code, login email, two-step password. Tablets
   get a navigation rail.
 
-## Latest: 3.2
+## Latest: 3.2.1
 
-Chats give the composer and media more room, with clearer unread reaction
-controls and readable album captions. Group photos open full-screen, media
-tabs reopen with a compact profile header, and the first proxy is easier
-to add. See the [changelog](CHANGELOG.md).
+Chat previews show the full image and video frame, including in mixed albums.
+Photos sent as media are compressed for upload, and pinned messages fold away
+smoothly when the composer needs room. See the [changelog](CHANGELOG.md).
 
 ## Screenshots
 
@@ -117,9 +116,9 @@ It installs as a separate app.
 
 | Area | Stack |
 |------|-------|
-| Build | Kotlin 2.4.21, Android Gradle Plugin 9.4.1, Gradle 9.8.0 |
-| Android | Compile SDK 37, target SDK 35, minimum SDK 26 (Android 8.0) |
-| UI | Jetpack Compose BOM 2026.09.00, stable Material 3 Expressive and adaptive navigation suite 1.5.0 |
+| Build | Kotlin 2.5.0, Android Gradle Plugin 9.5.3, Gradle 9.9.4 |
+| Android | Compile SDK 37.1, target SDK 35, minimum SDK 26 (Android 8.0) |
+| UI | Jetpack Compose BOM 2026.12.00, stable Material 3 Expressive and adaptive navigation suite 1.5.0 |
 | App libraries | Lifecycle 2.11.1, Media3 1.11.1, Coil 3.6.3, CameraX 1.6.2, DataStore 1.2.1, libphonenumber 9.0.44 |
 | Telegram | TDLib JSONJava, pinned to `tdlib-java-d1085f9` |
 | Tests | JVM tests in `:core` and `:app`, Android UI Automator 2.4.1 |

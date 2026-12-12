@@ -258,7 +258,7 @@ private fun CropFrame(picture: Bitmap, crop: CropRect, onCrop: (CropRect) -> Uni
 /** How far from a corner a finger still takes it. */
 private val HANDLE_REACH = 32.dp
 
-/** The longest side a photo is decoded and sent at: Telegram's own limit for a photo. */
+/** Keep extra resolution for cropping before the final upload resize. */
 private const val EDIT_MAX_SIDE = 2560
 
 private suspend fun decodeForEditing(context: Context, uri: String): Bitmap? {
@@ -284,9 +284,8 @@ private fun render(context: Context, picture: Bitmap, edit: PhotoEdit): String? 
     val (x, y, w, h) = edit.crop.inPixels(turned.width, turned.height).toList()
     val cropped = Bitmap.createBitmap(turned, x, y, w, h)
     val dir = File(context.cacheDir, "edited").apply { mkdirs() }
-    val file = File(dir, "photo-${System.currentTimeMillis()}.jpg")
-    file.outputStream().use { cropped.compress(Bitmap.CompressFormat.JPEG, EDIT_QUALITY, it) }
+    val file = File(dir, "photo-${System.currentTimeMillis()}.png")
+    // Keep the edit lossless until the single JPEG encode at send time.
+    file.outputStream().use { check(cropped.compress(Bitmap.CompressFormat.PNG, 100, it)) }
     android.net.Uri.fromFile(file).toString()
 }.getOrNull()
-
-private const val EDIT_QUALITY = 92
