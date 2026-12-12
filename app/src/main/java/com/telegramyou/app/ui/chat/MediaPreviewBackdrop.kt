@@ -13,6 +13,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
+import coil3.request.allowHardware
 import coil3.request.transformations
 import coil3.size.Scale
 import coil3.size.Size
@@ -29,6 +30,7 @@ internal fun BoxScope.MediaPreviewBackdrop(path: String?) {
             .data(path)
             .size(48)
             .scale(Scale.FIT)
+            .allowHardware(false)
             .transformations(PreviewBlur)
             .build()
     }
