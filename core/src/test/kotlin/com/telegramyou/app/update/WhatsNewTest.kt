@@ -44,6 +44,12 @@ class WhatsNewTest {
     }
 
     @Test
+    fun `emoji survive parsing in the title and bullet`() {
+        val notes = parseWhatsNew("# ✨ Превью медиа\n- 🖼️ Размытый фон")
+        assertEquals(WhatsNew("✨ Превью медиа", listOf("🖼️ Размытый фон")), notes)
+    }
+
+    @Test
     fun `nothing without a title or a line`() {
         assertNull(parseWhatsNew("- a line with no title"))
         assertNull(parseWhatsNew("# A title with no lines"))
