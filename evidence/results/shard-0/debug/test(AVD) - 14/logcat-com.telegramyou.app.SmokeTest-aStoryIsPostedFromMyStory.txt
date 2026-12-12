@@ -1,0 +1,805 @@
+12-12 20:54:59.820  2357  2377 I TestRunner: started: aStoryIsPostedFromMyStory(com.telegramyou.app.SmokeTest)
+12-12 20:54:59.838  2357  2357 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.app.Activity$$ExternalSyntheticLambda0@2f14f0d
+12-12 20:54:59.838  2357  2357 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@28e4d99 in: DESTROYED
+12-12 20:54:59.844  2357  2377 D UiDevice: Executing shell command: wm size reset
+12-12 20:54:59.896   501  2163 W InputManager-JNI: Input channel object 'a221a85 com.telegramyou.app.debug/com.telegramyou.app.LauncherTeal (client)' was disposed without first being removed with the input manager!
+12-12 20:54:59.908   501   510 I system_server: NativeAlloc concurrent copying GC freed 186801(7572KB) AllocSpace objects, 51(1500KB) LOS objects, 49% free, 18MB/37MB, paused 58us,47us total 268.988ms
+12-12 20:54:59.908   501   511 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.input.InputManagerService$$ExternalSyntheticLambda7
+12-12 20:54:59.909   501   511 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 20:54:59.921  2357  2377 D UiDevice: Executing shell command: wm density reset
+12-12 20:54:59.955  2357  2377 D UiDevice: Executing shell command: cmd overlay enable-exclusive --user current --category com.android.internal.systemui.navbar.gestural
+12-12 20:55:00.000  6503  6503 I idmap2d : Starting
+12-12 20:55:00.017  2357  2377 D UiDevice: Executing shell command: cmd overlay list --user current
+12-12 20:55:00.022   788   853 D EGL_emulation: app_time_stats: avg=8262.54ms min=8262.54ms max=8262.54ms count=1
+12-12 20:55:00.030  2357  2377 D UiDevice: Executing shell command: cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME
+12-12 20:55:00.041  2357  2377 D UiDevice: Executing shell command: am force-stop com.android.launcher3
+12-12 20:55:00.063   788   788 W OverviewProxyService: Service disconnected
+12-12 20:55:00.063   788   788 W OverviewProxyService: Binding died of 'ComponentInfo{com.android.launcher3/com.android.quickstep.TouchInteractionService}', try reconnecting
+12-12 20:55:00.063   788   788 W OverviewProxyService: Failed to connect on attempt 1 will try again in 1000ms
+12-12 20:55:00.068   325   325 I Zygote  : Process 6388 exited due to signal 9 (Killed)
+12-12 20:55:00.069   501   855 I ImeTracker: com.android.launcher3:42ae73b4: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-12 20:55:00.069   501   855 I ImeTracker: com.android.launcher3:42ae73b4: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 20:55:00.072   501  1043 W InputManager-JNI: Input channel object '[Gesture Monitor] swipe-up (client)' was disposed without first being removed with the input manager!
+12-12 20:55:00.072   788   788 D OverviewProxyService: disconnectFromLauncherService bound?: true currentProxy: com.android.systemui.shared.recents.IOverviewProxy$Stub$Proxy@8756ee disconnectReason: runnable: startConnectionToCurrentUser
+12-12 20:55:00.072   788   788 D OverviewProxyService: java.lang.Throwable
+12-12 20:55:00.072   788   788 D OverviewProxyService: 	at com.android.systemui.recents.OverviewProxyService.disconnectFromLauncherService(go/retraceme bb0c85583bc8cef368173602f8ea06d241ec8a7fed6aca80388046fe2c5dd77a:37)
+12-12 20:55:00.072   788   788 D OverviewProxyService: 	at com.android.systemui.recents.OverviewProxyService.internalConnectToCurrentUser(go/retraceme bb0c85583bc8cef368173602f8ea06d241ec8a7fed6aca80388046fe2c5dd77a:1)
+12-12 20:55:00.072   788   788 D OverviewProxyService: 	at com.android.systemui.recents.OverviewProxyService$$ExternalSyntheticLambda0.run(go/retraceme bb0c85583bc8cef368173602f8ea06d241ec8a7fed6aca80388046fe2c5dd77a:27)
+12-12 20:55:00.072   788   788 D OverviewProxyService: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-12 20:55:00.072   788   788 D OverviewProxyService: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-12 20:55:00.072   788   788 D OverviewProxyService: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-12 20:55:00.072   788   788 D OverviewProxyService: 	at android.os.Looper.loop(Looper.java:294)
+12-12 20:55:00.072   788   788 D OverviewProxyService: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-12 20:55:00.072   788   788 D OverviewProxyService: 	at java.lang.reflect.Method.invoke(Native Method)
+12-12 20:55:00.072   788   788 D OverviewProxyService: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-12 20:55:00.072   788   788 D OverviewProxyService: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-12 20:55:00.072   501   521 E IPCThreadState: Binder transaction failure: 789115/29189/-3
+12-12 20:55:00.090   985   985 D CarrierSvcBindHelper: onHandleForceStop: [com.android.launcher3]
+12-12 20:55:00.091   501  1446 W InputManager-JNI: Input channel object '2d670df com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher (client)' was disposed without first being removed with the input manager!
+12-12 20:55:00.092   985   985 D CarrierSvcBindHelper: No carrier app for: 0
+12-12 20:55:00.101  2357  2377 D UiDevice: Executing shell command: am start -W -n com.android.launcher3/.uioverrides.QuickstepLauncher -a android.intent.action.MAIN -c android.intent.category.HOME
+12-12 20:55:00.102   325   325 D Zygote  : Forked child process 6522
+12-12 20:55:00.103   501   515 W InputManager-JNI: Input channel object 'recents_animation_input_consumer (client)' was disposed without first being removed with the input manager!
+12-12 20:55:00.109   387   591 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 20:55:00.125  6522  6522 I droid.launcher3: Using CollectorTypeCC GC.
+12-12 20:55:00.128  6522  6522 W droid.launcher3: Unexpected CPU variant for x86: x86_64.
+12-12 20:55:00.128  6522  6522 W droid.launcher3: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-12 20:55:00.130  6522  6522 E droid.launcher3: Not starting debugger since process cannot load the jdwp agent.
+12-12 20:55:00.148  2357  2377 D UiDevice: Executing shell command: settings put global heads_up_notifications_enabled 0
+12-12 20:55:00.150  6522  6522 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10112; state: ENABLED
+12-12 20:55:00.150  6522  6522 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10112; state: ENABLED
+12-12 20:55:00.153  6522  6522 D CompatibilityChangeReporter: Compat change id reported: 3400644; UID 10112; state: ENABLED
+12-12 20:55:00.156  6522  6522 D nativeloader: Configuring clns-shared-6 for other apk /system_ext/priv-app/Launcher3QuickStep/Launcher3QuickStep.apk. target_sdk_version=34, uses_libraries=, library_path=/system_ext/priv-app/Launcher3QuickStep/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.launcher3:/system_ext/priv-app/Launcher3QuickStep:/system/lib64:/system_ext/lib64
+12-12 20:55:00.168  6522  6522 V GraphicsEnvironment: Currently set values for:
+12-12 20:55:00.169  6522  6522 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-12 20:55:00.169  6522  6522 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-12 20:55:00.172  6522  6522 V GraphicsEnvironment: ANGLE GameManagerService for com.android.launcher3: false
+12-12 20:55:00.172  6522  6522 V GraphicsEnvironment: com.android.launcher3 is not listed in per-application setting
+12-12 20:55:00.172  6522  6522 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-12 20:55:00.172  2357  2377 D UiDevice: Executing shell command: cmd uimode night yes
+12-12 20:55:00.179  6522  6522 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10112; state: ENABLED
+12-12 20:55:00.186  2357  2377 D UiDevice: Executing shell command: pm grant com.telegramyou.app.debug android.permission.POST_NOTIFICATIONS
+12-12 20:55:00.187  2357  2377 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+12-12 20:55:00.199  6522  6522 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-12 20:55:00.199  6522  6522 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-12 20:55:00.201  6522  6522 D b/283944974: possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1080, 2400), windowInsets=WindowInsets{
+12-12 20:55:00.201  6522  6522 D b/283944974:     statusBars=Insets{left=0, top=63, right=0, bottom=0} max=Insets{left=0, top=63, right=0, bottom=0} vis=true
+12-12 20:55:00.201  6522  6522 D b/283944974:     navigationBars=Insets{left=0, top=0, right=0, bottom=63} max=Insets{left=0, top=0, right=0, bottom=63} vis=true
+12-12 20:55:00.201  6522  6522 D b/283944974:     captionBar=null max=null vis=false
+12-12 20:55:00.201  6522  6522 D b/283944974:     ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+12-12 20:55:00.201  6522  6522 D b/283944974:     systemGestures=Insets{left=78, top=63, right=78, bottom=84} max=Insets{left=78, top=63, right=78, bottom=84} vis=true
+12-12 20:55:00.201  6522  6522 D b/283944974:     mandatorySystemGestures=Insets{left=0, top=63, right=0, bottom=84} max=Insets{left=0, top=63, right=0, bottom=84} vis=true
+12-12 20:55:00.201  6522  6522 D b/283944974:     tappableElement=Insets{left=0, top=63, right=0, bottom=0} max=Insets{left=0, top=63, right=0, bottom=0} vis=true
+12-12 20:55:00.201  6522  6522 D b/283944974:     displayCutout=null max=null vis=false
+12-12 20:55:00.201  6522  6522 D b/283944974:     windowDecor=null max=null vis=false
+12-12 20:55:00.201  6522  6522 D b/283944974:     systemOverlays=null max=null vis=false
+12-12 20:55:00.201  6522  6522 D b/283944974:     
+12-12 20:55:00.201  6522  6522 D b/283944974:     roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=0, center=Point(0, 0)}, RoundedCorner{position=TopRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomLeft, radius=0, center=Point(0, 0)}]}
+12-12 20:55:00.201  6522  6522 D b/283944974:     privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(827, 0 - 1043, 63) rotation=0}
+12-12 20:55:00.201  6522  6522 D b/283944974:     displayShape=DisplayShape{ spec=-1893857183 displayWidth=1080 displayHeight=2400 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+12-12 20:55:00.201  6522  6522 D b/283944974:     suppressScrimTypes=navigationBars
+12-12 20:55:00.201  6522  6522 D b/283944974:     compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+12-12 20:55:00.201  6522  6522 D b/283944974:     compatIgnoreVisibility=false
+12-12 20:55:00.201  6522  6522 D b/283944974:     systemWindowInsetsConsumed=false
+12-12 20:55:00.201  6522  6522 D b/283944974:     stableInsetsConsumed=false
+12-12 20:55:00.201  6522  6522 D b/283944974:     displayCutoutConsumed=false
+12-12 20:55:00.201  6522  6522 D b/283944974:     }, density=2.625}]
+12-12 20:55:00.204  6522  6522 I DisplayController: (CTOR) perDisplayBounds - CachedDisplayInfo{size=Point(1080, 2400), cutout=Rect(0, 0 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1080, 2400), insets=Rect(0, 63 - 0, 63), availableSize=Point(1080, 2274), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 2400, 1080), insets=Rect(0, 63 - 0, 63), availableSize=Point(2400, 954), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1080, 2400), insets=Rect(0, 63 - 0, 63), availableSize=Point(1080, 2274), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 2400, 1080), insets=Rect(0, 63 - 0, 63), availableSize=Point(2400, 954), rotationHint=3}]
+12-12 20:55:00.206  6522  6563 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-12 20:55:00.207  6522  6563 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-12 20:55:00.210  6522  6563 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-12 20:55:00.223  6522  6561 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-12 20:55:00.230   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 20:55:00.230  6522  6561 I Gralloc4: mapper 4.x is not supported
+12-12 20:55:00.237  6522  6561 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-12 20:55:00.331  6522  6561 E FrameEvents: updateAcquireFence: Did not find frame.
+12-12 20:55:00.336  6522  6522 V Launcher: LauncherAppState initiated
+12-12 20:55:00.339  6522  6522 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10112; state: ENABLED
+12-12 20:55:00.342  6522  6522 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10112; state: ENABLED
+12-12 20:55:00.343  6522  6522 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10112; state: ENABLED
+12-12 20:55:00.344  6522  6522 D CompatibilityChangeReporter: Compat change id reported: 147798919; UID 10112; state: ENABLED
+12-12 20:55:00.353  6522  6522 D b/267448330: provider: ComponentInfo{com.android.quicksearchbox/com.android.quicksearchbox.SearchWidgetProvider}, paddedSizes: [382.09525x137.90475, 782.0952x57.142857], getMinMaxSizes: Rect(382, 57 - 782, 137)
+12-12 20:55:00.360  6522  6522 I OverviewComponentObserver: updateOverviewTargets: mIsHomeDisabled=false, isDefaultHomeNull=false, mIsDefaultHome=true
+12-12 20:55:00.364  6522  6565 D LoaderTask: loadWorkspace: loading default favorites
+12-12 20:55:00.365  6522  6522 D TaplTarget: Launcher.onNewIntent: Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=com.android.launcher3/.uioverrides.QuickstepLauncher }
+12-12 20:55:00.366  6522  6522 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10112; state: DISABLED
+12-12 20:55:00.367   788   788 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-12 20:55:00.367  6522  6522 W OpenGLRenderer: Unknown dataspace 0
+12-12 20:55:00.373  6522  6522 D b/254119092: TaskbarManager created
+12-12 20:55:00.373  6522  6522 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 20:55:00.373  6522  6522 D b/254119092: destroyExistingTaskbar: null
+12-12 20:55:00.373  6522  6522 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 20:55:00.374  6522  6522 D b/254119092: recreateTaskbar: isTaskbarEnabled=false [dp != null (i.e. mUserUnlocked)]=false FLAG_HIDE_NAVBAR_WINDOW=false dp.isTaskbarPresent=null
+12-12 20:55:00.374  6522  6522 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 20:55:00.374  6522  6522 I OverviewComponentObserver: updateOverviewTargets: mIsHomeDisabled=false, isDefaultHomeNull=false, mIsDefaultHome=true
+12-12 20:55:00.389  6522  6580 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-12 20:55:00.400  6522  6522 D b/254119092: Set mActivity=com.android.launcher3.uioverrides.QuickstepLauncher@652f1b6
+12-12 20:55:00.400  6522  6522 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 20:55:00.401  6522  6522 D b/254119092: destroyExistingTaskbar: null
+12-12 20:55:00.401  6522  6522 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 20:55:00.401  6522  6522 D b/254119092: recreateTaskbar: isTaskbarEnabled=false [dp != null (i.e. mUserUnlocked)]=true FLAG_HIDE_NAVBAR_WINDOW=false dp.isTaskbarPresent=false
+12-12 20:55:00.401  6522  6522 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 20:55:00.401  6522  6522 D TouchInteractionService: disposeEventHandlers: Reason: Initializing input monitor due to: onNavigationModeChanged()
+12-12 20:55:00.403  6522  6522 D TouchInteractionService: Touch service connected: user=0
+12-12 20:55:00.404   788   788 D OverviewProxyService: Overview proxy service connected
+12-12 20:55:00.405   788   788 D OverviewProxyService: OverviewProxyService connected, initializing overview proxy
+12-12 20:55:00.406  6522  6522 D TouchInteractionService: Touch service connected: user=0
+12-12 20:55:00.423  6522  6565 D CompatibilityChangeReporter: Compat change id reported: 247079863; UID 10112; state: ENABLED
+12-12 20:55:00.425  6522  6564 I ImeTracker: com.android.launcher3:2e83e5b1: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-12 20:55:00.426  6522  6564 I ImeTracker: com.android.launcher3:2e83e5b1: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-12 20:55:00.457  6522  6522 D TouchInteractionService: disposeEventHandlers: Reason: Initializing input monitor due to: TISBinder#onInitialize()
+12-12 20:55:00.458  6522  6522 D TISBindHelper: TIS service connected
+12-12 20:55:00.462   501  1043 W InputManager-JNI: Input channel object '[Gesture Monitor] swipe-up (client)' was disposed without first being removed with the input manager!
+12-12 20:55:00.484  6522  6565 D LoaderTask: loadWorkspace
+12-12 20:55:00.506  6522  6565 D LoaderTask: sanitizeData
+12-12 20:55:00.507  6522  6565 D LoaderTask: bindWorkspace
+12-12 20:55:00.507  6522  6565 D LoaderTask: sendFirstScreenActiveInstallsBroadcast
+12-12 20:55:00.685   501   518 I ActivityTaskManager: Displayed com.android.launcher3/.uioverrides.QuickstepLauncher for user 0: +624ms
+12-12 20:55:00.693  6522  6565 D LoaderTask: step 1 complete
+12-12 20:55:00.698   501   514 I Process : Sending signal. PID: 6388 SIG: 9
+12-12 20:55:00.724   501   514 I ImeTracker: com.android.launcher3:da37fe9c: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 20:55:00.724   501   514 I ImeTracker: com.android.launcher3:da37fe9c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 20:55:00.728   387   387 E BpTransactionCompletedListener: Failed to transact (-32)
+12-12 20:55:00.975  6522  6565 D LoaderTask: loadAllApps
+12-12 20:55:00.976  6522  6565 D LoaderTask: bindAllApps
+12-12 20:55:00.981  6522  6565 D LoaderTask: update icon cache
+12-12 20:55:00.982  6522  6565 D LoaderTask: save shortcuts in icon cache
+12-12 20:55:00.982  6522  6565 D LoaderTask: step 2 complete
+12-12 20:55:00.982  6522  6565 D LoaderTask: loadDeepShortcuts
+12-12 20:55:00.982  6522  6565 D LoaderTask: bindDeepShortcuts
+12-12 20:55:00.982  6522  6565 D LoaderTask: save deep shortcuts in icon cache
+12-12 20:55:00.983  6522  6565 D LoaderTask: step 3 complete
+12-12 20:55:00.990  6522  6565 D LoaderTask: load widgets
+12-12 20:55:01.000  6522  6565 D LoaderTask: bindWidgets
+12-12 20:55:01.000  6522  6565 D LoaderTask: save widgets in icon cache
+12-12 20:55:01.010  6522  6565 D LoaderTask: finish icon update
+12-12 20:55:01.010  6522  6565 D QuickstepModelDelegate: Successfully registered for launcher snapshot logging!
+12-12 20:55:01.010   501   514 W Binder  : Caught a RuntimeException from the binder stub implementation.
+12-12 20:55:01.010   501   514 W Binder  : java.lang.SecurityException: Need REGISTER_STATS_PULL_ATOM permission.: Neither user 10112 nor current process has android.permission.REGISTER_STATS_PULL_ATOM.
+12-12 20:55:01.010   501   514 W Binder  : 	at android.app.ContextImpl.enforce(ContextImpl.java:2332)
+12-12 20:55:01.010   501   514 W Binder  : 	at android.app.ContextImpl.enforceCallingOrSelfPermission(ContextImpl.java:2360)
+12-12 20:55:01.010   501   514 W Binder  : 	at com.android.server.stats.StatsManagerService.enforceRegisterStatsPullAtomPermission(StatsManagerService.java:644)
+12-12 20:55:01.010   501   514 W Binder  : 	at com.android.server.stats.StatsManagerService.registerPullAtomCallback(StatsManagerService.java:212)
+12-12 20:55:01.010   501   514 W Binder  : 	at android.os.IStatsManagerService$Stub.onTransact(IStatsManagerService.java:418)
+12-12 20:55:01.010   501   514 W Binder  : 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-12 20:55:01.010   501   514 W Binder  : 	at android.os.Binder.execTransact(Binder.java:1275)
+12-12 20:55:01.598  2357  2377 D UiDevice: Pressing home button.
+12-12 20:55:01.607   330  2547 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 25145856
+12-12 20:55:01.622   788   788 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-12 20:55:01.623  6522  6522 D TaplTarget: Launcher.onNewIntent: Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.launcher3/.uioverrides.QuickstepLauncher (has extras) }
+12-12 20:55:01.625   788  1045 D KeyguardService: setOccluded(false)
+12-12 20:55:01.625   788  1045 D KeyguardViewMediator: setOccluded(false)
+12-12 20:55:01.626   788   788 D KeyguardViewMediator: handleSetOccluded(false)
+12-12 20:55:01.630   788   788 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-12 20:55:01.630   788   788 D vol.VolumeDialogImpl: dismissH: skipping dismiss because isAnimatingDismiss is true and showingStateInconsistent is false
+12-12 20:55:01.749   788   788 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 20:55:02.647  2357  2377 W InteractionController: Timed out waiting 1000ms for command and events.
+12-12 20:55:02.653  2357  2377 D UiDevice: Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qcom.telegramyou.app.debug\E']].
+12-12 20:55:02.653  2357  2377 D UiDevice: Searching for node with selector: BySelector [PKG='\Qcom.telegramyou.app.debug\E'].
+12-12 20:55:02.654   788   843 D SplashScreenView: Build android.window.SplashScreenView{a566277 V.E...... ......ID 0,0-0,0}
+12-12 20:55:02.654   788   843 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-12 20:55:02.654   788   843 D SplashScreenView: Branding: view: android.view.View{7d25ee4 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-12 20:55:02.687  2357  2357 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@578af85 in: PRE_ON_CREATE
+12-12 20:55:02.694   387   387 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 20:55:02.705  2357  2357 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@578af85 in: CREATED
+12-12 20:55:02.707  2357  2357 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@578af85 in: STARTED
+12-12 20:55:02.708  6522  6561 D EGL_emulation: app_time_stats: avg=676.23ms min=117.80ms max=1763.48ms count=3
+12-12 20:55:02.732  2357  2357 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@578af85 in: RESUMED
+12-12 20:55:02.858  2357  2377 D UiDevice: Searching for node with selector: BySelector [PKG='\Qcom.telegramyou.app.debug\E'].
+12-12 20:55:02.908  2357  2357 D AutofillManager: Fill dialog is enabled:false, hints=[]
+12-12 20:55:02.958  2357  2377 W UiDevice: Active window root not found.
+12-12 20:55:02.962  2357  2377 W UiDevice: Skipping null root node for window: AccessibilityWindowInfo[title=Home, displayId=0, id=119, taskId=57, type=TYPE_APPLICATION, layer=0, region=SkRegion((0,0,1080,2400)), bounds=Rect(0, 0 - 1080, 2400), focused=true, active=true, pictureInPicture=false, transitionTime=1132156, hasParent=false, isAnchored=false, hasChildren=false]
+12-12 20:55:03.037  2357  2357 I ImeTracker: com.telegramyou.app.debug:ca33d106: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-12 20:55:03.041  2357  2357 I ImeTracker: com.telegramyou.app.debug:ca33d106: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-12 20:55:03.041  2357  2357 I ImeTracker: com.telegramyou.app.debug:b677b872: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-12 20:55:03.041  2357  2357 I ImeTracker: com.telegramyou.app.debug:b677b872: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-12 20:55:03.063  2357  2377 D UiDevice: Searching for node with selector: BySelector [PKG='\Qcom.telegramyou.app.debug\E'].
+12-12 20:55:03.086   501   518 W ziparchive: Unable to open '/data/app/~~8gurHuG-NY0C_abFO5t_Gw==/com.telegramyou.app.debug-7vOu_uJlu37MH_FtcKROog==/base.dm': No such file or directory
+12-12 20:55:03.087   501   518 I ActivityTaskManager: Displayed com.telegramyou.app.debug/com.telegramyou.app.LauncherTeal for user 0: +436ms
+12-12 20:55:03.098   501  1632 W InputManager-JNI: Input channel object '2ef4264 Splash Screen com.telegramyou.app.debug (client)' was disposed without first being removed with the input manager!
+12-12 20:55:03.102  6522  6564 I ImeTracker: com.android.launcher3:15b21712: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-12 20:55:03.102   501  1632 I ImeTracker: com.android.launcher3:15b21712: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 20:55:03.188   501  2163 I ImeTracker: com.telegramyou.app.debug:569869ab: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 20:55:03.188   501  2163 I ImeTracker: com.telegramyou.app.debug:569869ab: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 20:55:04.291  2357  2520 D EGL_emulation: app_time_stats: avg=37.07ms min=22.22ms max=165.01ms count=30
+12-12 20:55:05.325  2357  2520 D EGL_emulation: app_time_stats: avg=33.71ms min=23.51ms max=48.89ms count=27
+12-12 20:55:05.747  2357  2377 D UiDevice: Waiting 20000ms for SearchCondition[gone=BySelector [RES='\Qcom.android.launcher3:id/taskbar_view\E']].
+12-12 20:55:05.747  2357  2377 D UiDevice: Searching for node with selector: BySelector [RES='\Qcom.android.launcher3:id/taskbar_view\E'].
+12-12 20:55:06.335  2357  2520 D EGL_emulation: app_time_stats: avg=33.44ms min=20.29ms max=45.13ms count=27
+12-12 20:55:07.037  2357  2377 D UiDevice: Executing shell command: pm grant com.telegramyou.app.debug android.permission.POST_NOTIFICATIONS
+12-12 20:55:07.038  2357  2377 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+12-12 20:55:07.052  2357  2377 D UiDevice: Waiting 4000ms for SearchCondition[hasObject=BySelector [TEXT='\QYour phone\E']].
+12-12 20:55:07.053  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 20:55:07.212  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 20:55:07.360  2357  2520 D EGL_emulation: app_time_stats: avg=34.38ms min=22.36ms max=42.69ms count=27
+12-12 20:55:07.390  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 20:55:07.629  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 20:55:07.815  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 20:55:08.388  2357  2520 D EGL_emulation: app_time_stats: avg=34.87ms min=22.51ms max=52.51ms count=27
+12-12 20:55:08.987  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 20:55:09.180  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 20:55:09.369  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 20:55:09.430  2357  2520 D EGL_emulation: app_time_stats: avg=34.55ms min=19.25ms max=50.28ms count=27
+12-12 20:55:09.542  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 20:55:09.756  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 20:55:09.929  2357  4439 W Notification: Bubbles work best with icons of TYPE_URI or TYPE_URI_ADAPTIVE_BITMAP. In the future, using an icon of this type will be required.
+12-12 20:55:09.974  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 20:55:10.002  1360  1579 D androidtc: Initializing SystemTextClassifier, type = System
+12-12 20:55:10.072   501  1403 I AppSearchIcing: document-store.cc:348: Starting Document Store Recovery with cause=0, and create result { new_file=1, preeisting_file_version=1, data_loss=0} and kCurrentVersion=1
+12-12 20:55:10.143   501   501 D FlashNotifController: requestStartFlashNotification
+12-12 20:55:10.143   501   501 I FlashNotifController: startFlashNotification: type=1, tag=android
+12-12 20:55:10.143   501   501 D FlashNotifController: Flash notification is disabled
+12-12 20:55:10.150   788   852 D PeopleSpaceWidgetMgr: No app widget ids returned
+12-12 20:55:10.153   447  2112 D NuPlayerDriver: NuPlayerDriver(0x7666b50ced50) created, clientPid(788)
+12-12 20:55:10.154   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.media.omx@1.0::IOmx/default in either framework or device VINTF manifest.
+12-12 20:55:10.154   447  2112 D MediaPlayerService: OMX service is not available
+12-12 20:55:10.163   788   853 D EGL_emulation: app_time_stats: avg=10140.62ms min=10140.62ms max=10140.62ms count=1
+12-12 20:55:10.166   447  6604 D GenericSource: FileSource remote
+12-12 20:55:10.169   501   708 I MediaFocusControl: requestAudioFocus() from uid/pid 10117/788 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@8233886 callingPack=com.android.systemui req=3 flags=0x0 sdk=34
+12-12 20:55:10.170   501   708 I AudioService.FadeOutManager: unfadeOutUid() uid:10117
+12-12 20:55:10.176   788   852 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-12 20:55:10.178   788   852 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-12 20:55:10.208   501   708 D WifiNl80211Manager: Scan result ready event
+12-12 20:55:10.209   501   708 D WifiNative: Scan result ready event
+12-12 20:55:10.237   501  1403 W AppSearchIcing: icing-search-engine.cc:1603: Clearing the entire index!
+12-12 20:55:10.459  2357  2520 D EGL_emulation: app_time_stats: avg=35.85ms min=23.17ms max=68.69ms count=26
+12-12 20:55:10.671   447  6603 I GenericSource: start
+12-12 20:55:10.676   788   788 D MediaRouter: onRestoreRoute() : route=RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-12 20:55:10.677   788   788 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-12 20:55:10.679   447  6608 D CCodec  : allocate(c2.android.vorbis.decoder)
+12-12 20:55:10.679   447  6608 I CCodec  : setting up 'default' as default (vendor) store
+12-12 20:55:10.682   447  6608 I CCodec  : Created component [c2.android.vorbis.decoder]
+12-12 20:55:10.686   447  6608 D CCodecConfig: read media type: audio/vorbis
+12-12 20:55:10.686   447  6608 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-12 20:55:10.686   447  6608 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-12 20:55:10.686   447  6608 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-12 20:55:10.687   447  6608 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-12 20:55:10.687   447  6608 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-12 20:55:10.687   447  6608 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-12 20:55:10.687   447  6608 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-12 20:55:10.687   447  6608 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-12 20:55:10.687   447  6608 D CCodecConfig: c2 config diff is Dict {
+12-12 20:55:10.687   447  6608 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-12 20:55:10.687   447  6608 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 32768
+12-12 20:55:10.687   447  6608 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-12 20:55:10.687   447  6608 D CCodecConfig:   string input.media-type.value = "audio/vorbis"
+12-12 20:55:10.687   447  6608 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-12 20:55:10.687   447  6608 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-12 20:55:10.687   447  6608 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+12-12 20:55:10.687   447  6608 D CCodecConfig: }
+12-12 20:55:10.688   447  6608 D MediaCodec: flushMediametrics
+12-12 20:55:10.689   447  6608 D CCodec  : [c2.android.vorbis.decoder] buffers are bound to CCodec for this session
+12-12 20:55:10.689   447  6608 D CCodecConfig: no c2 equivalents for durationUs
+12-12 20:55:10.689   447  6608 D CCodecConfig: no c2 equivalents for csd-1
+12-12 20:55:10.689   447  6608 D CCodecConfig: no c2 equivalents for flags
+12-12 20:55:10.689   447  6608 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 70000
+12-12 20:55:10.689   447  6608 W Codec2Client: query -- param skipped: index = 1107298332.
+12-12 20:55:10.689   447  6608 D CCodec  : encoding statistics level = 0
+12-12 20:55:10.689   447  6608 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-12 20:55:10.689   447  6608 D CCodec  :   int32_t bitrate = 70000
+12-12 20:55:10.689   447  6608 D CCodec  :   int32_t channel-count = 1
+12-12 20:55:10.689   447  6608 D CCodec  :   int32_t max-input-size = 32768
+12-12 20:55:10.689   447  6608 D CCodec  :   string mime = "audio/vorbis"
+12-12 20:55:10.689   447  6608 D CCodec  :   int32_t sample-rate = 48000
+12-12 20:55:10.689   447  6608 D CCodec  : }
+12-12 20:55:10.689   447  6608 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-12 20:55:10.689   447  6608 D CCodec  :   int32_t channel-count = 1
+12-12 20:55:10.689   447  6608 D CCodec  :   string mime = "audio/raw"
+12-12 20:55:10.689   447  6608 D CCodec  :   int32_t sample-rate = 48000
+12-12 20:55:10.689   447  6608 D CCodec  :   int32_t channel-mask = 1
+12-12 20:55:10.689   447  6608 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-12 20:55:10.689   447  6608 D CCodec  : }
+12-12 20:55:10.689   447  6608 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-12 20:55:10.690   447  6608 I MediaCodec: MediaCodec will operate in async mode
+12-12 20:55:10.690   447  6607 D MediaCodec: keep callback message for reclaim
+12-12 20:55:10.691   447  6608 W Codec2Client: query -- param skipped: index = 1342179345.
+12-12 20:55:10.691   447  6608 W Codec2Client: query -- param skipped: index = 2415921170.
+12-12 20:55:10.696   459   825 D BufferPoolAccessor2.0: bufferpool2 0x7a2af817d8a8 : 0(0 size) total buffers - 0(0 size) used buffers - 93/97 (recycle/alloc) - 4/96 (fetch/transfer)
+12-12 20:55:10.696   459   825 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7a2af817d8a8 cached: 0/0M, 0/0% in use; allocs: 97, 96% recycled; transfers: 96, 96% unfetched
+12-12 20:55:10.696   447  6608 D CCodecBufferChannel: [c2.android.vorbis.decoder#31] Created input block pool with allocatorID 16 => poolID 62 - OK (0)
+12-12 20:55:10.696   447  5468 D BufferPoolAccessor2.0: bufferpool2 0x7666750deaf8 : 0(0 size) total buffers - 0(0 size) used buffers - 94/102 (recycle/alloc) - 8/198 (fetch/transfer)
+12-12 20:55:10.696   447  5468 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7666750deaf8 cached: 0/0M, 0/0% in use; allocs: 102, 92% recycled; transfers: 198, 96% unfetched
+12-12 20:55:10.697   447  6608 I CCodecBufferChannel: [c2.android.vorbis.decoder#31] Created output block pool with allocatorID 16 => poolID 82 - OK
+12-12 20:55:10.697   447  6608 D CCodecBufferChannel: [c2.android.vorbis.decoder#31] Configured output block pool ids 82 => OK
+12-12 20:55:10.698   459  6609 D SimpleC2Component: Using output block pool with poolID 82 => got 82 - 0
+12-12 20:55:10.706   383   398 D AudioFlinger: Client defaulted notificationFrames to 12512 for frameCount 25024
+12-12 20:55:10.710   383   398 D AF::TrackHandle: OpPlayAudio: track:116 usage:5 not muted
+12-12 20:55:10.716   383   398 D audioserver: FGS Logger Transaction failed
+12-12 20:55:10.716   383   398 D audioserver: -129
+12-12 20:55:10.722   447   482 D AudioTrack: getTimestamp_l(76): device stall time corrected using current time 1142136665546
+12-12 20:55:10.820   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(24)
+12-12 20:55:11.247   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(12)
+12-12 20:55:11.448   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(4)
+12-12 20:55:11.460  2357  2520 D EGL_emulation: app_time_stats: avg=34.66ms min=22.69ms max=48.47ms count=26
+12-12 20:55:11.539   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(3)
+12-12 20:55:11.629   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(1)
+12-12 20:55:11.771   788   788 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 20:55:11.788   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(2)
+12-12 20:55:12.082   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(1)
+12-12 20:55:12.124   447  6606 D AudioTrack: stop(76): called with 82980 frames delivered
+12-12 20:55:12.296   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(15)
+12-12 20:55:12.376  2357  2377 D UiDevice: Waiting 4000ms for SearchCondition[hasObject=BySelector [TEXT='allow']].
+12-12 20:55:12.376  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:55:12.497  2357  2520 D EGL_emulation: app_time_stats: avg=33.61ms min=23.03ms max=45.97ms count=28
+12-12 20:55:12.534   501  1266 I MediaFocusControl: abandonAudioFocus() from uid/pid 10117/788 clientId=android.media.AudioManager@8233886
+12-12 20:55:12.534   788  6601 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-12 20:55:12.534   788  6601 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-12 20:55:12.534   447   482 D NuPlayerDriver: reset(0x7666b50ced50) at state 6
+12-12 20:55:12.536   447  6607 D MediaCodec: flushMediametrics
+12-12 20:55:12.539   447  6603 D NuPlayerDriver: notifyResetComplete(0x7666b50ced50)
+12-12 20:55:12.542   447  6607 W AMessage: failed to post message as target looper for handler 0 is gone.
+12-12 20:55:12.542   447  6611 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-12 20:55:12.542   459   459 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-12 20:55:12.542   459   459 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-12 20:55:12.582   383   488 D audioserver: FGS Logger Transaction failed
+12-12 20:55:12.582   383   488 D audioserver: -129
+12-12 20:55:12.603   383   488 D audioserver: FGS Logger Transaction failed
+12-12 20:55:12.606   383   488 D audioserver: -129
+12-12 20:55:13.539  2357  2520 D EGL_emulation: app_time_stats: avg=33.73ms min=21.40ms max=47.13ms count=28
+12-12 20:55:14.126  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:55:14.271  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:55:14.428  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:55:14.573  2357  2520 D EGL_emulation: app_time_stats: avg=34.55ms min=24.62ms max=51.92ms count=27
+12-12 20:55:15.463   330  2547 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 25376512
+12-12 20:55:15.593  2357  2520 D EGL_emulation: app_time_stats: avg=33.15ms min=21.26ms max=51.54ms count=27
+12-12 20:55:15.706   447  2542 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-12 20:55:15.706   459   786 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-12 20:55:16.167  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:55:16.333  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:55:16.411  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QMy story\E']].
+12-12 20:55:16.412  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QMy story\E'].
+12-12 20:55:16.513  2357  2377 D UiDevice: Waiting 10000ms for SearchCondition[gone=BySelector [TEXT='reply']].
+12-12 20:55:16.513  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='reply'].
+12-12 20:55:16.604  2357  2520 D EGL_emulation: app_time_stats: avg=34.36ms min=18.94ms max=50.30ms count=27
+12-12 20:55:17.485  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QMy story\E']].
+12-12 20:55:17.485  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QMy story\E'].
+12-12 20:55:17.537  2357  2377 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QMy story\E'].
+12-12 20:55:17.635  2357  2520 D EGL_emulation: app_time_stats: avg=33.87ms min=21.26ms max=48.15ms count=27
+12-12 20:55:17.643  2357  2377 D UiObject2: Clicking on (147, 462).
+12-12 20:55:17.644  2357  2377 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@1be19e; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(81, 441 - 213, 483); boundsInWindow: Rect(81, 441 - 213, 483); packageName: com.telegramyou.app.debug; className: android.widget.TextView; text: My story; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-12 20:55:17.664  6522  6522 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=147.0, y[0]=462.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1149058, downTime=1149058, deviceId=-1, source=0x1002, displayId=0, eventId=-533541781 }
+12-12 20:55:17.674  6522  6522 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=147.0, y[0]=462.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1149088, downTime=1149058, deviceId=-1, source=0x1002, displayId=0, eventId=-902162345 }
+12-12 20:55:17.689   383   398 D audioserver: FGS Logger Transaction failed
+12-12 20:55:17.689   383   398 D audioserver: -129
+12-12 20:55:17.702  2357  2377 W GestureController: Gestures took longer than expected (58ms >> 16ms), device might be in a busy state.
+12-12 20:55:17.703  2357  2377 D UiDevice: Waiting 4000ms for SearchCondition[hasObject=BySelector [TEXT='allow all|allow']].
+12-12 20:55:17.703  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow all|allow'].
+12-12 20:55:17.707   447  2542 D BufferPoolAccessor2.0: bufferpool2 0x7666750d6288 : 0(0 size) total buffers - 0(0 size) used buffers - 93/101 (recycle/alloc) - 8/198 (fetch/transfer)
+12-12 20:55:17.709   459   786 D BufferPoolAccessor2.0: bufferpool2 0x7a2af817d8a8 : 0(0 size) total buffers - 0(0 size) used buffers - 94/97 (recycle/alloc) - 3/96 (fetch/transfer)
+12-12 20:55:17.709   447  2542 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-12 20:55:17.709   459   786 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-12 20:55:17.834  2357  2357 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@578af85 in: PAUSED
+12-12 20:55:17.852  2357  2377 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@1bde1b; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 63 - 1080, 231); boundsInWindow: Rect(0, 63 - 1080, 231); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-12 20:55:17.852  2357  2377 W ByMatcher: Skipping null child (1 of 2)
+12-12 20:55:17.858   387   387 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 20:55:17.865   801   801 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10121; state: ENABLED
+12-12 20:55:17.868  2357  2377 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@1bdf70; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 231 - 1080, 509); boundsInWindow: Rect(0, 231 - 1080, 509); packageName: com.telegramyou.app.debug; className: android.widget.HorizontalScrollView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: true; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SCROLL_FORWARD - null, AccessibilityAction: ACTION_SCROLL_RIGHT - null]; isTextSelectable: false
+12-12 20:55:17.868   383   488 D audioserver: FGS Logger Transaction failed
+12-12 20:55:17.868   383   488 D audioserver: -129
+12-12 20:55:17.869  2357  2377 W ByMatcher: Skipping null child (0 of 5)
+12-12 20:55:17.870  2357  2377 W ByMatcher: Skipping null child (1 of 5)
+12-12 20:55:17.873   801   801 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10121; state: ENABLED
+12-12 20:55:17.874  2357  2377 W ByMatcher: Skipping null child (2 of 5)
+12-12 20:55:17.876  2357  2377 W ByMatcher: Skipping null child (3 of 5)
+12-12 20:55:17.882  2357  2377 W ByMatcher: Skipping null child (4 of 5)
+12-12 20:55:17.885  2357  2377 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@1bdddd; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 63 - 1080, 656); boundsInWindow: Rect(0, 63 - 1080, 656); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-12 20:55:17.885  2357  2377 W ByMatcher: Skipping null child (2 of 3)
+12-12 20:55:17.889  2357  2377 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@1bdd9f; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 63 - 1080, 2127); boundsInWindow: Rect(0, 63 - 1080, 2127); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-12 20:55:17.890  2357  2377 W ByMatcher: Skipping null child (1 of 3)
+12-12 20:55:17.891  2357  2377 W ByMatcher: Skipping null child (2 of 3)
+12-12 20:55:17.892  2357  2377 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@1bdbaf; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 1080, 2127); boundsInWindow: Rect(0, 0 - 1080, 2127); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-12 20:55:17.892  2357  2377 W ByMatcher: Skipping null child (1 of 2)
+12-12 20:55:17.893  2357  2377 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@1bd5df; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 1080, 2400); boundsInWindow: Rect(0, 0 - 1080, 2400); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-12 20:55:17.893  2357  2377 W ByMatcher: Skipping null child (1 of 2)
+12-12 20:55:17.933   801   801 W LOTTIE  : Animation contains merge paths. Merge paths are only supported on KitKat+ and must be manually enabled by calling enableMergePathsForKitKatAndAbove().
+12-12 20:55:17.939   801   801 W LOTTIE  : Animation contains merge paths but they are disabled.
+12-12 20:55:17.949   801   801 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10121; state: DISABLED
+12-12 20:55:17.951   501  2163 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.951   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.952   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.952   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.952   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.953   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.953   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.953   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.954   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.954   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.955   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.955   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.956   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.956   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.956   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.957   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.957   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.957   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.958   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.959   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.959   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.960   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.960   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.960   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.961   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.961   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.961   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.962   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.962   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.962   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.962   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.963   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.963   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.963   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.963   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.963   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.964   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.964   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.964   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.964   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.965   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.965   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.965   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.965   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.966   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.966   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.967   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.967   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.967   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.968   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.968   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.968   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.969   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.969   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.969   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.969   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.970   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.970   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.970   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.970   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.971   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.971   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.971   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.980   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.981   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.981   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.982   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.982   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.983   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.983   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.984   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.984   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.984   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.985   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.985   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.986   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.986   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.986   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.987   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.988   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.988   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.989   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.989   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.989   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.990   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.990   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.991   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.991   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.991   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.992   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.993   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.994   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.994   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.995   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.995   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.996   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.997   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.998   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:17.998   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.000   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.002   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.003  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow all|allow'].
+12-12 20:55:18.004   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.007   501  2163 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.011   387   401 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10121 pid=0
+12-12 20:55:18.011   387   401 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10121 => denied (145 us)
+12-12 20:55:18.011   387   401 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10121 pid=0
+12-12 20:55:18.011   387   401 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10121 => denied (73 us)
+12-12 20:55:18.011   387   401 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10121 pid=0
+12-12 20:55:18.011   387   401 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10121 => denied (62 us)
+12-12 20:55:18.012   387  1024 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10121 pid=801
+12-12 20:55:18.012   387  1024 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10121 => denied (596 us)
+12-12 20:55:18.014   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.014   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.015   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.015   501  1632 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10121 pid=0
+12-12 20:55:18.015   501  1632 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10121 => denied (22 us)
+12-12 20:55:18.015   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.015   501  1632 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10121 pid=0
+12-12 20:55:18.015   501  1632 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10121 => denied (8 us)
+12-12 20:55:18.015   501  1632 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10121 pid=0
+12-12 20:55:18.015   501  1632 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10121 => denied (8 us)
+12-12 20:55:18.017   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.019   801   801 I ImeTracker: com.android.permissioncontroller:52ca5010: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-12 20:55:18.019   801   801 I ImeTracker: com.android.permissioncontroller:52ca5010: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-12 20:55:18.022   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.022   501   518 I ActivityTaskManager: Displayed com.android.permissioncontroller/.permission.ui.GrantPermissionsActivity for user 0: +246ms
+12-12 20:55:18.024   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.027   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.027   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.028   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.028   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.028   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.030   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.030   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.030   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.031   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.031   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.031   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.032   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.032   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.032   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.033   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.033   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.034   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.034   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.034   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.034   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.035   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.037   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.037   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.038   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.039   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.039   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.039   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.040   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.040   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.040   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.041   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.044   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.045   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.048   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.048   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.048   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.048   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.049   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.049   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.049   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.049   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.050   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.050   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 20:55:18.051   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.051   801   801 I Gralloc4: mapper 4.x is not supported
+12-12 20:55:18.051   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.052   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.052   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.052   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.053   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.053   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.054   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.055   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.055   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.056   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.077   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.078   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.078   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.079   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.079   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.080   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.080   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.081   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.089   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.091   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.091   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.092   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.092   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.092   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.092   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.092   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.100   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.101   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.101   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.102   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.102   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.103   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.103   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.104   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.104   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.105   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.105   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.105   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.106   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.106   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.107   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.109   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.109   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.110   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.110   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.110   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.110   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.111   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.111   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.111   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.111   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.111   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.112   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.112   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.112   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.113   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.113   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.113   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.114   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.114   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.117   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.117   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.117   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.118   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.118   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.118   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.118   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.118   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.119   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.120   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.121   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.122   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.122   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.122   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.122   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.123   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.123   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.123   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.124   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.124   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.124   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.125   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.126   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.126   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.127   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.127   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.127   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.129   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.153   501  1632 I ImeTracker: com.android.permissioncontroller:2e0d4243: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_ALWAYS_HIDDEN_STATE
+12-12 20:55:18.153   501  1632 I ImeTracker: com.android.permissioncontroller:2e0d4243: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 20:55:18.662   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:18.665  2357  2377 D UiDevice: Retrieving node with selector: BySelector [TEXT='allow all|allow'].
+12-12 20:55:18.668  2357  2377 D UiObject2: Clicking on (540, 1350).
+12-12 20:55:18.675  6522  6522 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1350.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1150082, downTime=1150082, deviceId=-1, source=0x1002, displayId=0, eventId=-949827866 }
+12-12 20:55:18.686  6522  6522 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1350.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1150100, downTime=1150082, deviceId=-1, source=0x1002, displayId=0, eventId=-258541299 }
+12-12 20:55:18.691   801   801 V GrantPermissionsViewModel: Logged buttons presented and clicked permissionGroupName=android.permission-group.READ_MEDIA_VISUAL uid=10141 selectedPrecision=0 package=com.telegramyou.app.debug presentedButtons=6152 clickedButton=2048 isPermissionRationaleShown=false sessionId=-1798578560183929567 targetSdk=35
+12-12 20:55:18.691   383   955 D audioserver: FGS Logger Transaction failed
+12-12 20:55:18.691   383   955 D audioserver: -129
+12-12 20:55:18.700  2357  2377 W GestureController: Gestures took longer than expected (32ms >> 16ms), device might be in a busy state.
+12-12 20:55:18.701  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QNew story\E']].
+12-12 20:55:18.701  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QNew story\E'].
+12-12 20:55:18.704   801   801 V GrantPermissionsViewModel: Permission grant result requestId=-1798578560183929567 callingUid=10141 callingPackage=com.telegramyou.app.debug permission=android.permission.READ_MEDIA_IMAGES isImplicit=false result=4 isPermissionRationaleShown=false
+12-12 20:55:18.704   801   801 V GrantPermissionsViewModel: Permission grant result requestId=-1798578560183929567 callingUid=10141 callingPackage=com.telegramyou.app.debug permission=android.permission.READ_MEDIA_VISUAL_USER_SELECTED isImplicit=false result=4 isPermissionRationaleShown=false
+12-12 20:55:18.707   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(27)
+12-12 20:55:18.725   387   387 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 20:55:18.731  1398  1453 D MediaGrants: Removed 0 media_grants for 0 user for com.telegramyou.app.debug. Reason: Mode changed: android:read_external_storage
+12-12 20:55:18.739  2357  2357 D CompatibilityChangeReporter: Compat change id reported: 78294732; UID 10141; state: ENABLED
+12-12 20:55:18.740  2357  2357 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@578af85 in: RESUMED
+12-12 20:55:18.770  1398  1453 D MediaGrants: Removed 0 media_grants for 0 user for com.telegramyou.app.debug. Reason: Mode changed: android:read_external_storage
+12-12 20:55:18.772   501   708 I ImeTracker: com.telegramyou.app.debug:41171b60: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 20:55:18.772   501   708 I ImeTracker: com.telegramyou.app.debug:41171b60: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 20:55:18.860   801   801 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@b7552d0
+12-12 20:55:18.870  2357  2377 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@80006d38; boundsInParent: Rect(0, 0 - 1024, 972); boundsInScreen: Rect(28, 714 - 1052, 1686); boundsInWindow: Rect(28, 714 - 1052, 1686); packageName: com.android.permissioncontroller; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-12 20:55:18.870  2357  2377 W ByMatcher: Skipping null child (0 of 1)
+12-12 20:55:18.870   501  1632 W InputManager-JNI: Input channel object '6eb3fa2 com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity (client)' was disposed without first being removed with the input manager!
+12-12 20:55:18.872  2357  2377 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@80006d38; boundsInParent: Rect(0, 0 - 1024, 972); boundsInScreen: Rect(28, 714 - 1052, 1686); boundsInWindow: Rect(28, 714 - 1052, 1686); packageName: com.android.permissioncontroller; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-12 20:55:18.872  2357  2377 W ByMatcher: Skipping null child (0 of 1)
+12-12 20:55:18.906  1398  2113 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/smoke-2 (1).png. Uid: 10141
+12-12 20:55:18.906  1398  1443 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/smoke-0.png. Uid: 10141
+12-12 20:55:18.908  1398  2255 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/smoke-0 (1).png. Uid: 10141
+12-12 20:55:18.909  1398  1453 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/smoke-1 (1).png. Uid: 10141
+12-12 20:55:18.916   383   488 D audioserver: FGS Logger Transaction failed
+12-12 20:55:18.916   383   488 D audioserver: -129
+12-12 20:55:18.933  2357  2520 D EGL_emulation: app_time_stats: avg=210.71ms min=30.02ms max=1081.24ms count=6
+12-12 20:55:18.941  1398  2113 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/smoke-3 (1).png. Uid: 10141
+12-12 20:55:18.965  2357  3375 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-12 20:55:18.989  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QNew story\E'].
+12-12 20:55:19.281  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [DESC='\QRecent photo\E']].
+12-12 20:55:19.281  2357  2377 D UiDevice: Searching for node with selector: BySelector [DESC='\QRecent photo\E'].
+12-12 20:55:19.284  2357  2377 D UiDevice: Retrieving nodes with selector: BySelector [DESC='\QRecent photo\E'].
+12-12 20:55:19.289  2357  2377 D UiObject2: Clicking on (721, 588).
+12-12 20:55:19.289  2357  2377 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@1c083f; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(509, 357 - 934, 819); boundsInWindow: Rect(509, 357 - 934, 819); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: Recent photo; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-12 20:55:19.304  6522  6522 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=721.0, y[0]=588.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1150703, downTime=1150703, deviceId=-1, source=0x1002, displayId=0, eventId=-371394326 }
+12-12 20:55:19.315  6522  6522 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=721.0, y[0]=588.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1150728, downTime=1150703, deviceId=-1, source=0x1002, displayId=0, eventId=-894598134 }
+12-12 20:55:19.318   383   955 D audioserver: FGS Logger Transaction failed
+12-12 20:55:19.318   383   955 D audioserver: -129
+12-12 20:55:19.339  2357  2377 W GestureController: Gestures took longer than expected (50ms >> 16ms), device might be in a busy state.
+12-12 20:55:19.339  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [DESC='\QStory picture\E']].
+12-12 20:55:19.339  2357  2377 D UiDevice: Searching for node with selector: BySelector [DESC='\QStory picture\E'].
+12-12 20:55:19.347  1398  2113 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/smoke-0 (1).png. Uid: 10141
+12-12 20:55:19.375  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QMy contacts\E']].
+12-12 20:55:19.375  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QMy contacts\E'].
+12-12 20:55:19.421  2357  2377 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QMy contacts\E'].
+12-12 20:55:19.425  2357  2377 D UiObject2: Clicking on (540, 1775).
+12-12 20:55:19.425  2357  2377 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@1c0d36; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(439, 1749 - 641, 1802); boundsInWindow: Rect(439, 1749 - 641, 1802); packageName: com.telegramyou.app.debug; className: android.widget.TextView; text: My contacts; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-12 20:55:19.452  6522  6522 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1775.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1150839, downTime=1150839, deviceId=-1, source=0x1002, displayId=0, eventId=-181374473 }
+12-12 20:55:19.461  6522  6522 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1775.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1150875, downTime=1150839, deviceId=-1, source=0x1002, displayId=0, eventId=-112257676 }
+12-12 20:55:19.494  2357  2377 W GestureController: Gestures took longer than expected (69ms >> 16ms), device might be in a busy state.
+12-12 20:55:19.636   383   488 D audioserver: FGS Logger Transaction failed
+12-12 20:55:19.636   383   488 D audioserver: -129
+12-12 20:55:19.870  2343  2353 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-12 20:55:19.870  2343  2353 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-12 20:55:19.870  2343  2353 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-12 20:55:19.870  2343  2353 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-12 20:55:19.870  2343  2353 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-12 20:55:19.870  2343  2353 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-12 20:55:19.870  2343  2353 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-12 20:55:19.870  2343  2353 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-12 20:55:19.870  2343  2353 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-12 20:55:19.870  2343  2353 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-12 20:55:20.241  2580  4930 I AbstractFileContentProvider: file '/storage/emulated/0/googletest/test_outputfiles/68-new-story.png': found
+12-12 20:55:20.297  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QPost story\E']].
+12-12 20:55:20.297  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QPost story\E'].
+12-12 20:55:20.304  2357  2377 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QPost story\E'].
+12-12 20:55:20.305  2357  2377 D UiObject2: Clicking on (540, 1953).
+12-12 20:55:20.306  2357  2377 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@1c0e4d; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(456, 1927 - 625, 1980); boundsInWindow: Rect(456, 1927 - 625, 1980); packageName: com.telegramyou.app.debug; className: android.widget.TextView; text: Post story; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-12 20:55:20.315  6522  6522 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1953.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1151720, downTime=1151720, deviceId=-1, source=0x1002, displayId=0, eventId=-410015355 }
+12-12 20:55:20.328  6522  6522 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1953.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1151741, downTime=1151720, deviceId=-1, source=0x1002, displayId=0, eventId=-481487743 }
+12-12 20:55:20.329   383   955 D audioserver: FGS Logger Transaction failed
+12-12 20:55:20.329   383   955 D audioserver: -129
+12-12 20:55:20.367  2357  2520 D EGL_emulation: app_time_stats: avg=100.99ms min=9.51ms max=744.77ms count=14
+12-12 20:55:20.368  2357  2377 W GestureController: Gestures took longer than expected (61ms >> 16ms), device might be in a busy state.
+12-12 20:55:20.433   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(2)
+12-12 20:55:20.543   383   488 D audioserver: FGS Logger Transaction failed
+12-12 20:55:20.543   383   488 D audioserver: -129
+12-12 20:55:20.939  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QMaterial Design\E']].
+12-12 20:55:20.939  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QMaterial Design\E'].
+12-12 20:55:20.941   501  2436 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:20.964  2357  2357 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@e0c3703
+12-12 20:55:21.056  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QMaterial Design\E'].
+12-12 20:55:21.391  2357  2520 D EGL_emulation: app_time_stats: avg=63.91ms min=19.51ms max=464.77ms count=15
+12-12 20:55:21.582  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QAdd story\E']].
+12-12 20:55:21.582  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QAdd story\E'].
+12-12 20:55:21.722  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QMy story\E']].
+12-12 20:55:21.729  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QMy story\E'].
+12-12 20:55:21.756   788   788 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 20:55:21.763   788   853 D EGL_emulation: app_time_stats: avg=5800.14ms min=90.21ms max=11510.07ms count=2
+12-12 20:55:21.841  2357  2377 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QMy story\E'].
+12-12 20:55:22.361  2357  2377 D UiObject2: Clicking on (373, 462).
+12-12 20:55:22.365  2357  2377 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@1c1a69; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(307, 441 - 439, 483); boundsInWindow: Rect(307, 441 - 439, 483); packageName: com.telegramyou.app.debug; className: android.widget.TextView; text: My story; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-12 20:55:22.419  2357  2520 D EGL_emulation: app_time_stats: avg=34.83ms min=20.45ms max=48.54ms count=27
+12-12 20:55:22.422  6522  6522 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=373.0, y[0]=462.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1153781, downTime=1153781, deviceId=-1, source=0x1002, displayId=0, eventId=-615229086 }
+12-12 20:55:22.437  6522  6522 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=373.0, y[0]=462.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1153844, downTime=1153781, deviceId=-1, source=0x1002, displayId=0, eventId=-516893422 }
+12-12 20:55:22.450  2357  2377 W GestureController: Gestures took longer than expected (83ms >> 16ms), device might be in a busy state.
+12-12 20:55:22.452  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [DESC='\QStory\E']].
+12-12 20:55:22.452  2357  2377 D UiDevice: Searching for node with selector: BySelector [DESC='\QStory\E'].
+12-12 20:55:22.469   383   955 D audioserver: FGS Logger Transaction failed
+12-12 20:55:22.469   383   955 D audioserver: -129
+12-12 20:55:22.555  1398  2113 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/smoke-0 (1).png. Uid: 10141
+12-12 20:55:22.686  2343  2353 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-12 20:55:22.686  2343  2353 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-12 20:55:22.686  2343  2353 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-12 20:55:22.686  2343  2353 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-12 20:55:22.686  2343  2353 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-12 20:55:22.686  2343  2353 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-12 20:55:22.686  2343  2353 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-12 20:55:22.686  2343  2353 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-12 20:55:22.686  2343  2353 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-12 20:55:22.686  2343  2353 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-12 20:55:22.696   383   488 D audioserver: FGS Logger Transaction failed
+12-12 20:55:22.696   383   488 D audioserver: -129
+12-12 20:55:23.011   788   853 D EGL_emulation: app_time_stats: avg=260473.30ms min=51.70ms max=781259.50ms count=3
+12-12 20:55:23.436  2357  2520 D EGL_emulation: app_time_stats: avg=39.62ms min=16.13ms max=96.65ms count=23
+12-12 20:55:23.624  2343  2353 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-12 20:55:23.624  2343  2353 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-12 20:55:23.624  2343  2353 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-12 20:55:23.624  2343  2353 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-12 20:55:23.624  2343  2353 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-12 20:55:23.624  2343  2353 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-12 20:55:23.624  2343  2353 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-12 20:55:23.624  2343  2353 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-12 20:55:23.624  2343  2353 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-12 20:55:23.624  2343  2353 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-12 20:55:23.695  2580  4930 I AbstractFileContentProvider: file '/storage/emulated/0/googletest/test_outputfiles/75-my-story.png': found
+12-12 20:55:23.869  2357  2377 D UiDevice: Pressing back button.
+12-12 20:55:23.870   501  1266 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:23.965  2357  2357 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@e0c3703
+12-12 20:55:24.310   788   853 D EGL_emulation: app_time_stats: avg=1299.10ms min=1299.10ms max=1299.10ms count=1
+12-12 20:55:24.447  2357  2520 D EGL_emulation: app_time_stats: avg=35.96ms min=22.75ms max=82.18ms count=25
+12-12 20:55:24.992  2357  2377 W InteractionController: Timed out waiting 1000ms for command and events.
+12-12 20:55:24.994  2357  2377 D UiDevice: Executing shell command: settings put global heads_up_notifications_enabled 1
+12-12 20:55:25.031  2357  2377 D UiDevice: Setting orientation to natural.
+12-12 20:55:25.032  2357  2377 D UiDevice: Waiting 2000ms for Condition[displayRotation=0, displayId=0].
+12-12 20:55:25.033  6522  6522 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10112; state: ENABLED
+12-12 20:55:25.037  2357  2377 D UiDevice: Unfreezing rotation.
+12-12 20:55:25.038  2357  2377 I TestRunner: finished: aStoryIsPostedFromMyStory(com.telegramyou.app.SmokeTest)

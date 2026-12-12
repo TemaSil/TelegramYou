@@ -1,0 +1,548 @@
+12-12 20:55:26.269  2357  2377 I TestRunner: started: theThemeSwitchesFromTheMenuAndBack(com.telegramyou.app.SmokeTest)
+12-12 20:55:26.272  2357  2377 D UiDevice: Executing shell command: wm size reset
+12-12 20:55:26.282  2357  2357 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.app.Activity$$ExternalSyntheticLambda0@9d07100
+12-12 20:55:26.284  2357  2357 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@578af85 in: DESTROYED
+12-12 20:55:26.287   501  1632 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:26.300   501  2436 W InputManager-JNI: Input channel object '656abce com.telegramyou.app.debug/com.telegramyou.app.LauncherTeal (client)' was disposed without first being removed with the input manager!
+12-12 20:55:26.313  2357  2377 D UiDevice: Executing shell command: wm density reset
+12-12 20:55:26.370  2357  2377 D UiDevice: Executing shell command: cmd overlay enable-exclusive --user current --category com.android.internal.systemui.navbar.gestural
+12-12 20:55:26.411  6645  6645 I idmap2d : Starting
+12-12 20:55:26.414  2357  2377 D UiDevice: Executing shell command: cmd overlay list --user current
+12-12 20:55:26.420  2357  2377 D UiDevice: Executing shell command: cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME
+12-12 20:55:26.424  2357  2377 D UiDevice: Executing shell command: am force-stop com.android.launcher3
+12-12 20:55:26.431   788   788 W OverviewProxyService: Service disconnected
+12-12 20:55:26.431   788   788 W OverviewProxyService: Binding died of 'ComponentInfo{com.android.launcher3/com.android.quickstep.TouchInteractionService}', try reconnecting
+12-12 20:55:26.431   788   788 W OverviewProxyService: Failed to connect on attempt 1 will try again in 1000ms
+12-12 20:55:26.445   501   521 E IPCThreadState: Binder transaction failure: 808331/29189/-3
+12-12 20:55:26.455   985   985 D CarrierSvcBindHelper: onHandleForceStop: [com.android.launcher3]
+12-12 20:55:26.455   788   818 E IPCThreadState: Binder transaction failure: 808368/29189/-3
+12-12 20:55:26.459   387   387 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 20:55:26.459   325   325 I Zygote  : Process 6522 exited due to signal 9 (Killed)
+12-12 20:55:26.460   501  2163 I ImeTracker: com.android.launcher3:3f998302: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-12 20:55:26.460   501  1261 W InputManager-JNI: Input channel object '39f0c32 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher (client)' was disposed without first being removed with the input manager!
+12-12 20:55:26.461   501   562 W BinderNative: Uncaught exception from death notification
+12-12 20:55:26.461   501   562 W BinderNative: java.lang.NullPointerException: connectionToken must not be null
+12-12 20:55:26.461   501   562 W BinderNative: 	at java.util.Objects.requireNonNull(Objects.java:232)
+12-12 20:55:26.461   501   562 W BinderNative: 	at com.android.server.input.InputManagerService.removeInputChannel(InputManagerService.java:785)
+12-12 20:55:26.461   501   562 W BinderNative: 	at com.android.server.input.InputManagerService.removeSpyWindowGestureMonitor(InputManagerService.java:722)
+12-12 20:55:26.461   501   562 W BinderNative: 	at com.android.server.input.InputManagerService.lambda$createSpyWindowGestureMonitor$0(InputManagerService.java:701)
+12-12 20:55:26.461   501   562 W BinderNative: 	at com.android.server.input.InputManagerService.$r8$lambda$Mt881tcqqcot9EZ742slGd2gDvI(InputManagerService.java:0)
+12-12 20:55:26.461   501   562 W BinderNative: 	at com.android.server.input.InputManagerService$$ExternalSyntheticLambda7.binderDied(R8$$SyntheticClass:0)
+12-12 20:55:26.461   501   562 W BinderNative: 	at android.os.IBinder$DeathRecipient.binderDied(IBinder.java:319)
+12-12 20:55:26.461   501   562 W BinderNative: 	at android.os.BinderProxy.sendDeathNotice(BinderProxy.java:704)
+12-12 20:55:26.462   788   788 D OverviewProxyService: disconnectFromLauncherService bound?: true currentProxy: com.android.systemui.shared.recents.IOverviewProxy$Stub$Proxy@71bd82c disconnectReason: runnable: startConnectionToCurrentUser
+12-12 20:55:26.462   788   788 D OverviewProxyService: java.lang.Throwable
+12-12 20:55:26.462   788   788 D OverviewProxyService: 	at com.android.systemui.recents.OverviewProxyService.disconnectFromLauncherService(go/retraceme bb0c85583bc8cef368173602f8ea06d241ec8a7fed6aca80388046fe2c5dd77a:37)
+12-12 20:55:26.462   788   788 D OverviewProxyService: 	at com.android.systemui.recents.OverviewProxyService.internalConnectToCurrentUser(go/retraceme bb0c85583bc8cef368173602f8ea06d241ec8a7fed6aca80388046fe2c5dd77a:1)
+12-12 20:55:26.462   788   788 D OverviewProxyService: 	at com.android.systemui.recents.OverviewProxyService$$ExternalSyntheticLambda0.run(go/retraceme bb0c85583bc8cef368173602f8ea06d241ec8a7fed6aca80388046fe2c5dd77a:27)
+12-12 20:55:26.462   788   788 D OverviewProxyService: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-12 20:55:26.462   788   788 D OverviewProxyService: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-12 20:55:26.462   788   788 D OverviewProxyService: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-12 20:55:26.462   788   788 D OverviewProxyService: 	at android.os.Looper.loop(Looper.java:294)
+12-12 20:55:26.462   788   788 D OverviewProxyService: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-12 20:55:26.462   788   788 D OverviewProxyService: 	at java.lang.reflect.Method.invoke(Native Method)
+12-12 20:55:26.462   788   788 D OverviewProxyService: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-12 20:55:26.462   788   788 D OverviewProxyService: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-12 20:55:26.471   985   985 D CarrierSvcBindHelper: No carrier app for: 0
+12-12 20:55:26.473   325   325 D Zygote  : Forked child process 6663
+12-12 20:55:26.473   501  1178 W InputManager-JNI: Input channel object 'recents_animation_input_consumer (client)' was disposed without first being removed with the input manager!
+12-12 20:55:26.477   501   562 W InputManager-JNI: Input channel object '[Gesture Monitor] swipe-up (client)' was disposed without first being removed with the input manager!
+12-12 20:55:26.484   501  2163 I ImeTracker: com.android.launcher3:3f998302: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 20:55:26.484  2357  2377 D UiDevice: Executing shell command: am start -W -n com.android.launcher3/.uioverrides.QuickstepLauncher -a android.intent.action.MAIN -c android.intent.category.HOME
+12-12 20:55:26.517  6663  6663 I droid.launcher3: Using CollectorTypeCC GC.
+12-12 20:55:26.517  6663  6663 W droid.launcher3: Unexpected CPU variant for x86: x86_64.
+12-12 20:55:26.517  6663  6663 W droid.launcher3: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-12 20:55:26.519  6663  6663 E droid.launcher3: Not starting debugger since process cannot load the jdwp agent.
+12-12 20:55:26.546  2357  2377 D UiDevice: Executing shell command: settings put global heads_up_notifications_enabled 0
+12-12 20:55:26.550  6663  6663 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10112; state: ENABLED
+12-12 20:55:26.550  6663  6663 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10112; state: ENABLED
+12-12 20:55:26.554  6663  6663 D CompatibilityChangeReporter: Compat change id reported: 3400644; UID 10112; state: ENABLED
+12-12 20:55:26.557  6663  6663 D nativeloader: Configuring clns-shared-6 for other apk /system_ext/priv-app/Launcher3QuickStep/Launcher3QuickStep.apk. target_sdk_version=34, uses_libraries=, library_path=/system_ext/priv-app/Launcher3QuickStep/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.launcher3:/system_ext/priv-app/Launcher3QuickStep:/system/lib64:/system_ext/lib64
+12-12 20:55:26.563  6663  6663 V GraphicsEnvironment: Currently set values for:
+12-12 20:55:26.563  6663  6663 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-12 20:55:26.563  6663  6663 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-12 20:55:26.566  6663  6663 V GraphicsEnvironment: ANGLE GameManagerService for com.android.launcher3: false
+12-12 20:55:26.566  6663  6663 V GraphicsEnvironment: com.android.launcher3 is not listed in per-application setting
+12-12 20:55:26.566  6663  6663 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-12 20:55:26.568  2357  2377 D UiDevice: Executing shell command: cmd uimode night yes
+12-12 20:55:26.570  6663  6663 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10112; state: ENABLED
+12-12 20:55:26.583  2357  2377 D UiDevice: Executing shell command: pm grant com.telegramyou.app.debug android.permission.POST_NOTIFICATIONS
+12-12 20:55:26.583  2357  2377 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+12-12 20:55:26.597  6663  6703 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-12 20:55:26.598  6663  6703 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-12 20:55:26.602  6663  6703 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-12 20:55:26.607  6663  6663 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-12 20:55:26.607  6663  6663 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-12 20:55:26.608  6663  6663 D b/283944974: possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1080, 2400), windowInsets=WindowInsets{
+12-12 20:55:26.608  6663  6663 D b/283944974:     statusBars=Insets{left=0, top=63, right=0, bottom=0} max=Insets{left=0, top=63, right=0, bottom=0} vis=true
+12-12 20:55:26.608  6663  6663 D b/283944974:     navigationBars=Insets{left=0, top=0, right=0, bottom=63} max=Insets{left=0, top=0, right=0, bottom=63} vis=true
+12-12 20:55:26.608  6663  6663 D b/283944974:     captionBar=null max=null vis=false
+12-12 20:55:26.608  6663  6663 D b/283944974:     ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+12-12 20:55:26.608  6663  6663 D b/283944974:     systemGestures=Insets{left=78, top=63, right=78, bottom=84} max=Insets{left=78, top=63, right=78, bottom=84} vis=true
+12-12 20:55:26.608  6663  6663 D b/283944974:     mandatorySystemGestures=Insets{left=0, top=63, right=0, bottom=84} max=Insets{left=0, top=63, right=0, bottom=84} vis=true
+12-12 20:55:26.608  6663  6663 D b/283944974:     tappableElement=Insets{left=0, top=63, right=0, bottom=0} max=Insets{left=0, top=63, right=0, bottom=0} vis=true
+12-12 20:55:26.608  6663  6663 D b/283944974:     displayCutout=null max=null vis=false
+12-12 20:55:26.608  6663  6663 D b/283944974:     windowDecor=null max=null vis=false
+12-12 20:55:26.608  6663  6663 D b/283944974:     systemOverlays=null max=null vis=false
+12-12 20:55:26.608  6663  6663 D b/283944974:     
+12-12 20:55:26.608  6663  6663 D b/283944974:     roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=0, center=Point(0, 0)}, RoundedCorner{position=TopRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomLeft, radius=0, center=Point(0, 0)}]}
+12-12 20:55:26.608  6663  6663 D b/283944974:     privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(827, 0 - 1043, 63) rotation=0}
+12-12 20:55:26.608  6663  6663 D b/283944974:     displayShape=DisplayShape{ spec=-1893857183 displayWidth=1080 displayHeight=2400 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+12-12 20:55:26.608  6663  6663 D b/283944974:     suppressScrimTypes=navigationBars
+12-12 20:55:26.608  6663  6663 D b/283944974:     compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+12-12 20:55:26.608  6663  6663 D b/283944974:     compatIgnoreVisibility=false
+12-12 20:55:26.608  6663  6663 D b/283944974:     systemWindowInsetsConsumed=false
+12-12 20:55:26.608  6663  6663 D b/283944974:     stableInsetsConsumed=false
+12-12 20:55:26.608  6663  6663 D b/283944974:     displayCutoutConsumed=false
+12-12 20:55:26.608  6663  6663 D b/283944974:     }, density=2.625}]
+12-12 20:55:26.614  2357  2377 D UiDevice: Pressing home button.
+12-12 20:55:26.616  6663  6663 I DisplayController: (CTOR) perDisplayBounds - CachedDisplayInfo{size=Point(1080, 2400), cutout=Rect(0, 0 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1080, 2400), insets=Rect(0, 63 - 0, 63), availableSize=Point(1080, 2274), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 2400, 1080), insets=Rect(0, 63 - 0, 63), availableSize=Point(2400, 954), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1080, 2400), insets=Rect(0, 63 - 0, 63), availableSize=Point(1080, 2274), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 2400, 1080), insets=Rect(0, 63 - 0, 63), availableSize=Point(2400, 954), rotationHint=3}]
+12-12 20:55:26.627  6663  6699 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-12 20:55:26.634   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 20:55:26.634  6663  6699 I Gralloc4: mapper 4.x is not supported
+12-12 20:55:26.642  6663  6699 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-12 20:55:26.743  6663  6699 E FrameEvents: updateAcquireFence: Did not find frame.
+12-12 20:55:26.749  6663  6663 V Launcher: LauncherAppState initiated
+12-12 20:55:26.753  6663  6663 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10112; state: ENABLED
+12-12 20:55:26.756  6663  6663 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10112; state: ENABLED
+12-12 20:55:26.757  6663  6663 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10112; state: ENABLED
+12-12 20:55:26.758  6663  6663 D CompatibilityChangeReporter: Compat change id reported: 147798919; UID 10112; state: ENABLED
+12-12 20:55:26.768  6663  6663 D b/267448330: provider: ComponentInfo{com.android.quicksearchbox/com.android.quicksearchbox.SearchWidgetProvider}, paddedSizes: [382.09525x137.90475, 782.0952x57.142857], getMinMaxSizes: Rect(382, 57 - 782, 137)
+12-12 20:55:26.775  6663  6663 I OverviewComponentObserver: updateOverviewTargets: mIsHomeDisabled=false, isDefaultHomeNull=false, mIsDefaultHome=true
+12-12 20:55:26.778  6663  6704 D LoaderTask: loadWorkspace: loading default favorites
+12-12 20:55:26.780  6663  6663 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10112; state: DISABLED
+12-12 20:55:26.781  6663  6663 W OpenGLRenderer: Unknown dataspace 0
+12-12 20:55:26.784  6663  6663 D TaplTarget: Launcher.onNewIntent: Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=com.android.launcher3/.uioverrides.QuickstepLauncher }
+12-12 20:55:26.786   788   788 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-12 20:55:26.788  6663  6663 D b/254119092: TaskbarManager created
+12-12 20:55:26.788  6663  6663 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 20:55:26.788  6663  6663 D b/254119092: destroyExistingTaskbar: null
+12-12 20:55:26.788  6663  6663 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 20:55:26.788  6663  6663 D b/254119092: recreateTaskbar: isTaskbarEnabled=false [dp != null (i.e. mUserUnlocked)]=false FLAG_HIDE_NAVBAR_WINDOW=false dp.isTaskbarPresent=null
+12-12 20:55:26.788  6663  6663 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 20:55:26.789  6663  6663 I OverviewComponentObserver: updateOverviewTargets: mIsHomeDisabled=false, isDefaultHomeNull=false, mIsDefaultHome=true
+12-12 20:55:26.789  6663  6721 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-12 20:55:26.790  6663  6663 D b/254119092: Set mActivity=com.android.launcher3.uioverrides.QuickstepLauncher@652f1b6
+12-12 20:55:26.790  6663  6663 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 20:55:26.790  6663  6663 D b/254119092: destroyExistingTaskbar: null
+12-12 20:55:26.790  6663  6663 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 20:55:26.790  6663  6663 D b/254119092: recreateTaskbar: isTaskbarEnabled=false [dp != null (i.e. mUserUnlocked)]=true FLAG_HIDE_NAVBAR_WINDOW=false dp.isTaskbarPresent=false
+12-12 20:55:26.790  6663  6663 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 20:55:26.791  6663  6663 D TouchInteractionService: disposeEventHandlers: Reason: Initializing input monitor due to: onNavigationModeChanged()
+12-12 20:55:26.795  6663  6663 D TouchInteractionService: Touch service connected: user=0
+12-12 20:55:26.795   788   788 D OverviewProxyService: Overview proxy service connected
+12-12 20:55:26.798   788   788 D OverviewProxyService: OverviewProxyService connected, initializing overview proxy
+12-12 20:55:26.799  6663  6663 D TouchInteractionService: Touch service connected: user=0
+12-12 20:55:26.813  6663  6702 I ImeTracker: com.android.launcher3:1d0f55e2: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-12 20:55:26.813  6663  6702 I ImeTracker: com.android.launcher3:1d0f55e2: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-12 20:55:26.846  6663  6704 D CompatibilityChangeReporter: Compat change id reported: 247079863; UID 10112; state: ENABLED
+12-12 20:55:26.864  6663  6663 D TouchInteractionService: disposeEventHandlers: Reason: Initializing input monitor due to: TISBinder#onInitialize()
+12-12 20:55:26.864   501  2163 W InputManager-JNI: Input channel object '[Gesture Monitor] swipe-up (client)' was disposed without first being removed with the input manager!
+12-12 20:55:26.865  6663  6663 D TISBindHelper: TIS service connected
+12-12 20:55:26.884  6663  6704 D LoaderTask: loadWorkspace
+12-12 20:55:26.904  6663  6704 D LoaderTask: sanitizeData
+12-12 20:55:26.904  6663  6704 D LoaderTask: bindWorkspace
+12-12 20:55:26.905  6663  6704 D LoaderTask: sendFirstScreenActiveInstallsBroadcast
+12-12 20:55:27.084   501   518 I ActivityTaskManager: Displayed com.android.launcher3/.uioverrides.QuickstepLauncher for user 0: +644ms
+12-12 20:55:27.163   501  1178 I ImeTracker: com.android.launcher3:a2a5af04: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 20:55:27.163   501  1178 I ImeTracker: com.android.launcher3:a2a5af04: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 20:55:27.166   501  1178 I Process : Sending signal. PID: 6522 SIG: 9
+12-12 20:55:27.172  6663  6704 D LoaderTask: step 1 complete
+12-12 20:55:27.189   788   788 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-12 20:55:27.192   387   387 E BpTransactionCompletedListener: Failed to transact (-32)
+12-12 20:55:27.211  6663  6663 D TaplTarget: Launcher.onNewIntent: Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.launcher3/.uioverrides.QuickstepLauncher (has extras) }
+12-12 20:55:27.215   788   968 D KeyguardService: setOccluded(false)
+12-12 20:55:27.215   788   968 D KeyguardViewMediator: setOccluded(false)
+12-12 20:55:27.215   788   788 D KeyguardViewMediator: handleSetOccluded(false)
+12-12 20:55:27.217   788   788 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-12 20:55:27.217   788   788 D vol.VolumeDialogImpl: dismissH: skipping dismiss because isAnimatingDismiss is true and showingStateInconsistent is false
+12-12 20:55:27.389  6663  6704 D LoaderTask: loadAllApps
+12-12 20:55:27.390  6663  6704 D LoaderTask: bindAllApps
+12-12 20:55:27.403  6663  6704 D LoaderTask: update icon cache
+12-12 20:55:27.404  6663  6704 D LoaderTask: save shortcuts in icon cache
+12-12 20:55:27.404  6663  6704 D LoaderTask: step 2 complete
+12-12 20:55:27.404  6663  6704 D LoaderTask: loadDeepShortcuts
+12-12 20:55:27.405  6663  6704 D LoaderTask: bindDeepShortcuts
+12-12 20:55:27.405  6663  6704 D LoaderTask: save deep shortcuts in icon cache
+12-12 20:55:27.405  6663  6704 D LoaderTask: step 3 complete
+12-12 20:55:27.420  6663  6704 D LoaderTask: load widgets
+12-12 20:55:27.421  6663  6704 D LoaderTask: bindWidgets
+12-12 20:55:27.422  6663  6704 D LoaderTask: save widgets in icon cache
+12-12 20:55:27.430  6663  6704 D LoaderTask: finish icon update
+12-12 20:55:27.431  6663  6704 D QuickstepModelDelegate: Successfully registered for launcher snapshot logging!
+12-12 20:55:27.431   501  2163 W Binder  : Caught a RuntimeException from the binder stub implementation.
+12-12 20:55:27.431   501  2163 W Binder  : java.lang.SecurityException: Need REGISTER_STATS_PULL_ATOM permission.: Neither user 10112 nor current process has android.permission.REGISTER_STATS_PULL_ATOM.
+12-12 20:55:27.431   501  2163 W Binder  : 	at android.app.ContextImpl.enforce(ContextImpl.java:2332)
+12-12 20:55:27.431   501  2163 W Binder  : 	at android.app.ContextImpl.enforceCallingOrSelfPermission(ContextImpl.java:2360)
+12-12 20:55:27.431   501  2163 W Binder  : 	at com.android.server.stats.StatsManagerService.enforceRegisterStatsPullAtomPermission(StatsManagerService.java:644)
+12-12 20:55:27.431   501  2163 W Binder  : 	at com.android.server.stats.StatsManagerService.registerPullAtomCallback(StatsManagerService.java:212)
+12-12 20:55:27.431   501  2163 W Binder  : 	at android.os.IStatsManagerService$Stub.onTransact(IStatsManagerService.java:418)
+12-12 20:55:27.431   501  2163 W Binder  : 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-12 20:55:27.431   501  2163 W Binder  : 	at android.os.Binder.execTransact(Binder.java:1275)
+12-12 20:55:27.998   788   843 D SplashScreenView: Build android.window.SplashScreenView{46aeca8 V.E...... ......ID 0,0-0,0}
+12-12 20:55:27.998   788   843 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-12 20:55:27.998   788   843 D SplashScreenView: Branding: view: android.view.View{79223c1 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-12 20:55:28.000  2357  2377 D UiDevice: Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qcom.telegramyou.app.debug\E']].
+12-12 20:55:28.000  2357  2377 D UiDevice: Searching for node with selector: BySelector [PKG='\Qcom.telegramyou.app.debug\E'].
+12-12 20:55:28.008   387   387 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 20:55:28.009  2357  2357 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@742e482 in: PRE_ON_CREATE
+12-12 20:55:28.016  2357  2357 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@742e482 in: CREATED
+12-12 20:55:28.019  2357  2357 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@742e482 in: STARTED
+12-12 20:55:28.021  2357  2357 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@742e482 in: RESUMED
+12-12 20:55:28.158  2357  2377 D UiDevice: Searching for node with selector: BySelector [PKG='\Qcom.telegramyou.app.debug\E'].
+12-12 20:55:28.174  2357  2357 D AutofillManager: Fill dialog is enabled:false, hints=[]
+12-12 20:55:28.186  2357  2363 I amyou.app.debug: Compiler allocated 4698KB to compile void com.telegramyou.app.ui.auth.AuthScreenKt.AuthScreen(com.telegramyou.app.ui.auth.AuthFormState, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int, int)
+12-12 20:55:28.243  2357  2377 W UiDevice: Active window root not found.
+12-12 20:55:28.267  2357  2357 I ImeTracker: com.telegramyou.app.debug:743fcc86: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-12 20:55:28.267  2357  2357 I ImeTracker: com.telegramyou.app.debug:743fcc86: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-12 20:55:28.267  2357  2357 I ImeTracker: com.telegramyou.app.debug:ee3060c8: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-12 20:55:28.267  2357  2357 I ImeTracker: com.telegramyou.app.debug:ee3060c8: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-12 20:55:28.313   501   518 W ziparchive: Unable to open '/data/app/~~8gurHuG-NY0C_abFO5t_Gw==/com.telegramyou.app.debug-7vOu_uJlu37MH_FtcKROog==/base.dm': No such file or directory
+12-12 20:55:28.314   501   518 I ActivityTaskManager: Displayed com.telegramyou.app.debug/com.telegramyou.app.LauncherTeal for user 0: +319ms
+12-12 20:55:28.351   501  2163 W InputManager-JNI: Input channel object 'b9c7248 Splash Screen com.telegramyou.app.debug (client)' was disposed without first being removed with the input manager!
+12-12 20:55:28.358  2357  2377 D UiDevice: Searching for node with selector: BySelector [PKG='\Qcom.telegramyou.app.debug\E'].
+12-12 20:55:28.369  6663  6702 I ImeTracker: com.android.launcher3:ea71610f: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-12 20:55:28.372   501  2163 I ImeTracker: com.android.launcher3:ea71610f: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 20:55:28.382   501   777 D SafetySourceDataValidator: No cert check requested for package com.android.permissioncontroller
+12-12 20:55:28.476   501   777 I ImeTracker: com.telegramyou.app.debug:107e3d13: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 20:55:28.476   501   777 I ImeTracker: com.telegramyou.app.debug:107e3d13: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 20:55:29.476  2357  2520 D EGL_emulation: app_time_stats: avg=40.47ms min=19.68ms max=160.34ms count=27
+12-12 20:55:30.492  2357  2520 D EGL_emulation: app_time_stats: avg=32.87ms min=20.81ms max=43.93ms count=27
+12-12 20:55:30.720  2357  2377 D UiDevice: Waiting 20000ms for SearchCondition[gone=BySelector [RES='\Qcom.android.launcher3:id/taskbar_view\E']].
+12-12 20:55:30.720  2357  2377 D UiDevice: Searching for node with selector: BySelector [RES='\Qcom.android.launcher3:id/taskbar_view\E'].
+12-12 20:55:31.508  2357  2520 D EGL_emulation: app_time_stats: avg=34.17ms min=20.90ms max=50.19ms count=27
+12-12 20:55:31.756   788   788 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 20:55:31.910  2357  2364 I amyou.app.debug: Background concurrent copying GC freed 298590(10MB) AllocSpace objects, 4(88KB) LOS objects, 49% free, 19MB/38MB, paused 29us,18us total 212.390ms
+12-12 20:55:32.500  2357  2377 D UiDevice: Executing shell command: pm grant com.telegramyou.app.debug android.permission.POST_NOTIFICATIONS
+12-12 20:55:32.500  2357  2377 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+12-12 20:55:32.524  2357  2377 D UiDevice: Waiting 4000ms for SearchCondition[hasObject=BySelector [TEXT='\QYour phone\E']].
+12-12 20:55:32.524  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 20:55:32.545  2357  2520 D EGL_emulation: app_time_stats: avg=36.05ms min=18.44ms max=64.83ms count=26
+12-12 20:55:32.695  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 20:55:32.889  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 20:55:33.573  2357  2520 D EGL_emulation: app_time_stats: avg=33.25ms min=20.57ms max=54.45ms count=27
+12-12 20:55:34.523  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 20:55:34.608  2357  2520 D EGL_emulation: app_time_stats: avg=34.40ms min=23.84ms max=51.18ms count=27
+12-12 20:55:34.679  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 20:55:34.835  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 20:55:34.930  2357  4013 W Notification: Bubbles work best with icons of TYPE_URI or TYPE_URI_ADAPTIVE_BITMAP. In the future, using an icon of this type will be required.
+12-12 20:55:34.934  1360  1579 D androidtc: Initializing SystemTextClassifier, type = System
+12-12 20:55:35.000  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 20:55:35.135   501   501 D FlashNotifController: requestStartFlashNotification
+12-12 20:55:35.135   501   501 I FlashNotifController: startFlashNotification: type=1, tag=android
+12-12 20:55:35.135   501   501 D FlashNotifController: Flash notification is disabled
+12-12 20:55:35.143   788   852 D PeopleSpaceWidgetMgr: No app widget ids returned
+12-12 20:55:35.175   447   482 D NuPlayerDriver: NuPlayerDriver(0x7666b50ce810) created, clientPid(788)
+12-12 20:55:35.176   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.media.omx@1.0::IOmx/default in either framework or device VINTF manifest.
+12-12 20:55:35.177   447   482 D MediaPlayerService: OMX service is not available
+12-12 20:55:35.202   788   853 D EGL_emulation: app_time_stats: avg=13439.27ms min=13439.27ms max=13439.27ms count=1
+12-12 20:55:35.204   788   852 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-12 20:55:35.210   788   852 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-12 20:55:35.253   447  6745 D GenericSource: FileSource remote
+12-12 20:55:35.302   501   510 I system_server: NativeAlloc concurrent copying GC freed 287508(11MB) AllocSpace objects, 60(1680KB) LOS objects, 49% free, 18MB/37MB, paused 39us,40us total 164.852ms
+12-12 20:55:35.306   501   511 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.input.InputManagerService$$ExternalSyntheticLambda7
+12-12 20:55:35.306   501   511 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 20:55:35.313   501   855 I MediaFocusControl: requestAudioFocus() from uid/pid 10117/788 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@7550667 callingPack=com.android.systemui req=3 flags=0x0 sdk=34
+12-12 20:55:35.314   501   855 I AudioService.FadeOutManager: unfadeOutUid() uid:10117
+12-12 20:55:35.649  2357  2520 D EGL_emulation: app_time_stats: avg=33.76ms min=22.72ms max=50.42ms count=27
+12-12 20:55:35.831   447  6744 I GenericSource: start
+12-12 20:55:35.837   788   788 D MediaRouter: onRestoreRoute() : route=RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-12 20:55:35.837   788   788 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-12 20:55:35.842   447  6750 D CCodec  : allocate(c2.android.vorbis.decoder)
+12-12 20:55:35.850   447  6750 I CCodec  : setting up 'default' as default (vendor) store
+12-12 20:55:35.853   447  6750 I CCodec  : Created component [c2.android.vorbis.decoder]
+12-12 20:55:35.853   447  6750 D CCodecConfig: read media type: audio/vorbis
+12-12 20:55:35.854   447  6750 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-12 20:55:35.856   447  6750 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-12 20:55:35.856   447  6750 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-12 20:55:35.856   447  6750 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-12 20:55:35.856   447  6750 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-12 20:55:35.856   447  6750 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-12 20:55:35.857   447  6750 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-12 20:55:35.857   447  6750 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-12 20:55:35.858   447  6750 D CCodecConfig: c2 config diff is Dict {
+12-12 20:55:35.858   447  6750 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-12 20:55:35.858   447  6750 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 32768
+12-12 20:55:35.858   447  6750 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-12 20:55:35.858   447  6750 D CCodecConfig:   string input.media-type.value = "audio/vorbis"
+12-12 20:55:35.858   447  6750 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-12 20:55:35.858   447  6750 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-12 20:55:35.858   447  6750 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+12-12 20:55:35.858   447  6750 D CCodecConfig: }
+12-12 20:55:35.861   447  6750 D MediaCodec: flushMediametrics
+12-12 20:55:35.861   447  6750 D CCodec  : [c2.android.vorbis.decoder] buffers are bound to CCodec for this session
+12-12 20:55:35.861   447  6750 D CCodecConfig: no c2 equivalents for durationUs
+12-12 20:55:35.861   447  6750 D CCodecConfig: no c2 equivalents for csd-1
+12-12 20:55:35.861   447  6750 D CCodecConfig: no c2 equivalents for flags
+12-12 20:55:35.862   447  6750 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 70000
+12-12 20:55:35.862   447  6750 W Codec2Client: query -- param skipped: index = 1107298332.
+12-12 20:55:35.862   447  6750 D CCodec  : encoding statistics level = 0
+12-12 20:55:35.862   447  6750 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-12 20:55:35.862   447  6750 D CCodec  :   int32_t bitrate = 70000
+12-12 20:55:35.862   447  6750 D CCodec  :   int32_t channel-count = 1
+12-12 20:55:35.862   447  6750 D CCodec  :   int32_t max-input-size = 32768
+12-12 20:55:35.862   447  6750 D CCodec  :   string mime = "audio/vorbis"
+12-12 20:55:35.862   447  6750 D CCodec  :   int32_t sample-rate = 48000
+12-12 20:55:35.862   447  6750 D CCodec  : }
+12-12 20:55:35.862   447  6750 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-12 20:55:35.862   447  6750 D CCodec  :   int32_t channel-count = 1
+12-12 20:55:35.862   447  6750 D CCodec  :   string mime = "audio/raw"
+12-12 20:55:35.862   447  6750 D CCodec  :   int32_t sample-rate = 48000
+12-12 20:55:35.862   447  6750 D CCodec  :   int32_t channel-mask = 1
+12-12 20:55:35.862   447  6750 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-12 20:55:35.862   447  6750 D CCodec  : }
+12-12 20:55:35.862   447  6750 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-12 20:55:35.862   447  6750 I MediaCodec: MediaCodec will operate in async mode
+12-12 20:55:35.862   447  6749 D MediaCodec: keep callback message for reclaim
+12-12 20:55:35.862   447  6750 W Codec2Client: query -- param skipped: index = 1342179345.
+12-12 20:55:35.862   447  6750 W Codec2Client: query -- param skipped: index = 2415921170.
+12-12 20:55:35.864   459   479 D BufferPoolAccessor2.0: bufferpool2 0x7a2af817d8a8 : 0(0 size) total buffers - 0(0 size) used buffers - 94/97 (recycle/alloc) - 3/96 (fetch/transfer)
+12-12 20:55:35.864   459   479 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7a2af817d8a8 cached: 0/0M, 0/0% in use; allocs: 97, 97% recycled; transfers: 96, 97% unfetched
+12-12 20:55:35.864   447  6750 D CCodecBufferChannel: [c2.android.vorbis.decoder#257] Created input block pool with allocatorID 16 => poolID 63 - OK (0)
+12-12 20:55:35.865   447  2544 D BufferPoolAccessor2.0: bufferpool2 0x7666750d6288 : 0(0 size) total buffers - 0(0 size) used buffers - 93/101 (recycle/alloc) - 8/198 (fetch/transfer)
+12-12 20:55:35.865   447  2544 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7666750d6288 cached: 0/0M, 0/0% in use; allocs: 101, 92% recycled; transfers: 198, 96% unfetched
+12-12 20:55:35.865   447  6750 I CCodecBufferChannel: [c2.android.vorbis.decoder#257] Created output block pool with allocatorID 16 => poolID 83 - OK
+12-12 20:55:35.865   447  6750 D CCodecBufferChannel: [c2.android.vorbis.decoder#257] Configured output block pool ids 83 => OK
+12-12 20:55:35.865   459  6751 D SimpleC2Component: Using output block pool with poolID 83 => got 83 - 0
+12-12 20:55:35.868   383  1452 D AudioFlinger: Client defaulted notificationFrames to 12512 for frameCount 25024
+12-12 20:55:35.869   383  1452 D AF::TrackHandle: OpPlayAudio: track:117 usage:5 not muted
+12-12 20:55:35.871   383  1452 D audioserver: FGS Logger Transaction failed
+12-12 20:55:35.871   383  1452 D audioserver: -129
+12-12 20:55:35.874   447  6748 D AudioTrack: getTimestamp_l(77): device stall time corrected using current time 1167288305258
+12-12 20:55:35.954   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(33)
+12-12 20:55:36.543   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(1)
+12-12 20:55:36.694  2357  2520 D EGL_emulation: app_time_stats: avg=32.51ms min=21.48ms max=49.76ms count=28
+12-12 20:55:36.930   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(2)
+12-12 20:55:37.123   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(2)
+12-12 20:55:37.156   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(3)
+12-12 20:55:37.237   447  6748 D AudioTrack: stop(77): called with 82980 frames delivered
+12-12 20:55:37.638   501  2163 I MediaFocusControl: abandonAudioFocus() from uid/pid 10117/788 clientId=android.media.AudioManager@7550667
+12-12 20:55:37.639   788  6742 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-12 20:55:37.639   788  6742 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-12 20:55:37.639   447  2112 D NuPlayerDriver: reset(0x7666b50ce810) at state 6
+12-12 20:55:37.646   447  6744 D NuPlayerDriver: notifyResetComplete(0x7666b50ce810)
+12-12 20:55:37.646   447  6750 D MediaCodec: flushMediametrics
+12-12 20:55:37.649   459   479 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-12 20:55:37.650   459   479 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-12 20:55:37.650   447  6753 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-12 20:55:37.665   447  6749 W AMessage: failed to post message as target looper for handler 0 is gone.
+12-12 20:55:37.708  2357  2520 D EGL_emulation: app_time_stats: avg=32.01ms min=21.29ms max=43.59ms count=27
+12-12 20:55:37.709   383   488 D audioserver: FGS Logger Transaction failed
+12-12 20:55:37.709   383   488 D audioserver: -129
+12-12 20:55:37.724   383   488 D audioserver: FGS Logger Transaction failed
+12-12 20:55:37.724   383   488 D audioserver: -129
+12-12 20:55:37.845  2357  2377 D UiDevice: Waiting 4000ms for SearchCondition[hasObject=BySelector [TEXT='allow']].
+12-12 20:55:37.845  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:55:38.731  2357  2520 D EGL_emulation: app_time_stats: avg=33.80ms min=22.47ms max=50.32ms count=27
+12-12 20:55:38.933  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:55:39.164  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:55:39.318  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:55:39.467  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:55:39.638  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:55:39.735  2357  2520 D EGL_emulation: app_time_stats: avg=33.58ms min=20.24ms max=47.00ms count=27
+12-12 20:55:39.830  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:55:40.571  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:55:40.573   330  2547 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 25978176
+12-12 20:55:40.740  2357  2520 D EGL_emulation: app_time_stats: avg=34.62ms min=22.54ms max=49.63ms count=26
+12-12 20:55:40.750  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:55:40.870   447  2542 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-12 20:55:40.883  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:55:40.891   459   786 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-12 20:55:41.024  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:55:41.169  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:55:41.384  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:55:41.632  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:55:41.741  2357  2520 D EGL_emulation: app_time_stats: avg=33.29ms min=20.30ms max=47.55ms count=27
+12-12 20:55:41.759   788   788 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 20:55:41.799  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:55:41.906  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QMaterial Design\E']].
+12-12 20:55:41.908  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QMaterial Design\E'].
+12-12 20:55:42.782  2357  2520 D EGL_emulation: app_time_stats: avg=34.97ms min=23.52ms max=50.36ms count=27
+12-12 20:55:42.870   447  2542 D BufferPoolAccessor2.0: bufferpool2 0x7666750e42d8 : 0(0 size) total buffers - 0(0 size) used buffers - 93/101 (recycle/alloc) - 8/198 (fetch/transfer)
+12-12 20:55:42.870   447  2542 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-12 20:55:42.892   459   786 D BufferPoolAccessor2.0: bufferpool2 0x7a2af817d8a8 : 0(0 size) total buffers - 0(0 size) used buffers - 93/97 (recycle/alloc) - 4/96 (fetch/transfer)
+12-12 20:55:42.892   459   786 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-12 20:55:42.906  2357  2377 D UiDevice: Waiting 10000ms for SearchCondition[gone=BySelector [TEXT='reply']].
+12-12 20:55:42.906  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='reply'].
+12-12 20:55:43.724  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [DESC='\QMore\E']].
+12-12 20:55:43.724  2357  2377 D UiDevice: Searching for node with selector: BySelector [DESC='\QMore\E'].
+12-12 20:55:43.830  2357  2520 D EGL_emulation: app_time_stats: avg=32.83ms min=24.06ms max=57.11ms count=28
+12-12 20:55:43.887  2357  2377 D UiDevice: Retrieving node with selector: BySelector [DESC='\QMore\E'].
+12-12 20:55:44.063  2357  2377 D UiObject2: Clicking on (1006, 147).
+12-12 20:55:44.064  2357  2377 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@1c9420; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(975, 116 - 1038, 179); boundsInWindow: Rect(975, 116 - 1038, 179); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: More; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-12 20:55:44.085  6663  6663 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=1006.0, y[0]=147.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1175478, downTime=1175478, deviceId=-1, source=0x1002, displayId=0, eventId=-1060989497 }
+12-12 20:55:44.124  6663  6663 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=1006.0, y[0]=147.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1175537, downTime=1175478, deviceId=-1, source=0x1002, displayId=0, eventId=-219216558 }
+12-12 20:55:44.141   383   398 D audioserver: FGS Logger Transaction failed
+12-12 20:55:44.141   383   398 D audioserver: -129
+12-12 20:55:44.150  2357  2377 W GestureController: Gestures took longer than expected (86ms >> 16ms), device might be in a busy state.
+12-12 20:55:44.305   383   488 D audioserver: FGS Logger Transaction failed
+12-12 20:55:44.305   383   488 D audioserver: -129
+12-12 20:55:44.336   501   855 I ImeTracker: com.telegramyou.app.debug:7be9939: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 20:55:44.336   501   855 I ImeTracker: com.telegramyou.app.debug:7be9939: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 20:55:44.838  2357  2377 D UiDevice: Waiting 2000ms for SearchCondition[hasObject=BySelector [TEXT='\QDark theme\E']].
+12-12 20:55:44.838  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QDark theme\E'].
+12-12 20:55:44.876  2357  2520 D EGL_emulation: app_time_stats: avg=38.41ms min=21.95ms max=82.36ms count=25
+12-12 20:55:45.058  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QDark theme\E'].
+12-12 20:55:45.232  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QDark theme\E'].
+12-12 20:55:45.423  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QDark theme\E'].
+12-12 20:55:45.650  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QDark theme\E'].
+12-12 20:55:45.840  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QDark theme\E'].
+12-12 20:55:45.876  2357  2520 D EGL_emulation: app_time_stats: avg=34.29ms min=21.22ms max=54.07ms count=26
+12-12 20:55:46.024  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QDark theme\E'].
+12-12 20:55:46.303  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QDark theme\E'].
+12-12 20:55:46.512  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QDark theme\E'].
+12-12 20:55:46.695  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QDark theme\E'].
+12-12 20:55:46.879  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QDark theme\E'].
+12-12 20:55:46.893  2357  2520 D EGL_emulation: app_time_stats: avg=35.59ms min=23.41ms max=47.21ms count=26
+12-12 20:55:46.909  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QLight theme\E']].
+12-12 20:55:46.910  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QLight theme\E'].
+12-12 20:55:47.194   330  2547 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 26127232
+12-12 20:55:47.249  2357  2377 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QLight theme\E'].
+12-12 20:55:47.417  2357  2377 D UiObject2: Clicking on (857, 294).
+12-12 20:55:47.417  2357  2377 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@1ccda6; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(760, 268 - 954, 321); boundsInWindow: Rect(760, 268 - 954, 321); packageName: com.telegramyou.app.debug; className: android.widget.TextView; text: Light theme; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-12 20:55:47.428  6663  6663 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=857.0, y[0]=294.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1178831, downTime=1178831, deviceId=-1, source=0x1002, displayId=0, eventId=-163765157 }
+12-12 20:55:47.437  6663  6663 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=857.0, y[0]=294.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1178851, downTime=1178831, deviceId=-1, source=0x1002, displayId=0, eventId=-593440509 }
+12-12 20:55:47.450  2357  2377 W GestureController: Gestures took longer than expected (33ms >> 16ms), device might be in a busy state.
+12-12 20:55:47.472   383   398 D audioserver: FGS Logger Transaction failed
+12-12 20:55:47.472   383   398 D audioserver: -129
+12-12 20:55:47.497   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(39)
+12-12 20:55:47.555  2357  2520 D EGL_emulation: app_time_stats: avg=1646.58ms min=70.69ms max=3222.48ms count=2
+12-12 20:55:47.592   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(20)
+12-12 20:55:47.602  2357  2520 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-12 20:55:47.622  2357  2520 E FrameEvents: updateAcquireFence: Did not find frame.
+12-12 20:55:47.664   383   488 D audioserver: FGS Logger Transaction failed
+12-12 20:55:47.664   383   488 D audioserver: -129
+12-12 20:55:47.680  2357  2357 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@a0783d8
+12-12 20:55:47.682   501  2163 W InputManager-JNI: Input channel object '3c1f613 Pop-Up Window (client)' was disposed without first being removed with the input manager!
+12-12 20:55:47.768   788   853 D EGL_emulation: app_time_stats: avg=6282.59ms min=68.69ms max=12496.49ms count=2
+12-12 20:55:47.844   501   777 I ImeTracker: com.telegramyou.app.debug:18db7863: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 20:55:47.844   501   777 I ImeTracker: com.telegramyou.app.debug:18db7863: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 20:55:47.925  2357  2520 D EGL_emulation: app_time_stats: avg=50.11ms min=21.30ms max=224.74ms count=19
+12-12 20:55:47.999  2343  2353 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-12 20:55:47.999  2343  2353 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-12 20:55:47.999  2343  2353 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-12 20:55:47.999  2343  2353 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-12 20:55:47.999  2343  2353 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-12 20:55:47.999  2343  2353 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-12 20:55:47.999  2343  2353 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-12 20:55:47.999  2343  2353 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-12 20:55:47.999  2343  2353 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-12 20:55:47.999  2343  2353 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-12 20:55:48.136   788   853 D EGL_emulation: app_time_stats: avg=23825.61ms min=23825.61ms max=23825.61ms count=1
+12-12 20:55:48.813  2343  2353 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-12 20:55:48.813  2343  2353 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-12 20:55:48.813  2343  2353 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-12 20:55:48.813  2343  2353 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-12 20:55:48.813  2343  2353 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-12 20:55:48.813  2343  2353 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-12 20:55:48.813  2343  2353 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-12 20:55:48.813  2343  2353 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-12 20:55:48.813  2343  2353 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-12 20:55:48.813  2343  2353 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-12 20:55:48.847  2580  4930 I AbstractFileContentProvider: file '/storage/emulated/0/googletest/test_outputfiles/23a-theme-reveal.png': found
+12-12 20:55:48.959  2357  2520 D EGL_emulation: app_time_stats: avg=39.53ms min=20.11ms max=94.15ms count=24
+12-12 20:55:48.974  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QMaterial Design\E']].
+12-12 20:55:48.976  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QMaterial Design\E'].
+12-12 20:55:49.218  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [DESC='\QMore\E']].
+12-12 20:55:49.219  2357  2377 D UiDevice: Searching for node with selector: BySelector [DESC='\QMore\E'].
+12-12 20:55:49.224  2357  2377 D UiDevice: Retrieving node with selector: BySelector [DESC='\QMore\E'].
+12-12 20:55:49.337  2357  2377 D UiObject2: Clicking on (1006, 147).
+12-12 20:55:49.338  2357  2377 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@1c9420; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(975, 116 - 1038, 179); boundsInWindow: Rect(975, 116 - 1038, 179); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: More; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-12 20:55:49.374  6663  6663 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=1006.0, y[0]=147.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1180753, downTime=1180753, deviceId=-1, source=0x1002, displayId=0, eventId=-757590442 }
+12-12 20:55:49.385  6663  6663 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=1006.0, y[0]=147.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1180765, downTime=1180753, deviceId=-1, source=0x1002, displayId=0, eventId=-520443950 }
+12-12 20:55:49.389   383   398 D audioserver: FGS Logger Transaction failed
+12-12 20:55:49.389   383   398 D audioserver: -129
+12-12 20:55:49.399  2357  2377 W GestureController: Gestures took longer than expected (60ms >> 16ms), device might be in a busy state.
+12-12 20:55:49.400  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QDark theme\E']].
+12-12 20:55:49.400  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QDark theme\E'].
+12-12 20:55:49.431   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(12)
+12-12 20:55:49.549   501   855 I ImeTracker: com.telegramyou.app.debug:e758b68d: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 20:55:49.549   501   855 I ImeTracker: com.telegramyou.app.debug:e758b68d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 20:55:49.563  2357  2377 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@80006d3b; boundsInParent: Rect(0, 0 - 1080, 2400); boundsInScreen: Rect(0, 0 - 1080, 2400); boundsInWindow: Rect(0, 0 - 1080, 2400); packageName: com.telegramyou.app.debug; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-12 20:55:49.564  2357  2377 W ByMatcher: Skipping null child (0 of 1)
+12-12 20:55:49.564  2357  2377 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@80006d3b; boundsInParent: Rect(0, 0 - 1080, 2400); boundsInScreen: Rect(0, 0 - 1080, 2400); boundsInWindow: Rect(0, 0 - 1080, 2400); packageName: com.telegramyou.app.debug; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-12 20:55:49.564  2357  2377 W ByMatcher: Skipping null child (0 of 1)
+12-12 20:55:49.590   383   488 D audioserver: FGS Logger Transaction failed
+12-12 20:55:49.590   383   488 D audioserver: -129
+12-12 20:55:49.986  2357  2520 D EGL_emulation: app_time_stats: avg=40.17ms min=23.82ms max=83.97ms count=24
+12-12 20:55:50.487  2343  2353 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-12 20:55:50.487  2343  2353 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-12 20:55:50.487  2343  2353 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-12 20:55:50.487  2343  2353 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-12 20:55:50.487  2343  2353 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-12 20:55:50.487  2343  2353 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-12 20:55:50.487  2343  2353 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-12 20:55:50.487  2343  2353 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-12 20:55:50.487  2343  2353 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-12 20:55:50.487  2343  2353 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-12 20:55:50.589  2580  4930 I AbstractFileContentProvider: file '/storage/emulated/0/googletest/test_outputfiles/23b-theme-switched.png': found
+12-12 20:55:50.754  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QDark theme\E']].
+12-12 20:55:50.756  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QDark theme\E'].
+12-12 20:55:50.934  2357  2377 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QDark theme\E'].
+12-12 20:55:51.013  2357  2520 D EGL_emulation: app_time_stats: avg=38.87ms min=22.89ms max=76.63ms count=24
+12-12 20:55:51.154  2357  2377 D UiObject2: Clicking on (854, 294).
+12-12 20:55:51.154  2357  2377 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@1ce0e8; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(760, 268 - 949, 321); boundsInWindow: Rect(760, 268 - 949, 321); packageName: com.telegramyou.app.debug; className: android.widget.TextView; text: Dark theme; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-12 20:55:51.175  6663  6663 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=854.0, y[0]=294.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1182568, downTime=1182568, deviceId=-1, source=0x1002, displayId=0, eventId=-1040629633 }
+12-12 20:55:51.205  6663  6663 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=854.0, y[0]=294.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1182615, downTime=1182568, deviceId=-1, source=0x1002, displayId=0, eventId=-175766413 }
+12-12 20:55:51.221  2357  2520 D EGL_emulation: app_time_stats: avg=866.47ms min=55.92ms max=1677.02ms count=2
+12-12 20:55:51.241   383   398 D audioserver: FGS Logger Transaction failed
+12-12 20:55:51.241   383   398 D audioserver: -129
+12-12 20:55:51.269  2357  2377 W GestureController: Gestures took longer than expected (115ms >> 16ms), device might be in a busy state.
+12-12 20:55:51.287  2357  2357 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@f1ec3c4
+12-12 20:55:51.317   501  2163 W InputManager-JNI: Input channel object '3f9dc98 Pop-Up Window (client)' was disposed without first being removed with the input manager!
+12-12 20:55:51.434  2357  2520 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-12 20:55:51.445   383   488 D audioserver: FGS Logger Transaction failed
+12-12 20:55:51.445   383   488 D audioserver: -129
+12-12 20:55:51.454  2357  2520 E FrameEvents: updateAcquireFence: Did not find frame.
+12-12 20:55:51.494   788   853 D EGL_emulation: app_time_stats: avg=1859.89ms min=7.06ms max=3712.73ms count=2
+12-12 20:55:51.508   501   855 I ImeTracker: com.telegramyou.app.debug:44600b91: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 20:55:51.508   501   855 I ImeTracker: com.telegramyou.app.debug:44600b91: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 20:55:51.781   788   788 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 20:55:51.816   788   853 D EGL_emulation: app_time_stats: avg=3679.10ms min=3679.10ms max=3679.10ms count=1
+12-12 20:55:52.036  2357  2520 D EGL_emulation: app_time_stats: avg=44.94ms min=24.03ms max=125.96ms count=21
+12-12 20:55:52.067  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QMaterial Design\E']].
+12-12 20:55:52.067  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QMaterial Design\E'].
+12-12 20:55:53.081  2357  2520 D EGL_emulation: app_time_stats: avg=35.65ms min=22.11ms max=57.51ms count=27
+12-12 20:55:53.783  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [DESC='\QMore\E']].
+12-12 20:55:53.783  2357  2377 D UiDevice: Searching for node with selector: BySelector [DESC='\QMore\E'].
+12-12 20:55:53.885  2357  2377 D UiDevice: Retrieving node with selector: BySelector [DESC='\QMore\E'].
+12-12 20:55:53.979  2357  2377 D UiObject2: Clicking on (1006, 147).
+12-12 20:55:53.980  2357  2377 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@1c9420; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(975, 116 - 1038, 179); boundsInWindow: Rect(975, 116 - 1038, 179); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: More; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-12 20:55:54.002  6663  6663 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=1006.0, y[0]=147.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1185396, downTime=1185395, deviceId=-1, source=0x1002, displayId=0, eventId=-954873848 }
+12-12 20:55:54.012  6663  6663 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=1006.0, y[0]=147.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1185425, downTime=1185395, deviceId=-1, source=0x1002, displayId=0, eventId=-19596655 }
+12-12 20:55:54.031   383   398 D audioserver: FGS Logger Transaction failed
+12-12 20:55:54.031   383   398 D audioserver: -129
+12-12 20:55:54.065  2357  2377 W GestureController: Gestures took longer than expected (84ms >> 16ms), device might be in a busy state.
+12-12 20:55:54.067  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QLight theme\E']].
+12-12 20:55:54.067  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QLight theme\E'].
+12-12 20:55:54.068   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(40)
+12-12 20:55:54.096   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(3)
+12-12 20:55:54.114  2357  2520 D EGL_emulation: app_time_stats: avg=33.77ms min=22.11ms max=52.58ms count=27
+12-12 20:55:54.218   501   515 I ImeTracker: com.telegramyou.app.debug:8c64ece: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 20:55:54.218   501   515 I ImeTracker: com.telegramyou.app.debug:8c64ece: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 20:55:54.220  2357  2377 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@1c9b07; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 509 - 1080, 635); boundsInWindow: Rect(0, 509 - 1080, 635); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-12 20:55:54.220  2357  2377 W ByMatcher: Skipping null child (0 of 1)
+12-12 20:55:54.221  2357  2377 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@1c928d; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 63 - 1080, 2127); boundsInWindow: Rect(0, 63 - 1080, 2127); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-12 20:55:54.221  2357  2377 W ByMatcher: Skipping null child (1 of 3)
+12-12 20:55:54.222  2357  2377 W ByMatcher: Skipping null child (2 of 3)
+12-12 20:55:54.222  2357  2377 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@1c909d; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 1080, 2127); boundsInWindow: Rect(0, 0 - 1080, 2127); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-12 20:55:54.222  2357  2377 W ByMatcher: Skipping null child (1 of 2)
+12-12 20:55:54.222  2357  2377 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@1c8acd; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 1080, 2400); boundsInWindow: Rect(0, 0 - 1080, 2400); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-12 20:55:54.223  2357  2377 W ByMatcher: Skipping null child (1 of 2)
+12-12 20:55:54.223  2357  2377 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@80006d3b; boundsInParent: Rect(0, 0 - 1080, 2400); boundsInScreen: Rect(0, 0 - 1080, 2400); boundsInWindow: Rect(0, 0 - 1080, 2400); packageName: com.telegramyou.app.debug; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-12 20:55:54.223  2357  2377 W ByMatcher: Skipping null child (0 of 1)
+12-12 20:55:54.253   383   488 D audioserver: FGS Logger Transaction failed
+12-12 20:55:54.253   383   488 D audioserver: -129
+12-12 20:55:54.724  2357  2377 D UiDevice: Pressing back button.
+12-12 20:55:54.862  2357  2357 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@20b7f56
+12-12 20:55:54.910   501  2252 W InputManager-JNI: Input channel object 'c284e99 Pop-Up Window (client)' was disposed without first being removed with the input manager!
+12-12 20:55:55.000   501  2252 I ImeTracker: com.telegramyou.app.debug:bbc0642a: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 20:55:55.000   501  2252 I ImeTracker: com.telegramyou.app.debug:bbc0642a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 20:55:55.117  2357  2520 D EGL_emulation: app_time_stats: avg=41.20ms min=19.58ms max=88.98ms count=23
+12-12 20:55:55.843  2357  2377 W InteractionController: Timed out waiting 1000ms for command and events.
+12-12 20:55:55.844  2357  2377 D UiDevice: Executing shell command: settings put global heads_up_notifications_enabled 1
+12-12 20:55:55.861  2357  2377 D UiDevice: Setting orientation to natural.
+12-12 20:55:55.863  6663  6663 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10112; state: ENABLED
+12-12 20:55:55.865  2357  2377 D UiDevice: Waiting 2000ms for Condition[displayRotation=0, displayId=0].
+12-12 20:55:55.865  2357  2377 D UiDevice: Unfreezing rotation.
+12-12 20:55:55.866  2357  2377 I TestRunner: finished: theThemeSwitchesFromTheMenuAndBack(com.telegramyou.app.SmokeTest)

@@ -1,0 +1,742 @@
+12-12 20:53:16.013  2357  2377 I TestRunner: started: sharedMediaHasATabPerKind(com.telegramyou.app.SmokeTest)
+12-12 20:53:16.016  2357  2357 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.app.Activity$$ExternalSyntheticLambda0@8dd5ee7
+12-12 20:53:16.016  2357  2377 D UiDevice: Executing shell command: wm size reset
+12-12 20:53:16.017  2357  2357 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@ad4e93 in: DESTROYED
+12-12 20:53:16.020   501   569 W InputManager-JNI: Input channel object '5911955 com.telegramyou.app.debug/com.telegramyou.app.LauncherTeal (client)' was disposed without first being removed with the input manager!
+12-12 20:53:16.035  2357  2377 D UiDevice: Executing shell command: wm density reset
+12-12 20:53:16.056  2357  2377 D UiDevice: Executing shell command: cmd overlay enable-exclusive --user current --category com.android.internal.systemui.navbar.gestural
+12-12 20:53:16.087  5804  5804 I idmap2d : Starting
+12-12 20:53:16.095  2357  2377 D UiDevice: Executing shell command: cmd overlay list --user current
+12-12 20:53:16.102  2357  2377 D UiDevice: Executing shell command: cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME
+12-12 20:53:16.110  2357  2377 D UiDevice: Executing shell command: am force-stop com.android.launcher3
+12-12 20:53:16.126   788   788 W OverviewProxyService: Service disconnected
+12-12 20:53:16.126   788   788 W OverviewProxyService: Binding died of 'ComponentInfo{com.android.launcher3/com.android.quickstep.TouchInteractionService}', try reconnecting
+12-12 20:53:16.126   788   788 W OverviewProxyService: Failed to connect on attempt 1 will try again in 1000ms
+12-12 20:53:16.140   501   521 E IPCThreadState: Binder transaction failure: 725611/29189/-3
+12-12 20:53:16.145   501  2252 I ImeTracker: com.android.launcher3:12d96e0: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-12 20:53:16.145   501  2252 I ImeTracker: com.android.launcher3:12d96e0: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 20:53:16.147   501   562 W InputManager-JNI: Input channel object 'recents_animation_input_consumer (client)' was disposed without first being removed with the input manager!
+12-12 20:53:16.148   501  1923 W InputManager-JNI: Input channel object 'cc99709 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher (client)' was disposed without first being removed with the input manager!
+12-12 20:53:16.149   501  1519 W InputManager-JNI: Input channel object '[Gesture Monitor] swipe-up (client)' was disposed without first being removed with the input manager!
+12-12 20:53:16.149   325   325 I Zygote  : Process 5689 exited due to signal 9 (Killed)
+12-12 20:53:16.150   788   788 D OverviewProxyService: disconnectFromLauncherService bound?: true currentProxy: com.android.systemui.shared.recents.IOverviewProxy$Stub$Proxy@f0af7cc disconnectReason: runnable: startConnectionToCurrentUser
+12-12 20:53:16.150   788   788 D OverviewProxyService: java.lang.Throwable
+12-12 20:53:16.150   788   788 D OverviewProxyService: 	at com.android.systemui.recents.OverviewProxyService.disconnectFromLauncherService(go/retraceme bb0c85583bc8cef368173602f8ea06d241ec8a7fed6aca80388046fe2c5dd77a:37)
+12-12 20:53:16.150   788   788 D OverviewProxyService: 	at com.android.systemui.recents.OverviewProxyService.internalConnectToCurrentUser(go/retraceme bb0c85583bc8cef368173602f8ea06d241ec8a7fed6aca80388046fe2c5dd77a:1)
+12-12 20:53:16.150   788   788 D OverviewProxyService: 	at com.android.systemui.recents.OverviewProxyService$$ExternalSyntheticLambda0.run(go/retraceme bb0c85583bc8cef368173602f8ea06d241ec8a7fed6aca80388046fe2c5dd77a:27)
+12-12 20:53:16.150   788   788 D OverviewProxyService: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-12 20:53:16.150   788   788 D OverviewProxyService: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-12 20:53:16.150   788   788 D OverviewProxyService: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-12 20:53:16.150   788   788 D OverviewProxyService: 	at android.os.Looper.loop(Looper.java:294)
+12-12 20:53:16.150   788   788 D OverviewProxyService: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-12 20:53:16.150   788   788 D OverviewProxyService: 	at java.lang.reflect.Method.invoke(Native Method)
+12-12 20:53:16.150   788   788 D OverviewProxyService: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-12 20:53:16.150   788   788 D OverviewProxyService: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-12 20:53:16.154   985   985 D CarrierSvcBindHelper: onHandleForceStop: [com.android.launcher3]
+12-12 20:53:16.154   985   985 D CarrierSvcBindHelper: No carrier app for: 0
+12-12 20:53:16.159   387   387 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 20:53:16.165   325   325 D Zygote  : Forked child process 5823
+12-12 20:53:16.171  2357  2377 D UiDevice: Executing shell command: am start -W -n com.android.launcher3/.uioverrides.QuickstepLauncher -a android.intent.action.MAIN -c android.intent.category.HOME
+12-12 20:53:16.205  5823  5823 I droid.launcher3: Using CollectorTypeCC GC.
+12-12 20:53:16.206  5823  5823 W droid.launcher3: Unexpected CPU variant for x86: x86_64.
+12-12 20:53:16.206  5823  5823 W droid.launcher3: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-12 20:53:16.207  5823  5823 E droid.launcher3: Not starting debugger since process cannot load the jdwp agent.
+12-12 20:53:16.222  5823  5823 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10112; state: ENABLED
+12-12 20:53:16.223  5823  5823 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10112; state: ENABLED
+12-12 20:53:16.229  5823  5823 D CompatibilityChangeReporter: Compat change id reported: 3400644; UID 10112; state: ENABLED
+12-12 20:53:16.229  2357  2377 D UiDevice: Executing shell command: settings put global heads_up_notifications_enabled 0
+12-12 20:53:16.238  5823  5823 D nativeloader: Configuring clns-shared-6 for other apk /system_ext/priv-app/Launcher3QuickStep/Launcher3QuickStep.apk. target_sdk_version=34, uses_libraries=, library_path=/system_ext/priv-app/Launcher3QuickStep/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.launcher3:/system_ext/priv-app/Launcher3QuickStep:/system/lib64:/system_ext/lib64
+12-12 20:53:16.246  5823  5823 V GraphicsEnvironment: Currently set values for:
+12-12 20:53:16.246  5823  5823 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-12 20:53:16.246  5823  5823 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-12 20:53:16.246  5823  5823 V GraphicsEnvironment: ANGLE GameManagerService for com.android.launcher3: false
+12-12 20:53:16.246  5823  5823 V GraphicsEnvironment: com.android.launcher3 is not listed in per-application setting
+12-12 20:53:16.246  5823  5823 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-12 20:53:16.248  5823  5823 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10112; state: ENABLED
+12-12 20:53:16.256  2357  2377 D UiDevice: Executing shell command: cmd uimode night yes
+12-12 20:53:16.261  2357  2377 D UiDevice: Executing shell command: pm grant com.telegramyou.app.debug android.permission.POST_NOTIFICATIONS
+12-12 20:53:16.262  2357  2377 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+12-12 20:53:16.269  2357  2377 D UiDevice: Pressing home button.
+12-12 20:53:16.273  5823  5865 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-12 20:53:16.274  5823  5865 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-12 20:53:16.277  5823  5823 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-12 20:53:16.277  5823  5823 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-12 20:53:16.280  5823  5865 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-12 20:53:16.281  5823  5823 D b/283944974: possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1080, 2400), windowInsets=WindowInsets{
+12-12 20:53:16.281  5823  5823 D b/283944974:     statusBars=Insets{left=0, top=63, right=0, bottom=0} max=Insets{left=0, top=63, right=0, bottom=0} vis=true
+12-12 20:53:16.281  5823  5823 D b/283944974:     navigationBars=Insets{left=0, top=0, right=0, bottom=63} max=Insets{left=0, top=0, right=0, bottom=63} vis=true
+12-12 20:53:16.281  5823  5823 D b/283944974:     captionBar=null max=null vis=false
+12-12 20:53:16.281  5823  5823 D b/283944974:     ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+12-12 20:53:16.281  5823  5823 D b/283944974:     systemGestures=Insets{left=78, top=63, right=78, bottom=84} max=Insets{left=78, top=63, right=78, bottom=84} vis=true
+12-12 20:53:16.281  5823  5823 D b/283944974:     mandatorySystemGestures=Insets{left=0, top=63, right=0, bottom=84} max=Insets{left=0, top=63, right=0, bottom=84} vis=true
+12-12 20:53:16.281  5823  5823 D b/283944974:     tappableElement=Insets{left=0, top=63, right=0, bottom=0} max=Insets{left=0, top=63, right=0, bottom=0} vis=true
+12-12 20:53:16.281  5823  5823 D b/283944974:     displayCutout=null max=null vis=false
+12-12 20:53:16.281  5823  5823 D b/283944974:     windowDecor=null max=null vis=false
+12-12 20:53:16.281  5823  5823 D b/283944974:     systemOverlays=null max=null vis=false
+12-12 20:53:16.281  5823  5823 D b/283944974:     
+12-12 20:53:16.281  5823  5823 D b/283944974:     roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=0, center=Point(0, 0)}, RoundedCorner{position=TopRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomLeft, radius=0, center=Point(0, 0)}]}
+12-12 20:53:16.281  5823  5823 D b/283944974:     privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(827, 0 - 1043, 63) rotation=0}
+12-12 20:53:16.281  5823  5823 D b/283944974:     displayShape=DisplayShape{ spec=-1893857183 displayWidth=1080 displayHeight=2400 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+12-12 20:53:16.281  5823  5823 D b/283944974:     suppressScrimTypes=navigationBars
+12-12 20:53:16.281  5823  5823 D b/283944974:     compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+12-12 20:53:16.281  5823  5823 D b/283944974:     compatIgnoreVisibility=false
+12-12 20:53:16.281  5823  5823 D b/283944974:     systemWindowInsetsConsumed=false
+12-12 20:53:16.281  5823  5823 D b/283944974:     stableInsetsConsumed=false
+12-12 20:53:16.281  5823  5823 D b/283944974:     displayCutoutConsumed=false
+12-12 20:53:16.281  5823  5823 D b/283944974:     }, density=2.625}]
+12-12 20:53:16.283  5823  5823 I DisplayController: (CTOR) perDisplayBounds - CachedDisplayInfo{size=Point(1080, 2400), cutout=Rect(0, 0 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1080, 2400), insets=Rect(0, 63 - 0, 63), availableSize=Point(1080, 2274), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 2400, 1080), insets=Rect(0, 63 - 0, 63), availableSize=Point(2400, 954), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1080, 2400), insets=Rect(0, 63 - 0, 63), availableSize=Point(1080, 2274), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 2400, 1080), insets=Rect(0, 63 - 0, 63), availableSize=Point(2400, 954), rotationHint=3}]
+12-12 20:53:16.297  5823  5864 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-12 20:53:16.304   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 20:53:16.304  5823  5864 I Gralloc4: mapper 4.x is not supported
+12-12 20:53:16.313  5823  5864 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-12 20:53:16.407  5823  5864 E FrameEvents: updateAcquireFence: Did not find frame.
+12-12 20:53:16.412  5823  5823 V Launcher: LauncherAppState initiated
+12-12 20:53:16.416  5823  5823 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10112; state: ENABLED
+12-12 20:53:16.419  5823  5823 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10112; state: ENABLED
+12-12 20:53:16.420  5823  5823 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10112; state: ENABLED
+12-12 20:53:16.421  5823  5823 D CompatibilityChangeReporter: Compat change id reported: 147798919; UID 10112; state: ENABLED
+12-12 20:53:16.430  5823  5823 D b/267448330: provider: ComponentInfo{com.android.quicksearchbox/com.android.quicksearchbox.SearchWidgetProvider}, paddedSizes: [382.09525x137.90475, 782.0952x57.142857], getMinMaxSizes: Rect(382, 57 - 782, 137)
+12-12 20:53:16.436  5823  5823 I OverviewComponentObserver: updateOverviewTargets: mIsHomeDisabled=false, isDefaultHomeNull=false, mIsDefaultHome=true
+12-12 20:53:16.441  5823  5868 D LoaderTask: loadWorkspace: loading default favorites
+12-12 20:53:16.441  5823  5823 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10112; state: DISABLED
+12-12 20:53:16.442  5823  5823 W OpenGLRenderer: Unknown dataspace 0
+12-12 20:53:16.445  5823  5823 D TaplTarget: Launcher.onNewIntent: Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=com.android.launcher3/.uioverrides.QuickstepLauncher }
+12-12 20:53:16.447   788   788 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-12 20:53:16.448  5823  5823 D b/254119092: TaskbarManager created
+12-12 20:53:16.448  5823  5823 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 20:53:16.448  5823  5823 D b/254119092: destroyExistingTaskbar: null
+12-12 20:53:16.448  5823  5823 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 20:53:16.448  5823  5823 D b/254119092: recreateTaskbar: isTaskbarEnabled=false [dp != null (i.e. mUserUnlocked)]=false FLAG_HIDE_NAVBAR_WINDOW=false dp.isTaskbarPresent=null
+12-12 20:53:16.448  5823  5823 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 20:53:16.449  5823  5823 I OverviewComponentObserver: updateOverviewTargets: mIsHomeDisabled=false, isDefaultHomeNull=false, mIsDefaultHome=true
+12-12 20:53:16.450  5823  5823 D b/254119092: Set mActivity=com.android.launcher3.uioverrides.QuickstepLauncher@652f1b6
+12-12 20:53:16.450  5823  5823 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 20:53:16.451  5823  5823 D b/254119092: destroyExistingTaskbar: null
+12-12 20:53:16.451  5823  5823 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 20:53:16.451  5823  5823 D b/254119092: recreateTaskbar: isTaskbarEnabled=false [dp != null (i.e. mUserUnlocked)]=true FLAG_HIDE_NAVBAR_WINDOW=false dp.isTaskbarPresent=false
+12-12 20:53:16.451  5823  5823 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 20:53:16.451  5823  5823 D TouchInteractionService: disposeEventHandlers: Reason: Initializing input monitor due to: onNavigationModeChanged()
+12-12 20:53:16.453  5823  5823 D TouchInteractionService: Touch service connected: user=0
+12-12 20:53:16.453   788   788 D OverviewProxyService: Overview proxy service connected
+12-12 20:53:16.453   788   788 D OverviewProxyService: OverviewProxyService connected, initializing overview proxy
+12-12 20:53:16.454  5823  5882 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-12 20:53:16.455  5823  5823 D TouchInteractionService: Touch service connected: user=0
+12-12 20:53:16.471  5823  5867 I ImeTracker: com.android.launcher3:94c3bcaf: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-12 20:53:16.471  5823  5867 I ImeTracker: com.android.launcher3:94c3bcaf: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-12 20:53:16.497  5823  5823 D TouchInteractionService: disposeEventHandlers: Reason: Initializing input monitor due to: TISBinder#onInitialize()
+12-12 20:53:16.497   501  1923 W InputManager-JNI: Input channel object '[Gesture Monitor] swipe-up (client)' was disposed without first being removed with the input manager!
+12-12 20:53:16.499  5823  5823 D TISBindHelper: TIS service connected
+12-12 20:53:16.500  5823  5868 D CompatibilityChangeReporter: Compat change id reported: 247079863; UID 10112; state: ENABLED
+12-12 20:53:16.528  5823  5868 D LoaderTask: loadWorkspace
+12-12 20:53:16.543  5823  5868 D LoaderTask: sanitizeData
+12-12 20:53:16.544  5823  5868 D LoaderTask: bindWorkspace
+12-12 20:53:16.544  5823  5868 D LoaderTask: sendFirstScreenActiveInstallsBroadcast
+12-12 20:53:16.718   501   518 I ActivityTaskManager: Displayed com.android.launcher3/.uioverrides.QuickstepLauncher for user 0: +583ms
+12-12 20:53:16.726   501  2252 I Process : Sending signal. PID: 5689 SIG: 9
+12-12 20:53:16.738   501  1923 I ImeTracker: com.android.launcher3:c19a4dd7: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 20:53:16.738   501  1923 I ImeTracker: com.android.launcher3:c19a4dd7: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 20:53:16.761   387   387 E BpTransactionCompletedListener: Failed to transact (-32)
+12-12 20:53:16.788   788  1165 D KeyguardService: setOccluded(false)
+12-12 20:53:16.788   788  1165 D KeyguardViewMediator: setOccluded(false)
+12-12 20:53:16.788   788   788 D KeyguardViewMediator: handleSetOccluded(false)
+12-12 20:53:16.788   788   788 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-12 20:53:16.859  5823  5823 D TaplTarget: Launcher.onNewIntent: Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.launcher3/.uioverrides.QuickstepLauncher (has extras) }
+12-12 20:53:16.868   788   788 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-12 20:53:16.871  5823  5868 D LoaderTask: step 1 complete
+12-12 20:53:17.035  5823  5868 D LoaderTask: loadAllApps
+12-12 20:53:17.036  5823  5868 D LoaderTask: bindAllApps
+12-12 20:53:17.039  5823  5868 D LoaderTask: update icon cache
+12-12 20:53:17.039  5823  5868 D LoaderTask: save shortcuts in icon cache
+12-12 20:53:17.039  5823  5868 D LoaderTask: step 2 complete
+12-12 20:53:17.039  5823  5868 D LoaderTask: loadDeepShortcuts
+12-12 20:53:17.040  5823  5868 D LoaderTask: bindDeepShortcuts
+12-12 20:53:17.040  5823  5868 D LoaderTask: save deep shortcuts in icon cache
+12-12 20:53:17.040  5823  5868 D LoaderTask: step 3 complete
+12-12 20:53:17.048  5823  5868 D LoaderTask: load widgets
+12-12 20:53:17.050  5823  5868 D LoaderTask: bindWidgets
+12-12 20:53:17.050  5823  5868 D LoaderTask: save widgets in icon cache
+12-12 20:53:17.053  5823  5868 D LoaderTask: finish icon update
+12-12 20:53:17.054   501  1923 W Binder  : Caught a RuntimeException from the binder stub implementation.
+12-12 20:53:17.054   501  1923 W Binder  : java.lang.SecurityException: Need REGISTER_STATS_PULL_ATOM permission.: Neither user 10112 nor current process has android.permission.REGISTER_STATS_PULL_ATOM.
+12-12 20:53:17.054   501  1923 W Binder  : 	at android.app.ContextImpl.enforce(ContextImpl.java:2332)
+12-12 20:53:17.054   501  1923 W Binder  : 	at android.app.ContextImpl.enforceCallingOrSelfPermission(ContextImpl.java:2360)
+12-12 20:53:17.054   501  1923 W Binder  : 	at com.android.server.stats.StatsManagerService.enforceRegisterStatsPullAtomPermission(StatsManagerService.java:644)
+12-12 20:53:17.054   501  1923 W Binder  : 	at com.android.server.stats.StatsManagerService.registerPullAtomCallback(StatsManagerService.java:212)
+12-12 20:53:17.054   501  1923 W Binder  : 	at android.os.IStatsManagerService$Stub.onTransact(IStatsManagerService.java:418)
+12-12 20:53:17.054   501  1923 W Binder  : 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-12 20:53:17.054   501  1923 W Binder  : 	at android.os.Binder.execTransact(Binder.java:1275)
+12-12 20:53:17.054  5823  5868 D QuickstepModelDelegate: Successfully registered for launcher snapshot logging!
+12-12 20:53:17.647   788   843 D SplashScreenView: Build android.window.SplashScreenView{3a1ae60 V.E...... ......ID 0,0-0,0}
+12-12 20:53:17.647   788   843 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-12 20:53:17.647   788   843 D SplashScreenView: Branding: view: android.view.View{d38af19 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-12 20:53:17.648  2357  2377 D UiDevice: Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qcom.telegramyou.app.debug\E']].
+12-12 20:53:17.648  2357  2377 D UiDevice: Searching for node with selector: BySelector [PKG='\Qcom.telegramyou.app.debug\E'].
+12-12 20:53:17.659  2357  2357 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@43df5b5 in: PRE_ON_CREATE
+12-12 20:53:17.677   387   387 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 20:53:17.708  2357  2357 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@43df5b5 in: CREATED
+12-12 20:53:17.713  2357  2357 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@43df5b5 in: STARTED
+12-12 20:53:17.714  2357  2357 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@43df5b5 in: RESUMED
+12-12 20:53:17.790  2357  2377 D UiDevice: Searching for node with selector: BySelector [PKG='\Qcom.telegramyou.app.debug\E'].
+12-12 20:53:17.859  2357  2377 W UiDevice: Active window root not found.
+12-12 20:53:17.864  2357  2357 D AutofillManager: Fill dialog is enabled:false, hints=[]
+12-12 20:53:17.869  2357  2377 W UiDevice: Skipping null root node for window: AccessibilityWindowInfo[title=Home, displayId=0, id=102, taskId=47, type=TYPE_APPLICATION, layer=0, region=SkRegion((0,0,1080,2400)), bounds=Rect(0, 0 - 1080, 2400), focused=true, active=true, pictureInPicture=false, transitionTime=1028147, hasParent=false, isAnchored=false, hasChildren=false]
+12-12 20:53:17.892   501  5894 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-12 20:53:17.918  2357  2364 I amyou.app.debug: Background young concurrent copying GC freed 320279(10MB) AllocSpace objects, 2(320KB) LOS objects, 25% free, 30MB/41MB, paused 28us,14us total 102.135ms
+12-12 20:53:17.969  2357  2377 D UiDevice: Searching for node with selector: BySelector [PKG='\Qcom.telegramyou.app.debug\E'].
+12-12 20:53:17.982  2357  2357 I ImeTracker: com.telegramyou.app.debug:f717f334: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-12 20:53:17.982  2357  2357 I ImeTracker: com.telegramyou.app.debug:f717f334: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-12 20:53:17.982  2357  2357 I ImeTracker: com.telegramyou.app.debug:2d36f273: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-12 20:53:17.982  2357  2357 I ImeTracker: com.telegramyou.app.debug:2d36f273: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-12 20:53:18.031   501   518 W ziparchive: Unable to open '/data/app/~~8gurHuG-NY0C_abFO5t_Gw==/com.telegramyou.app.debug-7vOu_uJlu37MH_FtcKROog==/base.dm': No such file or directory
+12-12 20:53:18.031   501   518 I ActivityTaskManager: Displayed com.telegramyou.app.debug/com.telegramyou.app.LauncherTeal for user 0: +387ms
+12-12 20:53:18.064   501  1178 W InputManager-JNI: Input channel object '2bdb2e9 Splash Screen com.telegramyou.app.debug (client)' was disposed without first being removed with the input manager!
+12-12 20:53:18.066  5823  5867 I ImeTracker: com.android.launcher3:70704c70: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-12 20:53:18.066   501  2252 I ImeTracker: com.android.launcher3:70704c70: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 20:53:18.192   501  1923 I ImeTracker: com.telegramyou.app.debug:c6bd3a67: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 20:53:18.192   501  1923 I ImeTracker: com.telegramyou.app.debug:c6bd3a67: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 20:53:19.198  2357  2520 D EGL_emulation: app_time_stats: avg=39.24ms min=22.48ms max=168.60ms count=27
+12-12 20:53:19.770  2357  2377 D UiDevice: Waiting 20000ms for SearchCondition[gone=BySelector [RES='\Qcom.android.launcher3:id/taskbar_view\E']].
+12-12 20:53:19.770  2357  2377 D UiDevice: Searching for node with selector: BySelector [RES='\Qcom.android.launcher3:id/taskbar_view\E'].
+12-12 20:53:19.878  2357  2377 D UiDevice: Executing shell command: pm grant com.telegramyou.app.debug android.permission.POST_NOTIFICATIONS
+12-12 20:53:19.878  2357  2377 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+12-12 20:53:19.916  2357  2377 D UiDevice: Waiting 4000ms for SearchCondition[hasObject=BySelector [TEXT='\QYour phone\E']].
+12-12 20:53:19.917  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 20:53:20.108  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 20:53:20.200  2357  2520 D EGL_emulation: app_time_stats: avg=34.53ms min=22.98ms max=51.15ms count=26
+12-12 20:53:20.360  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 20:53:20.523  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 20:53:20.753  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 20:53:21.202  2357  2520 D EGL_emulation: app_time_stats: avg=34.60ms min=19.71ms max=52.22ms count=26
+12-12 20:53:21.226  2357  2364 I amyou.app.debug: Background concurrent copying GC freed 566255(20MB) AllocSpace objects, 14(460KB) LOS objects, 49% free, 20MB/40MB, paused 56us,17us total 208.273ms
+12-12 20:53:21.750   788   788 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 20:53:22.240  2357  2520 D EGL_emulation: app_time_stats: avg=35.65ms min=21.40ms max=56.77ms count=26
+12-12 20:53:22.835  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+12-12 20:53:23.270  2357  2520 D EGL_emulation: app_time_stats: avg=32.81ms min=22.78ms max=46.57ms count=27
+12-12 20:53:24.160  2357  2377 D UiDevice: Waiting 4000ms for SearchCondition[hasObject=BySelector [TEXT='allow']].
+12-12 20:53:24.161  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:53:24.301  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:53:24.303  2357  2520 D EGL_emulation: app_time_stats: avg=32.44ms min=20.33ms max=50.61ms count=28
+12-12 20:53:24.427  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:53:24.607  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:53:24.817  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:53:24.992  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:53:25.327  2357  2520 D EGL_emulation: app_time_stats: avg=33.05ms min=19.24ms max=58.16ms count=27
+12-12 20:53:25.930  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:53:26.130  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:53:26.335  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:53:26.342  2357  2520 D EGL_emulation: app_time_stats: avg=34.61ms min=22.21ms max=49.09ms count=27
+12-12 20:53:26.516  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:53:26.720  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:53:26.922  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:53:27.154  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+12-12 20:53:27.348  2357  2520 D EGL_emulation: app_time_stats: avg=33.41ms min=22.77ms max=63.27ms count=27
+12-12 20:53:28.379  2357  2520 D EGL_emulation: app_time_stats: avg=35.09ms min=22.01ms max=51.18ms count=27
+12-12 20:53:29.233  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QDesign Circle\E']].
+12-12 20:53:29.234  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QDesign Circle\E'].
+12-12 20:53:29.391  2357  2520 D EGL_emulation: app_time_stats: avg=33.65ms min=17.70ms max=55.72ms count=27
+12-12 20:53:29.799  2357  4444 W Notification: Bubbles work best with icons of TYPE_URI or TYPE_URI_ADAPTIVE_BITMAP. In the future, using an icon of this type will be required.
+12-12 20:53:29.802  1360  1579 D androidtc: Initializing SystemTextClassifier, type = System
+12-12 20:53:30.002   501   501 D FlashNotifController: requestStartFlashNotification
+12-12 20:53:30.002   501   501 I FlashNotifController: startFlashNotification: type=1, tag=android
+12-12 20:53:30.002   501   501 D FlashNotifController: Flash notification is disabled
+12-12 20:53:30.006   788   852 D PeopleSpaceWidgetMgr: No app widget ids returned
+12-12 20:53:30.012   447  2112 D NuPlayerDriver: NuPlayerDriver(0x7666b50d0b10) created, clientPid(788)
+12-12 20:53:30.013   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.media.omx@1.0::IOmx/default in either framework or device VINTF manifest.
+12-12 20:53:30.013   447  2112 D MediaPlayerService: OMX service is not available
+12-12 20:53:30.057  2357  2377 D UiDevice: Waiting 10000ms for SearchCondition[gone=BySelector [TEXT='reply']].
+12-12 20:53:30.058   447  5906 D GenericSource: FileSource remote
+12-12 20:53:30.067  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='reply'].
+12-12 20:53:30.076   788   853 D EGL_emulation: app_time_stats: avg=7917.90ms min=42.71ms max=15793.09ms count=2
+12-12 20:53:30.116   501   569 I MediaFocusControl: requestAudioFocus() from uid/pid 10117/788 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@9470e11 callingPack=com.android.systemui req=3 flags=0x0 sdk=34
+12-12 20:53:30.118   501   569 I AudioService.FadeOutManager: unfadeOutUid() uid:10117
+12-12 20:53:30.130   788   852 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-12 20:53:30.134   788   852 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-12 20:53:30.154   788   788 I ImeTracker: com.android.systemui:1a67c84f: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-12 20:53:30.154   788   788 I ImeTracker: com.android.systemui:1a67c84f: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-12 20:53:30.406  2357  2520 D EGL_emulation: app_time_stats: avg=35.69ms min=20.80ms max=60.42ms count=26
+12-12 20:53:30.619   447  5905 I GenericSource: start
+12-12 20:53:30.635   788   788 D MediaRouter: onRestoreRoute() : route=RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-12 20:53:30.635   788   788 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-12 20:53:30.636   447  5910 D CCodec  : allocate(c2.android.vorbis.decoder)
+12-12 20:53:30.637   447  5910 I CCodec  : setting up 'default' as default (vendor) store
+12-12 20:53:30.641   447  5910 I CCodec  : Created component [c2.android.vorbis.decoder]
+12-12 20:53:30.641   447  5910 D CCodecConfig: read media type: audio/vorbis
+12-12 20:53:30.647   447  5910 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-12 20:53:30.648   447  5910 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-12 20:53:30.648   447  5910 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-12 20:53:30.648   447  5910 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-12 20:53:30.648   447  5910 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-12 20:53:30.648   447  5910 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-12 20:53:30.648   447  5910 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-12 20:53:30.648   447  5910 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-12 20:53:30.648   447  5910 D CCodecConfig: c2 config diff is Dict {
+12-12 20:53:30.648   447  5910 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-12 20:53:30.648   447  5910 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 32768
+12-12 20:53:30.648   447  5910 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-12 20:53:30.648   447  5910 D CCodecConfig:   string input.media-type.value = "audio/vorbis"
+12-12 20:53:30.648   447  5910 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-12 20:53:30.648   447  5910 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-12 20:53:30.648   447  5910 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+12-12 20:53:30.648   447  5910 D CCodecConfig: }
+12-12 20:53:30.649   447  5910 D MediaCodec: flushMediametrics
+12-12 20:53:30.649   447  5910 D CCodec  : [c2.android.vorbis.decoder] buffers are bound to CCodec for this session
+12-12 20:53:30.649   447  5910 D CCodecConfig: no c2 equivalents for durationUs
+12-12 20:53:30.649   447  5910 D CCodecConfig: no c2 equivalents for csd-1
+12-12 20:53:30.649   447  5910 D CCodecConfig: no c2 equivalents for flags
+12-12 20:53:30.649   447  5910 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 70000
+12-12 20:53:30.649   447  5910 W Codec2Client: query -- param skipped: index = 1107298332.
+12-12 20:53:30.649   447  5910 D CCodec  : encoding statistics level = 0
+12-12 20:53:30.649   447  5910 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-12 20:53:30.649   447  5910 D CCodec  :   int32_t bitrate = 70000
+12-12 20:53:30.649   447  5910 D CCodec  :   int32_t channel-count = 1
+12-12 20:53:30.649   447  5910 D CCodec  :   int32_t max-input-size = 32768
+12-12 20:53:30.649   447  5910 D CCodec  :   string mime = "audio/vorbis"
+12-12 20:53:30.649   447  5910 D CCodec  :   int32_t sample-rate = 48000
+12-12 20:53:30.649   447  5910 D CCodec  : }
+12-12 20:53:30.649   447  5910 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-12 20:53:30.649   447  5910 D CCodec  :   int32_t channel-count = 1
+12-12 20:53:30.649   447  5910 D CCodec  :   string mime = "audio/raw"
+12-12 20:53:30.649   447  5910 D CCodec  :   int32_t sample-rate = 48000
+12-12 20:53:30.649   447  5910 D CCodec  :   int32_t channel-mask = 1
+12-12 20:53:30.649   447  5910 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-12 20:53:30.649   447  5910 D CCodec  : }
+12-12 20:53:30.649   447  5910 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-12 20:53:30.649   447  5910 I MediaCodec: MediaCodec will operate in async mode
+12-12 20:53:30.649   447  5909 D MediaCodec: keep callback message for reclaim
+12-12 20:53:30.649   447  5910 W Codec2Client: query -- param skipped: index = 1342179345.
+12-12 20:53:30.649   447  5910 W Codec2Client: query -- param skipped: index = 2415921170.
+12-12 20:53:30.650   459   825 D BufferPoolAccessor2.0: bufferpool2 0x7a2af817d8a8 : 0(0 size) total buffers - 0(0 size) used buffers - 94/97 (recycle/alloc) - 3/96 (fetch/transfer)
+12-12 20:53:30.650   459   825 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7a2af817d8a8 cached: 0/0M, 0/0% in use; allocs: 97, 97% recycled; transfers: 96, 97% unfetched
+12-12 20:53:30.650   447  5910 D CCodecBufferChannel: [c2.android.vorbis.decoder#675] Created input block pool with allocatorID 16 => poolID 58 - OK (0)
+12-12 20:53:30.650   447  2544 D BufferPoolAccessor2.0: bufferpool2 0x7666750e4c18 : 0(0 size) total buffers - 0(0 size) used buffers - 93/101 (recycle/alloc) - 8/198 (fetch/transfer)
+12-12 20:53:30.650   447  2544 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7666750e4c18 cached: 0/0M, 0/0% in use; allocs: 101, 92% recycled; transfers: 198, 96% unfetched
+12-12 20:53:30.650   447  5910 I CCodecBufferChannel: [c2.android.vorbis.decoder#675] Created output block pool with allocatorID 16 => poolID 78 - OK
+12-12 20:53:30.650   447  5910 D CCodecBufferChannel: [c2.android.vorbis.decoder#675] Configured output block pool ids 78 => OK
+12-12 20:53:30.652   459  5911 D SimpleC2Component: Using output block pool with poolID 78 => got 78 - 0
+12-12 20:53:30.659   383  2896 D AudioFlinger: Client defaulted notificationFrames to 12512 for frameCount 25024
+12-12 20:53:30.660   383  2896 D AF::TrackHandle: OpPlayAudio: track:112 usage:5 not muted
+12-12 20:53:30.661   383  2896 D audioserver: FGS Logger Transaction failed
+12-12 20:53:30.661   383  2896 D audioserver: -129
+12-12 20:53:30.662   447  5908 D AudioTrack: getTimestamp_l(72): device stall time corrected using current time 1042077012816
+12-12 20:53:30.730   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(33)
+12-12 20:53:31.002   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(2)
+12-12 20:53:31.299  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QDesign Circle\E']].
+12-12 20:53:31.299  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QDesign Circle\E'].
+12-12 20:53:31.433  2357  2520 D EGL_emulation: app_time_stats: avg=34.27ms min=23.49ms max=49.37ms count=27
+12-12 20:53:31.761   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(11)
+12-12 20:53:31.764   788   788 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 20:53:31.798   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(19)
+12-12 20:53:31.822   447  5908 D AudioTrack: stop(72): called with 82980 frames delivered
+12-12 20:53:32.229   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(10)
+12-12 20:53:32.317   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(2)
+12-12 20:53:32.414   501  1923 I MediaFocusControl: abandonAudioFocus() from uid/pid 10117/788 clientId=android.media.AudioManager@9470e11
+12-12 20:53:32.415   788  5903 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-12 20:53:32.415   788  5903 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-12 20:53:32.415   447  2112 D NuPlayerDriver: reset(0x7666b50d0b10) at state 6
+12-12 20:53:32.427   447  5910 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-12 20:53:32.427   459   825 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-12 20:53:32.427   459   825 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-12 20:53:32.428   447  5909 D MediaCodec: flushMediametrics
+12-12 20:53:32.429   447  5905 D NuPlayerDriver: notifyResetComplete(0x7666b50d0b10)
+12-12 20:53:32.432   447  5909 W AMessage: failed to post message as target looper for handler 0 is gone.
+12-12 20:53:32.455  2357  2520 D EGL_emulation: app_time_stats: avg=32.84ms min=19.94ms max=45.49ms count=28
+12-12 20:53:32.484   383   488 D audioserver: FGS Logger Transaction failed
+12-12 20:53:32.484   383   488 D audioserver: -129
+12-12 20:53:32.496   383   488 D audioserver: FGS Logger Transaction failed
+12-12 20:53:32.496   383   488 D audioserver: -129
+12-12 20:53:32.544  2357  2377 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QDesign Circle\E'].
+12-12 20:53:32.654  2357  2377 D UiObject2: Clicking on (377, 1622).
+12-12 20:53:32.654  2357  2377 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@197720; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(243, 1591 - 511, 1654); boundsInWindow: Rect(243, 1591 - 511, 1654); packageName: com.telegramyou.app.debug; className: android.widget.TextView; text: Design Circle; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-12 20:53:32.680  5823  5823 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=377.0, y[0]=1622.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1044069, downTime=1044069, deviceId=-1, source=0x1002, displayId=0, eventId=-17498977 }
+12-12 20:53:32.690  5823  5823 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=377.0, y[0]=1622.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1044103, downTime=1044069, deviceId=-1, source=0x1002, displayId=0, eventId=-570870651 }
+12-12 20:53:32.718   383   955 D audioserver: FGS Logger Transaction failed
+12-12 20:53:32.718   383   955 D audioserver: -129
+12-12 20:53:32.737  2357  2377 W GestureController: Gestures took longer than expected (82ms >> 16ms), device might be in a busy state.
+12-12 20:53:32.952   383   488 D audioserver: FGS Logger Transaction failed
+12-12 20:53:32.952   383   488 D audioserver: -129
+12-12 20:53:33.103  2357  4444 E BitmapFactory: Unable to decode stream: java.io.FileNotFoundException: android.resource:/com.telegramyou.app.debug/2131230963: open failed: ENOENT (No such file or directory)
+12-12 20:53:33.372  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\Q42 members\E']].
+12-12 20:53:33.372  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\Q42 members\E'].
+12-12 20:53:33.387  2357  2377 D UiDevice: Waiting 10000ms for SearchCondition[gone=BySelector [TEXT='reply']].
+12-12 20:53:33.387  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='reply'].
+12-12 20:53:33.393  2357  2377 D UiDevice: Waiting 20000ms for SearchCondition[hasObject=BySelector [TEXT='\QDesign Circle\E']].
+12-12 20:53:33.393  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QDesign Circle\E'].
+12-12 20:53:33.409  2357  2377 D UiDevice: Retrieving nodes with selector: BySelector [TEXT='\QDesign Circle\E'].
+12-12 20:53:33.417  2357  2377 D UiObject2: Clicking on (449, 126).
+12-12 20:53:33.417  2357  2377 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@198ccd; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(279, 89 - 619, 163); boundsInWindow: Rect(279, 89 - 619, 163); packageName: com.telegramyou.app.debug; className: android.widget.TextView; text: Design Circle; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-12 20:53:33.432  5823  5823 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=449.0, y[0]=126.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1044832, downTime=1044832, deviceId=-1, source=0x1002, displayId=0, eventId=-698717983 }
+12-12 20:53:33.445  5823  5823 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=449.0, y[0]=126.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1044858, downTime=1044832, deviceId=-1, source=0x1002, displayId=0, eventId=-457256122 }
+12-12 20:53:33.446   383   955 D audioserver: FGS Logger Transaction failed
+12-12 20:53:33.446   383   955 D audioserver: -129
+12-12 20:53:33.463  2357  2520 D EGL_emulation: app_time_stats: avg=47.37ms min=15.47ms max=214.98ms count=20
+12-12 20:53:33.471  2357  2377 W GestureController: Gestures took longer than expected (53ms >> 16ms), device might be in a busy state.
+12-12 20:53:33.474  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QInfo\E']].
+12-12 20:53:33.474  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QInfo\E'].
+12-12 20:53:33.475   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(8)
+12-12 20:53:33.581  2357  2377 D UiDevice: Waiting 2000ms for SearchCondition[hasObject=BySelector [TEXT='\QShared media\E']].
+12-12 20:53:33.581  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QShared media\E'].
+12-12 20:53:33.677   383   488 D audioserver: FGS Logger Transaction failed
+12-12 20:53:33.677   383   488 D audioserver: -129
+12-12 20:53:33.733  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QShared media\E'].
+12-12 20:53:33.748  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QShared media\E']].
+12-12 20:53:33.749  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QShared media\E'].
+12-12 20:53:33.752  2357  2377 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QShared media\E'].
+12-12 20:53:33.754  2357  2377 D UiObject2: Clicking on (284, 2181).
+12-12 20:53:33.754  2357  2377 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@19ae96; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(147, 2150 - 421, 2213); boundsInWindow: Rect(147, 2150 - 421, 2213); packageName: com.telegramyou.app.debug; className: android.widget.TextView; text: Shared media; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-12 20:53:33.766  5823  5823 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=284.0, y[0]=2181.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1045169, downTime=1045169, deviceId=-1, source=0x1002, displayId=0, eventId=-632047332 }
+12-12 20:53:33.775  5823  5823 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=284.0, y[0]=2181.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1045189, downTime=1045169, deviceId=-1, source=0x1002, displayId=0, eventId=-658473233 }
+12-12 20:53:33.777   383   955 D audioserver: FGS Logger Transaction failed
+12-12 20:53:33.777   383   955 D audioserver: -129
+12-12 20:53:33.805  2357  2377 W GestureController: Gestures took longer than expected (50ms >> 16ms), device might be in a busy state.
+12-12 20:53:33.806  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QFiles\E']].
+12-12 20:53:33.807  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QFiles\E'].
+12-12 20:53:33.884  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QFiles\E']].
+12-12 20:53:33.884  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QFiles\E'].
+12-12 20:53:33.900  2357  2377 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QFiles\E'].
+12-12 20:53:33.905  2357  2377 D UiObject2: Clicking on (287, 293).
+12-12 20:53:33.905  2357  2377 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@19b447; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(248, 267 - 327, 320); boundsInWindow: Rect(248, 267 - 327, 320); packageName: com.telegramyou.app.debug; className: android.widget.TextView; text: Files; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-12 20:53:33.916  5823  5823 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=287.0, y[0]=293.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1045319, downTime=1045319, deviceId=-1, source=0x1002, displayId=0, eventId=-307021825 }
+12-12 20:53:33.926  5823  5823 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=287.0, y[0]=293.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1045339, downTime=1045319, deviceId=-1, source=0x1002, displayId=0, eventId=-361343784 }
+12-12 20:53:33.962  2357  2377 W GestureController: Gestures took longer than expected (57ms >> 16ms), device might be in a busy state.
+12-12 20:53:33.962  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QExpressive-guidelines.pdf\E']].
+12-12 20:53:33.962  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:34.098  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:34.108   383   488 D audioserver: FGS Logger Transaction failed
+12-12 20:53:34.108   383   488 D audioserver: -129
+12-12 20:53:34.203  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:34.308  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:34.411  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:34.515  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:34.617  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:34.720  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:34.822  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:34.924  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:35.027  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:35.029  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QExpressive-guidelines.pdf\E']].
+12-12 20:53:35.029  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:35.381  2343  2353 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-12 20:53:35.381  2343  2353 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-12 20:53:35.381  2343  2353 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-12 20:53:35.381  2343  2353 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-12 20:53:35.381  2343  2353 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-12 20:53:35.381  2343  2353 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-12 20:53:35.381  2343  2353 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-12 20:53:35.381  2343  2353 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-12 20:53:35.381  2343  2353 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-12 20:53:35.381  2343  2353 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-12 20:53:35.400  2580  4930 I AbstractFileContentProvider: file '/storage/emulated/0/googletest/test_outputfiles/76-shared-files.png': found
+12-12 20:53:35.447  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\Qrelease-notes.txt\E']].
+12-12 20:53:35.447  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\Qrelease-notes.txt\E'].
+12-12 20:53:35.453  2357  2377 D UiDevice: Retrieving node with selector: BySelector [TEXT='\Qrelease-notes.txt\E'].
+12-12 20:53:35.455  2357  2377 D UiObject2: Clicking on (377, 635).
+12-12 20:53:35.455  2357  2377 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@19bc07; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(210, 604 - 545, 667); boundsInWindow: Rect(210, 604 - 545, 667); packageName: com.telegramyou.app.debug; className: android.widget.TextView; text: release-notes.txt; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-12 20:53:35.466  5823  5823 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=377.0, y[0]=635.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1046870, downTime=1046870, deviceId=-1, source=0x1002, displayId=0, eventId=-912287582 }
+12-12 20:53:35.480  2357  2520 D EGL_emulation: app_time_stats: avg=89.21ms min=9.32ms max=1300.93ms count=22
+12-12 20:53:35.484  5823  5823 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=377.0, y[0]=635.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1046890, downTime=1046870, deviceId=-1, source=0x1002, displayId=0, eventId=-80556283 }
+12-12 20:53:35.485   383   955 D audioserver: FGS Logger Transaction failed
+12-12 20:53:35.485   383   955 D audioserver: -129
+12-12 20:53:35.500  2357  2377 W GestureController: Gestures took longer than expected (44ms >> 16ms), device might be in a busy state.
+12-12 20:53:35.542   387   387 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 20:53:35.548   325   325 D Zygote  : Forked child process 5915
+12-12 20:53:35.556  2357  2357 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@43df5b5 in: PAUSED
+12-12 20:53:35.597  5915  5915 I .intentresolver: Using CollectorTypeCC GC.
+12-12 20:53:35.598  5915  5915 W .intentresolver: Unexpected CPU variant for x86: x86_64.
+12-12 20:53:35.598  5915  5915 W .intentresolver: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-12 20:53:35.608  5915  5915 E .intentresolver: Not starting debugger since process cannot load the jdwp agent.
+12-12 20:53:35.624  5915  5915 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10061; state: ENABLED
+12-12 20:53:35.624  5915  5915 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10061; state: ENABLED
+12-12 20:53:35.643  5915  5915 D CompatibilityChangeReporter: Compat change id reported: 3400644; UID 10061; state: ENABLED
+12-12 20:53:35.651  5915  5915 D nativeloader: Configuring clns-shared-6 for other apk /system/priv-app/IntentResolver/IntentResolver.apk. target_sdk_version=34, uses_libraries=, library_path=/system/priv-app/IntentResolver/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.intentresolver:/system/priv-app/IntentResolver:/system/lib64:/system_ext/lib64
+12-12 20:53:35.655   459   786 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-12 20:53:35.657  5915  5915 V GraphicsEnvironment: Currently set values for:
+12-12 20:53:35.657  5915  5915 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-12 20:53:35.658  5915  5915 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-12 20:53:35.658  5915  5915 V GraphicsEnvironment: ANGLE GameManagerService for com.android.intentresolver: false
+12-12 20:53:35.658  5915  5915 V GraphicsEnvironment: com.android.intentresolver is not listed in per-application setting
+12-12 20:53:35.659  5915  5915 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-12 20:53:35.684  5915  5915 D ChooserActions: Action (android.intent.action.VIEW) not supported for copying to clipboard
+12-12 20:53:35.684  5915  5915 E ChooserActions: android.intent.action.VIEW is not supported.
+12-12 20:53:35.684  5915  5933 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-12 20:53:35.687  5915  5915 D ShortcutLoader: reset shortcut loader for user UserHandle{0}
+12-12 20:53:35.688  5915  5939 D ShortcutLoader: querying direct share targets for user UserHandle{0}
+12-12 20:53:35.689  5915  5939 D ShortcutLoader: query ShortcutManager for user UserHandle{0}
+12-12 20:53:35.689  5915  5939 D ShortcutLoader: receive shortcuts from ShortcutManager for user UserHandle{0}
+12-12 20:53:35.691  5915  5933 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-12 20:53:35.692  5915  5933 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-12 20:53:35.695  5915  5915 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10061; state: ENABLED
+12-12 20:53:35.697  5915  5915 I ResolverListAdapter: Add DisplayResolveInfo component: ComponentInfo{com.android.htmlviewer/com.android.htmlviewer.HTMLViewerActivity}, intent component: ComponentInfo{com.android.htmlviewer/com.android.htmlviewer.HTMLViewerActivity}
+12-12 20:53:35.698  5915  5915 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10061; state: ENABLED
+12-12 20:53:35.706   788   843 D SplashScreenView: Build android.window.SplashScreenView{7851345 V.E...... ......ID 0,0-0,0}
+12-12 20:53:35.706   788   843 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-12 20:53:35.706   788   843 D SplashScreenView: Branding: view: android.view.View{be66a9a G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-12 20:53:35.716  5915  5915 D ChooserActivity: System Time Cost is 39
+12-12 20:53:35.717   383   488 D audioserver: FGS Logger Transaction failed
+12-12 20:53:35.717   383   488 D audioserver: -129
+12-12 20:53:35.742   325   325 D Zygote  : Forked child process 5942
+12-12 20:53:35.758  5942  5942 I roid.htmlviewer: Using CollectorTypeCC GC.
+12-12 20:53:35.758  5942  5942 W roid.htmlviewer: Unexpected CPU variant for x86: x86_64.
+12-12 20:53:35.758  5942  5942 W roid.htmlviewer: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-12 20:53:35.780  5942  5942 E roid.htmlviewer: Not starting debugger since process cannot load the jdwp agent.
+12-12 20:53:35.798  5942  5942 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10090; state: ENABLED
+12-12 20:53:35.798  5942  5942 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10090; state: ENABLED
+12-12 20:53:35.803  5942  5942 D CompatibilityChangeReporter: Compat change id reported: 3400644; UID 10090; state: ENABLED
+12-12 20:53:35.808  5942  5942 D nativeloader: Configuring clns-shared-6 for other apk /system/app/HTMLViewer/HTMLViewer.apk. target_sdk_version=34, uses_libraries=, library_path=/system/app/HTMLViewer/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.htmlviewer:/system/app/HTMLViewer:/system/lib64:/system_ext/lib64
+12-12 20:53:35.845  5942  5942 V GraphicsEnvironment: Currently set values for:
+12-12 20:53:35.845  5942  5942 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-12 20:53:35.845  5942  5942 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-12 20:53:35.846  5942  5942 V GraphicsEnvironment: ANGLE GameManagerService for com.android.htmlviewer: false
+12-12 20:53:35.846  5942  5942 V GraphicsEnvironment: com.android.htmlviewer is not listed in per-application setting
+12-12 20:53:35.846  5942  5942 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-12 20:53:35.876  5942  5959 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-12 20:53:35.877  5942  5959 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-12 20:53:35.878  5942  5959 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-12 20:53:35.885  5942  5942 I WebViewFactory: Loading com.android.webview version 113.0.5672.136 (code 567263606)
+12-12 20:53:35.887  5942  5942 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-12 20:53:35.887  5942  5942 D nativeloader: Configuring product-clns-7 for unbundled product apk /product/app/webview/webview.apk. target_sdk_version=34, uses_libraries=, library_path=/product/app/webview/lib/x86_64:/product/app/webview/webview.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/product/lib64:/system/product/lib64
+12-12 20:53:35.888  5942  5942 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-12 20:53:35.897  5942  5942 I cr_WVCFactoryProvider: Loaded version=113.0.5672.136 minSdkVersion=1 isBundle=false multiprocess=true packageId=2
+12-12 20:53:35.904  5942  5965 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.android.htmlviewer/app_webview/variations_seed_new"
+12-12 20:53:35.904  5942  5965 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.android.htmlviewer/app_webview/variations_seed"
+12-12 20:53:35.905  5942  5965 I cr_VariationsUtils: Requesting new seed from IVariationsSeedServer
+12-12 20:53:35.911   325   325 D Zygote  : Forked child process 5966
+12-12 20:53:35.913  5942  5942 I cr_LibraryLoader: Successfully loaded native library
+12-12 20:53:35.914  5942  5942 I cr_CachingUmaRecorder: Flushed 8 samples from 8 histograms.
+12-12 20:53:35.920   924   924 I Zygote  : Entering forkRepeatedly native zygote loop
+12-12 20:53:35.924   924   924 D Zygote  : Forked child process 5968
+12-12 20:53:35.926  5968  5968 I ocessService0:0: Using CollectorTypeCC GC.
+12-12 20:53:35.926  5968  5968 W ocessService0:0: Unexpected CPU variant for x86: x86_64.
+12-12 20:53:35.926  5968  5968 W ocessService0:0: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-12 20:53:35.928  5968  5968 E ocessService0:0: Not starting debugger since process cannot load the jdwp agent.
+12-12 20:53:35.933  5942  5942 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10090; state: ENABLED
+12-12 20:53:35.936  5966  5966 I webview_service: Using CollectorTypeCC GC.
+12-12 20:53:35.936  5966  5966 W webview_service: Unexpected CPU variant for x86: x86_64.
+12-12 20:53:35.936  5966  5966 W webview_service: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-12 20:53:35.937  5968  5968 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 99000; state: ENABLED
+12-12 20:53:35.937  5968  5968 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 99000; state: ENABLED
+12-12 20:53:35.939  5968  5968 D CompatibilityChangeReporter: Compat change id reported: 3400644; UID 99000; state: ENABLED
+12-12 20:53:35.940  5966  5966 E webview_service: Not starting debugger since process cannot load the jdwp agent.
+12-12 20:53:35.945  5966  5966 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10103; state: ENABLED
+12-12 20:53:35.945  5966  5966 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10103; state: ENABLED
+12-12 20:53:35.947  5966  5966 D CompatibilityChangeReporter: Compat change id reported: 3400644; UID 10103; state: ENABLED
+12-12 20:53:35.949  5966  5966 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-12 20:53:35.949  5966  5966 D nativeloader: Configuring product-clns-6 for unbundled product apk /product/app/webview/webview.apk. target_sdk_version=34, uses_libraries=, library_path=/product/app/webview/lib/x86_64:/product/app/webview/webview.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.webview:/product/lib64:/system/product/lib64
+12-12 20:53:35.949  5966  5966 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-12 20:53:35.952  5942  5983 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-12 20:53:35.957  5968  5968 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-12 20:53:35.965  5968  5968 W SystemServiceRegistry: No service published for: virtualdevice
+12-12 20:53:35.966  5968  5968 I cr_ChildProcessService: Creating new ChildProcessService pid=5968
+12-12 20:53:35.968  5942  5942 D CompatibilityChangeReporter: Compat change id reported: 214741472; UID 10090; state: ENABLED
+12-12 20:53:35.974  5942  5942 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10090; state: ENABLED
+12-12 20:53:35.977  5966  5966 V GraphicsEnvironment: Currently set values for:
+12-12 20:53:35.977  5966  5966 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-12 20:53:35.977  5966  5966 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-12 20:53:35.977  5966  5966 V GraphicsEnvironment: ANGLE GameManagerService for com.android.webview: false
+12-12 20:53:35.977  5966  5966 V GraphicsEnvironment: com.android.webview is not listed in per-application setting
+12-12 20:53:35.977  5966  5966 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-12 20:53:35.979  5966  5966 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:webview_service
+12-12 20:53:35.988  5966  5966 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10103; state: ENABLED
+12-12 20:53:35.988  5966  5966 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 10103; state: ENABLED
+12-12 20:53:35.992   501   514 D ConnectivityService: requestNetwork for uid/pid:1000/501 asUid: 10103 activeRequest: null callbackRequest: 51 [NetworkRequest [ REQUEST id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10103 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-12 20:53:35.992   501   721 D ConnectivityService: NetReassign [52 : null → 101] [c 0] [a 0] [i 1]
+12-12 20:53:35.993   501   714 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10103 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 20:53:35.993   501   714 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10103 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 20:53:35.993   501   714 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10103 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 20:53:35.993   501   714 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10103 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-12 20:53:35.999  5942  5942 D AutofillManager: Fill dialog is enabled:false, hints=[]
+12-12 20:53:36.001   325   325 D Zygote  : Forked child process 6019
+12-12 20:53:36.007  5942  6000 W cr_media: BLUETOOTH_CONNECT permission is missing.
+12-12 20:53:36.007  5942  6000 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-12 20:53:36.011  5942  5942 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10090; state: ENABLED
+12-12 20:53:36.012  5942  5942 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10090; state: DISABLED
+12-12 20:53:36.012  5942  5942 W OpenGLRenderer: Unknown dataspace 0
+12-12 20:53:36.013  5968  6011 I cr_LibraryLoader: Successfully loaded native library
+12-12 20:53:36.013  5968  6011 I cr_CachingUmaRecorder: Flushed 2 samples from 2 histograms.
+12-12 20:53:36.016  5968  6011 W SystemServiceRegistry: No service published for: uimode
+12-12 20:53:36.044  5942  5942 D CompatibilityChangeReporter: Compat change id reported: 193247900; UID 10090; state: ENABLED
+12-12 20:53:36.052  6019  6019 I iew:webview_apk: Using CollectorTypeCC GC.
+12-12 20:53:36.053  6019  6019 W iew:webview_apk: Unexpected CPU variant for x86: x86_64.
+12-12 20:53:36.053  6019  6019 W iew:webview_apk: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-12 20:53:36.054   387  1024 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10090 pid=0
+12-12 20:53:36.054   387  1024 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10090 => denied (136 us)
+12-12 20:53:36.054   387  1024 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10090 pid=0
+12-12 20:53:36.054   387  1024 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10090 => denied (84 us)
+12-12 20:53:36.054   387  1024 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10090 pid=0
+12-12 20:53:36.054   387  1024 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10090 => denied (27 us)
+12-12 20:53:36.054   387   401 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10090 pid=5942
+12-12 20:53:36.054   387   401 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10090 => denied (251 us)
+12-12 20:53:36.074  5966  6033 I cr_VariationsUtils: Scheduling seed download job
+12-12 20:53:36.078  6019  6019 E iew:webview_apk: Not starting debugger since process cannot load the jdwp agent.
+12-12 20:53:36.087  5942  5957 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-12 20:53:36.095  5966  6014 I cr_VariationsUtils: Downloading new seed
+12-12 20:53:36.097  6019  6019 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10103; state: ENABLED
+12-12 20:53:36.097  6019  6019 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10103; state: ENABLED
+12-12 20:53:36.098  6019  6019 D CompatibilityChangeReporter: Compat change id reported: 3400644; UID 10103; state: ENABLED
+12-12 20:53:36.099   324  6043 I resolv  : GetAddrInfoHandler::run: {101 101 101 983141 10103 0}
+12-12 20:53:36.107   324  6045 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 20:53:36.107   324  6044 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 20:53:36.115  6019  6019 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-12 20:53:36.116  6019  6019 D nativeloader: Configuring product-clns-6 for unbundled product apk /product/app/webview/webview.apk. target_sdk_version=34, uses_libraries=, library_path=/product/app/webview/lib/x86_64:/product/app/webview/webview.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.webview:/product/lib64:/system/product/lib64
+12-12 20:53:36.116   324  6045 I resolv  : res_nsend: used send_dg 143 terrno: 0
+12-12 20:53:36.116   324  6045 I resolv  : doQuery: rcode=0, ancount=6, return value=143
+12-12 20:53:36.117  6019  6019 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-12 20:53:36.123   324  6044 I resolv  : res_nsend: used send_dg 159 terrno: 0
+12-12 20:53:36.123   324  6044 I resolv  : doQuery: rcode=0, ancount=4, return value=159
+12-12 20:53:36.130  6019  6019 V GraphicsEnvironment: Currently set values for:
+12-12 20:53:36.130  6019  6019 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-12 20:53:36.130  6019  6019 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-12 20:53:36.133  6019  6019 V GraphicsEnvironment: ANGLE GameManagerService for com.android.webview: false
+12-12 20:53:36.133   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 20:53:36.134  5942  5957 I Gralloc4: mapper 4.x is not supported
+12-12 20:53:36.134  6019  6019 V GraphicsEnvironment: com.android.webview is not listed in per-application setting
+12-12 20:53:36.134  6019  6019 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-12 20:53:36.135  6019  6019 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:webview_apk
+12-12 20:53:36.137  5966  6014 D TrafficStats: tagSocket(63) with statsTag=0xffffffff, statsUid=-1
+12-12 20:53:36.178  5942  6013 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-12 20:53:36.180  6019  6019 I cr_LibraryLoader: Successfully loaded native library
+12-12 20:53:36.207   324  6063 I resolv  : GetAddrInfoHandler::run: {101 101 101 983141 10103 0}
+12-12 20:53:36.208   324  6065 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 20:53:36.208   324  6064 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 20:53:36.212   324  6065 I resolv  : res_nsend: used send_dg 135 terrno: 0
+12-12 20:53:36.213   324  6065 I resolv  : doQuery: rcode=0, ancount=6, return value=135
+12-12 20:53:36.233   324  6064 I resolv  : res_nsend: used send_dg 151 terrno: 0
+12-12 20:53:36.234   324  6064 I resolv  : doQuery: rcode=0, ancount=4, return value=151
+12-12 20:53:36.235  6019  6059 D TrafficStats: tagSocket(76) with statsTag=0xffffffff, statsUid=-1
+12-12 20:53:36.278  5966  6014 I cr_VariationsSeedFetch: Fetched first run seed in 183 ms
+12-12 20:53:36.332   325   325 I Zygote  : Process 1412 exited due to signal 9 (Killed)
+12-12 20:53:36.339   501   532 I libprocessgroup: Successfully killed process cgroup uid 10140 pid 1412 in 13ms
+12-12 20:53:36.403   501   514 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10090 pid=0
+12-12 20:53:36.403   501   514 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10090 => denied (82 us)
+12-12 20:53:36.403   501   514 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10090 pid=0
+12-12 20:53:36.403   501   514 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10090 => denied (10 us)
+12-12 20:53:36.403   501   514 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10090 pid=0
+12-12 20:53:36.403   501   514 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10090 => denied (8 us)
+12-12 20:53:36.419   501   518 I ActivityTaskManager: Displayed com.android.htmlviewer/.HTMLViewerActivity for user 0: +897ms
+12-12 20:53:36.432   788   841 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@4689ec1
+12-12 20:53:36.433   501   514 W InputManager-JNI: Input channel object '9f2098f Splash Screen com.android.htmlviewer (client)' was disposed without first being removed with the input manager!
+12-12 20:53:36.434  2357  2357 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@1b295f7
+12-12 20:53:36.439  5915  5915 D ShortcutLoader: destroyed, user: UserHandle{0}
+12-12 20:53:36.439  2357  2357 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@43df5b5 in: STOPPED
+12-12 20:53:36.447   501   514 I ImeTracker: com.android.htmlviewer:5813f60d: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 20:53:36.447   501   514 I ImeTracker: com.android.htmlviewer:5813f60d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 20:53:36.650   447  2542 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-12 20:53:37.618   788   788 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 20:53:37.646  5942  5957 D EGL_emulation: app_time_stats: avg=206.73ms min=26.20ms max=907.39ms count=6
+12-12 20:53:37.651   447  2542 D BufferPoolAccessor2.0: bufferpool2 0x7666750d6288 : 0(0 size) total buffers - 0(0 size) used buffers - 93/101 (recycle/alloc) - 8/198 (fetch/transfer)
+12-12 20:53:37.651   447  2542 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-12 20:53:37.657   459   786 D BufferPoolAccessor2.0: bufferpool2 0x7a2af817d8a8 : 0(0 size) total buffers - 0(0 size) used buffers - 93/97 (recycle/alloc) - 4/96 (fetch/transfer)
+12-12 20:53:37.657   459   786 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-12 20:53:38.584   330  2547 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 23569344
+12-12 20:53:40.014  2343  2353 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-12 20:53:40.014  2343  2353 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-12 20:53:40.014  2343  2353 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-12 20:53:40.014  2343  2353 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-12 20:53:40.014  2343  2353 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-12 20:53:40.014  2343  2353 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-12 20:53:40.014  2343  2353 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-12 20:53:40.014  2343  2353 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-12 20:53:40.014  2343  2353 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-12 20:53:40.014  2343  2353 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-12 20:53:40.041  2580  4930 I AbstractFileContentProvider: file '/storage/emulated/0/googletest/test_outputfiles/76b-file-opened.png': found
+12-12 20:53:40.094  2357  2377 D UiDevice: Waiting 2000ms for SearchCondition[hasObject=BySelector [TEXT='\QExpressive-guidelines.pdf\E']].
+12-12 20:53:40.094  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:40.203  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:40.620   788   788 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 20:53:40.703  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:40.805  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:40.907  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:41.009  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:41.112  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:41.215  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:41.317  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:41.420  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:41.521  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:41.623  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:41.726  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:41.745   788   788 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 20:53:41.832  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:41.934  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:42.036  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:42.138  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:42.141  2357  2377 D UiDevice: Pressing back button.
+12-12 20:53:42.179  2357  2357 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@43df5b5 in: RESTARTED
+12-12 20:53:42.179  2357  2357 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@43df5b5 in: STARTED
+12-12 20:53:42.181  2357  2357 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@43df5b5 in: RESUMED
+12-12 20:53:42.192   387   387 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 20:53:42.211  5942  5957 D EGL_emulation: app_time_stats: avg=349.07ms min=12.33ms max=4253.05ms count=13
+12-12 20:53:42.219  2357  2377 D UiDevice: Waiting 2000ms for SearchCondition[hasObject=BySelector [TEXT='\QExpressive-guidelines.pdf\E']].
+12-12 20:53:42.219  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QExpressive-guidelines.pdf\E'].
+12-12 20:53:42.317   501   532 I libprocessgroup: Successfully killed process cgroup uid 10078 pid 1484 in 0ms
+12-12 20:53:42.340   325   325 I Zygote  : Process 1484 exited due to signal 9 (Killed)
+12-12 20:53:42.344   501   855 I ImeTracker: com.telegramyou.app.debug:aa6c71c: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 20:53:42.345   501   855 I ImeTracker: com.telegramyou.app.debug:aa6c71c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 20:53:42.360   501   532 I libprocessgroup: Successfully killed process cgroup uid 2000 pid 2070 in 0ms
+12-12 20:53:42.366   325   325 I Zygote  : Process 2070 exited due to signal 9 (Killed)
+12-12 20:53:42.393  5942  5942 W cr_AwContents: WebView.destroy() called while WebView is still attached to window.
+12-12 20:53:42.396  5942  5942 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@b4de9ef
+12-12 20:53:42.397   501  1923 W InputManager-JNI: Input channel object 'caebbf6 com.android.htmlviewer/com.android.htmlviewer.HTMLViewerActivity (client)' was disposed without first being removed with the input manager!
+12-12 20:53:42.408   501   532 I libprocessgroup: Successfully killed process cgroup uid 99000 pid 5968 in 5ms
+12-12 20:53:42.432   924   924 I Zygote  : Process 5968 exited due to signal 9 (Killed)
+12-12 20:53:42.465   501   511 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.input.InputManagerService$$ExternalSyntheticLambda7
+12-12 20:53:42.465   501   511 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 20:53:42.466   501   511 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.am.ActivityManagerService$14
+12-12 20:53:42.466   501   511 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 20:53:42.466   501   511 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.am.ActivityManagerService$14
+12-12 20:53:42.467   501   511 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 20:53:42.867  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QMusic\E']].
+12-12 20:53:42.868  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QMusic\E'].
+12-12 20:53:42.873  2357  2377 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QMusic\E'].
+12-12 20:53:42.879  2357  2377 D UiObject2: Clicking on (461, 293).
+12-12 20:53:42.879  2357  2377 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@19b4c3; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(411, 267 - 512, 320); boundsInWindow: Rect(411, 267 - 512, 320); packageName: com.telegramyou.app.debug; className: android.widget.TextView; text: Music; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+12-12 20:53:42.898  5823  5823 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=461.0, y[0]=293.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1054294, downTime=1054294, deviceId=-1, source=0x1002, displayId=0, eventId=-933649137 }
+12-12 20:53:42.909  5823  5823 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=461.0, y[0]=293.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1054323, downTime=1054294, deviceId=-1, source=0x1002, displayId=0, eventId=-164931826 }
+12-12 20:53:42.912   383   955 D audioserver: FGS Logger Transaction failed
+12-12 20:53:42.912   383   955 D audioserver: -129
+12-12 20:53:42.939  2357  2377 W GestureController: Gestures took longer than expected (59ms >> 16ms), device might be in a busy state.
+12-12 20:53:42.964   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(33)
+12-12 20:53:43.073   383   488 D audioserver: FGS Logger Transaction failed
+12-12 20:53:43.073   383   488 D audioserver: -129
+12-12 20:53:43.520  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QNo music here yet\E']].
+12-12 20:53:43.520  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\QNo music here yet\E'].
+12-12 20:53:43.525  2357  2377 D UiDevice: Searching for node with selector: BySelector [SELECTED='true', CHILD='[TEXT='\QVoice\E']'].
+12-12 20:53:43.540  2357  2377 D UiDevice: Swiping from (918, 1200) to (162, 1200) in 20 steps.
+12-12 20:53:43.552  5823  5823 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=918.0, y[0]=1200.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1054954, downTime=1054954, deviceId=-1, source=0x1002, displayId=0, eventId=-474957706 }
+12-12 20:53:43.622   788   788 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 20:53:43.946  2357  2520 D EGL_emulation: app_time_stats: avg=82.70ms min=8.30ms max=649.18ms count=20
+12-12 20:53:44.231  5823  5823 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=162.0, y[0]=1200.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1055641, downTime=1054954, deviceId=-1, source=0x1002, displayId=0, eventId=-457400498 }
+12-12 20:53:44.253  2357  2377 D UiDevice: Waiting 2000ms for SearchCondition[hasObject=BySelector [SELECTED='true', CHILD='[TEXT='\QVoice\E']']].
+12-12 20:53:44.253  2357  2377 D UiDevice: Searching for node with selector: BySelector [SELECTED='true', CHILD='[TEXT='\QVoice\E']'].
+12-12 20:53:44.304  2357  2377 D UiDevice: Searching for node with selector: BySelector [SELECTED='true', CHILD='[TEXT='\QVoice\E']'].
+12-12 20:53:44.341  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [SELECTED='true', CHILD='[TEXT='\QVoice\E']']].
+12-12 20:53:44.347  2357  2377 D UiDevice: Searching for node with selector: BySelector [SELECTED='true', CHILD='[TEXT='\QVoice\E']'].
+12-12 20:53:44.710  2357  2377 D UiDevice: Searching for node with selector: BySelector [SELECTED='true', CHILD='[TEXT='\QLinks\E']'].
+12-12 20:53:44.741  2357  2377 D UiDevice: Swiping from (918, 1200) to (162, 1200) in 20 steps.
+12-12 20:53:44.759  5823  5823 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=918.0, y[0]=1200.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1056155, downTime=1056155, deviceId=-1, source=0x1002, displayId=0, eventId=-679537584 }
+12-12 20:53:44.947  2357  2520 D EGL_emulation: app_time_stats: avg=22.21ms min=3.55ms max=72.04ms count=38
+12-12 20:53:45.446  5823  5823 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=162.0, y[0]=1200.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=1056859, downTime=1056155, deviceId=-1, source=0x1002, displayId=0, eventId=-894478673 }
+12-12 20:53:45.477  2357  2377 D UiDevice: Waiting 2000ms for SearchCondition[hasObject=BySelector [SELECTED='true', CHILD='[TEXT='\QLinks\E']']].
+12-12 20:53:45.483  2357  2377 D UiDevice: Searching for node with selector: BySelector [SELECTED='true', CHILD='[TEXT='\QLinks\E']'].
+12-12 20:53:45.632  2357  2377 D UiDevice: Searching for node with selector: BySelector [SELECTED='true', CHILD='[TEXT='\QLinks\E']'].
+12-12 20:53:45.771  2357  2377 D UiDevice: Searching for node with selector: BySelector [SELECTED='true', CHILD='[TEXT='\QLinks\E']'].
+12-12 20:53:45.929  2357  2377 D UiDevice: Searching for node with selector: BySelector [SELECTED='true', CHILD='[TEXT='\QLinks\E']'].
+12-12 20:53:45.936  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [SELECTED='true', CHILD='[TEXT='\QLinks\E']']].
+12-12 20:53:45.936  2357  2377 D UiDevice: Searching for node with selector: BySelector [SELECTED='true', CHILD='[TEXT='\QLinks\E']'].
+12-12 20:53:45.946  2357  2377 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\Qm3.material.io\E']].
+12-12 20:53:45.947  2357  2377 D UiDevice: Searching for node with selector: BySelector [TEXT='\Qm3.material.io\E'].
+12-12 20:53:45.948   330  2547 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 23717312
+12-12 20:53:46.296  2343  2353 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-12 20:53:46.296  2343  2353 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-12 20:53:46.296  2343  2353 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-12 20:53:46.296  2343  2353 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-12 20:53:46.296  2343  2353 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-12 20:53:46.296  2343  2353 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-12 20:53:46.296  2343  2353 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-12 20:53:46.296  2343  2353 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-12 20:53:46.296  2343  2353 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-12 20:53:46.296  2343  2353 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-12 20:53:46.323  2580  4930 I AbstractFileContentProvider: file '/storage/emulated/0/googletest/test_outputfiles/76c-shared-links.png': found
+12-12 20:53:46.368  2357  2377 D UiDevice: Executing shell command: settings put global heads_up_notifications_enabled 1
+12-12 20:53:46.378  2357  2377 D UiDevice: Setting orientation to natural.
+12-12 20:53:46.378  5823  5823 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10112; state: ENABLED
+12-12 20:53:46.379  2357  2377 D UiDevice: Waiting 2000ms for Condition[displayRotation=0, displayId=0].
+12-12 20:53:46.380  2357  2377 D UiDevice: Unfreezing rotation.
+12-12 20:53:46.381  2357  2377 I TestRunner: finished: sharedMediaHasATabPerKind(com.telegramyou.app.SmokeTest)
