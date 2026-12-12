@@ -152,9 +152,9 @@ val maskedApiHash: Pair<String, String> = run {
 
 android {
     namespace = "com.telegramyou.app"
-    // Compose UI 1.13.1 requires SDK 37.1. The target SDK controls runtime behavior separately.
+    // Compose UI 1.14.0-alpha02 requires SDK 37.2. The target SDK controls runtime behavior separately.
     compileSdk {
-        version = release(37) { minorApiLevel = 1 }
+        version = release(37) { minorApiLevel = 2 }
     }
 
     // The languages the app speaks, listed for Android 13's per-app language
@@ -333,8 +333,8 @@ dependencies {
     // a plain JVM module that builds without the SDK.
     implementation(project(":core"))
 
-    // The stable BOM aligns the Compose libraries used by Material 3 Expressive.
-    val composeBom = platform("androidx.compose:compose-bom:2026.12.00")
+    // The alpha BOM aligns Compose UI, runtime and testing with Material 3 Expressive.
+    val composeBom = platform("androidx.compose:compose-bom-alpha:2026.12.00")
     implementation(composeBom)
     androidTestImplementation(composeBom)
 
@@ -358,10 +358,10 @@ dependencies {
     // rather than a library they link against.
     androidTestUtil("androidx.test.services:test-services:1.6.0")
 
-    // Keep Expressive and the navigation suite on the same stable version.
+    // Keep Expressive and the navigation suite on the same pre-release.
     // The Compose BOM still controls the underlying Compose libraries.
-    implementation("androidx.compose.material3:material3:1.5.0")
-    implementation("androidx.compose.material3:material3-adaptive-navigation-suite:1.5.0")
+    implementation("androidx.compose.material3:material3:1.6.0-alpha02")
+    implementation("androidx.compose.material3:material3-adaptive-navigation-suite:1.6.0-alpha02")
     // The player behind video messages. Media3 is androidx's own — there is
     // no Material component for playback, and the alternative was MediaPlayer
     // with a SurfaceView and every format quirk handled by hand.

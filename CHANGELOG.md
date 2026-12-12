@@ -14,7 +14,7 @@ README.md.
 - **Chat previews show the whole frame.** Screenshots and videos keep their proportions, and mixed albums show every photo and video.
 - **Photos sent as media are compressed before upload.** Originals are available when sending as files.
 - **Pinned messages fold away smoothly** when the composer needs more space.
-- **Updated Compose, Kotlin and the Android build tools.**
+- **Updated Material 3 Expressive, Compose, Kotlin and the Android build tools.**
 
 ## 3.2
 
