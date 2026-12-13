@@ -96,7 +96,7 @@ internal fun AttachmentTray(
     inField: Boolean = false
 ) {
     val tileWidth = if (inField) FIELD_TILE_WIDTH else TILE
-    val tileHeight = if (inField) FIELD_TILE_HEIGHT else TILE
+    val tileHeight = if (inField) FIELD_TILE_WIDTH else TILE
     val items: List<Pair<String, String?>> = when (draft) {
         is AttachmentDraft.Photos -> draft.uris.map { it to null }
         is AttachmentDraft.Files -> draft.uris.zip(draft.names)
@@ -224,7 +224,7 @@ internal fun AttachmentTray(
                     AsyncImage(
                         model = uri,
                         contentDescription = tr("Photo ${index + 1}", "Фото ${index + 1}"),
-                        contentScale = ContentScale.Fit,
+                        contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize()
                     )
                 } else {
@@ -319,7 +319,6 @@ private val TILE_GAP = 8.dp
 
 /** Inside the field the pictures are larger, and taller than wide, as in the reference. */
 private val FIELD_TILE_WIDTH = 96.dp
-private val FIELD_TILE_HEIGHT = 112.dp
 
 /**
  * A video waiting in the tray (2.8.1): its first frame, read by the platform
@@ -340,7 +339,7 @@ private fun VideoFrame(uri: String, description: String) {
             .semantics { contentDescription = description }
     ) {
         frame?.let {
-            Image(it, contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
+            Image(it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         }
         Surface(
             shape = CircleShape,

@@ -55,12 +55,9 @@ wallpaper.
 - **Sign in** — phone, QR code, login email, two-step password. Tablets
   get a navigation rail.
 
-## Latest: 3.2.2
+## Latest: 3.2.3
 
-🖼️ Fitted photos and videos fill the space around each frame with a blurred
-copy of the image. 🎬 The media viewer opens and closes smoothly from chat
-previews. This update also includes photo compression, mixed album fixes and
-a smoothly folding pinned banner from 3.2.1. See the [changelog](CHANGELOG.md).
+📎 Photo and video thumbnails in the composer are square again. See the [changelog](CHANGELOG.md).
 
 ## Screenshots
 

@@ -214,7 +214,7 @@ internal fun RecentPhotoCarousel(
                 AsyncImage(
                     model = uri,
                     contentDescription = if (picked) tr("Recent photo, picked", "Недавнее фото, выбрано") else tr("Recent photo", "Недавнее фото"),
-                    contentScale = ContentScale.Fit,
+                    contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize()
                 )
                 if (picked) {

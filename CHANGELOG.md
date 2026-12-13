@@ -9,6 +9,10 @@ where the rest lives. When a version is released, its notes go at the top
 here and its one-paragraph summary replaces the "Latest" section of
 README.md.
 
+## 3.2.3
+
+- 📎 Restored square photo and video thumbnails in the composer.
+
 ## 3.2.2
 
 - **Fitted photos and videos use a blurred backdrop** based on the image itself.

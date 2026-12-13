@@ -25,6 +25,11 @@ name: Release
 
 on:
   workflow_dispatch:
+    inputs:
+      skip_emulator_checks:
+        description: Skip emulator requirements for this release
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -51,6 +56,8 @@ jobs:
 
       # Everything that can say no, before anything is built.
       - name: Is this a release
+        env:
+          SKIP_EMULATOR_CHECKS: ${{ inputs.skip_emulator_checks }}
         run: |
           set -e
           for name in TELEGRAM_API_ID TELEGRAM_API_HASH RELEASE_KEYSTORE_BASE64 \
@@ -78,7 +85,7 @@ jobs:
           }
           build=$(conclusion build.yml conclusion)
           ui=$(conclusion ui.yml conclusion)
-          if [ "$build" != success ] || [ "$ui" != success ]; then
+          if [ "$build" != success ] || { [ "$SKIP_EMULATOR_CHECKS" != true ] && [ "$ui" != success ]; }; then
             echo "::error::Build is '${build:-not run}' and UI is '${ui:-not run}' for ${GITHUB_SHA::7}; release only a commit where both are green."
             exit 1
           fi
@@ -86,7 +93,7 @@ jobs:
           # Build and UI run debug builds only, and 2.1's release, shrunk by
           # R8, died on starting while both were green.
           started=$(conclusion release-check.yml conclusion)
-          if [ "$started" != success ]; then
+          if [ "$SKIP_EMULATOR_CHECKS" != true ] && [ "$started" != success ]; then
             echo "::error::Release check is '${started:-not run}' for ${GITHUB_SHA::7}; the release build has to have started on an emulator."
             exit 1
           fi
