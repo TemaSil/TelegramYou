@@ -3999,10 +3999,17 @@ class SmokeTest {
         waitFor(By.text("Message"), "Lina's conversation")
         tapTopmost(By.text("Lina Park"))
         waitFor(By.text("Info"), "Lina's profile")
-        val tabsY = device.findObject(By.text("Info")).visibleBounds.centerY()
+        var profileTabsY: Int? = null
         repeat(8) {
-            if (!device.hasObject(By.text("Common groups"))) {
+            if (device.hasObject(By.text("Common groups"))) return@repeat
+            try {
+                val tabsY = profileTabsY ?: device.findObject(By.text("Info"))?.visibleBounds?.centerY()
+                    ?: return@repeat
+                profileTabsY = tabsY
                 device.swipe(device.displayWidth * 4 / 5, tabsY, device.displayWidth / 5, tabsY, 20)
+            } catch (_: StaleObjectException) {
+                // A compacting header can replace the tabs during a frame.
+                device.waitForIdle(IDLE_TIMEOUT)
             }
         }
         waitFor(By.text("Common groups"), "the last profile tab")
