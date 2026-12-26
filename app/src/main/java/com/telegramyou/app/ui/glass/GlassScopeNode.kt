@@ -3,7 +3,6 @@ package com.telegramyou.app.ui.glass
 import android.graphics.RuntimeShader
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -13,7 +12,6 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.layout.LayoutCoordinates
-import androidx.compose.ui.layout.positionOnScreen
 import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
 import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.node.LayoutAwareModifierNode
@@ -105,11 +103,6 @@ internal class GlassScopeNode(
     override fun onPlaced(coordinates: LayoutCoordinates) {
         this.coordinates = coordinates
     }
-
-    suspend fun menuSnapshot(): androidx.compose.ui.graphics.ImageBitmap? = backdrop?.snapshot()
-
-    fun screenOrigin(): Offset? =
-        coordinates?.takeIf { it.isAttached }?.positionOnScreen()?.takeIf { it.isSpecified }
 
     override fun ContentDrawScope.draw() {
         val backdrop = backdrop

@@ -1,6 +1,5 @@
 package com.telegramyou.app
 
-import com.telegramyou.app.ui.glass.MenuGlassHost
 import com.telegramyou.app.ui.media.PictureInPicture
 import kotlinx.coroutines.launch
 import androidx.lifecycle.lifecycleScope
@@ -231,7 +230,6 @@ open class MainActivity : ComponentActivity() {
                         ) {
                         CompositionLocalProvider(androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner provides owner) {
                         androidx.compose.runtime.key(repository) {
-                        MenuGlassHost(appearance.materialGlass) {
                         TelegramYouNavHost(
                             repository = repository,
                             appearance = app.appearance,
@@ -251,7 +249,6 @@ open class MainActivity : ComponentActivity() {
                             onDemoRequested = { app.setDemoMode(!app.isSwitchedToDemo) },
                             accounts = app.accounts
                         )
-                        }
                         }
                         }
                         }
