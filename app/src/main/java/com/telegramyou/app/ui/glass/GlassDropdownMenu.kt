@@ -7,6 +7,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.DropdownMenu
@@ -38,12 +39,13 @@ private val LocalMenuGlass = staticCompositionLocalOf<GlassScopeImpl?> { null }
 
 @Composable
 internal fun MenuGlassHost(enabled: Boolean, content: @Composable () -> Unit) {
-    if (enabled && Build.VERSION.SDK_INT >= MATERIAL_GLASS_MIN_SDK) {
-        GlassScope(Modifier.fillMaxSize()) {
-            CompositionLocalProvider(LocalMenuGlass provides (this as GlassScopeImpl), content = content)
-        }
-    } else {
-        content()
+    val active = enabled && Build.VERSION.SDK_INT >= MATERIAL_GLASS_MIN_SDK
+    val scope = remember { GlassScopeImpl() }
+    val appearance = remember { GlassAppearance() }
+    val capture = if (active) Modifier.then(GlassScopeElement(scope, appearance, 0.dp)) else Modifier
+    // Keep the content at the same composition position across opt-in changes.
+    Box(Modifier.fillMaxSize().then(capture)) {
+        CompositionLocalProvider(LocalMenuGlass provides scope.takeIf { active }, content = content)
     }
 }
 

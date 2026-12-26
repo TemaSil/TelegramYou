@@ -1205,6 +1205,7 @@ class SmokeTest {
         tap(By.text("Edit"))
         waitFor(By.desc("Cancel edit"), "the note opened for editing")
         tap(By.desc("Cancel edit"))
+        waitFor(By.desc("Show as chat"), "the note grid after cancelling edit")
         tap(By.text("Color tokens & springs"))
         tap(By.text("Delete"))
         waitFor(By.text("Delete message?"), "the delete confirmation")
