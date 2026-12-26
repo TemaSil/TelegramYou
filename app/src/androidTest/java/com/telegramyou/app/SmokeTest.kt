@@ -4735,6 +4735,8 @@ class SmokeTest {
             device.pressBack()
             tap(By.text("Chats"))
             waitFor(By.text("Material Design"), "the chat list again")
+            waitFor(By.desc("Compose"), "the glass compose button")
+            screenshot("52f-material-glass-fab")
             scrollChatsTo(By.text("Lina Park"))
             tap(By.text("Lina Park"))
             waitFor(By.desc("Emoji, GIFs and stickers"), "the glass chat composer")
@@ -4742,6 +4744,27 @@ class SmokeTest {
         } finally {
             InstrumentationRegistry.getInstrumentation().runOnMainSync { app.appearance.setMaterialGlass(prior) }
         }
+    }
+
+    @Test
+    fun holdingAReactionOpensItsAuthors() {
+        signIn()
+        waitFor(By.text("Material Design"), "the chat list")
+        awaitNoHeadsUp()
+        tap(By.text("Material Design"))
+        val reaction = By.text("👍")
+        scrollBackTo(reaction, "a message with a thumbs-up reaction")
+        repeat(3) {
+            if (device.hasObject(By.text("Who reacted"))) return@repeat
+            try {
+                device.findObject(reaction)?.longClick()
+            } catch (_: StaleObjectException) {
+                // A refreshed message can replace this chip between lookup and touch.
+            }
+            device.wait(Until.hasObject(By.text("Who reacted")), SHORT_WAIT)
+        }
+        waitFor(By.text("Who reacted"), "the reaction authors")
+        screenshot("52g-reaction-authors")
     }
 
     @Test

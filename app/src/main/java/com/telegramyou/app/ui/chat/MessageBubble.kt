@@ -67,8 +67,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -126,6 +124,7 @@ internal fun MessageBubble(
     onDelete: () -> Unit,
     onReact: () -> Unit,
     onReactionToggled: (String) -> Unit,
+    onReactionHeld: (String) -> Unit,
     /**
      * The reactions offered over this message's menu, with Telegram's
      * animations where they have arrived; the full list is behind the arrow.
@@ -817,7 +816,8 @@ internal fun MessageBubble(
                     ReactionRow(
                         reactions = message.reactions,
                         outgoing = outgoing,
-                        onToggle = onReactionToggled
+                        onToggle = { if (!isSelecting) onReactionToggled(it) },
+                        onHold = { if (!isSelecting) onReactionHeld(it) }
                     )
                 }
                 if (!frameless) {
@@ -1202,8 +1202,7 @@ internal fun fullDate(epochSeconds: Long): String =
 /**
  * The chips under a message's text.
  *
- * FilterChip rather than anything hand-drawn: the state it already models —
- * selected or not, with the tonal fill and the state layer that go with it —
+ * A compact surface with its selected state and two gestures. It
  * is exactly the distinction a reaction needs, between one we are part of and
  * one we are not. A count of one is shown as the bare emoji, because "🔥 1"
  * says nothing "🔥" does not.
@@ -1221,7 +1220,8 @@ internal fun fullDate(epochSeconds: Long): String =
 internal fun ReactionRow(
     reactions: List<MessageReaction>,
     outgoing: Boolean,
-    onToggle: (String) -> Unit
+    onToggle: (String) -> Unit,
+    onHold: (String) -> Unit
 ) {
     // In the accent, as the owner asked: this account's own reaction filled
     // with it, the others in its container. Inside one of this account's
@@ -1237,40 +1237,26 @@ internal fun ReactionRow(
         modifier = Modifier.horizontalScroll(rememberScrollState())
     ) {
         reactions.forEach { reaction ->
-            FilterChip(
-                selected = reaction.isChosen,
-                onClick = { onToggle(reaction.emoji) },
-                label = {
-                    // A custom emoji (Premium's) is its sticker; see ReactionGlyph.
-                    // Larger than the label text, and with less of the chip's
-                    // own side padding around it — the owner found the
-                    // chips wide for what they hold. The chip stays
-                    // Material's; only the room around its label is trimmed.
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.trimSides(REACTION_TRIM)
-                    ) {
-                        ReactionGlyph(reaction.emoji, size = REACTION_GLYPH)
-                        if (reaction.count > 1) {
-                            Text(
-                                " ${reaction.count}",
-                                style = MaterialTheme.typography.labelMedium
-                            )
-                        }
-                    }
-                },
-                // Tighter than the default pill, so a row of chips inside a
-                // bubble reads as an annotation on the message rather than a
-                // second control bar.
+            Surface(
                 shape = MaterialTheme.shapes.small,
-                border = null,
-                colors = FilterChipDefaults.filterChipColors(
-                    containerColor = restFill,
-                    labelColor = restText,
-                    selectedContainerColor = chosenFill,
-                    selectedLabelColor = chosenText
-                )
-            )
+                color = if (reaction.isChosen) chosenFill else restFill,
+                contentColor = if (reaction.isChosen) chosenText else restText
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .semantics { selected = reaction.isChosen }
+                        .combinedClickable(
+                            onClick = { onToggle(reaction.emoji) },
+                            onLongClick = { onHold(reaction.emoji) },
+                            onLongClickLabel = tr("Who reacted", "Кто поставил реакцию")
+                        )
+                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                ) {
+                    ReactionGlyph(reaction.emoji, size = REACTION_GLYPH)
+                    if (reaction.count > 1) Text(" ${reaction.count}", style = MaterialTheme.typography.labelMedium)
+                }
+            }
         }
     }
 }
@@ -1519,22 +1505,6 @@ private const val SELECTED_WASH = 0.14f
 
 /** A reaction's emoji in its chip: up from 18dp, which read as small. */
 private val REACTION_GLYPH = 22.dp
-
-/** How much of a reaction chip's side padding goes, on each side. */
-private val REACTION_TRIM = 6.dp
-
-/**
- * Takes [each] off both sides of what this reports as its width, drawing
- * into that space: the way to narrow a chip whose padding is not a
- * parameter without drawing the chip by hand.
- */
-private fun Modifier.trimSides(each: Dp): Modifier = layout { measurable, constraints ->
-    val trim = each.roundToPx()
-    val placeable = measurable.measure(constraints)
-    layout((placeable.width - trim * 2).coerceAtLeast(0), placeable.height) {
-        placeable.place(-trim, 0)
-    }
-}
 
 /** A commenter's face on a post's comments row, and how far each overlaps the last (2.9.1). */
 private val COMMENTER_FACE = 22.dp

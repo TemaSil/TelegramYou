@@ -1,5 +1,9 @@
 package com.telegramyou.app.ui.chat
 
+import com.telegramyou.app.ui.glass.ChatGlassLayer
+import com.telegramyou.app.ui.glass.LocalChatGlass
+import androidx.compose.runtime.CompositionLocalProvider
+
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.DropdownMenu
@@ -297,6 +301,9 @@ fun MediaGallery(
         )
         var dragProgress by remember(current?.id) { mutableFloatStateOf(0f) }
 
+        ChatGlassLayer(LocalChatStyle.current.materialGlass) {
+        val glass = LocalChatGlass.current
+        CompositionLocalProvider(LocalChatGlass provides glass.takeIf { fullyOpen && chrome }) {
         Box(
             Modifier
                 .fillMaxSize()
@@ -488,6 +495,8 @@ fun MediaGallery(
             SnackbarHost(host, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
             }
             }
+        }
+        }
         }
         }
     }

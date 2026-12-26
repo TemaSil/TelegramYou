@@ -57,8 +57,9 @@ wallpaper.
 
 ## Latest: 3.3
 
-✨ Try Material Glass for the chat composer under Appearance on Android 14 and newer.
-Rich messages show their readable text in chats and previews. See the [changelog](CHANGELOG.md).
+✨ Try Material Glass in Appearance on Android 14 and newer. It styles the composer,
+new-chat button and media controls. Hold a reaction to see who reacted. Rich
+messages show their readable text in chats and previews. See the [changelog](CHANGELOG.md).
 
 ## Screenshots
 

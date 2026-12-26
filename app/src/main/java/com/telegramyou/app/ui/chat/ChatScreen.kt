@@ -1,5 +1,7 @@
 package com.telegramyou.app.ui.chat
 
+import com.telegramyou.app.telegram.model.ReactionSenders
+
 import com.telegramyou.app.i18n.tr
 
 import com.telegramyou.app.telegram.model.SendOptions
@@ -220,6 +222,7 @@ fun ChatScreen(
     onReactionsRequested: (ChatMessage) -> Unit,
     onReactionPickerDismissed: () -> Unit,
     onReactionToggled: (ChatMessage, String) -> Unit,
+    loadReactionSenders: suspend (ChatMessage, String, String) -> ReactionSenders,
     onSelectionToggled: (ChatMessage) -> Unit,
     /** A message's menu is opening; see ChatViewModel.onMessageActionsNeeded. */
     onMessageMenuOpened: (ChatMessage) -> Unit = {},
@@ -360,6 +363,7 @@ fun ChatScreen(
     val geeks = com.telegramyou.app.settings.LocalGeekSettings.current
     // Appearance → Composer in a capsule (under For geeks until 2.0.2).
     val capsule = LocalChatStyle.current.composerCapsule
+    var reactionDetails by remember(state.detail?.chat?.id) { mutableStateOf<Pair<ChatMessage, String>?>(null) }
     val listState = rememberLazyListState()
     val uriHandler = LocalUriHandler.current
     var expandedCaption by rememberSaveable(state.detail?.chat?.id) { mutableStateOf(false) }
@@ -1436,6 +1440,7 @@ fun ChatScreen(
                                 onDelete = { onDeleteRequested(message) },
                                 onReact = { onReactionsRequested(message) },
                                 onReactionToggled = { emoji -> onReactionToggled(message, emoji) },
+                                onReactionHeld = { emoji -> reactionDetails = message to emoji },
                                 quickReactions = quickReactions,
                                 onSaveGif = { onSaveGif(message) },
                                 onPlayNext = {
@@ -2162,6 +2167,15 @@ fun ChatScreen(
             )
         }
 
+        reactionDetails?.let { (message, emoji) ->
+            androidx.compose.runtime.key(message.id, emoji) {
+                ReactionSendersSheet(
+                    emoji = emoji,
+                    onDismiss = { reactionDetails = null },
+                    loadPage = { offset -> loadReactionSenders(message, emoji, offset) }
+                )
+            }
+        }
         state.reactingTo?.let { target ->
             ReactionPicker(
                 available = quickReactions,

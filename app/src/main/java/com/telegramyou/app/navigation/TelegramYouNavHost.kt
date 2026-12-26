@@ -680,6 +680,7 @@ fun TelegramYouNavHost(
                     onReactionsRequested = chatViewModel::onReactionsRequested,
                     onReactionPickerDismissed = chatViewModel::onReactionPickerDismissed,
                     onReactionToggled = chatViewModel::onReactionToggled,
+                    loadReactionSenders = chatViewModel::reactionSenders,
                     onSelectionToggled = chatViewModel::onSelectionToggled,
                     onMessageMenuOpened = chatViewModel::onMessageActionsNeeded,
                     onForwardOne = chatViewModel::onForwardOne,

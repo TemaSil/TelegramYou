@@ -11,7 +11,8 @@ README.md.
 
 ## 3.3
 
-- ✨ Added an optional Material Glass effect for the chat composer on Android 14 and newer.
+- ✨ Added an optional Material Glass effect for the chat composer, new-chat button and media controls on Android 14 and newer.
+- 👥 Hold a reaction to see who added it.
 - 💬 Rich messages show text in chats and previews, with spoilers still hidden.
 
 ## 3.2.3

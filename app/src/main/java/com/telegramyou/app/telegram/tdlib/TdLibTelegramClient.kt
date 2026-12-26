@@ -1,5 +1,7 @@
 package com.telegramyou.app.telegram.tdlib
 
+import com.telegramyou.app.telegram.model.ReactionSenders
+
 import com.telegramyou.app.i18n.tr
 
 import com.telegramyou.app.telegram.accounts.databaseDirName
@@ -3501,6 +3503,33 @@ class TdLibTelegramClient(
      * reload before updateMessageInteractionInfo arrives does not undo the tap
      * on screen.
      */
+    override suspend fun reactionSenders(chatId: Long, messageId: Long, emoji: String, offset: String): ReactionSenders {
+        awaitReady()
+        val response = requireEngine().send(
+            JSONObject().put("@type", "getMessageAddedReactions")
+                .put("chat_id", chatId).put("message_id", messageId)
+                .put("reaction_type", reactionTypeOf(emoji)).put("offset", offset).put("limit", 30)
+        )
+        val list = response.optJSONArray("reactions")
+        val names = (0 until (list?.length() ?: 0)).mapNotNull { index ->
+            val sender = list?.optJSONObject(index)?.optJSONObject("sender_id") ?: return@mapNotNull null
+            when (sender.optString("@type")) {
+                "messageSenderUser" -> userOf(sender.optLong("user_id"))?.displayName
+                    ?: tr("Unknown user", "Неизвестный пользователь")
+                "messageSenderChat" -> {
+                    val id = sender.optLong("chat_id")
+                    val chat = chatsById[id] ?: try {
+                        requireEngine().send(JSONObject().put("@type", "getChat").put("chat_id", id))
+                    } catch (_: TdLibException) { null }
+                    chat?.optString("title")?.takeIf(String::isNotBlank)
+                        ?: tr("Unknown chat", "Неизвестный чат")
+                }
+                else -> null
+            }
+        }
+        return ReactionSenders(names, response.optString("next_offset"))
+    }
+
     override suspend fun toggleReaction(chatId: Long, messageId: Long, emoji: String) {
         awaitReady()
         val known = messagesByChat[chatId]?.firstOrNull { it.id == messageId }

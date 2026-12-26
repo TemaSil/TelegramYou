@@ -1,5 +1,12 @@
 package com.telegramyou.app.ui.home
 
+import com.telegramyou.app.ui.chat.LocalChatStyle
+import com.telegramyou.app.ui.glass.ChatGlassLayer
+import com.telegramyou.app.ui.glass.LocalChatGlass
+import com.telegramyou.app.ui.glass.surface
+import androidx.compose.material3.ToggleFloatingActionButtonDefaults
+import androidx.compose.material3.contentColorFor
+
 import com.telegramyou.app.i18n.tr
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.semantics.liveRegion
@@ -356,6 +363,7 @@ fun HomeScreen(
     // Search's does the same: the two are pages of the same kind.
     val settingsBar = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val searchBar = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    ChatGlassLayer(LocalChatStyle.current.materialGlass) {
     Scaffold(
         modifier = when (tab) {
             HomeTab.Settings -> Modifier.nestedScroll(settingsBar.nestedScrollConnection)
@@ -733,6 +741,7 @@ fun HomeScreen(
                 }
             }
         }
+    }
     }
     }
 }
@@ -1209,6 +1218,10 @@ private fun ComposeFabMenu(
     modifier: Modifier = Modifier
 ) {
     BackHandler(expanded) { onExpandedChange(false) }
+    val glass = LocalChatGlass.current?.takeUnless { expanded }
+    val buttonFill = ToggleFloatingActionButtonDefaults.containerColor()
+    val tint = buttonFill(0f)
+    val corner = ToggleFloatingActionButtonDefaults.containerCornerRadius()(0f)
     val items = listOf(
         Triple(Symbols.Edit, tr("New message", "Новое сообщение"), onNewMessage),
         Triple(Symbols.Group, tr("New group", "Новая группа"), onNewGroup),
@@ -1222,7 +1235,8 @@ private fun ComposeFabMenu(
             ToggleFloatingActionButton(
                 checked = expanded,
                 onCheckedChange = onExpandedChange,
-                modifier = Modifier.semantics {
+                containerColor = if (glass != null) { _ -> androidx.compose.ui.graphics.Color.Transparent } else buttonFill,
+                modifier = (glass?.surface(corner, tint) ?: Modifier).semantics {
                     traversalIndex = -1f
                     stateDescription = if (expanded) tr("Expanded", "Развёрнуто") else tr("Collapsed", "Свёрнуто")
                     // "Compose" still, so it is found by the name it has
@@ -1236,6 +1250,7 @@ private fun ComposeFabMenu(
                 Icon(
                     painter = rememberVectorPainter(icon),
                     contentDescription = null,
+                    tint = if (glass == null) androidx.compose.material3.LocalContentColor.current else contentColorFor(tint),
                     modifier = Modifier.animateIcon({ checkedProgress })
                 )
             }

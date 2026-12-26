@@ -315,7 +315,7 @@ fun AppearanceScreen(
                 switch(
                     title = "Material Glass",
                     summary = if (glassAvailable) {
-                        tr("Refracts the chat behind its composer", "Стеклянный эффект для поля ввода и кнопки отправки")
+                        tr("Adds glass to the composer, chat-list button and media controls", "Стекло в поле ввода, на кнопке нового чата и в медиапросмотре")
                     } else {
                         tr("Requires Android 14 or newer", "Нужен Android 14 или новее")
                     },

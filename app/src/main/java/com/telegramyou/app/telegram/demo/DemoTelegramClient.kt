@@ -1,5 +1,8 @@
 package com.telegramyou.app.telegram.demo
 
+import com.telegramyou.app.telegram.model.ReactionSenders
+import com.telegramyou.app.i18n.tr
+
 import com.telegramyou.app.telegram.model.FolderInvite
 import com.telegramyou.app.telegram.model.MAX_SAVED_TAG_LABEL
 import com.telegramyou.app.telegram.model.SavedTag
@@ -1965,6 +1968,12 @@ class DemoTelegramClient(
      * so a reload does not contradict what the tap drew. Imported under
      * another name because this class has a toggleReaction of its own.
      */
+    override suspend fun reactionSenders(chatId: Long, messageId: Long, emoji: String, offset: String): ReactionSenders {
+        val reaction = chatMessages[chatId]?.firstOrNull { it.id == messageId }
+            ?.reactions?.firstOrNull { it.emoji == emoji }
+        return ReactionSenders(if (reaction?.isChosen == true) listOf(tr("You", "Вы")) else emptyList())
+    }
+
     override suspend fun toggleReaction(chatId: Long, messageId: Long, emoji: String) {
         delay(120)
         val bucket = chatMessages[chatId] ?: return

@@ -1,4 +1,5 @@
-# ✨ Material Glass and rich messages
+# ✨ Material Glass and reactions
 
-- ✨ Try a glass chat composer in Appearance on Android 14 and newer.
+- ✨ Glass for the composer, new-chat button and media controls on Android 14+.
+- 👥 Hold a reaction to see who added it.
 - 💬 Rich messages show their text while keeping spoilers hidden.

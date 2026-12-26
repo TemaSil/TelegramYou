@@ -1,5 +1,7 @@
 package com.telegramyou.app.ui.chat
 
+import com.telegramyou.app.telegram.model.ReactionSenders
+
 import com.telegramyou.app.i18n.tr
 
 import com.telegramyou.app.telegram.model.SendOptions
@@ -1182,6 +1184,9 @@ class ChatViewModel(
 
     fun onReactionsRequested(message: ChatMessage) =
         _uiState.update { it.copy(reactingTo = message) }
+
+    suspend fun reactionSenders(message: ChatMessage, emoji: String, offset: String): ReactionSenders =
+        repository.reactionSenders(chatId, message.id, emoji, offset)
 
     fun onReactionPickerDismissed() = _uiState.update { it.copy(reactingTo = null) }
 

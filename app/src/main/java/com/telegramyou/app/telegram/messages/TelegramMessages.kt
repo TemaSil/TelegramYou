@@ -1,5 +1,7 @@
 package com.telegramyou.app.telegram.messages
 
+import com.telegramyou.app.telegram.model.ReactionSenders
+
 import com.telegramyou.app.ui.chat.OwnActivity
 import com.telegramyou.app.telegram.model.FileStream
 import com.telegramyou.app.telegram.model.PickedEmoji
@@ -401,6 +403,9 @@ interface TelegramMessages {
      * :core — since this returns nothing and the round trip is long enough to
      * see.
      */
+    suspend fun reactionSenders(chatId: Long, messageId: Long, emoji: String, offset: String): ReactionSenders =
+        ReactionSenders(emptyList())
+
     suspend fun toggleReaction(chatId: Long, messageId: Long, emoji: String)
 
     /**
