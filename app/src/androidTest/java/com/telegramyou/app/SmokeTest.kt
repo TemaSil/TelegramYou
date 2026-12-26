@@ -4750,12 +4750,12 @@ class SmokeTest {
                 device.wait(Until.gone(By.text("New message")), STEP_TIMEOUT)
             )
             tap(By.desc("More"))
-            waitFor(By.text("Saved Messages"), "the glass chat list menu")
+            waitFor(By.text("Proxy"), "the glass chat list menu")
             screenshot("52k-material-glass-context-menu")
             device.pressBack()
             assertTrue(
                 "the glass chat list menu should close",
-                device.wait(Until.gone(By.text("Proxy Settings")), STEP_TIMEOUT)
+                device.wait(Until.gone(By.text("Proxy")), STEP_TIMEOUT)
             )
             scrollChatsTo(By.text("Lina Park"))
             tap(By.text("Lina Park"))
