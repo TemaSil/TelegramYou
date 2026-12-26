@@ -48,6 +48,7 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import android.content.Context
 import android.net.Uri
 import androidx.compose.foundation.background
+import com.telegramyou.app.ui.glass.GlassCorners
 import com.telegramyou.app.ui.glass.LocalChatGlass
 import com.telegramyou.app.ui.glass.surface
 import androidx.compose.foundation.clickable
@@ -159,8 +160,12 @@ internal fun ComposerBanner(
     /** Over the plain composer's field rather than over a capsule (2.0): as wide as the field, in its colour. */
     plain: Boolean = false
 ) {
+    val glass = LocalChatGlass.current
+    val fill = if (plain) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainerHighest
+    val glassCorners = GlassCorners(BANNER_OUTER_CORNER, BANNER_OUTER_CORNER, COMPOSER_JOIN_CORNER, COMPOSER_JOIN_CORNER)
     Surface(
-        color = if (plain) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainerHighest,
+        color = if (glass == null) fill else Color.Transparent,
+        contentColor = androidx.compose.material3.contentColorFor(fill),
         shape = RoundedCornerShape(
             topStart = BANNER_OUTER_CORNER,
             topEnd = BANNER_OUTER_CORNER,
@@ -174,6 +179,7 @@ internal fun ComposerBanner(
                 end = if (plain) PLAIN_GUTTER + PLAIN_BUTTON + PLAIN_GAP else 16.dp,
                 bottom = COMPOSER_JOIN_GAP
             )
+            .then(glass?.surface(glassCorners, fill) ?: Modifier)
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -550,7 +556,8 @@ internal fun ComposerBar(
         bottomEnd = FIELD_CORNER
     )
     val fill = MaterialTheme.colorScheme.surfaceContainerHigh
-    val glass = LocalChatGlass.current?.takeIf { recordingSince == null && !attachedAbove }
+    val glass = LocalChatGlass.current?.takeIf { recordingSince == null }
+    val glassCorners = GlassCorners(topCorner.coerceAtLeast(0.dp), topCorner.coerceAtLeast(0.dp), FIELD_CORNER, FIELD_CORNER)
     Box(Modifier.fillMaxWidth()) {
         if (glass == null) Box(
             Modifier
@@ -571,7 +578,7 @@ internal fun ComposerBar(
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .then(glass?.surface(FIELD_CORNER, fill) ?: Modifier.background(fill, fieldShape))
+                    .then(glass?.surface(glassCorners, fill) ?: Modifier.background(fill, fieldShape))
                     .clip(fieldShape)
                     // The field growing up round the pictures, and back,
                     // rather than jumping to its new height.
@@ -660,7 +667,8 @@ private fun CapsuleComposer(
     )
     // Concentric with the capsule: the field sits eight in from its edge.
     val fieldShape = RoundedCornerShape((corner - COMPOSER_FIELD_INSET).coerceAtLeast(0.dp))
-    val glass = LocalChatGlass.current?.takeUnless { recording || attachedAbove }
+    val glass = LocalChatGlass.current?.takeUnless { recording }
+    val glassCorners = GlassCorners(topCorner.coerceAtLeast(0.dp), topCorner.coerceAtLeast(0.dp), corner, corner)
     val fill = MaterialTheme.colorScheme.surfaceContainerHighest
     Box(
         modifier = Modifier
@@ -679,7 +687,7 @@ private fun CapsuleComposer(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .then(glass?.surface(corner, fill) ?: Modifier.background(fill, capsuleShape))
+                .then(glass?.surface(glassCorners, fill) ?: Modifier.background(fill, capsuleShape))
                 .onSizeChanged {
                     if (!recording && (restingHeight == 0 || it.height < restingHeight)) restingHeight = it.height
                 }

@@ -11,6 +11,8 @@ README.md.
 
 ## 3.3.1 hotfix
 
+- 💬 The composer and quote preview keep their glass when replying or editing.
+
 - 🌫️ Moved progressive blur to the translucent chat header and strengthened it.
 
 - ✏️ Restored the compose button’s original position, rounded shape, and pencil icon.
