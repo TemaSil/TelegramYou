@@ -1,9 +1,12 @@
 package com.telegramyou.app.ui.glass
 
-import android.graphics.RenderEffect
-import android.graphics.Shader
+import android.graphics.RuntimeShader
 import android.os.Build
-import androidx.compose.foundation.border
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.DropdownMenu
@@ -20,12 +23,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionOnScreen
-import androidx.compose.ui.platform.LocalDensity
+import com.telegramyou.app.ui.motion.LocalReduceMotion
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
@@ -57,15 +61,20 @@ internal fun GlassDropdownMenu(
         return
     }
 
-    val blurPx = with(LocalDensity.current) { 16.dp.toPx() }
-    val blur = remember(blurPx) {
-        lazy { RenderEffect.createBlurEffect(blurPx, blurPx, Shader.TileMode.CLAMP) }
-    }
+    val lens = remember(root) { lazy { RuntimeShader(GlassShaderSource) } }
+    val reveal by animateFloatAsState(
+        targetValue = if (expanded) 1f else 0f,
+        animationSpec = if (LocalReduceMotion.current) snap() else spring(
+            dampingRatio = Spring.DampingRatioNoBouncy,
+            stiffness = Spring.StiffnessMediumLow
+        ),
+        label = "menuGlass"
+    )
     var menuOrigin by remember(root) { mutableStateOf(Offset.Unspecified) }
     var surface by remember(root) { mutableStateOf<GlassBackdrop.Surface?>(null) }
-    val shape = MaterialTheme.shapes.large
+    val corner = 24.dp
+    val shape = RoundedCornerShape(corner)
     val fill = MaterialTheme.colorScheme.surfaceContainer
-    val edge = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
     DropdownMenu(
         expanded = expanded,
         onDismissRequest = onDismissRequest,
@@ -78,7 +87,6 @@ internal fun GlassDropdownMenu(
                 menuOrigin = it.positionOnScreen()
             }
             .clip(shape)
-            .border(1.dp, edge, shape)
             .drawWithContent {
                 val origin = root.screenOrigin()
                 val backdrop = surface
@@ -86,21 +94,40 @@ internal fun GlassDropdownMenu(
                     val offset = menuOrigin - origin
                     val left = offset.x.roundToInt()
                     val top = offset.y.roundToInt()
-                    val inset = (blurPx * 2).roundToInt()
-                    translate(-left.toFloat(), -top.toFloat()) {
-                        with(backdrop) {
-                            draw(
-                                IntRect(
-                                    left - inset,
-                                    top - inset,
-                                    left + size.width.roundToInt() + inset,
-                                    top + size.height.roundToInt() + inset
-                                ),
-                                blur.value
+                    val progress = reveal.coerceIn(0f, 1f)
+                    val appearance = GlassAppearance(
+                        bevelWidth = 12.dp,
+                        extrusion = 4.dp,
+                        strength = 38f * progress,
+                        aberration = 7f * progress,
+                        blurRadius = 9.dp
+                    )
+                    val blurPx = appearance.blurRadius.toPx()
+                    val inset = (glassSampleReach(appearance, 0f, blurPx) + 2f).roundToInt()
+                    val bounds = IntRect(
+                        left - inset,
+                        top - inset,
+                        left + size.width.roundToInt() + inset,
+                        top + size.height.roundToInt() + inset
+                    )
+                    val radiusPx = corner.toPx()
+                    val halfSize = Size(size.width / 2f, size.height / 2f)
+                    val shader = lens.value
+                    shader.setGlassAppearanceUniforms(this, appearance)
+                    shader.setGlassGeometryUniforms(
+                        listOf(
+                            GlassBounds(
+                                center = Offset(left + halfSize.width, top + halfSize.height),
+                                halfSize = halfSize,
+                                cornerRadii = GlassCornerRadii(radiusPx, radiusPx, radiusPx, radiusPx),
+                                tint = fill.copy(alpha = 0.72f),
                             )
-                        }
+                        ),
+                        Offset(bounds.left.toFloat(), bounds.top.toFloat())
+                    )
+                    translate(-left.toFloat(), -top.toFloat()) {
+                        with(backdrop) { draw(bounds, glassRenderEffect(shader, blurPx)) }
                     }
-                    drawRect(fill.copy(alpha = 0.74f))
                 } else {
                     drawRect(fill)
                 }
