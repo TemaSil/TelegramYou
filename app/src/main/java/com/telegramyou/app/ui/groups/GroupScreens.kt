@@ -31,14 +31,14 @@ import com.telegramyou.app.ui.glass.GlassDropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.ExtendedFloatingActionButton
+import com.telegramyou.app.ui.glass.GlassActionScaffold
+import com.telegramyou.app.ui.glass.GlassExtendedFab
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -123,7 +123,7 @@ private fun GroupScaffold(
     floatingActionButton: @Composable () -> Unit = {},
     content: @Composable (PaddingValues) -> Unit
 ) {
-    Scaffold(
+    GlassActionScaffold(
         snackbarHost = { SnackbarHost(host) },
         floatingActionButton = floatingActionButton,
         topBar = {
@@ -357,7 +357,7 @@ fun InviteLinksScreen(
         onBack,
         host,
         floatingActionButton = {
-            ExtendedFloatingActionButton(
+            GlassExtendedFab(
                 onClick = { creating = true },
                 // Named explicitly: the alpha's extended button publishes an
                 // empty node otherwise — see ProxyScreen.
@@ -620,7 +620,7 @@ fun TopicsScreen(
         onBack,
         host,
         floatingActionButton = {
-            ExtendedFloatingActionButton(
+            GlassExtendedFab(
                 onClick = { creating = true },
                 // Named explicitly: the alpha's extended button publishes an
                 // empty node otherwise — see ProxyScreen.

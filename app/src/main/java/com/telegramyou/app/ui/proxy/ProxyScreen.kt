@@ -24,7 +24,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExtendedFloatingActionButton
+import com.telegramyou.app.ui.glass.GlassActionScaffold
+import com.telegramyou.app.ui.glass.GlassExtendedFab
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
@@ -35,7 +36,6 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -96,7 +96,7 @@ fun ProxyScreen(
             onErrorShown()
         }
     }
-    Scaffold(
+    GlassActionScaffold(
         containerColor = pageColor,
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
@@ -115,7 +115,7 @@ fun ProxyScreen(
         },
         floatingActionButton = {
             if (hasProxies) {
-                ExtendedFloatingActionButton(
+                GlassExtendedFab(
                     onClick = onAddOpen,
                     // Named explicitly: the alpha's extended button publishes an
                     // empty node, which TalkBack reads as "button" and UiAutomator

@@ -27,7 +27,8 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.ExtendedFloatingActionButton
+import com.telegramyou.app.ui.glass.GlassActionScaffold
+import com.telegramyou.app.ui.glass.GlassExtendedFab
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
@@ -93,7 +94,7 @@ fun NewChatScreen(
     val nameFocus = remember { FocusRequester() }
     LaunchedEffect(Unit) { nameFocus.requestFocus() }
 
-    Scaffold(
+    GlassActionScaffold(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
@@ -107,7 +108,7 @@ fun NewChatScreen(
         },
         floatingActionButton = {
             if (state.canCreate || state.isWorking) {
-                ExtendedFloatingActionButton(
+                GlassExtendedFab(
                     onClick = onCreate,
                     // Above the keyboard, which is up from the moment this
                     // screen opens because the name field takes focus. The

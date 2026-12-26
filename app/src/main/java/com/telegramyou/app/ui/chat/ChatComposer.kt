@@ -1218,12 +1218,22 @@ internal fun ChannelFooter(
     /** The channel's discussion group, opened by Discuss beside Mute (2.9.1); null without one. */
     onDiscuss: (() -> Unit)? = null
 ) {
+    val glass = LocalChatGlass.current
+    val colors = MaterialTheme.colorScheme
+    val joinColors = if (glass == null) ButtonDefaults.buttonColors()
+    else ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = colors.onPrimary)
+    val actionColors = if (glass == null) ButtonDefaults.filledTonalButtonColors()
+    else ButtonDefaults.filledTonalButtonColors(containerColor = Color.Transparent, contentColor = colors.onSecondaryContainer)
     val modifier = Modifier
         .fillMaxWidth()
         .padding(horizontal = 12.dp, vertical = COMPOSER_MARGIN)
         .heightIn(min = 56.dp)
     if (standing == com.telegramyou.app.telegram.model.ChannelStanding.Outside) {
-        Button(onClick = onJoin, modifier = modifier) {
+        Button(
+            onClick = onJoin,
+            colors = joinColors,
+            modifier = modifier.then(glass?.surface(100.dp, colors.primary) ?: Modifier)
+        ) {
             Text(
                 if (isGroup) tr("Join group", "Вступить в группу") else tr("Join channel", "Вступить в канал"),
                 style = MaterialTheme.typography.titleMedium
@@ -1231,7 +1241,12 @@ internal fun ChannelFooter(
         }
     } else {
         Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilledTonalButton(onClick = onMuteToggle, modifier = Modifier.weight(1f).heightIn(min = 56.dp)) {
+            FilledTonalButton(
+                onClick = onMuteToggle,
+                colors = actionColors,
+                modifier = Modifier.weight(1f).heightIn(min = 56.dp)
+                    .then(glass?.surface(100.dp, colors.secondaryContainer) ?: Modifier)
+            ) {
                 Icon(
                     if (isMuted) Symbols.Notifications else Symbols.NotificationsOff,
                     contentDescription = null,
@@ -1241,7 +1256,12 @@ internal fun ChannelFooter(
                 Text(if (isMuted) tr("Unmute", "Включить звук") else tr("Mute", "Выключить звук"), style = MaterialTheme.typography.titleMedium)
             }
             onDiscuss?.let { discuss ->
-                FilledTonalButton(onClick = discuss, modifier = Modifier.weight(1f).heightIn(min = 56.dp)) {
+                FilledTonalButton(
+                    onClick = discuss,
+                    colors = actionColors,
+                    modifier = Modifier.weight(1f).heightIn(min = 56.dp)
+                        .then(glass?.surface(100.dp, colors.secondaryContainer) ?: Modifier)
+                ) {
                     Icon(Symbols.Forum, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                     Text(tr("Discuss", "Обсудить"), style = MaterialTheme.typography.titleMedium)

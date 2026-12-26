@@ -1,5 +1,8 @@
 package com.telegramyou.app.ui.chat
 
+import com.telegramyou.app.ui.glass.ChatGlassLayer
+import com.telegramyou.app.ui.glass.LocalChatGlass
+import com.telegramyou.app.ui.glass.shadedMediaSurface
 import com.telegramyou.app.i18n.tr
 
 import androidx.compose.runtime.remember
@@ -514,51 +517,56 @@ internal fun VideoTile(
                 contentDescription = if (caption.isBlank()) tr("Video", "Видео") else tr("Video, $caption", "Видео, $caption")
             }
     ) {
-        if (video.thumbPath == null) {
-            video.mini?.let { BlurredMini(it, Modifier.fillMaxSize(), ContentScale.Fit) }
-        }
-        video.thumbPath?.let { poster ->
-            MediaPreviewBackdrop(poster)
-            AsyncImage(
-                model = poster,
-                contentDescription = null,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.fillMaxSize()
-            )
-        }
-        if (transfer == null) {
-            Surface(
-                shape = CircleShape,
-                color = Color.Black.copy(alpha = 0.45f),
-                contentColor = Color.White,
-                modifier = Modifier.size(36.dp)
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        Symbols.PlayArrowFilled,
+        ChatGlassLayer(LocalChatStyle.current.materialGlass && transfer == null) {
+            val glass = LocalChatGlass.current
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                if (video.thumbPath == null) {
+                    video.mini?.let { BlurredMini(it, Modifier.fillMaxSize(), ContentScale.Fit) }
+                }
+                video.thumbPath?.let { poster ->
+                    MediaPreviewBackdrop(poster)
+                    AsyncImage(
+                        model = poster,
                         contentDescription = null,
-                        modifier = Modifier.size(22.dp)
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.fillMaxSize()
                     )
                 }
-            }
-        } else {
-            // A bar in the play button's place while the file is coming: the
-            // tile is small, and both at once is two things fighting for the
-            // same forty points.
-            val progress = transferProgress(transfer)
-            if (progress == null) {
-                LinearProgressIndicator(
-                    color = Color.White,
-                    trackColor = Color.White.copy(alpha = 0.3f),
-                    modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth()
-                )
-            } else {
-                LinearProgressIndicator(
-                    progress = { progress },
-                    color = Color.White,
-                    trackColor = Color.White.copy(alpha = 0.3f),
-                    modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth()
-                )
+                if (transfer == null) {
+                    Surface(
+                        shape = CircleShape,
+                        color = if (glass == null) Color.Black.copy(alpha = 0.45f) else Color.Transparent,
+                        contentColor = Color.White,
+                        modifier = Modifier.size(36.dp).then(glass?.shadedMediaSurface(18.dp) ?: Modifier)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                Symbols.PlayArrowFilled,
+                                contentDescription = null,
+                                modifier = Modifier.size(22.dp)
+                            )
+                        }
+                    }
+                } else {
+                    // A bar in the play button's place while the file is coming: the
+                    // tile is small, and both at once is two things fighting for the
+                    // same forty points.
+                    val progress = transferProgress(transfer)
+                    if (progress == null) {
+                        LinearProgressIndicator(
+                            color = Color.White,
+                            trackColor = Color.White.copy(alpha = 0.3f),
+                            modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth()
+                        )
+                    } else {
+                        LinearProgressIndicator(
+                            progress = { progress },
+                            color = Color.White,
+                            trackColor = Color.White.copy(alpha = 0.3f),
+                            modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth()
+                        )
+                    }
+                }
             }
         }
     }

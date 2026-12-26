@@ -23,7 +23,8 @@ import com.telegramyou.app.ui.glass.GlassDropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.ExtendedFloatingActionButton
+import com.telegramyou.app.ui.glass.GlassActionScaffold
+import com.telegramyou.app.ui.glass.GlassExtendedFab
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
@@ -136,12 +137,12 @@ fun FoldersScreen(
         )
     }
     state.deleting?.let { folder -> DeleteFolderDialog(folder.title, onDeleteDismissed, onDeleteConfirmed) }
-    Scaffold(
+    GlassActionScaffold(
         containerColor = settingsBackground(),
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = { FolderBar(tr("Chat folders", "Папки с чатами"), onBack) },
         floatingActionButton = {
-            ExtendedFloatingActionButton(
+            GlassExtendedFab(
                 onClick = onNewFolder,
                 // Named explicitly: the alpha's extended button publishes an
                 // empty node otherwise — see ContactsScreen.

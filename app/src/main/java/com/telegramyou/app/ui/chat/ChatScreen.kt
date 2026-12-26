@@ -1732,7 +1732,12 @@ fun ChatScreen(
                                 }
                             }
                         ) {
+                            val glass = LocalChatGlass.current
+                            val fill = FloatingActionButtonDefaults.containerColor
                             SmallFloatingActionButton(
+                                containerColor = if (glass == null) fill else Color.Transparent,
+                                contentColor = androidx.compose.material3.contentColorFor(fill),
+                                modifier = glass?.surface(12.dp, fill) ?: Modifier,
                                 onClick = {
                                     if (state.isDetached) {
                                         // The latest messages replace the stretch

@@ -1,5 +1,8 @@
 package com.telegramyou.app.ui.chat
 
+import com.telegramyou.app.ui.glass.ChatGlassLayer
+import com.telegramyou.app.ui.glass.LocalChatGlass
+import com.telegramyou.app.ui.glass.shadedMediaSurface
 import com.telegramyou.app.i18n.tr
 import androidx.compose.animation.AnimatedVisibility
 
@@ -573,62 +576,68 @@ internal fun VideoMessage(
                 .semantics(mergeDescendants = true) { contentDescription = label },
             contentAlignment = Alignment.Center
         ) {
-            video.mini?.let { BlurredMini(it, Modifier.fillMaxSize(), ContentScale.Fit) }
-            video.thumbPath?.let { poster ->
-                if (video.aspect < 0.45f || video.aspect > 1.9f) MediaPreviewBackdrop(poster)
-                AsyncImage(
-                    model = poster,
-                    contentDescription = null,
-                    contentScale = ContentScale.Fit,
-                    modifier = Modifier.fillMaxSize()
-                )
-            }
-            // The button is there whether or not the poster is. A video with
-            // no frame yet is still a video, and a bubble showing only a
-            // spinner would look like a photo that failed.
-            Surface(
-                shape = CircleShape,
-                color = Color.Black.copy(alpha = 0.45f),
-                contentColor = Color.White,
-                modifier = Modifier.size(52.dp)
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        Symbols.PlayArrowFilled,
-                        // Described by the container above, which is what a
-                        // reader announces and what a finger taps.
-                        contentDescription = null,
-                        modifier = Modifier.size(30.dp)
-                    )
+            val glassPreview = LocalChatStyle.current.materialGlass && !spoiler
+            ChatGlassLayer(glassPreview) {
+                val glass = LocalChatGlass.current.takeIf { glassPreview }
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        video.mini?.let { BlurredMini(it, Modifier.fillMaxSize(), ContentScale.Fit) }
+                        video.thumbPath?.let { poster ->
+                            if (video.aspect < 0.45f || video.aspect > 1.9f) MediaPreviewBackdrop(poster)
+                            AsyncImage(
+                                model = poster,
+                                contentDescription = null,
+                                contentScale = ContentScale.Fit,
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        }
+                        // The button is there whether or not the poster is. A video with
+                        // no frame yet is still a video, and a bubble showing only a
+                        // spinner would look like a photo that failed.
+                        Surface(
+                            shape = CircleShape,
+                            color = if (glass == null) Color.Black.copy(alpha = 0.45f) else Color.Transparent,
+                            contentColor = Color.White,
+                            modifier = Modifier.size(52.dp).then(glass?.shadedMediaSurface(26.dp) ?: Modifier)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    Symbols.PlayArrowFilled,
+                                    // Described by the container above, which is what a
+                                    // reader announces and what a finger taps.
+                                    contentDescription = null,
+                                    modifier = Modifier.size(30.dp)
+                                )
+                            }
+                        }
+                        transfer?.let {
+                            TransferOverlay(
+                                transfer = it,
+                                modifier = Modifier
+                                    .align(Alignment.BottomCenter)
+                                    .fillMaxWidth()
+                            )
+                        }
+                        // The duration moves out of the way while a bar is there: they
+                        // want the same corner, and the bar is the one worth reading.
+                        if (video.durationSeconds > 0 && transfer == null) {
+                            Surface(
+                                shape = MaterialTheme.shapes.small,
+                                color = Color.Black.copy(alpha = 0.45f),
+                                contentColor = Color.White,
+                                modifier = Modifier
+                                    .align(Alignment.BottomStart)
+                                    .padding(8.dp)
+                            ) {
+                                Text(
+                                    formatDuration(video.durationSeconds.toLong()),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                )
+                            }
+                        }
+                        if (spoiler && originId != null) SpoilerCover(originId, video.mini, video.thumbPath)
                 }
             }
-            transfer?.let {
-                TransferOverlay(
-                    transfer = it,
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .fillMaxWidth()
-                )
-            }
-            // The duration moves out of the way while a bar is there: they
-            // want the same corner, and the bar is the one worth reading.
-            if (video.durationSeconds > 0 && transfer == null) {
-                Surface(
-                    shape = MaterialTheme.shapes.small,
-                    color = Color.Black.copy(alpha = 0.45f),
-                    contentColor = Color.White,
-                    modifier = Modifier
-                        .align(Alignment.BottomStart)
-                        .padding(8.dp)
-                ) {
-                    Text(
-                        formatDuration(video.durationSeconds.toLong()),
-                        style = MaterialTheme.typography.labelMedium,
-                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                    )
-                }
-            }
-            if (spoiler && originId != null) SpoilerCover(originId, video.mini, video.thumbPath)
         }
         // As with a photo: "Video" is what an untitled one is called, not
         // something the sender wrote.

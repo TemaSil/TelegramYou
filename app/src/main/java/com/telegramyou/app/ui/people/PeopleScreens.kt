@@ -16,7 +16,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.ExtendedFloatingActionButton
+import com.telegramyou.app.ui.glass.GlassActionScaffold
+import com.telegramyou.app.ui.glass.GlassExtendedFab
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
@@ -304,12 +305,12 @@ fun ContactsScreen(
             onConfirm = onAddConfirmed
         )
     }
-    Scaffold(
+    GlassActionScaffold(
         containerColor = settingsBackground(),
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = { BackBar(tr("Contacts", "Контакты"), onBack, settingsBackground()) },
         floatingActionButton = {
-            ExtendedFloatingActionButton(
+            GlassExtendedFab(
                 onClick = onAddRequested,
                 // Named explicitly: the alpha's extended button publishes an
                 // empty node, which TalkBack reads as "button" and UiAutomator
@@ -322,7 +323,7 @@ fun ContactsScreen(
     ) { padding ->
         if (state.isLoading) {
             Loading(padding)
-            return@Scaffold
+            return@GlassActionScaffold
         }
         if (state.contacts.isEmpty()) {
             Box(Modifier.fillMaxSize().padding(padding).padding(32.dp), contentAlignment = Alignment.Center) {
@@ -332,7 +333,7 @@ fun ContactsScreen(
                     textAlign = TextAlign.Center
                 )
             }
-            return@Scaffold
+            return@GlassActionScaffold
         }
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(padding),
