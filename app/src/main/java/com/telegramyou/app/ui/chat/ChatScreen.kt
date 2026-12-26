@@ -2725,12 +2725,16 @@ private fun UnreadJump(
  */
 @Composable
 private fun ChatSearchBar(search: ChatSearchState, onStep: (Boolean) -> Unit, onAsList: () -> Unit) {
+    val glass = LocalChatGlass.current
+    val fill = MaterialTheme.colorScheme.surfaceContainerHigh
     Surface(
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        color = if (glass == null) fill else Color.Transparent,
+        contentColor = androidx.compose.material3.contentColorFor(fill),
         shape = CircleShape,
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 6.dp)
+            .then(glass?.surface(100.dp, fill) ?: Modifier)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 4.dp)) {
             val count = search.results.size

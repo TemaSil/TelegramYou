@@ -15,6 +15,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -27,6 +29,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.platform.LocalGraphicsContext
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionOnScreen
@@ -73,7 +77,14 @@ internal fun GlassDropdownMenu(
         label = "menuGlass"
     )
     var menuOrigin by remember(root) { mutableStateOf(Offset.Unspecified) }
+    var snapshot by remember(root) { mutableStateOf<ImageBitmap?>(null) }
     var surface by remember(root) { mutableStateOf<GlassBackdrop.Surface?>(null) }
+    LaunchedEffect(root, expanded) {
+        if (expanded) {
+            withFrameNanos {}
+            snapshot = root.menuSnapshot()
+        }
+    }
     val corner = 24.dp
     val shape = RoundedCornerShape(corner)
     val fill = MaterialTheme.colorScheme.surfaceContainer
@@ -84,10 +95,7 @@ internal fun GlassDropdownMenu(
         containerColor = Color.Transparent,
         tonalElevation = 0.dp,
         modifier = Modifier
-            .onGloballyPositioned {
-                if (surface == null) surface = root.createMenuSurface()
-                menuOrigin = it.positionOnScreen()
-            }
+            .onGloballyPositioned { menuOrigin = it.positionOnScreen() }
             .clip(shape)
             .drawWithContent {
                 val origin = root.screenOrigin()
@@ -136,10 +144,17 @@ internal fun GlassDropdownMenu(
                 drawContent()
             },
     ) {
-        DisposableEffect(root) {
+        val popupGraphics = LocalGraphicsContext.current
+        val captured = snapshot
+        DisposableEffect(popupGraphics, captured) {
+            val owned = captured?.let { bitmap ->
+                createGlassSurface(popupGraphics) { drawImage(bitmap) }
+            }
+            surface = owned
             onDispose {
-                surface?.release()
-                surface = null
+                owned?.release()
+                if (surface === owned) surface = null
+                if (snapshot === captured) snapshot = null
             }
         }
         content()

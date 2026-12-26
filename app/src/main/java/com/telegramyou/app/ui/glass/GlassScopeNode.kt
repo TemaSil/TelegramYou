@@ -106,7 +106,7 @@ internal class GlassScopeNode(
         this.coordinates = coordinates
     }
 
-    fun createMenuSurface(): GlassBackdrop.Surface? = backdrop?.createSurface()
+    suspend fun menuSnapshot(): androidx.compose.ui.graphics.ImageBitmap? = backdrop?.snapshot()
 
     fun screenOrigin(): Offset? =
         coordinates?.takeIf { it.isAttached }?.positionOnScreen()?.takeIf { it.isSpecified }

@@ -96,6 +96,7 @@ class SettingsGroupScope internal constructor() {
         tone: IconTone = IconTone.Primary,
         enabled: Boolean = true,
         leading: (@Composable () -> Unit)? = null,
+        below: (@Composable () -> Unit)? = null,
         onChange: (Boolean) -> Unit
     ) = item(
         title = title,
@@ -103,7 +104,8 @@ class SettingsGroupScope internal constructor() {
         modifier = Modifier.semantics { stateDescription = if (checked) tr("On", "Вкл.") else tr("Off", "Выкл.") },
         summary = summary,
         leading = leading ?: icon?.let { { SettingsIcon(it, tone) } },
-        trailing = { Switch(checked = checked, onCheckedChange = null, enabled = enabled) }
+        trailing = { Switch(checked = checked, onCheckedChange = null, enabled = enabled) },
+        below = below
     )
 }
 

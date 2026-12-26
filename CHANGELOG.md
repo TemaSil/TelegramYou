@@ -13,7 +13,8 @@ README.md.
 
 - 📝 Simplified Saved Messages note actions to editing, reminders, and deletion.
 - ✨ Optional Material Glass adds glass menus, attachment buttons, pinned previews,
-  clear player controls, and a progressive fade in the chat header.
+  player controls, search navigation, and a progressive fade in the chat header.
+  Appearance shows a preview on Android 14 and newer.
 - 💬 The compose button has a morphing glass menu and the composer keeps its
   glass while replying or editing.
 

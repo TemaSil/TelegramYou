@@ -5,7 +5,10 @@ import com.telegramyou.app.i18n.tr
 import com.telegramyou.app.ui.theme.centreOnScreen
 import androidx.compose.ui.layout.onGloballyPositioned
 import android.os.Build
+import com.telegramyou.app.ui.glass.ChatGlassLayer
+import com.telegramyou.app.ui.glass.LocalChatGlass
 import com.telegramyou.app.ui.glass.MATERIAL_GLASS_MIN_SDK
+import com.telegramyou.app.ui.glass.surface
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.height
@@ -45,8 +48,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -310,19 +315,19 @@ fun AppearanceScreen(
                 )
             }
 
-            SettingsGroup(tr("Experimental", "Экспериментальное")) {
-                val glassAvailable = Build.VERSION.SDK_INT >= MATERIAL_GLASS_MIN_SDK
-                switch(
-                    title = "Material Glass",
-                    summary = if (glassAvailable) {
-                        tr("Adds glass to the composer, chat-list button and media controls", "Стекло в поле ввода, на кнопке нового чата и в медиапросмотре")
-                    } else {
-                        tr("Requires Android 14 or newer", "Нужен Android 14 или новее")
-                    },
-                    checked = glassAvailable && settings.materialGlass,
-                    enabled = glassAvailable,
-                    onChange = actions.onMaterialGlassChange
-                )
+            if (Build.VERSION.SDK_INT >= MATERIAL_GLASS_MIN_SDK) {
+                SettingsGroup(tr("Experimental", "Экспериментальное")) {
+                    switch(
+                        title = "Material Glass",
+                        summary = tr(
+                            "Glass effects for chat controls, players, and menus",
+                            "Стекло для элементов чата, плееров и меню"
+                        ),
+                        checked = settings.materialGlass,
+                        below = { MaterialGlassPreview() },
+                        onChange = actions.onMaterialGlassChange
+                    )
+                }
             }
 
             SettingsGroup(tr("Motion", "Анимация")) {
@@ -555,6 +560,47 @@ private fun <T> Choices(options: List<T>, selected: T, label: (T) -> String, onS
                 shape = SegmentedButtonDefaults.itemShape(index = index, count = options.size)
             ) {
                 Text(label(option), maxLines = 1)
+            }
+        }
+    }
+}
+
+
+@Composable
+private fun MaterialGlassPreview() {
+    val colors = MaterialTheme.colorScheme
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .padding(bottom = 12.dp)
+            .height(92.dp)
+            .clip(MaterialTheme.shapes.large)
+            .clearAndSetSemantics {}
+    ) {
+        ChatGlassLayer(enabled = true) {
+            val glass = LocalChatGlass.current
+            Box(Modifier.fillMaxSize().background(colors.surfaceContainerLowest)) {
+                Box(
+                    Modifier.align(Alignment.TopStart).padding(start = 16.dp, top = 14.dp)
+                        .fillMaxWidth(0.58f).height(34.dp)
+                        .background(colors.primaryContainer, CircleShape)
+                )
+                Box(
+                    Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = 14.dp)
+                        .fillMaxWidth(0.52f).height(34.dp)
+                        .background(colors.tertiaryContainer, CircleShape)
+                )
+                Row(
+                    Modifier.align(Alignment.Center)
+                        .then(glass?.surface(24.dp, colors.surfaceContainerHigh) ?: Modifier)
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(Symbols.Add, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(20.dp))
+                    Icon(Symbols.EmojiEmotions, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(20.dp))
+                    Icon(Symbols.PhotoCamera, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(20.dp))
+                }
             }
         }
     }

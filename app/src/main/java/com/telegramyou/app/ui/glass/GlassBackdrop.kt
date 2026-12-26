@@ -2,6 +2,7 @@ package com.telegramyou.app.ui.glass
 
 import android.graphics.RenderEffect
 import androidx.compose.ui.graphics.GraphicsContext
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -26,6 +27,8 @@ internal interface GlassBackdrop {
 
     /** Creates a surface that draws one glass batch. */
     fun createSurface(): Surface
+
+    suspend fun snapshot(): ImageBitmap
 
     fun release()
 
@@ -58,21 +61,29 @@ private class CapturedGlassBackdrop(
         drawLayer(contentLayer)
     }
 
-    override fun createSurface(): GlassBackdrop.Surface = object : GlassBackdrop.Surface {
-        private val layer = graphicsContext.createGraphicsLayer()
+    override fun createSurface(): GlassBackdrop.Surface =
+        createGlassSurface(graphicsContext) { drawLayer(contentLayer) }
 
-        override fun DrawScope.draw(bounds: IntRect, effect: RenderEffect) {
-            val left = bounds.left.toFloat()
-            val top = bounds.top.toFloat()
-            layer.record(size = bounds.size) {
-                translate(-left, -top) { drawLayer(contentLayer) }
-            }
-            layer.renderEffect = effect.asComposeRenderEffect()
-            translate(left, top) { drawLayer(layer) }
-        }
-
-        override fun release() = graphicsContext.releaseGraphicsLayer(layer)
-    }
+    override suspend fun snapshot(): ImageBitmap = contentLayer.toImageBitmap()
 
     override fun release() = graphicsContext.releaseGraphicsLayer(contentLayer)
+}
+
+internal fun createGlassSurface(
+    graphicsContext: GraphicsContext,
+    drawSource: DrawScope.() -> Unit,
+): GlassBackdrop.Surface = object : GlassBackdrop.Surface {
+    private val layer = graphicsContext.createGraphicsLayer()
+
+    override fun DrawScope.draw(bounds: IntRect, effect: RenderEffect) {
+        val left = bounds.left.toFloat()
+        val top = bounds.top.toFloat()
+        layer.record(size = bounds.size) {
+            translate(-left, -top, block = drawSource)
+        }
+        layer.renderEffect = effect.asComposeRenderEffect()
+        translate(left, top) { drawLayer(layer) }
+    }
+
+    override fun release() = graphicsContext.releaseGraphicsLayer(layer)
 }
