@@ -9,6 +9,11 @@ where the rest lives. When a version is released, its notes go at the top
 here and its one-paragraph summary replaces the "Latest" section of
 README.md.
 
+## 3.3.1 hotfix
+
+- ✏️ Restored the compose button’s original position, rounded shape, and pencil icon.
+- 🫧 Removed the tint from glass surfaces in the music player and media viewer.
+
 ## 3.3.1
 
 - ✨ The glass new-chat button is round and morphs into its menu.

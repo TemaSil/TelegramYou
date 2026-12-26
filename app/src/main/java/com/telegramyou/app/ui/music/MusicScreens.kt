@@ -3,7 +3,7 @@ package com.telegramyou.app.ui.music
 import com.telegramyou.app.ui.chat.LocalChatStyle
 import com.telegramyou.app.ui.glass.ChatGlassLayer
 import com.telegramyou.app.ui.glass.LocalChatGlass
-import com.telegramyou.app.ui.glass.surface
+import com.telegramyou.app.ui.glass.clearSurface
 
 import com.telegramyou.app.i18n.tr
 
@@ -219,12 +219,12 @@ fun MiniPlayer(state: NowPlaying, actions: MusicActions, onOpen: () -> Unit) {
             val fill = MaterialTheme.colorScheme.secondaryContainer
             Surface(
                 color = if (glass == null) fill else Color.Transparent,
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                contentColor = with(MaterialTheme.colorScheme) { if (glass == null) onSecondaryContainer else onSurface },
                 shape = PlayerContainerShape,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 12.dp, vertical = 4.dp)
-                    .then(glass?.surface(20.dp, fill) ?: Modifier)
+                    .then(glass?.clearSurface(20.dp) ?: Modifier)
                     .clip(PlayerContainerShape)
                     .clickable(onClick = onOpen)
                     .semantics { contentDescription = tr("Now playing: ${track.title}", "Сейчас играет: ${track.title}") }
@@ -347,12 +347,12 @@ private fun PlayPauseButton(
         colors = if (glass == null) IconButtonDefaults.filledIconButtonColors() else
             IconButtonDefaults.filledIconButtonColors(
                 containerColor = Color.Transparent,
-                contentColor = colors.onPrimary
+                contentColor = colors.onSurface
             ),
-        modifier = modifier.then(glass?.surface(corner, colors.primary) ?: Modifier)
+        modifier = modifier.then(glass?.clearSurface(corner) ?: Modifier)
     ) {
         when {
-            state.isLoading -> LoadingIndicator(Modifier.size((size * 0.6f).dp), color = MaterialTheme.colorScheme.onPrimary)
+            state.isLoading -> LoadingIndicator(Modifier.size((size * 0.6f).dp), color = if (glass == null) colors.onPrimary else colors.onSurface)
             state.isPlaying -> Icon(Symbols.PauseFilled, contentDescription = tr("Pause", "Пауза"), modifier = Modifier.size((size * 0.45f).dp))
             else -> Icon(Symbols.PlayArrowFilled, contentDescription = tr("Play", "Играть"), modifier = Modifier.size((size * 0.45f).dp))
         }
@@ -588,7 +588,7 @@ fun PlayerScreen(
                         val glass = LocalChatGlass.current
                         IconButton(
                             onClick = { menuOpen = true },
-                            modifier = glass?.surface(24.dp, colors.surfaceContainerHigh) ?: Modifier
+                            modifier = glass?.clearSurface(24.dp) ?: Modifier
                         ) {
                             Icon(Symbols.MoreVert, contentDescription = tr("More", "Ещё"))
                         }
@@ -818,21 +818,20 @@ fun PlayerScreen(
                         buttonGroupContent = {
                             val source = remember { MutableInteractionSource() }
                             val glass = LocalChatGlass.current
-                            val tint = MaterialTheme.colorScheme.secondaryContainer
                             FilledTonalIconButton(
                                 onClick = actions.onPrevious,
                                 shape = RoundedCornerShape(28.dp),
                                 colors = if (glass == null) IconButtonDefaults.filledTonalIconButtonColors() else
                                     IconButtonDefaults.filledTonalIconButtonColors(
                                         containerColor = Color.Transparent,
-                                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                                        contentColor = MaterialTheme.colorScheme.onSurface
                                     ),
                                 interactionSource = source,
                                 modifier = Modifier
                                     .weight(1f)
                                     .animateWidth(source)
                                     .height(88.dp)
-                                    .then(glass?.surface(28.dp, tint) ?: Modifier)
+                                    .then(glass?.clearSurface(28.dp) ?: Modifier)
                             ) {
                                 Icon(Symbols.SkipPrevious, contentDescription = tr("Previous track", "Предыдущий трек"), modifier = Modifier.size(32.dp))
                             }
@@ -862,21 +861,20 @@ fun PlayerScreen(
                         buttonGroupContent = {
                             val source = remember { MutableInteractionSource() }
                             val glass = LocalChatGlass.current
-                            val tint = MaterialTheme.colorScheme.secondaryContainer
                             FilledTonalIconButton(
                                 onClick = actions.onNext,
                                 shape = RoundedCornerShape(28.dp),
                                 colors = if (glass == null) IconButtonDefaults.filledTonalIconButtonColors() else
                                     IconButtonDefaults.filledTonalIconButtonColors(
                                         containerColor = Color.Transparent,
-                                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                                        contentColor = MaterialTheme.colorScheme.onSurface
                                     ),
                                 interactionSource = source,
                                 modifier = Modifier
                                     .weight(1f)
                                     .animateWidth(source)
                                     .height(88.dp)
-                                    .then(glass?.surface(28.dp, tint) ?: Modifier)
+                                    .then(glass?.clearSurface(28.dp) ?: Modifier)
                             ) {
                                 Icon(Symbols.SkipNext, contentDescription = tr("Next track", "Следующий трек"), modifier = Modifier.size(32.dp))
                             }

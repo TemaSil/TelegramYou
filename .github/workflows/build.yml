@@ -15,6 +15,11 @@ on:
     branches: ['**']
   pull_request:
   workflow_dispatch:
+    inputs:
+      skip_tests:
+        description: Assemble the debug APK without test tasks
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -270,6 +275,7 @@ jobs:
       # a progress ticker looping on state nothing in a unit test ever clears.
       # Without this the job sits on the runner until GitHub's six-hour limit.
       - name: Unit tests
+        if: inputs.skip_tests != true
         timeout-minutes: 10
         run: |
           set -o pipefail
@@ -279,7 +285,7 @@ jobs:
       # Without this a green "Unit tests" step is ambiguous: Gradle reports
       # success when it runs no tests at all.
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: always() && inputs.skip_tests != true
         with:
           name: test-results
           path: |
@@ -308,7 +314,7 @@ jobs:
       # errors sit in the last few lines of the log — and as annotations, for
       # anyone reading the checks tab instead.
       - name: Summary
-        if: always()
+        if: always() && inputs.skip_tests != true
         run: |
           python3 - <<'PY'
           import glob, pathlib, re, sys, xml.etree.ElementTree as ET

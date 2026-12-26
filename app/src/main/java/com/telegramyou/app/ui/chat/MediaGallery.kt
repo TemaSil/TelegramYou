@@ -2,7 +2,7 @@ package com.telegramyou.app.ui.chat
 
 import com.telegramyou.app.ui.glass.ChatGlassLayer
 import com.telegramyou.app.ui.glass.LocalChatGlass
-import com.telegramyou.app.ui.glass.surface
+import com.telegramyou.app.ui.glass.clearSurface
 import androidx.compose.runtime.CompositionLocalProvider
 
 import androidx.compose.foundation.layout.Row
@@ -416,7 +416,7 @@ fun MediaGallery(
                 val titleGlass = LocalChatGlass.current
                 Column(
                     Modifier.weight(1f).then(
-                        titleGlass?.surface(24.dp, Color.Black)?.padding(horizontal = 8.dp, vertical = 4.dp)
+                        titleGlass?.clearSurface(24.dp)?.padding(horizontal = 8.dp, vertical = 4.dp)
                             ?: Modifier
                     ),
                     horizontalAlignment = Alignment.CenterHorizontally

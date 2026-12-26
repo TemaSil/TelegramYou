@@ -34,3 +34,5 @@ private fun SupportedChatGlassLayer(topBlurHeight: Dp, content: @Composable () -
 
 internal fun GlassScope.surface(radius: Dp, tint: Color): Modifier =
     Modifier.glass(cornerRadius = radius, tint = tint.copy(alpha = 0.78f))
+
+internal fun GlassScope.clearSurface(radius: Dp): Modifier = Modifier.glass(cornerRadius = radius)

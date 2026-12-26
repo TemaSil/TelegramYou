@@ -87,7 +87,7 @@ import kotlin.math.roundToInt
  * corner, which is where the items come out of.
  */
 enum class GlassFabSize(val containerSize: Dp, val corner: Dp, val iconSize: Dp) {
-    Baseline(56.dp, 28.dp, 24.dp),
+    Baseline(56.dp, 16.dp, 24.dp),
     Medium(80.dp, 20.dp, 28.dp),
     Large(96.dp, 28.dp, 36.dp),
 }

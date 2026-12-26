@@ -31,6 +31,11 @@ on:
         type: boolean
         default: false
 
+      hotfix:
+        description: Publish a new build of the current version using a manual build
+        type: boolean
+        default: false
+
 permissions:
   contents: write
   actions: read
@@ -57,6 +62,7 @@ jobs:
       # Everything that can say no, before anything is built.
       - name: Is this a release
         env:
+          HOTFIX: ${{ inputs.hotfix }}
           SKIP_EMULATOR_CHECKS: ${{ inputs.skip_emulator_checks }}
         run: |
           set -e
@@ -73,17 +79,26 @@ jobs:
             echo "::error::No appVersionName in app/build.gradle.kts."
             exit 1
           fi
-          if gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/v${version}" >/dev/null 2>&1; then
+          tag="v${version}"
+          build_event=push
+          if [ "$HOTFIX" = true ]; then
+            latest_tag=$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name)
+            if [[ "$latest_tag" != "$tag" && "$latest_tag" != "$tag"-hotfix-* ]]; then
+              echo "::error::Hotfix version must match the current release."
+              exit 1
+            fi
+            build_event=workflow_dispatch
+          elif gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/$tag" >/dev/null 2>&1; then
             echo "::error::v${version} is already released. Move appVersionName in app/build.gradle.kts first."
             exit 1
           fi
 
           # The Build and UI runs of this very commit, and both green.
           conclusion() {
-            gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/$1/runs?head_sha=${GITHUB_SHA}&event=push&per_page=1" \
+            gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/$1/runs?head_sha=${GITHUB_SHA}&event=${3:-push}&per_page=1" \
               --jq ".workflow_runs[0].$2 // empty"
           }
-          build=$(conclusion build.yml conclusion)
+          build=$(conclusion build.yml conclusion "$build_event")
           ui=$(conclusion ui.yml conclusion)
           if [ "$build" != success ] || { [ "$SKIP_EMULATOR_CHECKS" != true ] && [ "$ui" != success ]; }; then
             echo "::error::Build is '${build:-not run}' and UI is '${ui:-not run}' for ${GITHUB_SHA::7}; release only a commit where both are green."
@@ -97,7 +112,17 @@ jobs:
             echo "::error::Release check is '${started:-not run}' for ${GITHUB_SHA::7}; the release build has to have started on an emulator."
             exit 1
           fi
-          number=$(conclusion build.yml run_number)
+          number=$(conclusion build.yml run_number "$build_event")
+          if [ "$HOTFIX" = true ]; then
+            latest_build=$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .name)
+            latest_build=${latest_build##* }
+            if [[ ! "$latest_build" =~ ^[0-9]+$ || ! "$number" =~ ^[0-9]+$ ]] || [ "$number" -le "$latest_build" ]; then
+              echo "::error::Hotfix build number must exceed the current release."
+              exit 1
+            fi
+            tag="$tag-hotfix-$number"
+          fi
+          echo "RELEASE_TAG=$tag" >> "$GITHUB_ENV"
 
           echo "VERSION=${version}" >> "$GITHUB_ENV"
           echo "APP_BUILD_NUMBER=${number}" >> "$GITHUB_ENV"
@@ -181,7 +206,7 @@ jobs:
       - name: Publish the release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v${{ env.VERSION }}
+          tag_name: ${{ env.RELEASE_TAG }}
           target_commitish: ${{ github.sha }}
           name: TelegramYou ${{ env.VERSION }} · build ${{ env.APP_BUILD_NUMBER }}
           files: TelegramYou.apk

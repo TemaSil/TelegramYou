@@ -1234,9 +1234,17 @@ private fun ComposeFabMenu(
         glass.GlassFabMenu(
             expanded = expanded,
             onExpandedChange = onExpandedChange,
-            modifier = modifier,
+            // Match FloatingActionButtonMenu's insets inside Scaffold's FAB slot.
+            modifier = modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
             fabSize = GlassFabSize.Baseline,
-            reduceMotion = LocalReduceMotion.current
+            reduceMotion = LocalReduceMotion.current,
+            fabIcon = { progress ->
+                Icon(
+                    if (progress() > 0.5f) Symbols.Close else Symbols.Edit,
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
         ) {
             items.forEach { (icon, label, action) ->
                 GlassFabMenuItem(

@@ -57,9 +57,9 @@ wallpaper.
 
 ## Latest: 3.3.1
 
-✨ Material Glass now gives the new-chat menu a round button and a morphing
-transition, styles the music and voice players and floating chat controls,
-and softly blurs the top of the chat list. See the [changelog](CHANGELOG.md).
+✨ Material Glass keeps the compose button in its usual position and adds a
+morphing menu. The mini-player, music player controls, and media viewer use
+clear glass. See the [changelog](CHANGELOG.md).
 
 ## Screenshots
 
