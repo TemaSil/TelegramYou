@@ -1333,6 +1333,7 @@ fun TelegramYouNavHost(
                     onMessageTextScaleChange = appearance::setMessageTextScale,
                     onTwoLinePreviewsChange = appearance::setTwoLinePreviews,
                     onComposerCapsuleChange = appearance::setComposerCapsule,
+                    onMaterialGlassChange = appearance::setMaterialGlass,
                     onReduceMotionChange = appearance::setReduceMotion,
                     onCoverMovesChange = appearance::setCoverMoves,
                     onMiniPlayerOnTopChange = appearance::setMiniPlayerOnTop,

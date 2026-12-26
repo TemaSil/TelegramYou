@@ -5,6 +5,7 @@ import com.telegramyou.app.i18n.tr
 import com.telegramyou.app.ui.theme.centreOnScreen
 import androidx.compose.ui.layout.onGloballyPositioned
 import android.os.Build
+import com.telegramyou.app.ui.glass.MATERIAL_GLASS_MIN_SDK
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.height
@@ -78,6 +79,7 @@ class AppearanceActions(
     val onMessageTextScaleChange: (Float) -> Unit = {},
     val onTwoLinePreviewsChange: (Boolean) -> Unit = {},
     val onComposerCapsuleChange: (Boolean) -> Unit = {},
+    val onMaterialGlassChange: (Boolean) -> Unit = {},
     val onReduceMotionChange: (Boolean) -> Unit = {},
     val onCoverMovesChange: (Boolean) -> Unit = {},
     val onMiniPlayerOnTopChange: (Boolean) -> Unit = {},
@@ -305,6 +307,21 @@ fun AppearanceScreen(
                                 .semantics { contentDescription = tr("Text size", "Размер текста") }
                         )
                     }
+                )
+            }
+
+            SettingsGroup(tr("Experimental", "Экспериментальное")) {
+                val glassAvailable = Build.VERSION.SDK_INT >= MATERIAL_GLASS_MIN_SDK
+                switch(
+                    title = "Material Glass",
+                    summary = if (glassAvailable) {
+                        tr("Refracts the chat behind its composer", "Стеклянный эффект для поля ввода и кнопки отправки")
+                    } else {
+                        tr("Requires Android 14 or newer", "Нужен Android 14 или новее")
+                    },
+                    checked = glassAvailable && settings.materialGlass,
+                    enabled = glassAvailable,
+                    onChange = actions.onMaterialGlassChange
                 )
             }
 

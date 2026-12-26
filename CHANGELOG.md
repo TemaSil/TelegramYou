@@ -9,6 +9,11 @@ where the rest lives. When a version is released, its notes go at the top
 here and its one-paragraph summary replaces the "Latest" section of
 README.md.
 
+## 3.3
+
+- ✨ Added an optional Material Glass effect for the chat composer on Android 14 and newer.
+- 💬 Rich messages show text in chats and previews, with spoilers still hidden.
+
 ## 3.2.3
 
 - 📎 Restored square photo and video thumbnails in the composer.

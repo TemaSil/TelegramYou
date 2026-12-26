@@ -1,3 +1,4 @@
-# 📎 Square attachment previews
+# ✨ Material Glass and rich messages
 
-- Photo and video thumbnails in the composer are square again.
+- ✨ Try a glass chat composer in Appearance on Android 14 and newer.
+- 💬 Rich messages show their text while keeping spoilers hidden.

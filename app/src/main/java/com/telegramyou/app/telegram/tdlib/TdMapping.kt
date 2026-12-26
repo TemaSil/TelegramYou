@@ -225,6 +225,8 @@ internal fun previewText(message: JSONObject?): String {
     message ?: return ""
     val content = message.optJSONObject("content") ?: return ""
     return when (content.optString("@type")) {
+        "messageRichMessage" -> richMessageText(content).lineSequence()
+            .firstOrNull { it.isNotBlank() } ?: unsupportedRichMessage()
         "messageText" -> content.optJSONObject("text")?.optString("text").orEmpty()
         "messageAnimatedEmoji" -> content.optString("emoji")
         "messagePhoto" -> tr("🖼 Photo", "🖼 Фото")
@@ -307,6 +309,7 @@ internal fun resolveReplies(messages: List<ChatMessage>): List<ChatMessage> {
  * apart from one that did.
  */
 internal fun contentText(content: JSONObject?): String? = when (content?.optString("@type")) {
+    "messageRichMessage" -> richMessageText(content).ifBlank { unsupportedRichMessage() }
     "messageText" -> content.optJSONObject("text")?.optString("text").orEmpty()
     "messageAnimatedEmoji" -> content.optString("emoji")
     "messagePhoto" -> content.optJSONObject("caption")?.optString("text").orEmpty()

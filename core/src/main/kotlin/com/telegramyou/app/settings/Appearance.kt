@@ -89,6 +89,7 @@ data class AppearanceSettings(
      * question of how the chat looks.
      */
     val composerCapsule: Boolean = false,
+    val materialGlass: Boolean = false,
     /**
      * Calmer motion, on top of Android's own "Remove animations": screens
      * fade rather than open out of what was tapped, springs settle without

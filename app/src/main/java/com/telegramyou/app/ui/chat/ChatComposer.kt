@@ -48,6 +48,8 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import android.content.Context
 import android.net.Uri
 import androidx.compose.foundation.background
+import com.telegramyou.app.ui.glass.LocalChatGlass
+import com.telegramyou.app.ui.glass.surface
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -548,8 +550,9 @@ internal fun ComposerBar(
         bottomEnd = FIELD_CORNER
     )
     val fill = MaterialTheme.colorScheme.surfaceContainerHigh
+    val glass = LocalChatGlass.current?.takeIf { recordingSince == null && !attachedAbove }
     Box(Modifier.fillMaxWidth()) {
-        Box(
+        if (glass == null) Box(
             Modifier
                 .matchParentSize()
                 .background(Brush.verticalGradient(0f to Color.Transparent, 0.45f to ground.copy(alpha = 0.92f), 1f to ground))
@@ -568,8 +571,8 @@ internal fun ComposerBar(
             Column(
                 modifier = Modifier
                     .weight(1f)
+                    .then(glass?.surface(FIELD_CORNER, fill) ?: Modifier.background(fill, fieldShape))
                     .clip(fieldShape)
-                    .background(fill)
                     // The field growing up round the pictures, and back,
                     // rather than jumping to its new height.
                     .animateContentSize(MaterialTheme.motionScheme.defaultSpatialSpec())
@@ -657,6 +660,8 @@ private fun CapsuleComposer(
     )
     // Concentric with the capsule: the field sits eight in from its edge.
     val fieldShape = RoundedCornerShape((corner - COMPOSER_FIELD_INSET).coerceAtLeast(0.dp))
+    val glass = LocalChatGlass.current?.takeUnless { recording || attachedAbove }
+    val fill = MaterialTheme.colorScheme.surfaceContainerHighest
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -674,7 +679,7 @@ private fun CapsuleComposer(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainerHighest, capsuleShape)
+                .then(glass?.surface(corner, fill) ?: Modifier.background(fill, capsuleShape))
                 .onSizeChanged {
                     if (!recording && (restingHeight == 0 || it.height < restingHeight)) restingHeight = it.height
                 }
@@ -957,6 +962,12 @@ private fun VoiceSendButton(
         // Read by the gesture, which outlives the composition it started in.
         val recordingNow by rememberUpdatedState(recording)
         val showsSend = sendable || (voice.locked && recording)
+        val fill by animateColorAsState(
+            if (showsSend || recording || !quietAtRest) colors.primary else colors.primaryContainer,
+            MaterialTheme.motionScheme.defaultEffectsSpec(),
+            label = "sendFill"
+        )
+        val glass = LocalChatGlass.current?.takeIf { quietAtRest && !recording }
         FilledIconButton(
             onClick = {
                 when {
@@ -969,11 +980,7 @@ private fun VoiceSendButton(
             // From the quiet microphone to the bright send, through the
             // colours rather than at once, on the theme's effects spring.
             colors = IconButtonDefaults.filledIconButtonColors(
-                containerColor = animateColorAsState(
-                    if (showsSend || recording || !quietAtRest) colors.primary else colors.primaryContainer,
-                    MaterialTheme.motionScheme.defaultEffectsSpec(),
-                    label = "sendFill"
-                ).value,
+                containerColor = if (glass != null) Color.Transparent else fill,
                 contentColor = animateColorAsState(
                     if (showsSend || recording || !quietAtRest) colors.onPrimary else colors.onPrimaryContainer,
                     MaterialTheme.motionScheme.defaultEffectsSpec(),
@@ -982,6 +989,7 @@ private fun VoiceSendButton(
             ),
             modifier = Modifier
                 .size(size)
+                .then(glass?.surface(size / 2, fill) ?: Modifier)
                 .graphicsLayer {
                     scaleX = swell
                     scaleY = swell

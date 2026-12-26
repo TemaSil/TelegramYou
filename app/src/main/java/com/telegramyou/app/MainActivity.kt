@@ -181,7 +181,8 @@ open class MainActivity : ComponentActivity() {
                             outgoingTone = appearance.outgoingTone,
                             bubbleCorners = appearance.bubbleCorners,
                             messageTextScale = appearance.messageTextScale,
-                            composerCapsule = appearance.composerCapsule
+                            composerCapsule = appearance.composerCapsule,
+                            materialGlass = appearance.materialGlass
                         ),
                         LocalAppUpdates provides app.updates,
                         LocalGeekSettings provides geekSettings,

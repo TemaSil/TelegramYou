@@ -55,9 +55,10 @@ wallpaper.
 - **Sign in** — phone, QR code, login email, two-step password. Tablets
   get a navigation rail.
 
-## Latest: 3.2.3
+## Latest: 3.3
 
-📎 Photo and video thumbnails in the composer are square again. See the [changelog](CHANGELOG.md).
+✨ Try Material Glass for the chat composer under Appearance on Android 14 and newer.
+Rich messages show their readable text in chats and previews. See the [changelog](CHANGELOG.md).
 
 ## Screenshots
 

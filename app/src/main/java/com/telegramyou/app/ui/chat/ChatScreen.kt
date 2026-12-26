@@ -98,6 +98,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SmallFloatingActionButton
+import com.telegramyou.app.ui.glass.ChatGlassLayer
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -1168,6 +1169,7 @@ fun ChatScreen(
             )
         }
     ) { padding ->
+        ChatGlassLayer(LocalChatStyle.current.materialGlass) {
         ChatContentLayout(
             composerRoom = composerRoom + botPanelPadding + playerBarPadding + composerLift,
             modifier = Modifier
@@ -2114,6 +2116,8 @@ fun ChatScreen(
             }
             }
             }
+        }
+
         }
 
         state.namingTag?.let { tag ->

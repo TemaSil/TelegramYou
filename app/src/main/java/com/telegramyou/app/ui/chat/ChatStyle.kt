@@ -39,7 +39,8 @@ data class ChatStyle(
     val bubbleCorners: Int = BubbleCorners.DEFAULT,
     val messageTextScale: Float = 1f,
     /** Appearance → Composer in a capsule; see AppearanceSettings. */
-    val composerCapsule: Boolean = false
+    val composerCapsule: Boolean = false,
+    val materialGlass: Boolean = false
 )
 
 val LocalChatStyle = staticCompositionLocalOf { ChatStyle() }

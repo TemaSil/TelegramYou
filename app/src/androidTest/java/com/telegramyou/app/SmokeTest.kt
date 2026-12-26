@@ -4709,6 +4709,53 @@ class SmokeTest {
         )
     }
 
+    @Test
+    fun materialGlassCanBeEnabledForTheChatComposer() {
+        if (Build.VERSION.SDK_INT < 34) return
+        val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as TelegramYouApp
+        val prior = app.appearance.settings.value.materialGlass
+        try {
+            signIn()
+            waitFor(By.text("Material Design"), "the chat list")
+            awaitNoHeadsUp()
+            tap(By.text("Settings"))
+            tap(By.text("Appearance"))
+            val option = By.text("Material Glass")
+            scrollDownTo(option)
+            if (!app.appearance.settings.value.materialGlass) tap(option)
+            assertTrue("Material Glass was not enabled", app.appearance.settings.value.materialGlass)
+            screenshot("52d-material-glass-setting")
+            device.pressBack()
+            tap(By.text("Chats"))
+            waitFor(By.text("Material Design"), "the chat list again")
+            scrollChatsTo(By.text("Lina Park"))
+            tap(By.text("Lina Park"))
+            waitFor(By.desc("Emoji, GIFs and stickers"), "the glass chat composer")
+            screenshot("52e-material-glass-composer")
+        } finally {
+            InstrumentationRegistry.getInstrumentation().runOnMainSync { app.appearance.setMaterialGlass(prior) }
+        }
+    }
+
+    @Test
+    fun richMessageShowsTextAndKeepsSpoilersHidden() {
+        val content = org.json.JSONObject("""
+            {"@type":"messageRichMessage","message":{"blocks":[
+              {"@type":"pageBlockTitle","title":{"@type":"richTextPlain","text":"Release notes"}},
+              {"@type":"pageBlockParagraph","text":{"@type":"richTexts","texts":[
+                {"@type":"richTextBold","text":{"@type":"richTextPlain","text":"Hello"}},
+                {"@type":"richTextSpoiler","text":{"@type":"richTextPlain","text":"secret"}}
+              ]}}
+            ]}}
+        """.trimIndent())
+        val visible = com.telegramyou.app.telegram.tdlib.contentText(content).orEmpty()
+        assertTrue(visible.startsWith("Release notes\n\nHello"))
+        assertFalse(visible.contains("secret"))
+        assertEquals("Release notes", com.telegramyou.app.telegram.tdlib.previewText(
+            org.json.JSONObject().put("content", content)
+        ))
+    }
+
     /**
      * Settings → Appearance: its own screen, with the preview on top. The
      * wallpaper's colour off, an accent chosen, colours from the avatar on,

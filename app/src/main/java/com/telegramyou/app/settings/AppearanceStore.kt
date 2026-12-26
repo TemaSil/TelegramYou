@@ -51,6 +51,11 @@ class AppearanceStore(context: Context) {
         preferences.edit().putBoolean(KEY_TWO_LINE_PREVIEWS, enabled).apply()
     }
 
+    fun setMaterialGlass(enabled: Boolean) {
+        _settings.update { it.copy(materialGlass = enabled) }
+        preferences.edit().putBoolean(KEY_MATERIAL_GLASS, enabled).apply()
+    }
+
     fun setReduceMotion(enabled: Boolean) {
         _settings.update { it.copy(reduceMotion = enabled) }
         preferences.edit().putBoolean(KEY_REDUCE_MOTION, enabled).apply()
@@ -189,6 +194,7 @@ class AppearanceStore(context: Context) {
             ),
             messageTextScale = TextSize.nearest(preferences.getFloat(KEY_MESSAGE_TEXT_SCALE, 1f)),
             composerCapsule = composerCapsule(),
+            materialGlass = preferences.getBoolean(KEY_MATERIAL_GLASS, false),
             reduceMotion = preferences.getBoolean(KEY_REDUCE_MOTION, false),
             coverMoves = preferences.getBoolean(KEY_COVER_MOVES, true),
             miniPlayerOnTop = preferences.getBoolean(KEY_MINI_PLAYER_ON_TOP, false),
@@ -198,6 +204,7 @@ class AppearanceStore(context: Context) {
 
     private companion object {
         const val NAME = "appearance"
+        const val KEY_MATERIAL_GLASS = "material_glass"
         const val KEY_THEME = "theme"
         const val KEY_DYNAMIC = "dynamic_color"
         const val KEY_SHAPED_AVATARS = "shaped_avatars"
