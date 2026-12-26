@@ -3999,18 +3999,10 @@ class SmokeTest {
         waitFor(By.text("Message"), "Lina's conversation")
         tapTopmost(By.text("Lina Park"))
         waitFor(By.text("Info"), "Lina's profile")
-        var profileTabsY: Int? = null
-        repeat(8) {
-            if (device.hasObject(By.text("Common groups"))) return@repeat
-            try {
-                val tabsY = profileTabsY ?: device.findObject(By.text("Info"))?.visibleBounds?.centerY()
-                    ?: return@repeat
-                profileTabsY = tabsY
-                device.swipe(device.displayWidth * 4 / 5, tabsY, device.displayWidth / 5, tabsY, 20)
-            } catch (_: StaleObjectException) {
-                // A compacting header can replace the tabs during a frame.
-                device.waitForIdle(IDLE_TIMEOUT)
-            }
+        // A selected tab brings its neighbours into view as the profile's pager settles.
+        for (page in listOf("Files", "Links", "GIFs")) {
+            tap(By.text(page))
+            waitFor(By.selected(true).hasDescendant(By.text(page)), "the selected $page profile tab")
         }
         waitFor(By.text("Common groups"), "the last profile tab")
         // The demo's shared groups follow the current chat list. Groups made
@@ -4034,11 +4026,9 @@ class SmokeTest {
         waitFor(By.text("Common groups"), "the same common-groups list")
         waitFor(By.text(commonGroup.title), "the group retained in that list")
         waitFor(By.selected(true).hasDescendant(By.text("Common groups")), "the retained common-groups tab")
-        val returnTabsY = device.findObject(By.text("Common groups")).visibleBounds.centerY()
-        repeat(8) {
-            if (!device.hasObject(By.text("Info"))) {
-                device.swipe(device.displayWidth / 5, returnTabsY, device.displayWidth * 4 / 5, returnTabsY, 20)
-            }
+        for (page in listOf("Links", "Files")) {
+            tap(By.text(page))
+            waitFor(By.selected(true).hasDescendant(By.text(page)), "the selected $page profile tab")
         }
         tap(By.text("Info"))
         waitFor(By.selected(true).hasDescendant(By.text("Info")), "the contact's own Info tab")
