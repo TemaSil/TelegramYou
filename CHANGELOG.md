@@ -9,6 +9,14 @@ where the rest lives. When a version is released, its notes go at the top
 here and its one-paragraph summary replaces the "Latest" section of
 README.md.
 
+## 3.3.2
+
+- 📝 Simplified Saved Messages note actions to editing, reminders, and deletion.
+- ✨ Optional Material Glass adds glass menus, attachment buttons, pinned previews,
+  clear player controls, and a progressive fade in the chat header.
+- 💬 The compose button has a morphing glass menu and the composer keeps its
+  glass while replying or editing.
+
 ## 3.3.1 hotfix (build 833)
 
 - 🫧 Added frosted context menus throughout the app when Material Glass is enabled.

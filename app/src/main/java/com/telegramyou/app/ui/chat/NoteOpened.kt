@@ -28,8 +28,11 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -85,11 +88,8 @@ internal fun NoteOpened(
     note: List<ChatMessage>?,
     from: Rect?,
     onClosed: () -> Unit,
-    onShowInChat: (List<ChatMessage>) -> Unit,
     onOpenPicture: (ChatMessage) -> Unit,
-    onCopy: (List<ChatMessage>) -> Unit,
     onEdit: ((ChatMessage) -> Unit)?,
-    onTag: (List<ChatMessage>) -> Unit,
     onRemind: (List<ChatMessage>) -> Unit,
     onDelete: (List<ChatMessage>) -> Unit
 ) {
@@ -228,15 +228,12 @@ internal fun NoteOpened(
                     note = current,
                     contentColor = onTone,
                     onClose = ::close,
-                    onShowInChat = { leave { onShowInChat(current) } },
                     onOpenPicture = { picture -> leave { onOpenPicture(picture) } },
-                    onCopy = { leave { onCopy(current) } },
                     onEdit = onEdit?.let { edit ->
                         current.singleOrNull()
                             ?.takeIf { it.canBeEdited && noteBody(it).isNotEmpty() }
                             ?.let { single -> { leave { edit(single) } } }
                     },
-                    onTag = { leave { onTag(current) } },
                     onRemind = { leave { onRemind(current) } },
                     onDelete = { leave { onDelete(current) } }
                 )
@@ -274,11 +271,8 @@ private fun NoteFull(
     note: List<ChatMessage>,
     contentColor: Color,
     onClose: () -> Unit,
-    onShowInChat: () -> Unit,
     onOpenPicture: (ChatMessage) -> Unit,
-    onCopy: () -> Unit,
     onEdit: (() -> Unit)?,
-    onTag: () -> Unit,
     onRemind: () -> Unit,
     onDelete: () -> Unit
 ) {
@@ -349,10 +343,7 @@ private fun NoteFull(
                     .fillMaxWidth()
                     .padding(vertical = 8.dp)
             ) {
-                NoteAction(Symbols.Chat, tr("Show in chat", "Показать в чате"), onShowInChat)
-                if (noteBody(note).isNotEmpty()) NoteAction(Symbols.ContentCopy, tr("Copy", "Копировать"), onCopy)
                 onEdit?.let { NoteAction(Symbols.Edit, tr("Edit", "Изменить"), it) }
-                NoteAction(Symbols.Tag, tr("Tag", "Тег"), onTag)
                 NoteAction(Symbols.NotificationsActive, tr("Remind me", "Напомнить"), onRemind)
                 NoteAction(Symbols.Delete, tr("Delete", "Удалить"), onDelete)
             }
@@ -362,7 +353,16 @@ private fun NoteFull(
 
 @Composable
 private fun NoteAction(icon: ImageVector, label: String, onClick: () -> Unit) {
-    IconButton(onClick = onClick) { Icon(icon, contentDescription = label) }
+    TextButton(
+        onClick = onClick,
+        colors = ButtonDefaults.textButtonColors(contentColor = LocalContentColor.current)
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(icon, contentDescription = null)
+            Spacer(Modifier.height(4.dp))
+            Text(label, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        }
+    }
 }
 
 private fun lerpF(a: Float, b: Float, t: Float) = a + (b - a) * t

@@ -2222,18 +2222,11 @@ fun ChatScreen(
         note = openNote,
         from = openNote?.let { noteBounds[it.first().id] },
         onClosed = { openNote = null },
-        onShowInChat = { note ->
-            notesView = false
-            onJumpToMessage(note.first().id)
-        },
         onOpenPicture = { picture ->
             if (picture.contentType == MessageContentType.Photo) onPhotoOpened(picture) else onVideoOpened(picture)
         },
-        onCopy = { note -> copyToClipboard(noteBody(note)) },
         // Only a note of one message: an edit is of one message's words.
         onEdit = { single -> if (single.canBeEdited && noteBody(single).isNotEmpty()) onEdit(single) },
-        // The tag goes on the note's last message, which colours it.
-        onTag = { note -> onReactionsRequested(note.last()) },
         onRemind = { note -> remindingNote = note },
         // A note of several is deleted whole, through the same question a
         // selection of messages is asked.

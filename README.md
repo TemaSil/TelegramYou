@@ -55,13 +55,12 @@ wallpaper.
 - **Sign in** — phone, QR code, login email, two-step password. Tablets
   get a navigation rail.
 
-## Latest: 3.3.1
+## Latest: 3.3.2
 
-✨ Material Glass keeps the compose button in its usual position and adds a
-morphing menu. The mini-player, music player controls, and media viewer use
-clear glass. Open chats have a translucent header with progressive blur, a glass pinned-message
-capsule, and glass attachment buttons. The experimental Appearance toggle also
-adds frosted glass to in-app context menus. See the [changelog](CHANGELOG.md).
+📝 Saved Messages notes have labeled actions for editing, reminders and deletion.
+✨ Optional Material Glass in Appearance adds clear player controls, a softly
+faded chat header, a pinned-message capsule, and glass attachment buttons and
+context menus. See the [changelog](CHANGELOG.md).
 
 ## Screenshots
 

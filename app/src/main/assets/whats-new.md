@@ -1,6 +1,8 @@
-# ✨ Material Glass hotfix
+# 📝 Saved Messages and Material Glass
 
-- 🫧 Frosted context menus throughout the app when Material Glass is on.
-- 📌 Pinned messages use a glass capsule.
-- 📎 Glass buttons in the attachment panel.
-- 🌫️ The chat header fades gently into the conversation.
+- 📝 Saved Messages notes have clear Edit, Remind me and Delete actions.
+- ✨ Experimental Material Glass in Appearance on Android 14+.
+- ✏️ The glass compose button morphs into its menu.
+- 🫧 Glass menus, attachment buttons, pinned previews and player controls.
+- 🌫️ A softly blurred chat header fades into the conversation.
+- 💬 Glass stays on the composer while replying or editing.

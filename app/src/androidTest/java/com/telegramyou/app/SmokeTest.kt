@@ -1168,8 +1168,8 @@ class SmokeTest {
     /**
      * Saved Messages as notes (2.9): a grid of cards, as Google Keep lays
      * notes out; a note opens out of its card to the whole screen and is
-     * swiped back into it; Show in chat goes to it in the conversation, and
-     * the header's button brings the grid back.
+     * swiped back into it. The opened note offers edit, reminder, and delete.
+     * The header's button still switches between the grid and conversation.
      */
     @Test
     fun savedMessagesAreNotes() {
@@ -1183,7 +1183,10 @@ class SmokeTest {
         screenshot("144-saved-notes")
         tap(By.text("Color tokens & springs"))
         waitFor(By.desc("Close note"), "the note opened out of its card")
-        waitFor(By.desc("Remind me"), "the note's reminder")
+        waitFor(By.text("Edit"), "the edit action")
+        waitFor(By.text("Remind me"), "the reminder action")
+        waitFor(By.text("Delete"), "the delete action")
+        assertFalse("a tag action appeared in the note", device.hasObject(By.desc("Tag")))
         screenshot("145-saved-note")
         // Swiped down, it goes back into its card.
         device.swipe(
@@ -1195,8 +1198,18 @@ class SmokeTest {
             device.wait(Until.gone(By.desc("Close note")), STEP_TIMEOUT)
         )
         tap(By.text("Color tokens & springs"))
-        waitFor(By.desc("Show in chat"), "the note opened again")
-        tap(By.desc("Show in chat"))
+        tap(By.text("Remind me"))
+        waitFor(By.text("Next"), "the reminder date picker")
+        tap(By.text("Cancel"))
+        tap(By.text("Color tokens & springs"))
+        tap(By.text("Edit"))
+        waitFor(By.desc("Cancel edit"), "the note opened for editing")
+        tap(By.desc("Cancel edit"))
+        tap(By.text("Color tokens & springs"))
+        tap(By.text("Delete"))
+        waitFor(By.text("Delete message?"), "the delete confirmation")
+        tap(By.text("Cancel"))
+        tap(By.desc("Show as chat"))
         waitFor(By.desc("Show as notes"), "the conversation")
         tap(By.desc("Show as notes"))
         waitFor(By.desc("Show as chat"), "the notes again")
