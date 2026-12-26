@@ -9,6 +9,10 @@ where the rest lives. When a version is released, its notes go at the top
 here and its one-paragraph summary replaces the "Latest" section of
 README.md.
 
+## 3.3.2 hotfix
+
+- ✨ Extended optional Material Glass to channel actions, video preview controls, and floating buttons across the app.
+
 ## 3.3.2
 
 - 📝 Simplified Saved Messages note actions to editing, reminders, and deletion.
