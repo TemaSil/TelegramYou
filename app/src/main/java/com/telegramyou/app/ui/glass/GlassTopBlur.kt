@@ -16,7 +16,7 @@ internal class GlassTopBlur {
         }
 
         half4 main(float2 p) {
-            float strength = 1.0 - smoothstep(0.0, height, p.y);
+            float strength = 1.0 - smoothstep(height * 0.35, height, p.y);
             float r = maxRadius * strength;
             half4 blur = sampleAt(p) * 0.20;
             blur += sampleAt(p + float2(-r, 0.0)) * 0.12;

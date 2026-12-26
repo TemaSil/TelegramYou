@@ -11,6 +11,8 @@ README.md.
 
 ## 3.3.1 hotfix
 
+- 🌫️ Moved progressive blur to the translucent chat header and strengthened it.
+
 - ✏️ Restored the compose button’s original position, rounded shape, and pencil icon.
 - 🫧 Removed the tint from glass surfaces in the music player and media viewer.
 

@@ -57,8 +57,6 @@ import com.telegramyou.app.settings.isDark
 import com.telegramyou.app.ui.components.personShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
@@ -366,10 +364,7 @@ fun HomeScreen(
     // Search's does the same: the two are pages of the same kind.
     val settingsBar = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val searchBar = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-    ChatGlassLayer(
-        enabled = LocalChatStyle.current.materialGlass,
-        topBlurHeight = if (tab == HomeTab.Chats) WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 16.dp else 0.dp
-    ) {
+    ChatGlassLayer(LocalChatStyle.current.materialGlass) {
     Scaffold(
         modifier = when (tab) {
             HomeTab.Settings -> Modifier.nestedScroll(settingsBar.nestedScrollConnection)

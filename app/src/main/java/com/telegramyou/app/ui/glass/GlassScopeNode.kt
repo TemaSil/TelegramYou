@@ -115,7 +115,7 @@ internal class GlassScopeNode(
             val blur = topBlur ?: GlassTopBlur().also { topBlur = it }
             with(surface) {
                 // Capture a little below the fade so the last blurred pixels can sample real content.
-                val radius = 10.dp.toPx()
+                val radius = 22.dp.toPx()
                 val height = (blurHeight + ceil(radius).toInt()).coerceAtMost(size.height.toInt())
                 draw(IntRect(0, 0, size.width.toInt(), height), blur.effect(blurHeight.toFloat(), radius))
             }

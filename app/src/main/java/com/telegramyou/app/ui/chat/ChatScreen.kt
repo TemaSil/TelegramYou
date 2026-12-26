@@ -102,6 +102,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SmallFloatingActionButton
 import com.telegramyou.app.ui.glass.ChatGlassLayer
 import com.telegramyou.app.ui.glass.LocalChatGlass
+import com.telegramyou.app.ui.glass.MATERIAL_GLASS_MIN_SDK
 import com.telegramyou.app.ui.glass.surface
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -991,6 +992,9 @@ fun ChatScreen(
         DocumentOpener(file, onFileOpened, onFileRefused)
     }
 
+    val glassHeader = LocalChatStyle.current.materialGlass &&
+        android.os.Build.VERSION.SDK_INT >= MATERIAL_GLASS_MIN_SDK
+    val headerFill = MaterialTheme.colorScheme.surfaceContainer
     Scaffold(
         // Ctrl+F searches the chat from a hardware keyboard (2.1), as it does
         // in every desktop messenger. Read before the field, which would
@@ -1170,13 +1174,19 @@ fun ChatScreen(
                 // patterns, the pattern showed through the header and the
                 // status bar, and the owner asked for a fill (29 September).
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                    containerColor = if (glassHeader) headerFill.copy(alpha = 0.58f) else headerFill
                 )
             )
         }
     ) { padding ->
-        ChatGlassLayer(LocalChatStyle.current.materialGlass) {
+        val headerInset = padding.calculateTopPadding()
+        val messageUnderlap = if (glassHeader) headerInset else 0.dp
+        ChatGlassLayer(
+            enabled = LocalChatStyle.current.materialGlass,
+            topBlurHeight = messageUnderlap
+        ) {
         ChatContentLayout(
+            topInset = messageUnderlap,
             composerRoom = composerRoom + botPanelPadding + playerBarPadding + composerLift,
             modifier = Modifier
                 .fillMaxSize()
@@ -1200,7 +1210,7 @@ fun ChatScreen(
                 // does.
                 .padding(
                     start = padding.calculateStartPadding(LocalLayoutDirection.current),
-                    top = padding.calculateTopPadding(),
+                    top = headerInset - messageUnderlap,
                     end = padding.calculateEndPadding(LocalLayoutDirection.current)
                 )
                 // The keyboard less the resting navigation bar, which
@@ -1256,7 +1266,7 @@ fun ChatScreen(
                     search = state.search,
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(bottom = composerLift),
+                        .padding(top = messageUnderlap, bottom = composerLift),
                     // Any hit, however old. One older than what is loaded used
                     // to do nothing at all when tapped.
                     onOpen = { hit ->
@@ -1281,7 +1291,7 @@ fun ChatScreen(
                         contentPadding = PaddingValues(
                             start = 12.dp,
                             end = 12.dp,
-                            top = 12.dp,
+                            top = 12.dp + messageUnderlap,
                             bottom = composerRoom + 16.dp + botPanelPadding + playerBarPadding + composerLift + jumpButtonsPadding
                         ),
                         onOpen = { openNote = it },
@@ -1306,7 +1316,7 @@ fun ChatScreen(
                     contentPadding = PaddingValues(
                         start = 16.dp,
                         end = 16.dp,
-                        top = 16.dp,
+                        top = 16.dp + messageUnderlap,
                         bottom = composerRoom + 16.dp + botPanelPadding + playerBarPadding + composerLift + jumpButtonsPadding
                     ),
                     // Bottom, as a list laid out from the bottom has by
@@ -1603,7 +1613,7 @@ fun ChatScreen(
                 FloatingDay(
                     listState = listState,
                     messages = state.messages,
-                    modifier = Modifier.align(Alignment.TopCenter),
+                    modifier = Modifier.align(Alignment.TopCenter).padding(top = messageUnderlap),
                     onPickDate = { datePicking = true }
                 )
             }
@@ -2262,6 +2272,7 @@ fun ChatScreen(
  */
 @Composable
 private fun ChatContentLayout(
+    topInset: Dp,
     composerRoom: Dp,
     modifier: Modifier,
     content: @Composable (Modifier) -> Unit
@@ -2279,8 +2290,9 @@ private fun ChatContentLayout(
     }
     Layout(content = { content(pinModifier) }, modifier = modifier) { (header, pin, conversation, panel), constraints ->
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
-        val top = header.measure(loose)
-        val remaining = constraints.maxHeight - top.height
+        val inset = topInset.roundToPx().coerceAtMost(constraints.maxHeight)
+        val top = header.measure(loose.copy(maxHeight = constraints.maxHeight - inset))
+        val remaining = constraints.maxHeight - top.height - inset
         val composerHeight = composerRoom.roundToPx()
         val picker = panel.measure(loose.copy(maxHeight = (remaining - composerHeight).coerceAtLeast(0)))
         val pinned = pin.measure(loose.copy(maxHeight = remaining))
@@ -2292,13 +2304,13 @@ private fun ChatContentLayout(
         val pinHeight = (pinned.height * fraction).roundToInt()
         // Keep the composer at full height even if the keyboard opens in one frame.
         val conversationHeight = maxOf(roomAbovePanel - pinHeight, minOf(composerHeight, roomAbovePanel))
-        val body = conversation.measure(
-            loose.copy(minHeight = conversationHeight, maxHeight = conversationHeight)
-        )
+        val bodyHeight = conversationHeight + inset
+        val body = conversation.measure(loose.copy(minHeight = bodyHeight, maxHeight = bodyHeight))
         layout(constraints.maxWidth, constraints.maxHeight) {
-            top.placeRelative(0, 0)
+            if (inset == 0) top.placeRelative(0, 0)
             body.placeRelative(0, top.height + roomAbovePanel - conversationHeight)
-            if (pinHeight > 0) pinned.placeRelative(0, top.height)
+            if (inset > 0) top.placeRelative(0, inset)
+            if (pinHeight > 0) pinned.placeRelative(0, top.height + inset)
             picker.placeRelative(0, constraints.maxHeight - picker.height)
         }
     }
