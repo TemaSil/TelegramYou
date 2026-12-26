@@ -2,7 +2,9 @@ package com.telegramyou.app.ui.glass
 
 import android.os.Build
 import androidx.annotation.RequiresApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -38,4 +40,6 @@ internal fun GlassScope.surface(radius: Dp, tint: Color): Modifier =
 internal fun GlassScope.surface(corners: GlassCorners, tint: Color): Modifier =
     Modifier.glass(corners, tint = tint.copy(alpha = 0.78f))
 
-internal fun GlassScope.clearSurface(radius: Dp): Modifier = Modifier.glass(cornerRadius = radius)
+internal fun GlassScope.shadedMediaSurface(radius: Dp): Modifier =
+    Modifier.glass(cornerRadius = radius)
+        .background(Color.Black.copy(alpha = 0.12f), RoundedCornerShape(radius))
