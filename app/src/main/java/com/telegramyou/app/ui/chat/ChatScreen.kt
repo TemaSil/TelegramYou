@@ -55,6 +55,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import com.telegramyou.app.ui.motion.LocalReduceMotion
 import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
@@ -1010,6 +1011,15 @@ fun ChatScreen(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
+                modifier = if (glassHeader) Modifier.drawBehind {
+                    drawRect(
+                        Brush.verticalGradient(
+                            0f to headerFill.copy(alpha = 0.74f),
+                            0.60f to headerFill.copy(alpha = 0.60f),
+                            1f to headerFill.copy(alpha = 0f)
+                        )
+                    )
+                } else Modifier,
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Symbols.ArrowBack, contentDescription = tr("Back", "Назад"))
@@ -1174,7 +1184,7 @@ fun ChatScreen(
                 // patterns, the pattern showed through the header and the
                 // status bar, and the owner asked for a fill (29 September).
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = if (glassHeader) headerFill.copy(alpha = 0.58f) else headerFill
+                    containerColor = if (glassHeader) Color.Transparent else headerFill
                 )
             )
         }
@@ -1183,7 +1193,7 @@ fun ChatScreen(
         val messageUnderlap = if (glassHeader) headerInset else 0.dp
         ChatGlassLayer(
             enabled = LocalChatStyle.current.materialGlass,
-            topBlurHeight = messageUnderlap
+            topBlurHeight = if (glassHeader) headerInset + 24.dp else 0.dp
         ) {
         ChatContentLayout(
             topInset = messageUnderlap,
