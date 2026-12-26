@@ -19,7 +19,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.DropdownMenu
+import com.telegramyou.app.ui.glass.GlassDropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -303,7 +303,7 @@ fun DownloadsScreen(
                     if (sections.finished.isNotEmpty()) {
                         Box {
                             IconButton(onClick = { menuOpen = true }) { Icon(Symbols.MoreVert, contentDescription = tr("More", "Ещё")) }
-                            DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                            GlassDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                                 DropdownMenuItem(
                                     text = { Text(tr("Clear finished", "Убрать завершённые")) },
                                     leadingIcon = { Icon(Symbols.DeleteSweep, contentDescription = null) },
@@ -586,7 +586,7 @@ private fun FinishedRow(
                     IconButton(onClick = { menu = true }) {
                         Icon(Symbols.MoreVert, contentDescription = tr("More for ${entry.name}", "Ещё для ${entry.name}"))
                     }
-                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    GlassDropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                         DropdownMenuItem(
                             text = { Text(tr("Open chat", "Открыть чат")) },
                             leadingIcon = { Icon(Symbols.Chat, contentDescription = null) },

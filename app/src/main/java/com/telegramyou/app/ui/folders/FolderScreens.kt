@@ -19,7 +19,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import com.telegramyou.app.telegram.model.folderLinkSlug
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.DropdownMenu
+import com.telegramyou.app.ui.glass.GlassDropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -250,7 +250,7 @@ private fun FolderMenu(
         IconButton(onClick = { open = true }) {
             Icon(Symbols.MoreVert, contentDescription = tr("$title options", "$title: действия"))
         }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        GlassDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             if (canMoveUp) {
                 DropdownMenuItem(
                     text = { Text(tr("Move up", "Выше")) },

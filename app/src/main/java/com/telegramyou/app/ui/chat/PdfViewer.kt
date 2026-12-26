@@ -1,5 +1,6 @@
 package com.telegramyou.app.ui.chat
 
+import com.telegramyou.app.ui.glass.GlassDropdownMenu
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Color as AndroidColor
@@ -167,7 +168,7 @@ private fun PdfViewer(file: FileToOpen, onClose: () -> Unit) {
                             modifier = Modifier.semantics { contentDescription = tr("Zoom in", "Увеличить") }) { Text("+") }
                         Box {
                             IconButton(onClick = { menu = true }) { Icon(Symbols.MoreVert, tr("More", "Ещё")) }
-                            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                            GlassDropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                                 DropdownMenuItem(text = { Text(tr("Open in…", "Открыть в…")) }, onClick = {
                                     menu = false
                                     MediaActions.openFile(context, file.path, file.mime, file.name)

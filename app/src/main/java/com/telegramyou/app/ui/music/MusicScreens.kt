@@ -15,7 +15,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.DropdownMenu
+import com.telegramyou.app.ui.glass.GlassDropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SnackbarDuration
@@ -592,7 +592,7 @@ fun PlayerScreen(
                         ) {
                             Icon(Symbols.MoreVert, contentDescription = tr("More", "Ещё"))
                         }
-                        DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                        GlassDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                             // A reaction straight onto the message the track
                             // came in: whoever sent it sees it, without the
                             // chat being opened.
@@ -1052,7 +1052,7 @@ private fun OrderButton(
             // the menu, beside their words.
             Icon(if (order == QueueOrder.Listed) Symbols.Shuffle else orderIcon(order), contentDescription = tr("Order: ${order.label}", "Порядок: ${order.label}"))
         }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        GlassDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             QueueOrder.entries.forEach { option ->
                 DropdownMenuItem(
                     text = { Text(option.label) },

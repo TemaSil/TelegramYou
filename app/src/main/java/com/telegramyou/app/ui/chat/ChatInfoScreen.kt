@@ -28,7 +28,7 @@ import com.telegramyou.app.notifications.MuteDuration
 import com.telegramyou.app.notifications.notificationStatusLabel
 import java.time.ZoneId
 import androidx.compose.material3.Switch
-import androidx.compose.material3.DropdownMenu
+import com.telegramyou.app.ui.glass.GlassDropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.getValue
@@ -855,7 +855,7 @@ private fun NotificationSettingsSection(
                 leadingContent = { Icon(Symbols.Snooze, contentDescription = null) },
                 modifier = Modifier.clickable { choosing = true }
             )
-            DropdownMenu(expanded = choosing, onDismissRequest = { choosing = false }) {
+            GlassDropdownMenu(expanded = choosing, onDismissRequest = { choosing = false }) {
                 MuteDuration.entries.forEach { duration ->
                     DropdownMenuItem(
                         text = { Text(duration.label) },

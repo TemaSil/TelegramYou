@@ -8,7 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.DropdownMenu
+import com.telegramyou.app.ui.glass.GlassDropdownMenu
 import androidx.compose.foundation.combinedClickable
 import com.telegramyou.app.ui.icons.Symbols
 import androidx.compose.foundation.layout.Box
@@ -166,7 +166,7 @@ fun StickerTab(
                                 .padding(4.dp)
                         ) {
                             StickerView(sticker, size = 64.dp, animate = false)
-                            DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                            GlassDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                                 DropdownMenuItem(
                                     text = { Text(tr("Send as image", "Отправить картинкой")) },
                                     leadingIcon = { Icon(Symbols.Image, contentDescription = null) },

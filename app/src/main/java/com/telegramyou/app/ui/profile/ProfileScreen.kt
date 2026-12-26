@@ -41,7 +41,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
+import com.telegramyou.app.ui.glass.GlassDropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -233,7 +233,7 @@ fun ProfileContent(
                 IconButton(onClick = { menuOpen = true }) {
                     Icon(Symbols.MoreVert, contentDescription = tr("More", "Ещё"))
                 }
-                DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                GlassDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     DropdownMenuItem(
                         text = { Text(if (link == null) tr("Set a username", "Задать имя пользователя") else tr("Change username", "Сменить имя пользователя")) },
                         leadingIcon = { Icon(Symbols.AlternateEmail, contentDescription = null) },

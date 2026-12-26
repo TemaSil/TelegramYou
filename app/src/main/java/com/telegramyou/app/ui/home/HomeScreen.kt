@@ -49,7 +49,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.DropdownMenu
+import com.telegramyou.app.ui.glass.GlassDropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -975,7 +975,7 @@ private fun HomeTitleBar(
                 IconButton(onClick = { menuOpen = true }) {
                     Icon(Symbols.MoreVert, contentDescription = tr("More", "Ещё"))
                 }
-                DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                GlassDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     DropdownMenuItem(
                         text = { Text(if (isDark) tr("Light theme", "Светлая тема") else tr("Dark theme", "Тёмная тема")) },
                         leadingIcon = {

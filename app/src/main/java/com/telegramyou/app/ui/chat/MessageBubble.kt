@@ -64,7 +64,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DropdownMenu
+import com.telegramyou.app.ui.glass.GlassDropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -861,7 +861,7 @@ internal fun MessageBubble(
             }
             }
             }
-            DropdownMenu(
+            GlassDropdownMenu(
                 expanded = menuOpen,
                 onDismissRequest = { menuOpen = false }
             ) {

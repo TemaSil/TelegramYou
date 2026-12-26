@@ -20,7 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Badge
-import androidx.compose.material3.DropdownMenu
+import com.telegramyou.app.ui.glass.GlassDropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -355,7 +355,7 @@ fun ChatListRow(
         }
 
         if (onMutedChange != null) {
-            DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+            GlassDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                 // Pinning was the right swipe's alone, which left it out of
                 // reach wherever the swipe is off. The archive reuses that
                 // callback to mean Unarchive and has its own words for it,

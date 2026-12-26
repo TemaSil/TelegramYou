@@ -15,7 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.DropdownMenu
+import com.telegramyou.app.ui.glass.GlassDropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -263,7 +263,7 @@ fun MyMusicScreen(
                                         IconButton(onClick = { menu = true }) {
                                             Icon(Symbols.MoreVert, contentDescription = tr("More for ${audio.displayTitle}", "Ещё для ${audio.displayTitle}"))
                                         }
-                                        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                                        GlassDropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                                             DropdownMenuItem(
                                                 text = { Text(tr("Play next", "Играть следующим")) },
                                                 leadingIcon = { Icon(Symbols.SkipNext, contentDescription = null) },

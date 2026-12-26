@@ -9,6 +9,10 @@ where the rest lives. When a version is released, its notes go at the top
 here and its one-paragraph summary replaces the "Latest" section of
 README.md.
 
+## 3.3.1 hotfix (build 832)
+
+- 🫧 Added frosted context menus throughout the app when Material Glass is enabled.
+
 ## 3.3.1 hotfix (build 831)
 
 - 📌 The pinned message becomes a glass capsule inside the chat.

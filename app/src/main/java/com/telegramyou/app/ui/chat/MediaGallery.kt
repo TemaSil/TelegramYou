@@ -7,7 +7,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
-import androidx.compose.material3.DropdownMenu
+import com.telegramyou.app.ui.glass.GlassDropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -428,7 +428,7 @@ fun MediaGallery(
                 }
                 Box {
                     PlayerControlButton(Symbols.MoreVert, tr("More", "Ещё"), { menu = true }, Modifier.size(48.dp))
-                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    GlassDropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                         if (permissions?.canForward == true) {
                             DropdownMenuItem(text = { Text(tr("Save to Downloads", "Сохранить в Загрузки")) }, leadingIcon = { Icon(Symbols.Download, null) }, onClick = { fileAction(false) })
                             DropdownMenuItem(text = { Text(tr("Share", "Поделиться")) }, leadingIcon = { Icon(Symbols.Share, null) }, onClick = { fileAction(true) })

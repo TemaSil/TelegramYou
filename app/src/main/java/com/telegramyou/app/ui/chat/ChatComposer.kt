@@ -64,7 +64,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.DropdownMenu
+import com.telegramyou.app.ui.glass.GlassDropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
@@ -1079,7 +1079,7 @@ private fun VoiceSendButton(
                 )
             }
         }
-        DropdownMenu(expanded = sendMenu, onDismissRequest = { sendMenu = false }) {
+        GlassDropdownMenu(expanded = sendMenu, onDismissRequest = { sendMenu = false }) {
             sendChoices.withoutSound?.let { action ->
                 DropdownMenuItem(
                     text = { Text(tr("Send without sound", "Отправить без звука")) },
