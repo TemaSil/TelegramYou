@@ -44,10 +44,11 @@ internal data class GlassBounds(
 internal data class GlassScopeElement(
     val scope: GlassScopeImpl,
     val appearance: GlassAppearance,
+    val topBlurHeight: Dp,
 ) : ModifierNodeElement<GlassScopeNode>() {
-    override fun create() = GlassScopeNode(scope, appearance)
+    override fun create() = GlassScopeNode(scope, appearance, topBlurHeight)
 
-    override fun update(node: GlassScopeNode) = node.update(scope, appearance)
+    override fun update(node: GlassScopeNode) = node.update(scope, appearance, topBlurHeight)
 }
 
 /**
@@ -60,6 +61,7 @@ internal data class GlassScopeElement(
 internal class GlassScopeNode(
     private var scope: GlassScopeImpl,
     private var appearance: GlassAppearance,
+    private var topBlurHeight: Dp,
 ) : Modifier.Node(),
     DrawModifierNode,
     LayoutAwareModifierNode,
@@ -67,6 +69,8 @@ internal class GlassScopeNode(
 
     private var coordinates: LayoutCoordinates? = null
     private var backdrop: GlassBackdrop? = null
+    private var topBlurSurface: GlassBackdrop.Surface? = null
+    private var topBlur: GlassTopBlur? = null
     private val renderers = mutableMapOf<Any, GlassBatchRenderer>()
 
     override fun onAttach() {
@@ -78,17 +82,21 @@ internal class GlassScopeNode(
         coordinates = null
         renderers.values.forEach { it.release() }
         renderers.clear()
+        topBlurSurface?.release()
+        topBlurSurface = null
+        topBlur = null
         backdrop?.release()
         backdrop = null
     }
 
-    fun update(scope: GlassScopeImpl, appearance: GlassAppearance) {
+    fun update(scope: GlassScopeImpl, appearance: GlassAppearance, topBlurHeight: Dp) {
         if (scope !== this.scope) {
             if (this.scope.root === this) this.scope.root = null
             this.scope = scope
             scope.root = this
         }
         this.appearance = appearance
+        this.topBlurHeight = topBlurHeight
         invalidateDraw()
     }
 
@@ -100,6 +108,18 @@ internal class GlassScopeNode(
         val backdrop = backdrop
             ?: createGlassBackdrop(currentValueOf(LocalGraphicsContext)).also { backdrop = it }
         with(backdrop) { drawScopeContent() }
+
+        val blurHeight = topBlurHeight.roundToPx().coerceIn(0, size.height.toInt())
+        if (blurHeight > 0 && size.width >= 1f) {
+            val surface = topBlurSurface ?: backdrop.createSurface().also { topBlurSurface = it }
+            val blur = topBlur ?: GlassTopBlur().also { topBlur = it }
+            with(surface) {
+                // Capture a little below the fade so the last blurred pixels can sample real content.
+                val radius = 10.dp.toPx()
+                val height = (blurHeight + ceil(radius).toInt()).coerceAtMost(size.height.toInt())
+                draw(IntRect(0, 0, size.width.toInt(), height), blur.effect(blurHeight.toFloat(), radius))
+            }
+        }
 
         val root = coordinates?.takeIf { it.isAttached } ?: return
         val batches = batchElements(root)

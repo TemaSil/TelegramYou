@@ -1,5 +1,5 @@
-# ✨ Material Glass and reactions
+# ✨ Material Glass refinements
 
-- ✨ Glass for the composer, new-chat button and media controls on Android 14+.
-- 👥 Hold a reaction to see who added it.
-- 💬 Rich messages show their text while keeping spoilers hidden.
+- ✨ The round glass button morphs into the new-chat menu.
+- 🎵 Glass in the mini-player and full music player controls.
+- 🌫️ Soft blur at the top of the chat list when Material Glass is on.

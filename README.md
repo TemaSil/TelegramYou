@@ -55,11 +55,11 @@ wallpaper.
 - **Sign in** — phone, QR code, login email, two-step password. Tablets
   get a navigation rail.
 
-## Latest: 3.3
+## Latest: 3.3.1
 
-✨ Try Material Glass in Appearance on Android 14 and newer. It styles the composer,
-new-chat button and media controls. Hold a reaction to see who reacted. Rich
-messages show their readable text in chats and previews. See the [changelog](CHANGELOG.md).
+✨ Material Glass now gives the new-chat menu a round button and a morphing
+transition, styles the mini and full music players, and softly blurs the top
+of the chat list. See the [changelog](CHANGELOG.md).
 
 ## Screenshots
 

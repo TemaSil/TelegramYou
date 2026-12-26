@@ -1,5 +1,10 @@
 package com.telegramyou.app.ui.music
 
+import com.telegramyou.app.ui.chat.LocalChatStyle
+import com.telegramyou.app.ui.glass.ChatGlassLayer
+import com.telegramyou.app.ui.glass.LocalChatGlass
+import com.telegramyou.app.ui.glass.surface
+
 import com.telegramyou.app.i18n.tr
 
 import androidx.compose.runtime.mutableIntStateOf
@@ -210,13 +215,16 @@ fun MiniPlayer(state: NowPlaying, actions: MusicActions, onOpen: () -> Unit) {
         // No swipe: one put the strip away in 1.6.8, and on a phone it
         // missed more than it landed. The cross is there for that.
         TrackTheme(track, state.coverSeed) {
+            val glass = LocalChatGlass.current
+            val fill = MaterialTheme.colorScheme.secondaryContainer
             Surface(
-                color = MaterialTheme.colorScheme.secondaryContainer,
+                color = if (glass == null) fill else Color.Transparent,
                 contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
                 shape = PlayerContainerShape,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 12.dp, vertical = 4.dp)
+                    .then(glass?.surface(20.dp, fill) ?: Modifier)
                     .clip(PlayerContainerShape)
                     .clickable(onClick = onOpen)
                     .semantics { contentDescription = tr("Now playing: ${track.title}", "Сейчас играет: ${track.title}") }
@@ -322,18 +330,26 @@ private fun PlayPauseButton(
     onToggle: () -> Unit,
     size: Int,
     modifier: Modifier = Modifier.size(size.dp),
-    interactionSource: MutableInteractionSource? = null
+    interactionSource: MutableInteractionSource? = null,
+    useGlass: Boolean = false
 ) {
     val corner by animateDpAsState(
         targetValue = if (state.isPlaying) (size / 3.2f).dp else (size / 2f).dp,
         animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
         label = "playShape"
     )
+    val glass = LocalChatGlass.current.takeIf { useGlass }
+    val colors = MaterialTheme.colorScheme
     FilledIconButton(
         onClick = onToggle,
         shape = RoundedCornerShape(corner),
         interactionSource = interactionSource,
-        modifier = modifier
+        colors = if (glass == null) IconButtonDefaults.filledIconButtonColors() else
+            IconButtonDefaults.filledIconButtonColors(
+                containerColor = Color.Transparent,
+                contentColor = colors.onPrimary
+            ),
+        modifier = modifier.then(glass?.surface(corner, colors.primary) ?: Modifier)
     ) {
         when {
             state.isLoading -> LoadingIndicator(Modifier.size((size * 0.6f).dp), color = MaterialTheme.colorScheme.onPrimary)
@@ -537,7 +553,14 @@ fun PlayerScreen(
                 )
                 .graphicsLayer { translationY = pulled }
         ) {
-          Box(Modifier.fillMaxSize()) {
+          ChatGlassLayer(LocalChatStyle.current.materialGlass) {
+          val colors = MaterialTheme.colorScheme
+          val backdrop = if (LocalChatGlass.current != null) {
+              Modifier.background(Brush.verticalGradient(listOf(colors.surface, colors.surfaceContainerHigh)))
+          } else {
+              Modifier
+          }
+          Box(Modifier.fillMaxSize().then(backdrop)) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
@@ -788,14 +811,22 @@ fun PlayerScreen(
                     customItem(
                         buttonGroupContent = {
                             val source = remember { MutableInteractionSource() }
+                            val glass = LocalChatGlass.current
+                            val tint = MaterialTheme.colorScheme.secondaryContainer
                             FilledTonalIconButton(
                                 onClick = actions.onPrevious,
                                 shape = RoundedCornerShape(28.dp),
+                                colors = if (glass == null) IconButtonDefaults.filledTonalIconButtonColors() else
+                                    IconButtonDefaults.filledTonalIconButtonColors(
+                                        containerColor = Color.Transparent,
+                                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                                    ),
                                 interactionSource = source,
                                 modifier = Modifier
                                     .weight(1f)
                                     .animateWidth(source)
                                     .height(88.dp)
+                                    .then(glass?.surface(28.dp, tint) ?: Modifier)
                             ) {
                                 Icon(Symbols.SkipPrevious, contentDescription = tr("Previous track", "Предыдущий трек"), modifier = Modifier.size(32.dp))
                             }
@@ -809,6 +840,7 @@ fun PlayerScreen(
                                 state,
                                 actions.onToggle,
                                 size = 88,
+                                useGlass = true,
                                 interactionSource = source,
                                 modifier = Modifier
                                     .weight(1.6f)
@@ -823,14 +855,22 @@ fun PlayerScreen(
                     customItem(
                         buttonGroupContent = {
                             val source = remember { MutableInteractionSource() }
+                            val glass = LocalChatGlass.current
+                            val tint = MaterialTheme.colorScheme.secondaryContainer
                             FilledTonalIconButton(
                                 onClick = actions.onNext,
                                 shape = RoundedCornerShape(28.dp),
+                                colors = if (glass == null) IconButtonDefaults.filledTonalIconButtonColors() else
+                                    IconButtonDefaults.filledTonalIconButtonColors(
+                                        containerColor = Color.Transparent,
+                                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                                    ),
                                 interactionSource = source,
                                 modifier = Modifier
                                     .weight(1f)
                                     .animateWidth(source)
                                     .height(88.dp)
+                                    .then(glass?.surface(28.dp, tint) ?: Modifier)
                             ) {
                                 Icon(Symbols.SkipNext, contentDescription = tr("Next track", "Следующий трек"), modifier = Modifier.size(32.dp))
                             }
@@ -947,6 +987,7 @@ fun PlayerScreen(
                 Spacer(Modifier.weight(0.2f))
             }
             SnackbarHost(host, modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
+          }
           }
         }
         if (queueOpen) {

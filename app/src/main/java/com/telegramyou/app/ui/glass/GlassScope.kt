@@ -93,10 +93,11 @@ class GlassGroup(mergeRadius: Dp = 24.dp) {
 fun GlassScope(
     modifier: Modifier = Modifier,
     appearance: GlassAppearance = GlassAppearance(),
+    topBlurHeight: Dp = 0.dp,
     content: @Composable GlassScope.() -> Unit,
 ) {
     val scope = remember { GlassScopeImpl() }
-    Box(modifier = modifier.then(GlassScopeElement(scope, appearance))) {
+    Box(modifier = modifier.then(GlassScopeElement(scope, appearance, topBlurHeight))) {
         scope.content()
     }
 }

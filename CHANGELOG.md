@@ -9,6 +9,12 @@ where the rest lives. When a version is released, its notes go at the top
 here and its one-paragraph summary replaces the "Latest" section of
 README.md.
 
+## 3.3.1
+
+- ✨ The glass new-chat button is round and morphs into its menu.
+- 🎵 Glass surfaces now style the mini-player and full music player controls.
+- 🌫️ The chat list softly blurs beneath the status bar with Material Glass enabled.
+
 ## 3.3
 
 - ✨ Added an optional Material Glass effect for the chat composer, new-chat button and media controls on Android 14 and newer.

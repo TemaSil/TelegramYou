@@ -1,4 +1,4 @@
-The rendering code in the Glass*.kt files comes from
+The glass rendering and morphing FAB menu are adapted from
 [MaterialGlass](https://github.com/Rahkeen/MaterialGlass) at commit
 `b7e7b6789a5365057dfdd83413ad056561f81bfe`. It is repackaged for TelegramYou.
 The MIT license ships in `assets/licenses/MaterialGlass.txt`.

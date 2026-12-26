@@ -9,15 +9,16 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 
 internal const val MATERIAL_GLASS_MIN_SDK = 34
 
 internal val LocalChatGlass = staticCompositionLocalOf<GlassScope?> { null }
 
 @Composable
-internal fun ChatGlassLayer(enabled: Boolean, content: @Composable () -> Unit) {
+internal fun ChatGlassLayer(enabled: Boolean, topBlurHeight: Dp = 0.dp, content: @Composable () -> Unit) {
     if (enabled && Build.VERSION.SDK_INT >= MATERIAL_GLASS_MIN_SDK) {
-        SupportedChatGlassLayer(content)
+        SupportedChatGlassLayer(topBlurHeight, content)
     } else {
         content()
     }
@@ -25,8 +26,8 @@ internal fun ChatGlassLayer(enabled: Boolean, content: @Composable () -> Unit) {
 
 @RequiresApi(MATERIAL_GLASS_MIN_SDK)
 @Composable
-private fun SupportedChatGlassLayer(content: @Composable () -> Unit) {
-    GlassScope(Modifier.fillMaxSize()) {
+private fun SupportedChatGlassLayer(topBlurHeight: Dp, content: @Composable () -> Unit) {
+    GlassScope(Modifier.fillMaxSize(), topBlurHeight = topBlurHeight) {
         CompositionLocalProvider(LocalChatGlass provides this, content = content)
     }
 }

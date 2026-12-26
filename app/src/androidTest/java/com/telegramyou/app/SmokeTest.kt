@@ -4727,10 +4727,31 @@ class SmokeTest {
             waitFor(By.text("Material Design"), "the chat list again")
             waitFor(By.desc("Compose"), "the glass compose button")
             screenshot("52f-material-glass-fab")
+            tap(By.desc("Compose"))
+            waitFor(By.text("New message"), "the glass compose menu")
+            screenshot("52h-material-glass-fab-expanded")
+            device.pressBack()
+            assertTrue(
+                "the glass compose menu should close",
+                device.wait(Until.gone(By.text("New message")), STEP_TIMEOUT)
+            )
             scrollChatsTo(By.text("Lina Park"))
             tap(By.text("Lina Park"))
             waitFor(By.desc("Emoji, GIFs and stickers"), "the glass chat composer")
             screenshot("52e-material-glass-composer")
+            device.pressBack()
+            waitFor(By.desc("Compose"), "the glass compose button again")
+            scrollChatsTo(By.text(MUSIC_CHANNEL))
+            tap(By.text(MUSIC_CHANNEL))
+            waitFor(By.desc("Play Morning Light"), "the newest track")
+            tap(By.desc("Play Morning Light"))
+            waitFor(By.descStartsWith("Now playing"), "the glass mini-player")
+            screenshot("52i-material-glass-mini-player")
+            tap(By.descStartsWith("Now playing"))
+            waitFor(By.text("Sleep timer"), "the full glass player")
+            screenshot("52j-material-glass-player")
+            device.pressBack()
+            if (device.hasObject(By.desc("Stop music"))) tap(By.desc("Stop music"))
         } finally {
             InstrumentationRegistry.getInstrumentation().runOnMainSync { app.appearance.setMaterialGlass(prior) }
         }
