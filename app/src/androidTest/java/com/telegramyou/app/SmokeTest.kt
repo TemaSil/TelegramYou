@@ -4751,20 +4751,36 @@ class SmokeTest {
         signIn()
         waitFor(By.text("Material Design"), "the chat list")
         awaitNoHeadsUp()
-        tap(By.text("Material Design"))
-        val reaction = By.text("👍")
-        scrollBackTo(reaction, "a message with a thumbs-up reaction")
-        repeat(3) {
-            if (device.hasObject(By.text("Who reacted"))) return@repeat
-            try {
-                device.findObject(reaction)?.longClick()
-            } catch (_: StaleObjectException) {
-                // A refreshed message can replace this chip between lookup and touch.
+        val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as TelegramYouApp
+        val demo = checkNotNull(app.demoClient)
+        val chatId = 1L
+        val text = "Reaction authors fixture"
+        val id = kotlinx.coroutines.runBlocking {
+            demo.sendText(chatId, text, replyToId = null, sendAt = null)
+            demo.searchChatMessages(chatId, text).first { it.text == text }.id.also {
+                demo.toggleReaction(chatId, it, "👍")
             }
-            device.wait(Until.hasObject(By.text("Who reacted")), SHORT_WAIT)
         }
-        waitFor(By.text("Who reacted"), "the reaction authors")
-        screenshot("52g-reaction-authors")
+        try {
+            tap(By.text("Material Design"))
+            waitFor(By.text(text), "the reaction fixture")
+            val reaction = By.text("👍")
+            waitFor(reaction, "the thumbs-up reaction")
+            repeat(3) {
+                if (device.hasObject(By.text("Who reacted"))) return@repeat
+                try {
+                    device.findObject(reaction)?.longClick()
+                } catch (_: StaleObjectException) {
+                    // A refreshed message can replace this chip between lookup and touch.
+                }
+                device.wait(Until.hasObject(By.text("Who reacted")), SHORT_WAIT)
+            }
+            waitFor(By.text("Who reacted"), "the reaction authors")
+            waitFor(By.text("You"), "the author of the reaction")
+            screenshot("52g-reaction-authors")
+        } finally {
+            kotlinx.coroutines.runBlocking { demo.deleteMessage(chatId, id, forEveryone = true) }
+        }
     }
 
     @Test
