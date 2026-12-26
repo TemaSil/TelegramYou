@@ -1,6 +1,9 @@
 package com.telegramyou.app.ui.music
 
 import com.telegramyou.app.i18n.tr
+import com.telegramyou.app.ui.glass.LocalChatGlass
+import com.telegramyou.app.ui.glass.surface
+import androidx.compose.ui.graphics.Color
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -59,13 +62,16 @@ fun VoiceBar(
         exit = shrinkVertically() + fadeOut()
     ) {
         val who = state.senderName.ifBlank { tr("Voice message", "Голосовое сообщение") }
+        val glass = LocalChatGlass.current
+        val tint = MaterialTheme.colorScheme.tertiaryContainer
         Surface(
-            color = MaterialTheme.colorScheme.tertiaryContainer,
+            color = if (glass == null) tint else Color.Transparent,
             contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
             shape = RoundedCornerShape(20.dp),
             modifier = modifier
                 .fillMaxWidth()
                 .padding(horizontal = 12.dp, vertical = 4.dp)
+                .then(glass?.surface(20.dp, tint) ?: Modifier)
                 .clip(RoundedCornerShape(20.dp))
                 .semantics { contentDescription = tr("Voice message from $who", "Голосовое от $who") }
         ) {

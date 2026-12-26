@@ -2,6 +2,7 @@ package com.telegramyou.app.ui.chat
 
 import com.telegramyou.app.ui.glass.ChatGlassLayer
 import com.telegramyou.app.ui.glass.LocalChatGlass
+import com.telegramyou.app.ui.glass.surface
 import androidx.compose.runtime.CompositionLocalProvider
 
 import androidx.compose.foundation.layout.Row
@@ -412,7 +413,14 @@ fun MediaGallery(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 PlayerControlButton(Symbols.Close, tr("Close", "Закрыть"), close, Modifier.size(48.dp))
-                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                val titleGlass = LocalChatGlass.current
+                Column(
+                    Modifier.weight(1f).then(
+                        titleGlass?.surface(24.dp, Color.Black)?.padding(horizontal = 8.dp, vertical = 4.dp)
+                            ?: Modifier
+                    ),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
                     Text(sourceTitle.ifBlank { current?.senderName.orEmpty() }, color = Color.White,
                         style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     current?.let { Text(mediaByline(it), color = Color.White.copy(alpha = 0.85f),

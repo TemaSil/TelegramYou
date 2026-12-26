@@ -585,7 +585,13 @@ fun PlayerScreen(
                         modifier = Modifier.weight(1f)
                     )
                     Box {
-                        IconButton(onClick = { menuOpen = true }) { Icon(Symbols.MoreVert, contentDescription = tr("More", "Ещё")) }
+                        val glass = LocalChatGlass.current
+                        IconButton(
+                            onClick = { menuOpen = true },
+                            modifier = glass?.surface(24.dp, colors.surfaceContainerHigh) ?: Modifier
+                        ) {
+                            Icon(Symbols.MoreVert, contentDescription = tr("More", "Ещё"))
+                        }
                         DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                             // A reaction straight onto the message the track
                             // came in: whoever sent it sees it, without the

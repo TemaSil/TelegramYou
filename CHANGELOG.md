@@ -12,7 +12,8 @@ README.md.
 ## 3.3.1
 
 - ✨ The glass new-chat button is round and morphs into its menu.
-- 🎵 Glass surfaces now style the mini-player and full music player controls.
+- 🎵 Glass surfaces now style the mini-player, full music player controls, and voice playback bar.
+- 🫧 Added glass to floating chat controls and the media viewer title.
 - 🌫️ The chat list softly blurs beneath the status bar with Material Glass enabled.
 
 ## 3.3

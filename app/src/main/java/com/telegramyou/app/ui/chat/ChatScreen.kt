@@ -101,6 +101,8 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SmallFloatingActionButton
 import com.telegramyou.app.ui.glass.ChatGlassLayer
+import com.telegramyou.app.ui.glass.LocalChatGlass
+import com.telegramyou.app.ui.glass.surface
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -2335,7 +2337,7 @@ private fun FloatingDay(
         exit = fadeOut(MaterialTheme.motionScheme.defaultEffectsSpec()),
         modifier = modifier
     ) {
-        DaySeparator(topDate, onClick = onPickDate)
+        DaySeparator(topDate, onClick = onPickDate, floating = true)
     }
 }
 
@@ -2345,7 +2347,13 @@ private fun FloatingDay(
  * to another day (2.0), as the official client's does.
  */
 @Composable
-internal fun DaySeparator(date: Long, onClick: (() -> Unit)? = null) {
+internal fun DaySeparator(date: Long, onClick: (() -> Unit)? = null) =
+    DaySeparator(date, onClick, floating = false)
+
+@Composable
+private fun DaySeparator(date: Long, onClick: (() -> Unit)?, floating: Boolean) {
+    val glass = LocalChatGlass.current.takeIf { floating }
+    val tint = MaterialTheme.colorScheme.surfaceContainerHigh
     val label = remember(date) { dayLabel(date) }
     Row(
         modifier = Modifier
@@ -2357,8 +2365,9 @@ internal fun DaySeparator(date: Long, onClick: (() -> Unit)? = null) {
         // grow the pill to a 48dp touch target and push the messages apart.
         Surface(
             shape = MaterialTheme.shapes.large,
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            color = if (glass == null) tint else Color.Transparent,
             modifier = Modifier
+                .then(glass?.surface(16.dp, tint) ?: Modifier)
                 .clip(MaterialTheme.shapes.large)
                 .clickable(enabled = onClick != null) { onClick?.invoke() }
                 .semantics { if (onClick != null) contentDescription = tr("$label, go to a date", "$label, перейти к дате") }
@@ -2662,6 +2671,7 @@ private fun UnreadJump(
     onClick: () -> Unit,
     containerColor: Color
 ) {
+    val glass = LocalChatGlass.current
     BadgedBox(
         badge = {
             Badge(
@@ -2672,7 +2682,9 @@ private fun UnreadJump(
     ) {
         SmallFloatingActionButton(
             onClick = onClick,
-            containerColor = containerColor,
+            containerColor = if (glass == null) containerColor else Color.Transparent,
+            contentColor = androidx.compose.material3.contentColorFor(containerColor),
+            modifier = glass?.surface(12.dp, containerColor) ?: Modifier,
             elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp)
         ) {
             Icon(icon, contentDescription = label)
