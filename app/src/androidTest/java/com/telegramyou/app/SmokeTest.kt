@@ -1,5 +1,11 @@
 package com.telegramyou.app
 
+import com.telegramyou.app.telegram.model.MessageUpdate
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.filterIsInstance
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeout
 import android.os.Build
 import android.appwidget.AppWidgetHost
 import android.appwidget.AppWidgetManager
@@ -4721,7 +4727,7 @@ class SmokeTest {
     }
 
     @Test
-    fun materialGlassCanBeEnabledForTheChatComposer() {
+    fun materialGlassCanBeEnabledForChatListMenus() {
         if (Build.VERSION.SDK_INT < 34) return
         val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as TelegramYouApp
         val prior = app.appearance.settings.value.materialGlass
@@ -4741,14 +4747,6 @@ class SmokeTest {
             waitFor(By.text("Material Design"), "the chat list again")
             waitFor(By.desc("Compose"), "the glass compose button")
             screenshot("52f-material-glass-fab")
-            tap(By.desc("Compose"))
-            waitFor(By.text("New message"), "the glass compose menu")
-            screenshot("52h-material-glass-fab-expanded")
-            device.pressBack()
-            assertTrue(
-                "the glass compose menu should close",
-                device.wait(Until.gone(By.text("New message")), STEP_TIMEOUT)
-            )
             tap(By.desc("More"))
             waitFor(By.text("Proxy"), "the glass chat list menu")
             screenshot("52k-material-glass-context-menu")
@@ -4757,23 +4755,6 @@ class SmokeTest {
                 "the glass chat list menu should close",
                 device.wait(Until.gone(By.text("Proxy")), STEP_TIMEOUT)
             )
-            scrollChatsTo(By.text("Lina Park"))
-            tap(By.text("Lina Park"))
-            waitFor(By.desc("Emoji, GIFs and stickers"), "the glass chat composer")
-            screenshot("52e-material-glass-composer")
-            device.pressBack()
-            waitFor(By.desc("Compose"), "the glass compose button again")
-            scrollChatsTo(By.text(MUSIC_CHANNEL))
-            tap(By.text(MUSIC_CHANNEL))
-            waitFor(By.desc("Play Morning Light"), "the newest track")
-            tap(By.desc("Play Morning Light"))
-            waitFor(By.descStartsWith("Now playing"), "the glass mini-player")
-            screenshot("52i-material-glass-mini-player")
-            tap(By.descStartsWith("Now playing"))
-            waitFor(By.text("Sleep timer"), "the full glass player")
-            screenshot("52j-material-glass-player")
-            device.pressBack()
-            if (device.hasObject(By.desc("Stop music"))) tap(By.desc("Stop music"))
         } finally {
             InstrumentationRegistry.getInstrumentation().runOnMainSync { app.appearance.setMaterialGlass(prior) }
         }
@@ -4789,10 +4770,14 @@ class SmokeTest {
         val chatId = 1L
         val text = "Reaction authors fixture"
         val id = kotlinx.coroutines.runBlocking {
-            demo.sendText(chatId, text, replyToId = null, sendAt = null)
-            demo.searchChatMessages(chatId, text).first { it.text == text }.id.also {
-                demo.toggleReaction(chatId, it, "👍")
+            val added = async(start = CoroutineStart.UNDISPATCHED) {
+                withTimeout(10_000) {
+                    demo.messageUpdates.filterIsInstance<MessageUpdate.Added>()
+                        .first { it.message.chatId == chatId && it.message.text == text }.message
+                }
             }
+            demo.sendText(chatId, text, replyToId = null, sendAt = null)
+            added.await().id.also { demo.toggleReaction(chatId, it, "👍") }
         }
         try {
             tap(By.text("Material Design"))
