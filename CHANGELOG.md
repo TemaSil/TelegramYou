@@ -9,7 +9,13 @@ where the rest lives. When a version is released, its notes go at the top
 here and its one-paragraph summary replaces the "Latest" section of
 README.md.
 
-## 3.3.1 hotfix
+## 3.3.1 hotfix (build 831)
+
+- 📌 The pinned message becomes a glass capsule inside the chat.
+- 📎 Glass surfaces for attachment buttons.
+- 🌫️ Smoothed out ghosting behind the translucent chat header.
+
+## 3.3.1 hotfix (build 830)
 
 - 💬 The composer and quote preview keep their glass when replying or editing.
 

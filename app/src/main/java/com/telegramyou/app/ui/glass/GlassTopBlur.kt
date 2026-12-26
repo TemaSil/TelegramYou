@@ -3,46 +3,69 @@ package com.telegramyou.app.ui.glass
 import android.graphics.RenderEffect
 import android.graphics.RuntimeShader
 
-/** Samples a wider area at the top, then tapers to the unfiltered backdrop. */
+/** Two Gaussian passes with the widest kernel at the top of the chat. */
 internal class GlassTopBlur {
-    private val shader = RuntimeShader(
-        """
-        uniform shader background;
-        uniform float height;
-        uniform float maxRadius;
-
-        half4 sampleAt(float2 p) {
-            return background.eval(float2(p.x, max(0.5, p.y)));
-        }
-
-        half4 main(float2 p) {
-            float strength = 1.0 - smoothstep(height * 0.35, height, p.y);
-            float r = maxRadius * strength;
-            half4 blur = sampleAt(p) * 0.20;
-            blur += sampleAt(p + float2(-r, 0.0)) * 0.12;
-            blur += sampleAt(p + float2(r, 0.0)) * 0.12;
-            blur += sampleAt(p + float2(0.0, -r)) * 0.12;
-            blur += sampleAt(p + float2(0.0, r)) * 0.12;
-            blur += sampleAt(p + float2(-r, -r) * 0.7) * 0.08;
-            blur += sampleAt(p + float2(r, -r) * 0.7) * 0.08;
-            blur += sampleAt(p + float2(-r, r) * 0.7) * 0.08;
-            blur += sampleAt(p + float2(r, r) * 0.7) * 0.08;
-            return blur;
-        }
-        """.trimIndent()
-    )
+    private val horizontal = RuntimeShader(SHADER)
+    private val vertical = RuntimeShader(SHADER)
     private var effect: RenderEffect? = null
-    private var lastHeight = 0f
+    private var lastWidth = 0f
+    private var lastCaptureHeight = 0f
+    private var lastFadeHeight = 0f
     private var lastRadius = 0f
 
-    fun effect(height: Float, radius: Float): RenderEffect {
-        if (height != lastHeight || radius != lastRadius || effect == null) {
-            shader.setFloatUniform("height", height)
-            shader.setFloatUniform("maxRadius", radius)
-            lastHeight = height
+    fun effect(width: Float, captureHeight: Float, fadeHeight: Float, radius: Float): RenderEffect {
+        if (width != lastWidth || captureHeight != lastCaptureHeight ||
+            fadeHeight != lastFadeHeight || radius != lastRadius || effect == null
+        ) {
+            val xPass = configure(horizontal, width, captureHeight, fadeHeight, radius, 1f, 0f)
+            val yPass = configure(vertical, width, captureHeight, fadeHeight, radius, 0f, 1f)
+            effect = RenderEffect.createChainEffect(yPass, xPass)
+            lastWidth = width
+            lastCaptureHeight = captureHeight
+            lastFadeHeight = fadeHeight
             lastRadius = radius
-            effect = RenderEffect.createRuntimeShaderEffect(shader, "background")
         }
         return checkNotNull(effect)
     }
+
+    private fun configure(
+        shader: RuntimeShader,
+        width: Float,
+        captureHeight: Float,
+        fadeHeight: Float,
+        radius: Float,
+        x: Float,
+        y: Float,
+    ): RenderEffect {
+        shader.setFloatUniform("bounds", width, captureHeight)
+        shader.setFloatUniform("fadeHeight", fadeHeight)
+        shader.setFloatUniform("maxRadius", radius)
+        shader.setFloatUniform("axis", x, y)
+        return RenderEffect.createRuntimeShaderEffect(shader, "background")
+    }
 }
+
+private val SHADER = """
+    uniform shader background;
+    uniform float2 bounds;
+    uniform float fadeHeight;
+    uniform float maxRadius;
+    uniform float2 axis;
+
+    half4 main(float2 p) {
+        float strength = 1.0 - smoothstep(fadeHeight * 0.35, fadeHeight, p.y);
+        float radius = maxRadius * strength;
+        if (radius < 0.5) return background.eval(p);
+
+        half4 color = half4(0.0);
+        half totalWeight = 0.0;
+        for (int i = -10; i <= 10; ++i) {
+            float t = float(i) / 10.0;
+            half weight = half(exp(-3.125 * t * t));
+            float2 uv = clamp(p + axis * (t * radius), float2(0.5), bounds - float2(0.5));
+            color += background.eval(uv) * weight;
+            totalWeight += weight;
+        }
+        return color / totalWeight;
+    }
+""".trimIndent()

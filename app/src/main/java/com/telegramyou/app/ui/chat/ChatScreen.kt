@@ -2411,10 +2411,22 @@ internal fun PinnedMessageBar(
     message: ChatMessage,
     onClick: () -> Unit
 ) {
+    val glass = LocalChatGlass.current
+    val fill = MaterialTheme.colorScheme.surfaceContainerHigh
+    val shape = if (glass == null) androidx.compose.ui.graphics.RectangleShape else CircleShape
+    val glassCapsule = glass?.let {
+        Modifier
+            .padding(horizontal = 12.dp, vertical = 4.dp)
+            .then(it.surface(100.dp, fill))
+            .clip(shape)
+    } ?: Modifier
     Surface(
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        color = if (glass == null) fill else Color.Transparent,
+        contentColor = androidx.compose.material3.contentColorFor(fill),
+        shape = shape,
         modifier = Modifier
             .fillMaxWidth()
+            .then(glassCapsule)
             .clickable(onClick = onClick)
     ) {
         Row(

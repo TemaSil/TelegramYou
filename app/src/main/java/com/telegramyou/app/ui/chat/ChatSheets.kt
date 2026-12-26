@@ -1,5 +1,9 @@
 package com.telegramyou.app.ui.chat
 
+import com.telegramyou.app.ui.glass.ChatGlassLayer
+import androidx.compose.ui.draw.clipToBounds
+import com.telegramyou.app.ui.glass.LocalChatGlass
+import com.telegramyou.app.ui.glass.surface
 import com.telegramyou.app.i18n.tr
 
 import androidx.compose.ui.unit.Dp
@@ -264,28 +268,33 @@ internal fun AttachPanel(
         // Only the buttons (2.2): the strip of recent photos that stood
         // above them was dropped on the owner's word — Gallery is one tap
         // away and opens the whole library. Scrolls on a short screen.
-        Column(
-            Modifier
-                .padding(bottom = bottomInset)
-                .verticalScroll(rememberScrollState())
-                .padding(top = 12.dp)
-        ) {
-            val actions = buildList {
-                add(AttachAction(tr("Gallery", "Галерея"), Symbols.PhotoLibrary, onPickPhoto))
-                add(AttachAction(tr("Camera", "Камера"), Symbols.PhotoCamera, onTakePhoto))
-                add(AttachAction(tr("GIFs", "GIF"), Symbols.GifBox, onGifs))
-                add(AttachAction(tr("Stickers", "Стикеры"), Symbols.Sticker, onStickers))
-                add(AttachAction(tr("Files", "Файлы"), Symbols.AttachFile, onPickFile))
-                add(AttachAction(tr("Location", "Геопозиция"), Symbols.LocationOn, onLocation))
-                add(AttachAction(tr("Contacts", "Контакты"), Symbols.Person, onContact))
-                if (onPoll != null) add(AttachAction(tr("Poll", "Опрос"), Symbols.Poll, onPoll))
-                if (onChecklist != null) add(AttachAction(tr("Checklist", "Чек-лист"), Symbols.Checklist, onChecklist))
-                if (onSchedule != null) add(AttachAction(tr("Schedule send", "Отложить"), Symbols.Schedule, onSchedule))
-            }
-            actions.chunked(ATTACH_COLUMNS).forEach { row ->
-                Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp)) {
-                    row.forEach { action -> AttachButton(action, Modifier.weight(1f)) }
-                    repeat(ATTACH_COLUMNS - row.size) { Spacer(Modifier.weight(1f)) }
+        val glass = LocalChatGlass.current != null
+        Box(Modifier.fillMaxSize().padding(bottom = bottomInset).clipToBounds()) {
+            ChatGlassLayer(glass) {
+                Column(
+                    Modifier
+                        .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                        .verticalScroll(rememberScrollState())
+                        .padding(top = 12.dp)
+                ) {
+                    val actions = buildList {
+                        add(AttachAction(tr("Gallery", "Галерея"), Symbols.PhotoLibrary, onPickPhoto))
+                        add(AttachAction(tr("Camera", "Камера"), Symbols.PhotoCamera, onTakePhoto))
+                        add(AttachAction(tr("GIFs", "GIF"), Symbols.GifBox, onGifs))
+                        add(AttachAction(tr("Stickers", "Стикеры"), Symbols.Sticker, onStickers))
+                        add(AttachAction(tr("Files", "Файлы"), Symbols.AttachFile, onPickFile))
+                        add(AttachAction(tr("Location", "Геопозиция"), Symbols.LocationOn, onLocation))
+                        add(AttachAction(tr("Contacts", "Контакты"), Symbols.Person, onContact))
+                        if (onPoll != null) add(AttachAction(tr("Poll", "Опрос"), Symbols.Poll, onPoll))
+                        if (onChecklist != null) add(AttachAction(tr("Checklist", "Чек-лист"), Symbols.Checklist, onChecklist))
+                        if (onSchedule != null) add(AttachAction(tr("Schedule send", "Отложить"), Symbols.Schedule, onSchedule))
+                    }
+                    actions.chunked(ATTACH_COLUMNS).forEach { row ->
+                        Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp)) {
+                            row.forEach { action -> AttachButton(action, Modifier.weight(1f)) }
+                            repeat(ATTACH_COLUMNS - row.size) { Spacer(Modifier.weight(1f)) }
+                        }
+                    }
                 }
             }
         }
@@ -298,6 +307,8 @@ private data class AttachAction(val label: String, val icon: ImageVector, val on
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun AttachButton(action: AttachAction, modifier: Modifier) {
+    val glass = LocalChatGlass.current
+    val fill = MaterialTheme.colorScheme.surfaceContainerHighest
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
@@ -306,11 +317,12 @@ private fun AttachButton(action: AttachAction, modifier: Modifier) {
             onClick = action.onClick,
             shape = IconButtonDefaults.mediumRoundShape,
             colors = IconButtonDefaults.filledTonalIconButtonColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                containerColor = if (glass == null) fill else Color.Transparent,
                 contentColor = MaterialTheme.colorScheme.onSurface
             ),
             modifier = Modifier
                 .size(IconButtonDefaults.mediumContainerSize(IconButtonDefaults.IconButtonWidthOption.Wide))
+                .then(glass?.surface(100.dp, fill) ?: Modifier)
                 .semantics { contentDescription = action.label }
         ) {
             Icon(action.icon, contentDescription = null, modifier = Modifier.size(IconButtonDefaults.mediumIconSize))

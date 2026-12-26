@@ -59,7 +59,8 @@ wallpaper.
 
 ✨ Material Glass keeps the compose button in its usual position and adds a
 morphing menu. The mini-player, music player controls, and media viewer use
-clear glass. Open chats have a translucent header with progressive blur. See the [changelog](CHANGELOG.md).
+clear glass. Open chats have a translucent header with progressive blur, a glass pinned-message
+capsule, and glass attachment buttons. See the [changelog](CHANGELOG.md).
 
 ## Screenshots
 
