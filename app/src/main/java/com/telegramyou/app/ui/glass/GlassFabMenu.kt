@@ -165,6 +165,7 @@ object GlassFabMenuDefaults {
 
     /** Delay between consecutive items launching: bottom first out, top first in. */
     const val StaggerDelayMillis = 40L
+    const val OpeningDurationMillis = 300
 
     const val TintAlpha = 0.75f
 
@@ -419,19 +420,25 @@ fun GlassScope.GlassFabMenu(
 
     LaunchedEffect(expanded, reduceMotion) {
         val target = if (expanded) 1f else 0f
-        val spec = if (reduceMotion) tween(150) else GlassFabMenuDefaults.expansionSpec(expanded, expansionStiffness)
+        val openingDuration = GlassFabMenuDefaults.OpeningDurationMillis
+        val spec = when {
+            reduceMotion -> tween(150)
+            expanded -> tween(openingDuration)
+            else -> GlassFabMenuDefaults.expansionSpec(false, expansionStiffness)
+        }
         launch { state.checkedProgress.animateTo(target, spec) }
         val count = state.itemCount
         state.expansions.forEachIndexed { i, expansion ->
             // Bottom first out, top first in.
             val order = if (expanded) i else (count - 1 - i).coerceAtLeast(0)
-            // Only items still sitting at their start wait their turn. One a
-            // re-tap catches mid-flight turns around right away, keeping its
-            // velocity, instead of freezing for its stagger.
+            // An item already moving changes direction without a stagger.
             val waiting = abs(expansion.value - (1f - target)) < 0.05f
+            val stagger = if (waiting && !reduceMotion) order * staggerDelayMillis else 0L
+            val delayMillis = if (expanded) stagger.coerceAtMost(openingDuration / 2L) else stagger
             launch {
-                if (waiting && !reduceMotion) delay(order * staggerDelayMillis)
-                expansion.animateTo(target, spec)
+                if (delayMillis > 0) delay(delayMillis)
+                val itemSpec = if (expanded && !reduceMotion) tween(openingDuration - delayMillis.toInt()) else spec
+                expansion.animateTo(target, itemSpec)
             }
         }
     }
