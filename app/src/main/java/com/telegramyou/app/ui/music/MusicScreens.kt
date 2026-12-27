@@ -4,6 +4,7 @@ import com.telegramyou.app.ui.chat.LocalChatStyle
 import com.telegramyou.app.ui.glass.ChatGlassLayer
 import com.telegramyou.app.ui.glass.LocalChatGlass
 import com.telegramyou.app.ui.glass.playerSurface
+import com.telegramyou.app.ui.glass.surface
 
 import com.telegramyou.app.i18n.tr
 
@@ -339,20 +340,16 @@ private fun PlayPauseButton(
         label = "playShape"
     )
     val glass = LocalChatGlass.current.takeIf { useGlass }
-    val colors = MaterialTheme.colorScheme
+    val buttonColors = IconButtonDefaults.filledIconButtonColors()
     FilledIconButton(
         onClick = onToggle,
         shape = RoundedCornerShape(corner),
         interactionSource = interactionSource,
-        colors = if (glass == null) IconButtonDefaults.filledIconButtonColors() else
-            IconButtonDefaults.filledIconButtonColors(
-                containerColor = Color.Transparent,
-                contentColor = colors.onSurface
-            ),
-        modifier = modifier.then(glass?.playerSurface(corner, colors.surfaceContainerHighest) ?: Modifier)
+        colors = if (glass == null) buttonColors else buttonColors.copy(containerColor = Color.Transparent),
+        modifier = modifier.then(glass?.surface(corner, buttonColors.containerColor) ?: Modifier)
     ) {
         when {
-            state.isLoading -> LoadingIndicator(Modifier.size((size * 0.6f).dp), color = if (glass == null) colors.onPrimary else colors.onSurface)
+            state.isLoading -> LoadingIndicator(Modifier.size((size * 0.6f).dp), color = buttonColors.contentColor)
             state.isPlaying -> Icon(Symbols.PauseFilled, contentDescription = tr("Pause", "Пауза"), modifier = Modifier.size((size * 0.45f).dp))
             else -> Icon(Symbols.PlayArrowFilled, contentDescription = tr("Play", "Играть"), modifier = Modifier.size((size * 0.45f).dp))
         }
@@ -818,20 +815,17 @@ fun PlayerScreen(
                         buttonGroupContent = {
                             val source = remember { MutableInteractionSource() }
                             val glass = LocalChatGlass.current
+                            val buttonColors = IconButtonDefaults.filledTonalIconButtonColors()
                             FilledTonalIconButton(
                                 onClick = actions.onPrevious,
                                 shape = RoundedCornerShape(28.dp),
-                                colors = if (glass == null) IconButtonDefaults.filledTonalIconButtonColors() else
-                                    IconButtonDefaults.filledTonalIconButtonColors(
-                                        containerColor = Color.Transparent,
-                                        contentColor = MaterialTheme.colorScheme.onSurface
-                                    ),
+                                colors = if (glass == null) buttonColors else buttonColors.copy(containerColor = Color.Transparent),
                                 interactionSource = source,
                                 modifier = Modifier
                                     .weight(1f)
                                     .animateWidth(source)
                                     .height(88.dp)
-                                    .then(glass?.playerSurface(28.dp, colors.surfaceContainerHighest) ?: Modifier)
+                                    .then(glass?.surface(28.dp, buttonColors.containerColor) ?: Modifier)
                             ) {
                                 Icon(Symbols.SkipPrevious, contentDescription = tr("Previous track", "Предыдущий трек"), modifier = Modifier.size(32.dp))
                             }
@@ -861,20 +855,17 @@ fun PlayerScreen(
                         buttonGroupContent = {
                             val source = remember { MutableInteractionSource() }
                             val glass = LocalChatGlass.current
+                            val buttonColors = IconButtonDefaults.filledTonalIconButtonColors()
                             FilledTonalIconButton(
                                 onClick = actions.onNext,
                                 shape = RoundedCornerShape(28.dp),
-                                colors = if (glass == null) IconButtonDefaults.filledTonalIconButtonColors() else
-                                    IconButtonDefaults.filledTonalIconButtonColors(
-                                        containerColor = Color.Transparent,
-                                        contentColor = MaterialTheme.colorScheme.onSurface
-                                    ),
+                                colors = if (glass == null) buttonColors else buttonColors.copy(containerColor = Color.Transparent),
                                 interactionSource = source,
                                 modifier = Modifier
                                     .weight(1f)
                                     .animateWidth(source)
                                     .height(88.dp)
-                                    .then(glass?.playerSurface(28.dp, colors.surfaceContainerHighest) ?: Modifier)
+                                    .then(glass?.surface(28.dp, buttonColors.containerColor) ?: Modifier)
                             ) {
                                 Icon(Symbols.SkipNext, contentDescription = tr("Next track", "Следующий трек"), modifier = Modifier.size(32.dp))
                             }
