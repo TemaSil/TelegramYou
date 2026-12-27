@@ -4,7 +4,6 @@ import com.telegramyou.app.ui.chat.LocalChatStyle
 import com.telegramyou.app.ui.glass.ChatGlassLayer
 import com.telegramyou.app.ui.glass.LocalChatGlass
 import com.telegramyou.app.ui.glass.playerSurface
-import com.telegramyou.app.ui.glass.surface
 
 import com.telegramyou.app.i18n.tr
 
@@ -225,7 +224,7 @@ fun MiniPlayer(state: NowPlaying, actions: MusicActions, onOpen: () -> Unit) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 12.dp, vertical = 4.dp)
-                    .then(glass?.playerSurface(20.dp, fill) ?: Modifier)
+                    .then(glass?.playerSurface(20.dp, fill, tintStrength = 0.72f) ?: Modifier)
                     .clip(PlayerContainerShape)
                     .clickable(onClick = onOpen)
                     .semantics { contentDescription = tr("Now playing: ${track.title}", "Сейчас играет: ${track.title}") }
@@ -346,7 +345,7 @@ private fun PlayPauseButton(
         shape = RoundedCornerShape(corner),
         interactionSource = interactionSource,
         colors = if (glass == null) buttonColors else buttonColors.copy(containerColor = Color.Transparent),
-        modifier = modifier.then(glass?.surface(corner, buttonColors.containerColor) ?: Modifier)
+        modifier = modifier.then(glass?.playerSurface(corner, buttonColors.containerColor, tintStrength = 0.9f) ?: Modifier)
     ) {
         when {
             state.isLoading -> LoadingIndicator(Modifier.size((size * 0.6f).dp), color = buttonColors.contentColor)
@@ -825,7 +824,7 @@ fun PlayerScreen(
                                     .weight(1f)
                                     .animateWidth(source)
                                     .height(88.dp)
-                                    .then(glass?.surface(28.dp, buttonColors.containerColor) ?: Modifier)
+                                    .then(glass?.playerSurface(28.dp, buttonColors.containerColor, tintStrength = 0.9f) ?: Modifier)
                             ) {
                                 Icon(Symbols.SkipPrevious, contentDescription = tr("Previous track", "Предыдущий трек"), modifier = Modifier.size(32.dp))
                             }
@@ -865,7 +864,7 @@ fun PlayerScreen(
                                     .weight(1f)
                                     .animateWidth(source)
                                     .height(88.dp)
-                                    .then(glass?.surface(28.dp, buttonColors.containerColor) ?: Modifier)
+                                    .then(glass?.playerSurface(28.dp, buttonColors.containerColor, tintStrength = 0.9f) ?: Modifier)
                             ) {
                                 Icon(Symbols.SkipNext, contentDescription = tr("Next track", "Следующий трек"), modifier = Modifier.size(32.dp))
                             }
