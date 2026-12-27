@@ -4,8 +4,6 @@ package com.telegramyou.app.ui.glass
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.AnimationSpec
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.clickable
@@ -166,6 +164,7 @@ object GlassFabMenuDefaults {
     /** Delay between consecutive items launching: bottom first out, top first in. */
     const val StaggerDelayMillis = 40L
     const val OpeningDurationMillis = 300
+    const val ClosingDurationMillis = 250
 
     const val TintAlpha = 0.75f
 
@@ -175,14 +174,6 @@ object GlassFabMenuDefaults {
      * Medium or Large FAB takes theirs.
      */
     val Appearance = GlassAppearance().sizedFor(ItemHeight)
-
-    /** Bouncy out, calm in, as in the media controls. */
-    fun expansionSpec(expanding: Boolean, stiffness: Float = Spring.StiffnessVeryLow): AnimationSpec<Float> = spring(
-        dampingRatio = if (expanding) Spring.DampingRatioLowBouncy else Spring.DampingRatioNoBouncy,
-        stiffness = stiffness,
-        visibilityThreshold = 0.0001f,
-    )
-
 
     /**
      * An Add icon that turns 45° into an X as the FAB becomes the close
@@ -403,7 +394,6 @@ fun GlassScope.GlassFabMenu(
     travelMergeRadius: Dp = GlassFabMenuDefaults.TravelMergeRadius,
     tintAlpha: Float = GlassFabMenuDefaults.TintAlpha,
     staggerDelayMillis: Long = GlassFabMenuDefaults.StaggerDelayMillis,
-    expansionStiffness: Float = Spring.StiffnessVeryLow,
     reduceMotion: Boolean = false,
     fabIcon: @Composable (progress: () -> Float) -> Unit = GlassFabMenuDefaults.AddToCloseIcon,
     content: @Composable GlassFabMenuScope.() -> Unit,
@@ -420,12 +410,12 @@ fun GlassScope.GlassFabMenu(
 
     LaunchedEffect(expanded, reduceMotion) {
         val target = if (expanded) 1f else 0f
-        val openingDuration = GlassFabMenuDefaults.OpeningDurationMillis
-        val spec = when {
-            reduceMotion -> tween(150)
-            expanded -> tween(openingDuration)
-            else -> GlassFabMenuDefaults.expansionSpec(false, expansionStiffness)
+        val duration = when {
+            reduceMotion -> 150
+            expanded -> GlassFabMenuDefaults.OpeningDurationMillis
+            else -> GlassFabMenuDefaults.ClosingDurationMillis
         }
+        val spec = tween<Float>(duration)
         launch { state.checkedProgress.animateTo(target, spec) }
         val count = state.itemCount
         state.expansions.forEachIndexed { i, expansion ->
@@ -434,11 +424,10 @@ fun GlassScope.GlassFabMenu(
             // An item already moving changes direction without a stagger.
             val waiting = abs(expansion.value - (1f - target)) < 0.05f
             val stagger = if (waiting && !reduceMotion) order * staggerDelayMillis else 0L
-            val delayMillis = if (expanded) stagger.coerceAtMost(openingDuration / 2L) else stagger
+            val delayMillis = stagger.coerceAtMost(duration / 2L)
             launch {
                 if (delayMillis > 0) delay(delayMillis)
-                val itemSpec = if (expanded && !reduceMotion) tween(openingDuration - delayMillis.toInt()) else spec
-                expansion.animateTo(target, itemSpec)
+                expansion.animateTo(target, tween(duration - delayMillis.toInt()))
             }
         }
     }
