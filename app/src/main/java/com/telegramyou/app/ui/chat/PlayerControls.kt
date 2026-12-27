@@ -1,7 +1,7 @@
 package com.telegramyou.app.ui.chat
 
 import com.telegramyou.app.ui.glass.LocalChatGlass
-import com.telegramyou.app.ui.glass.shadedMediaSurface
+import com.telegramyou.app.ui.glass.playerSurface
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
@@ -23,7 +23,7 @@ internal fun PlayerControlButton(
     val glass = LocalChatGlass.current
     FilledIconButton(
         onClick = onClick,
-        modifier = modifier.then(glass?.shadedMediaSurface(100.dp) ?: Modifier),
+        modifier = modifier.then(glass?.playerSurface(100.dp, Color.Black) ?: Modifier),
         shape = CircleShape,
         colors = IconButtonDefaults.filledIconButtonColors(
             containerColor = if (glass == null) Color.Black.copy(alpha = 0.4f) else Color.Transparent,

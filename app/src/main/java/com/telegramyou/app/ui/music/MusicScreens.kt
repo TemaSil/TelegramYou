@@ -3,7 +3,7 @@ package com.telegramyou.app.ui.music
 import com.telegramyou.app.ui.chat.LocalChatStyle
 import com.telegramyou.app.ui.glass.ChatGlassLayer
 import com.telegramyou.app.ui.glass.LocalChatGlass
-import com.telegramyou.app.ui.glass.shadedMediaSurface
+import com.telegramyou.app.ui.glass.playerSurface
 
 import com.telegramyou.app.i18n.tr
 
@@ -224,7 +224,7 @@ fun MiniPlayer(state: NowPlaying, actions: MusicActions, onOpen: () -> Unit) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 12.dp, vertical = 4.dp)
-                    .then(glass?.shadedMediaSurface(20.dp) ?: Modifier)
+                    .then(glass?.playerSurface(20.dp, fill) ?: Modifier)
                     .clip(PlayerContainerShape)
                     .clickable(onClick = onOpen)
                     .semantics { contentDescription = tr("Now playing: ${track.title}", "Сейчас играет: ${track.title}") }
@@ -349,7 +349,7 @@ private fun PlayPauseButton(
                 containerColor = Color.Transparent,
                 contentColor = colors.onSurface
             ),
-        modifier = modifier.then(glass?.shadedMediaSurface(corner) ?: Modifier)
+        modifier = modifier.then(glass?.playerSurface(corner, colors.surfaceContainerHighest) ?: Modifier)
     ) {
         when {
             state.isLoading -> LoadingIndicator(Modifier.size((size * 0.6f).dp), color = if (glass == null) colors.onPrimary else colors.onSurface)
@@ -588,7 +588,7 @@ fun PlayerScreen(
                         val glass = LocalChatGlass.current
                         IconButton(
                             onClick = { menuOpen = true },
-                            modifier = glass?.shadedMediaSurface(24.dp) ?: Modifier
+                            modifier = glass?.playerSurface(24.dp, colors.surfaceContainerHighest) ?: Modifier
                         ) {
                             Icon(Symbols.MoreVert, contentDescription = tr("More", "Ещё"))
                         }
@@ -831,7 +831,7 @@ fun PlayerScreen(
                                     .weight(1f)
                                     .animateWidth(source)
                                     .height(88.dp)
-                                    .then(glass?.shadedMediaSurface(28.dp) ?: Modifier)
+                                    .then(glass?.playerSurface(28.dp, colors.surfaceContainerHighest) ?: Modifier)
                             ) {
                                 Icon(Symbols.SkipPrevious, contentDescription = tr("Previous track", "Предыдущий трек"), modifier = Modifier.size(32.dp))
                             }
@@ -874,7 +874,7 @@ fun PlayerScreen(
                                     .weight(1f)
                                     .animateWidth(source)
                                     .height(88.dp)
-                                    .then(glass?.shadedMediaSurface(28.dp) ?: Modifier)
+                                    .then(glass?.playerSurface(28.dp, colors.surfaceContainerHighest) ?: Modifier)
                             ) {
                                 Icon(Symbols.SkipNext, contentDescription = tr("Next track", "Следующий трек"), modifier = Modifier.size(32.dp))
                             }

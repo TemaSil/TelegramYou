@@ -43,3 +43,6 @@ internal fun GlassScope.surface(corners: GlassCorners, tint: Color): Modifier =
 internal fun GlassScope.shadedMediaSurface(radius: Dp): Modifier =
     Modifier.glass(cornerRadius = radius)
         .background(Color.Black.copy(alpha = 0.12f), RoundedCornerShape(radius))
+
+internal fun GlassScope.playerSurface(radius: Dp, tint: Color): Modifier =
+    Modifier.glass(cornerRadius = radius, tint = tint.copy(alpha = 0.48f))
