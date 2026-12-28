@@ -334,7 +334,7 @@ dependencies {
     implementation(project(":core"))
 
     // The alpha BOM aligns Compose UI, runtime and testing with Material 3 Expressive.
-    val composeBom = platform("androidx.compose:compose-bom-alpha:2026.12.00")
+    val composeBom = platform("androidx.compose:compose-bom-alpha:2026.12.01")
     implementation(composeBom)
     androidTestImplementation(composeBom)
 
@@ -360,8 +360,8 @@ dependencies {
 
     // Keep Expressive and the navigation suite on the same pre-release.
     // The Compose BOM still controls the underlying Compose libraries.
-    implementation("androidx.compose.material3:material3:1.6.0-alpha02")
-    implementation("androidx.compose.material3:material3-adaptive-navigation-suite:1.6.0-alpha02")
+    implementation("androidx.compose.material3:material3:1.6.0-alpha03")
+    implementation("androidx.compose.material3:material3-adaptive-navigation-suite:1.6.0-alpha03")
     // The player behind video messages. Media3 is androidx's own — there is
     // no Material component for playback, and the alternative was MediaPlayer
     // with a SurfaceView and every format quirk handled by hand.
@@ -369,20 +369,20 @@ dependencies {
     // Only the engine. The controls are Material's, drawn over the surface,
     // because media3-ui's own player view is a View with its own look that
     // belongs to no design system this app uses.
-    implementation("androidx.media3:media3-exoplayer:1.11.1")
+    implementation("androidx.media3:media3-exoplayer:1.11.2")
     // The music player's session: the shade, the lock screen, headset
     // buttons and Bluetooth reach it through this, and Media3 draws the
     // platform's own media notification. Same release line as the engine.
-    implementation("androidx.media3:media3-session:1.11.1")
+    implementation("androidx.media3:media3-session:1.11.2")
     // The camera behind round video messages (1.7): CameraX's own, the
     // front camera bound to the chat's lifecycle and recorded to a square.
     // camera-compose draws the viewfinder as a composable, so the circle is
     // a clip on a stock component rather than a TextureView by hand. Its
     // own release line; the Build workflow prints what it offers.
-    implementation("androidx.camera:camera-camera2:1.6.2")
-    implementation("androidx.camera:camera-lifecycle:1.6.2")
-    implementation("androidx.camera:camera-video:1.6.2")
-    implementation("androidx.camera:camera-compose:1.6.2")
+    implementation("androidx.camera:camera-camera2:1.7.0")
+    implementation("androidx.camera:camera-lifecycle:1.7.0")
+    implementation("androidx.camera:camera-video:1.7.0")
+    implementation("androidx.camera:camera-compose:1.7.0")
     // Animated stickers. A Telegram `.tgs` is a gzipped Lottie file, and Lottie
     // is what draws Lottie: Airbnb's library, from Maven Central, with a
     // Compose entry point. There is no Material or androidx equivalent.
@@ -390,7 +390,7 @@ dependencies {
     // The QR code for signing in from another device. ZXing only decides
     // which modules are dark — the drawing is Compose's, see QrCode — and it
     // is plain Java from Maven Central.
-    implementation("com.google.zxing:core:3.5.4")
+    implementation("com.google.zxing:core:3.6.0")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.ui:ui-graphics")
@@ -422,21 +422,21 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 
-    implementation("androidx.activity:activity-compose:1.13.0")
-    implementation("androidx.core:core-ktx:1.19.1")
+    implementation("androidx.activity:activity-compose:1.13.1")
+    implementation("androidx.core:core-ktx:1.20.0")
 
     // Images in bubbles. Coil rather than hand-rolled decoding: a photo in a
     // scrolling list needs a cache, request cancellation when the row leaves
     // the window, and downsampling to the size actually drawn — all of which
     // is a library's job. 3.x is the Compose-first line and loads a File or a
     // content:// Uri without help.
-    implementation("io.coil-kt.coil3:coil-compose:3.6.3")
+    implementation("io.coil-kt.coil3:coil-compose:3.7.0")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.11.1")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.1")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1")
     implementation("androidx.navigation:navigation-compose:2.10.2")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
-    implementation("androidx.datastore:datastore-preferences:1.2.1")
+    implementation("androidx.datastore:datastore-preferences:1.3.0")
 
     // Pure-logic tests that run on the JVM: no device, no emulator, seconds.
     testImplementation("junit:junit:4.13.2")
