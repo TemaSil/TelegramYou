@@ -76,8 +76,9 @@ class NowPlayingWidget : GlanceAppWidget() {
     /** The widget picker's picture of it (Android 15 and later), with what is playing if anything is. */
     override suspend fun providePreview(context: Context, widgetCategory: Int) {
         val app = context.applicationContext as TelegramYouApp
+        val preview = app.music.state.value
         provideContent {
-            GlanceTheme { Content(context, app.music.state.value) }
+            GlanceTheme { Content(context, preview) }
         }
     }
 

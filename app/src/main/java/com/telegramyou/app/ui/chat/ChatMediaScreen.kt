@@ -6,6 +6,8 @@ import com.telegramyou.app.ui.glass.shadedMediaSurface
 import com.telegramyou.app.i18n.tr
 
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
 import com.telegramyou.app.ui.icons.Symbols
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -211,12 +213,15 @@ fun ChatMediaScreen(
                     }.collect { onPositionChanged(it) }
                 }
             }
-            val position = if (isGrid) grid.firstVisibleItemIndex else list.firstVisibleItemIndex
             val prefix = if (kind == SharedMediaKind.Music) 1 else 0
             // A saved deep position may need several network pages. Keep the
             // loading surface until those items exist instead of measuring a
             // short list and silently clamping away the restored position.
-            val restoring = tab.isLoaded && !tab.isComplete && tab.items.size + prefix <= position
+            val available = tab.items.size + prefix
+            val beyondPage by remember(grid, list, isGrid, available) {
+                derivedStateOf { available <= (if (isGrid) grid.firstVisibleItemIndex else list.firstVisibleItemIndex) }
+            }
+            val restoring = tab.isLoaded && !tab.isComplete && beyondPage
             LaunchedEffect(tabActive, restoring, tab.items.size, tab.isLoading) {
                 if (tabActive && restoring) onNearEnd(kind)
             }
@@ -236,7 +241,9 @@ fun ChatMediaScreen(
                     )
                 }
                 kind == SharedMediaKind.Media || kind == SharedMediaKind.Gifs -> {
-                    NearEnd(grid.layoutInfo.visibleItemsInfo.lastOrNull()?.index, tab.items.size) { if (tabActive) onNearEnd(kind) }
+                    NearEnd(tabActive, tab.items.size, { grid.layoutInfo.visibleItemsInfo.lastOrNull()?.index }) {
+                        onNearEnd(kind)
+                    }
                     LazyVerticalGrid(
                         state = grid,
                         columns = GridCells.Adaptive(minSize = 112.dp),
@@ -255,7 +262,9 @@ fun ChatMediaScreen(
                     }
                 }
                 else -> {
-                    NearEnd(list.layoutInfo.visibleItemsInfo.lastOrNull()?.index, tab.items.size) { if (tabActive) onNearEnd(kind) }
+                    NearEnd(tabActive, tab.items.size, { list.layoutInfo.visibleItemsInfo.lastOrNull()?.index }) {
+                        onNearEnd(kind)
+                    }
                     LazyColumn(
                         state = list,
                         modifier = Modifier.fillMaxSize(),
@@ -341,9 +350,11 @@ fun ChatMediaScreen(
 
 /** Asks for the next page once the last row shown is within a few of the end. */
 @Composable
-private fun NearEnd(lastVisible: Int?, count: Int, onNearEnd: () -> Unit) {
-    val near = lastVisible != null && lastVisible >= count - NEAR_END_ROWS
-    LaunchedEffect(near, count) { if (near) onNearEnd() }
+private fun NearEnd(active: Boolean, count: Int, lastVisible: () -> Int?, onNearEnd: () -> Unit) {
+    val near by remember(lastVisible, count) {
+        derivedStateOf { lastVisible()?.let { it >= count - NEAR_END_ROWS } == true }
+    }
+    LaunchedEffect(active, near, count) { if (active && near) onNearEnd() }
 }
 
 private const val NEAR_END_ROWS = 6

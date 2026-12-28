@@ -5,7 +5,6 @@ import android.app.Application
 import android.content.Intent
 import android.app.NotificationChannel
 import android.app.NotificationManager
-import android.os.Build
 import com.telegramyou.app.settings.AppearanceStore
 import com.telegramyou.app.telegram.TelegramRepository
 import com.telegramyou.app.telegram.model.AuthState
@@ -237,7 +236,6 @@ class TelegramYouApp : Application() {
      * which one shared channel would make impossible.
      */
     private fun createNotificationChannels() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val sync = NotificationChannel(
             CHANNEL_SYNC,
             getString(R.string.notification_channel_name),

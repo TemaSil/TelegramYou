@@ -90,6 +90,7 @@ data class OfflineProgress(val chatId: Long, val done: Int, val total: Int)
  * fetches each track's file as it comes up, pages in older tracks as the end
  * of what is loaded nears, and moves on when a track ends.
  */
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 class MusicPlayer(
     private val context: Context,
     /**
@@ -166,7 +167,6 @@ class MusicPlayer(
     /** The beat of what is playing, for the player's cover; see AudioPulse. */
     val pulse = AudioPulse()
 
-    @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
     private fun player(): ExoPlayer = exo ?: ExoPlayer.Builder(
         context,
         // Media3's own renderers, with a look at the sound on its way out.

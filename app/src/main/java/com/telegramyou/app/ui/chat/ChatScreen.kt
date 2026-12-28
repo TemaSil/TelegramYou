@@ -2684,7 +2684,7 @@ private fun androidx.compose.foundation.layout.ColumnScope.AnimatedJump(
     onClick: () -> Unit,
     containerColor: Color = FloatingActionButtonDefaults.containerColor
 ) {
-    var shown by remember { mutableStateOf(count) }
+    var shown by remember { mutableIntStateOf(count) }
     if (count > 0) shown = count
     val glassJumps = LocalChatGlass.current != null
     AnimatedVisibility(

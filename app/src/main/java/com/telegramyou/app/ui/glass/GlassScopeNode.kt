@@ -41,6 +41,7 @@ internal data class GlassBounds(
     val mergeRadius: Float = 0f,
 )
 
+@androidx.annotation.RequiresApi(MATERIAL_GLASS_MIN_SDK)
 internal data class GlassScopeElement(
     val scope: GlassScopeImpl,
     val appearance: GlassAppearance,
@@ -58,6 +59,7 @@ internal data class GlassScopeElement(
  * 2. per batch (a [GlassGroup], or a lone element): the batch's glass, then
  *    each member's content layer on top.
  */
+@androidx.annotation.RequiresApi(MATERIAL_GLASS_MIN_SDK)
 internal class GlassScopeNode(
     private var scope: GlassScopeImpl,
     private var appearance: GlassAppearance,
@@ -218,6 +220,7 @@ private fun GlassElementNode.memberIn(root: LayoutCoordinates, density: Density)
  * and backdrop surface. The surface only covers the batch's shapes, grown by
  * how far the shader can reach, instead of the whole scope.
  */
+@androidx.annotation.RequiresApi(MATERIAL_GLASS_MIN_SDK)
 private class GlassBatchRenderer(private val surface: GlassBackdrop.Surface) {
     private val shader = RuntimeShader(GlassShaderSource)
 

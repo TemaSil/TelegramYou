@@ -83,7 +83,7 @@ class VideoNoteRecorder(private val context: Context) {
      * checked both permissions.
      */
     @SuppressLint("MissingPermission")
-    @OptIn(androidx.camera.video.ExperimentalPersistentRecording::class)
+    @androidx.annotation.OptIn(androidx.camera.video.ExperimentalPersistentRecording::class)
     suspend fun start(owner: LifecycleOwner): Boolean {
         if (recording != null) return false
         return try {

@@ -44,12 +44,13 @@ object MediaActions {
             put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/TelegramYou")
         }
         val resolver = context.contentResolver
-        val target = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: return false
+        val target = runCatching { resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) }
+            .getOrNull() ?: return false
         return runCatching {
             open(context, path)?.use { input ->
                 resolver.openOutputStream(target)?.use { output -> input.copyTo(output) }
             } ?: error("nothing to read")
-        }.onFailure { resolver.delete(target, null, null) }.isSuccess
+        }.onFailure { runCatching { resolver.delete(target, null, null) } }.isSuccess
     }
 
     /** A copy of the photo in the app's clipboard directory, handed over by Uri. */

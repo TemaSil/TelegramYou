@@ -2151,7 +2151,6 @@ class ChatViewModel(
 
     @OptIn(DelicateCoroutinesApi::class)
     override fun onCleared() {
-        super.onCleared()
         // Leaving within the second after the last keystroke would lose it,
         // and this scope is already gone — so the last save outlives it.
         val state = _uiState.value

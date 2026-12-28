@@ -4,6 +4,7 @@ import android.graphics.RenderEffect
 import android.graphics.RuntimeShader
 
 /** Two Gaussian passes with the widest kernel at the top of the chat. */
+@androidx.annotation.RequiresApi(MATERIAL_GLASS_MIN_SDK)
 internal class GlassTopBlur {
     private val horizontal = RuntimeShader(SHADER)
     private val vertical = RuntimeShader(SHADER)

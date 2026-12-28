@@ -90,6 +90,7 @@ class GlassGroup(mergeRadius: Dp = 24.dp) {
  * @param appearance the look of any glass that doesn't set its own.
  */
 @Composable
+@androidx.annotation.RequiresApi(MATERIAL_GLASS_MIN_SDK)
 fun GlassScope(
     modifier: Modifier = Modifier,
     appearance: GlassAppearance = GlassAppearance(),

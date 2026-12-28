@@ -280,7 +280,7 @@ fun MediaGallery(
                         val name = message.fileName ?: "telegramyou-${message.id}.${if (video != null) "mp4" else "jpg"}"
                         val ok = withContext(Dispatchers.IO) {
                             if (share) MediaActions.share(context, local, mime, name, writtenCaption(message))
-                            else MediaActions.saveToDownloads(context, local, mime)
+                            else MediaActions.canSaveToDownloads && MediaActions.saveToDownloads(context, local, mime)
                         }
                         if (!ok) host.showSnackbar(tr("Could not save or share this media", "Не удалось сохранить или отправить медиа"))
                         else if (!share) host.showSnackbar(tr("Saved to Downloads", "Сохранено в Загрузки"))
@@ -430,7 +430,9 @@ fun MediaGallery(
                     PlayerControlButton(Symbols.MoreVert, tr("More", "Ещё"), { menu = true }, Modifier.size(48.dp))
                     GlassDropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                         if (permissions?.canForward == true) {
-                            DropdownMenuItem(text = { Text(tr("Save to Downloads", "Сохранить в Загрузки")) }, leadingIcon = { Icon(Symbols.Download, null) }, onClick = { fileAction(false) })
+                            if (MediaActions.canSaveToDownloads) {
+                                DropdownMenuItem(text = { Text(tr("Save to Downloads", "Сохранить в Загрузки")) }, leadingIcon = { Icon(Symbols.Download, null) }, onClick = { fileAction(false) })
+                            }
                             DropdownMenuItem(text = { Text(tr("Share", "Поделиться")) }, leadingIcon = { Icon(Symbols.Share, null) }, onClick = { fileAction(true) })
                             if (onMessageAction != null) DropdownMenuItem(text = { Text(tr("Forward", "Переслать")) }, leadingIcon = { Icon(Symbols.Forward, null) }, onClick = { act(MediaMessageAction.Forward) })
                         }

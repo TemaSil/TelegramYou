@@ -271,7 +271,7 @@ class TelegramForegroundService : Service() {
                 if (shown == null) {
                     manager.cancel(DOWNLOADS_NOTIFICATION_ID)
                 } else if (canPost()) {
-                    runCatching { manager.notify(DOWNLOADS_NOTIFICATION_ID, downloadsNotification(shown.first, shown.second)) }
+                    runCatching { manager.tryPost(DOWNLOADS_NOTIFICATION_ID, downloadsNotification(shown.first, shown.second)) }
                 }
             }
         }
@@ -322,18 +322,18 @@ class TelegramForegroundService : Service() {
                 val due = com.telegramyou.app.telegram.model.birthdaysToAnnounce(people, today, announced)
                 if (due.isEmpty() || !canPost()) return@collect
                 val manager = NotificationManagerCompat.from(this@TelegramForegroundService)
-                due.forEach { person ->
+                val posted = due.filter { person ->
                     runCatching {
-                        manager.notify(
+                        manager.tryPost(
                             birthdayNotificationId(person.userId),
                             birthdayNotification(person, accountOf[person.userId] ?: 0)
                         )
-                    }
+                    }.getOrDefault(false)
                 }
                 prefs.edit()
                     .putStringSet(
                         BIRTHDAY_KEY,
-                        announced + due.map { com.telegramyou.app.telegram.model.birthdayNoticeKey(it.userId, today) }
+                        announced + posted.map { com.telegramyou.app.telegram.model.birthdayNoticeKey(it.userId, today) }
                     )
                     .apply()
             }
@@ -393,7 +393,7 @@ class TelegramForegroundService : Service() {
         if (!canPost()) return
         val manager = NotificationManagerCompat.from(this)
         groupForShade(forChat).forEach { entry ->
-            manager.notify(
+            manager.tryPost(
                 PostedNotifications.notificationId(entry.chatId, message.accountId),
                 conversationNotification(entry.messages, inUse, accountName)
             )
@@ -407,6 +407,15 @@ class TelegramForegroundService : Service() {
      */
     private fun canPost(): Boolean =
         NotificationManagerCompat.from(this).areNotificationsEnabled()
+
+    // Permission may be revoked between the enabled check and the binder call.
+    private fun NotificationManagerCompat.tryPost(id: Int, notification: Notification): Boolean =
+        try {
+            notify(id, notification)
+            true
+        } catch (_: SecurityException) {
+            false
+        }
 
     private fun conversationNotification(
         messages: List<NotifiableMessage>,

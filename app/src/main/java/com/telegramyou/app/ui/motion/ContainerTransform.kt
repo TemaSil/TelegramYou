@@ -94,7 +94,7 @@ fun Modifier.containerTransform(
             // was the close that still read as jerky.
             enter = if (isScreen) fadeIn(fade) else fadeIn(lateFade),
             exit = if (isScreen) fadeOut(lateFade) else fadeOut(fade),
-            // Under a finger, a duration rather than a spring. A predictive
+            // Both ways of closing a story share a fixed duration. A predictive
             // back gesture seeks the transition — the share of the swipe
             // becomes the share of its total length — and a spring's length
             // runs until it is still to half a pixel, when it looked done a
@@ -105,7 +105,7 @@ fun Modifier.containerTransform(
                 when {
                     isChat && target.height > initial.height -> ChatOpeningBounds
                     isChat -> ChatClosingBounds
-                    animated.transition.isSeeking -> GestureBounds
+                    target.height < initial.height -> GestureBounds
                     else -> ContainerSpring
                 }
             },

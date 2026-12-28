@@ -192,6 +192,7 @@ internal val GlassShaderSource = """
 
 // Sets the appearance uniforms shared by every glass shape (bevel, refraction,
 // rim lighting). Everything outside `appearance` is fixed for now.
+@androidx.annotation.RequiresApi(MATERIAL_GLASS_MIN_SDK)
 internal fun RuntimeShader.setGlassAppearanceUniforms(
     density: Density,
     appearance: GlassAppearance,
@@ -210,6 +211,7 @@ internal fun RuntimeShader.setGlassAppearanceUniforms(
 // Flattens up to MAX_GLASS_SHAPES shapes into the shader's fixed-size
 // geometry uniforms. `origin` re-bases each shape's scope-space center into
 // the local space of the surface the shader is evaluated over.
+@androidx.annotation.RequiresApi(MATERIAL_GLASS_MIN_SDK)
 internal fun RuntimeShader.setGlassGeometryUniforms(shapes: List<GlassBounds>, origin: Offset) {
     val active = shapes.take(MAX_GLASS_SHAPES)
     val centers = FloatArray(MAX_GLASS_SHAPES * 2)
@@ -252,6 +254,7 @@ internal fun glassSampleReach(
 // Blurs the backdrop (unless blurRadiusPx is 0), then refracts it through the
 // glass shader. A platform RenderEffect (not Compose's) so a native backdrop
 // can take it as-is.
+@androidx.annotation.RequiresApi(MATERIAL_GLASS_MIN_SDK)
 internal fun glassRenderEffect(shader: RuntimeShader, blurRadiusPx: Float): RenderEffect {
     val refraction = RenderEffect.createRuntimeShaderEffect(shader, "background")
     if (blurRadiusPx <= 0f) return refraction

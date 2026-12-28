@@ -4761,6 +4761,48 @@ class SmokeTest {
     }
 
     @Test
+    fun glassReplyOpensHistoryAndJumpStaysPut() {
+        if (Build.VERSION.SDK_INT < 34) return
+        signIn()
+        waitFor(By.text("Material Design"), "the chat list")
+        awaitNoHeadsUp()
+        val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as TelegramYouApp
+        val demo = checkNotNull(app.demoClient)
+        val prior = app.appearance.settings.value.materialGlass
+        val text = "Reply to the first design sketch"
+        val id = kotlinx.coroutines.runBlocking {
+            val added = async(start = CoroutineStart.UNDISPATCHED) {
+                withTimeout(10_000) {
+                    demo.messageUpdates.filterIsInstance<MessageUpdate.Added>()
+                        .first { it.message.chatId == 3L && it.message.text == text }.message.id
+                }
+            }
+            demo.sendQuotedReply(3L, text, 3000L, "first sketches", 9)
+            added.await()
+        }
+        try {
+            InstrumentationRegistry.getInstrumentation().runOnMainSync { app.appearance.setMaterialGlass(true) }
+            scrollChatsTo(By.text(GROUP_CHAT))
+            tap(By.text(GROUP_CHAT))
+            waitFor(By.text(text), "the new reply")
+            tap(By.textContains("first sketches"))
+            waitFor(By.textContains("Kickoff: first sketches"), "the original outside the loaded messages")
+            val jump = By.desc("Jump to latest")
+            waitFor(jump, "the glass arrow")
+            device.waitForIdle(IDLE_TIMEOUT)
+            val bounds = checkNotNull(device.findObject(jump)).visibleBounds
+            SystemClock.sleep(1_300)
+            assertEquals("the arrow moved or disappeared", bounds, device.findObject(jump)?.visibleBounds)
+            screenshot("52l-glass-history")
+            tap(jump)
+            waitFor(By.text(text), "the latest reply again")
+        } finally {
+            InstrumentationRegistry.getInstrumentation().runOnMainSync { app.appearance.setMaterialGlass(prior) }
+            kotlinx.coroutines.runBlocking { demo.deleteMessage(3L, id, forEveryone = true) }
+        }
+    }
+
+    @Test
     fun holdingAReactionOpensItsAuthors() {
         signIn()
         waitFor(By.text("Material Design"), "the chat list")

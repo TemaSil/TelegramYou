@@ -75,8 +75,9 @@ class RecentChatsWidget : GlanceAppWidget() {
      */
     override suspend fun providePreview(context: Context, widgetCategory: Int) {
         val app = context.applicationContext as TelegramYouApp
+        val preview = recentChats(app.telegramRepository.chats.value)
         provideContent {
-            GlanceTheme { Content(context, recentChats(app.telegramRepository.chats.value), shaped = true) }
+            GlanceTheme { Content(context, preview, shaped = true) }
         }
     }
 

@@ -98,6 +98,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -1212,7 +1213,9 @@ private fun QueueSheet(state: NowPlaying, actions: MusicActions, onDismiss: () -
             }
             // Back to what is playing, once it has scrolled out of view.
             val current = shown.indexOfFirst { it.index == state.queue.current }
-            val away = current >= 0 && list.layoutInfo.visibleItemsInfo.none { it.index == current }
+            val away by remember(list, current) {
+                derivedStateOf { current >= 0 && list.layoutInfo.visibleItemsInfo.none { it.index == current } }
+            }
             if (away) {
                 SmallFloatingActionButton(
                     onClick = { scope.launch { list.animateScrollToItem(current) } },
