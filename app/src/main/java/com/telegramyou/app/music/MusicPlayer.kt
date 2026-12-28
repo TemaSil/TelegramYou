@@ -53,6 +53,7 @@ data class NowPlaying(
     /** The playing track's file is being fetched. */
     val isLoading: Boolean = false,
     val positionMs: Long = 0,
+    val bufferedMs: Long = 0,
     val durationMs: Long = 0,
     val speed: Float = 1f,
     /** More of the chat's music is being paged in. */
@@ -131,13 +132,10 @@ class MusicPlayer(
             override fun isCommandAvailable(command: Int): Boolean =
                 availableCommands.contains(command)
 
-            // From the shade, the lock screen, a headset's or a car's button:
-            // logged as theirs, so a skip nobody touched the screen for can
-            // be told apart.
-            override fun seekToNext() { PlayerLog.add("next, from the system (shade, headset, car)"); next() }
-            override fun seekToNextMediaItem() { PlayerLog.add("next, from the system (shade, headset, car)"); next() }
-            override fun seekToPrevious() { PlayerLog.add("previous, from the system"); previous() }
-            override fun seekToPreviousMediaItem() { PlayerLog.add("previous, from the system"); previous() }
+            override fun seekToNext() { next() }
+            override fun seekToNextMediaItem() { next() }
+            override fun seekToPrevious() { previous() }
+            override fun seekToPreviousMediaItem() { previous() }
             override fun hasNextMediaItem(): Boolean = true
             override fun hasPreviousMediaItem(): Boolean = true
 
@@ -191,6 +189,14 @@ class MusicPlayer(
                 .setConstantBitrateSeekingEnabled(true)
         )
     )
+        // Start from a short audio prefix. Preserve the larger recovery buffer
+        // after a stall so a weak connection does not repeatedly cut out.
+        .setLoadControl(
+            androidx.media3.exoplayer.DefaultLoadControl.Builder()
+                .setBufferDurationsMsForStreaming(50_000, 50_000, 500, 2_000)
+                .setBackBuffer(15_000, false)
+                .build()
+        )
         // Music, and it pauses for a call and ducks for a navigation prompt.
         .setAudioAttributes(
             androidx.media3.common.AudioAttributes.Builder()
@@ -217,27 +223,9 @@ class MusicPlayer(
                     if (!isPlaying) keepPosition()
                 }
 
-                override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
-                    // The pause and play around each new track are the
-                    // player's own, and filled the log with "asked for" on
-                    // every skip; they are left out, the track's start is
-                    // logged instead.
-                    if (changingTrack) return
-                    PlayerLog.add((if (playWhenReady) "play" else "pause") + ", " + playWhenReadyReason(reason))
-                }
-
-                override fun onPlaybackSuppressionReasonChanged(reason: Int) {
-                    if (reason != Player.PLAYBACK_SUPPRESSION_REASON_NONE) {
-                        PlayerLog.add("held silent by the system (suppression $reason: audio focus lost for a while, or the output is unsuitable)")
-                    }
-                }
-
-                // A failure used to stop the music with nothing said. Now it
-                // is logged and named, and the track is tried once more from
-                // where it was; a second failure goes on to the next.
+                // Retry from the last position once before advancing.
                 override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
                     val track = _state.value.track
-                    PlayerLog.add("error ${error.errorCodeName}: ${error.message} — ${track?.title}")
                     val retry = track != null && retriedFor != track.messageId
                     if (retry) {
                         retriedFor = track.messageId
@@ -259,7 +247,6 @@ class MusicPlayer(
 
                 override fun onPlaybackStateChanged(playbackState: Int) {
                     if (playbackState == Player.STATE_ENDED) {
-                        PlayerLog.add("ended at ${created.currentPosition / 1000}s of ${created.duration / 1000}s — ${_state.value.track?.title}")
                         forgetPosition()
                         if (_state.value.sleep == SleepTimer.EndOfTrack) {
                             // The timer was for this track: stop here.
@@ -404,6 +391,8 @@ class MusicPlayer(
         keepPosition()
         sleeper?.cancel()
         starting?.cancel()
+        prefetching?.cancel()
+        warmedFileId = null
         exo?.stop()
         exo?.clearMediaItems()
         _state.value = NowPlaying(speed = _state.value.speed)
@@ -727,10 +716,6 @@ class MusicPlayer(
     private fun advance(auto: Boolean) {
         val queue = _state.value.queue
         val next = queue.advanced(auto)
-        PlayerLog.add(
-            (if (auto) "on to the next by itself" else "next, asked for") +
-                (next?.playing?.let { " → ${it.title}" } ?: if (queue.needsMore()) " → fetching more" else " → end of the queue, pausing")
-        )
         when {
             next != null -> go(next)
             queue.needsMore() -> {
@@ -753,19 +738,16 @@ class MusicPlayer(
         val track = _state.value.queue.playing ?: return
         val carried = carryOnFrom.also { carryOnFrom = null }
         starting?.cancel()
-        _state.update { it.copy(isLoading = true, positionMs = 0, durationMs = track.durationSeconds * 1000L, coverSeed = null) }
+        prefetching?.cancel()
+        warmedFileId = null
+        _state.update { it.copy(isLoading = true, positionMs = 0, bufferedMs = 0, durationMs = track.durationSeconds * 1000L, coverSeed = null) }
         fetchCover(track)
-        quietly { exo?.pause() }
+        exo?.pause()
         val onPhone = track.path?.let { exists(it) } == true
         // Not on the phone: played as it downloads (1.9) where the backend
         // can, rather than fetched whole first — the log showed tracks
         // skipped past while they were still "fetching".
         val streamed = !onPhone && track.fileId != null && repository.canStream
-        PlayerLog.add("start ${track.title}" + when {
-            onPhone -> " (on the phone)"
-            streamed -> " (streaming)"
-            else -> " (fetching)"
-        })
         starting = scope.launch {
             // Once more after a moment if the fetch fails: a download that
             // failed used to leave the player silent with nothing said, which
@@ -776,12 +758,10 @@ class MusicPlayer(
                 else -> track.fileId?.let { runCatching { repository.downloadFile(it) }.getOrNull() }
             }
             if (path == null && track.fileId != null) {
-                PlayerLog.add("fetch failed, trying again — ${track.title}")
                 delay(FETCH_RETRY_MS)
                 path = runCatching { repository.downloadFile(track.fileId!!) }.getOrNull()
             }
             if (path == null) {
-                PlayerLog.add("could not fetch ${track.title}; stopped")
                 _state.update { it.copy(isLoading = false, notice = tr("Could not load ${track.title}", "Не удалось загрузить ${track.title}")) }
                 return@launch
             }
@@ -789,7 +769,7 @@ class MusicPlayer(
             // a file, not a stream's address, which is good only while it plays.
             _state.update { state ->
                 state.copy(
-                    queue = if (streamed) state.queue else state.queue.withPath(track.messageId, path),
+                    queue = if (streamed) state.queue else state.queue.withPath(track, path),
                     isLoading = false
                 )
             }
@@ -811,7 +791,7 @@ class MusicPlayer(
             player.prepare()
             // A long track carries on where it was left; see resumeFrom.
             (carried ?: resumeFrom(track.durationSeconds, positions.getLong(positionKey(track), 0)))?.let(player::seekTo)
-            quietly { player.play() }
+            player.play()
             // The session, and with it the notification, from the first track.
             // Started, not started in the foreground: Media3 moves the service
             // to the foreground itself once something plays, and a service
@@ -829,44 +809,46 @@ class MusicPlayer(
             }
             // Near the end of what is loaded, the next page on its way.
             if (_state.value.queue.needsMore(within = PREFETCH_WITHIN)) loadMore()
-            prefetchNext()
         }
     }
 
     private var prefetching: Job? = null
-
-    /** Set while the player itself pauses and plays around a new track; see onPlayWhenReadyChanged. */
-    private var changingTrack = false
-
-    private inline fun quietly(action: () -> Unit) {
-        changingTrack = true
-        try {
-            action()
-        } finally {
-            changingTrack = false
-        }
-    }
+    private var warmedFileId: Int? = null
 
     /** The track a failed playback was retried for, so it is retried once. */
     private var retriedFor: Long? = null
 
-    /**
-     * The next track's file fetched while this one plays, so one ends and
-     * the next begins without a silence spent downloading — Telegram's
-     * player waits for each in turn.
-     */
+    /** Recheck after pagination, queue edits and buffering without opening a second player. */
     private fun prefetchNext() {
-        val playing = _state.value.track ?: return
-        // While this one streams it has the connection to itself: a fetch of
-        // the next, asked for later at the same priority, would go first.
-        if (playing.path?.let { exists(it) } != true && repository.canStream) return
-        val next = _state.value.queue.advanced(auto = true)?.playing ?: return
+        val player = exo ?: return
+        val state = _state.value
+        if (!player.isPlaying || state.sleep == SleepTimer.EndOfTrack) return
+        val next = state.queue.nextAudioToWarm() ?: return
         val fileId = next.fileId ?: return
-        if (next.messageId == playing.messageId || next.path?.let { exists(it) } == true) return
+        if (fileId == warmedFileId || next.path?.let { exists(it) } == true) return
+        val source = repository
+        if (source.canStream) {
+            if (player.totalBufferedDuration < 8_000 && player.bufferedPercentage < 100) return
+            val network = context.getSystemService(android.net.ConnectivityManager::class.java)
+            if (network?.isActiveNetworkMetered != false) return
+        }
         prefetching?.cancel()
+        warmedFileId = fileId
         prefetching = scope.launch {
-            val path = runCatching { repository.downloadFile(fileId) }.getOrNull() ?: return@launch
-            _state.update { it.copy(queue = it.queue.withPath(next.messageId, path)) }
+            if (source.canStream) {
+                try {
+                    source.warmAudioPrefix(fileId)
+                } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    // Speculative transfers must not interrupt playback.
+                }
+                return@launch
+            }
+            val path = runCatching { source.downloadFile(fileId) }.getOrNull() ?: return@launch
+            if (isActive && source === repository) {
+                _state.update { it.copy(queue = it.queue.withPath(next, path)) }
+            }
         }
     }
 
@@ -879,9 +861,14 @@ class MusicPlayer(
             while (isActive) {
                 val player = exo ?: break
                 _state.update {
-                    it.copy(positionMs = player.currentPosition, durationMs = player.duration.coerceAtLeast(it.durationMs))
+                    it.copy(
+                        positionMs = player.currentPosition,
+                        bufferedMs = player.bufferedPosition,
+                        durationMs = player.duration.coerceAtLeast(it.durationMs)
+                    )
                 }
                 if (++ticks % KEEP_EVERY_TICKS == 0) keepPosition()
+                if (ticks % 8 == 0) prefetchNext()
                 delay(TICK_MS)
             }
         }
@@ -903,15 +890,4 @@ class MusicPlayer(
         /** How long before a failed fetch of a track is tried again. */
         const val FETCH_RETRY_MS = 2_000L
     }
-}
-
-/** Media3's reason for a play or a pause, in words for the player log. */
-private fun playWhenReadyReason(reason: Int): String = when (reason) {
-    Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST -> "asked for (this app, the shade or a button)"
-    Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_FOCUS_LOSS -> "another app took the audio (a call, a video, navigation)"
-    Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_BECOMING_NOISY -> "headphones or Bluetooth disconnected"
-    Player.PLAY_WHEN_READY_CHANGE_REASON_REMOTE -> "from elsewhere (a watch, a car, another device)"
-    Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM -> "the track ended"
-    Player.PLAY_WHEN_READY_CHANGE_REASON_SUPPRESSED_TOO_LONG -> "held silent too long by the system"
-    else -> "reason $reason"
 }

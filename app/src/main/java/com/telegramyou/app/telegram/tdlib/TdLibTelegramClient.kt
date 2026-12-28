@@ -3808,13 +3808,22 @@ class TdLibTelegramClient(
      */
     override val canStream: Boolean get() = true
 
-    /**
-     * TDLib downloads from any offset and writes each part where it belongs
-     * in the file, so what is there from an offset can be read straight off
-     * the phone while the rest comes in — the official client streams a
-     * video or a track the same way (1.9). Priority 32, above everything
-     * else: this is being watched or listened to now.
-     */
+    /** Only the first half MiB, at lower priority than active playback. */
+    override suspend fun warmAudioPrefix(fileId: Int) {
+        awaitReady()
+        val engine = requireEngine()
+        val local = engine.send(JSONObject().put("@type", "getFile").put("file_id", fileId))
+            .optJSONObject("local") ?: return
+        val limit = 512 * 1024
+        if (local.optBoolean("is_downloading_active") || local.optBoolean("is_downloading_completed")) return
+        if (local.optLong("download_offset") == 0L && local.optLong("downloaded_prefix_size") >= limit) return
+        engine.send(
+            JSONObject().put("@type", "downloadFile").put("file_id", fileId)
+                .put("priority", 1).put("offset", 0).put("limit", limit).put("synchronous", false)
+        )
+    }
+
+    /** Active playback gets priority 32 and continues from the player's requested offset. */
     override suspend fun streamFile(fileId: Int, offset: Long): FileStream? {
         awaitReady()
         return try {

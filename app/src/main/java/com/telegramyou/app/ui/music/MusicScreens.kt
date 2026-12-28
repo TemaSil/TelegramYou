@@ -57,6 +57,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -115,6 +116,8 @@ import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.setProgress
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -1082,26 +1085,46 @@ private fun speedLabel(speed: Float): String =
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun Seeker(state: NowPlaying, onSeek: (Float) -> Unit) {
-    var dragging by remember { mutableStateOf<Float?>(null) }
+    var dragging by remember(state.track?.chatId, state.track?.messageId) { mutableStateOf<Float?>(null) }
+    val seek by rememberUpdatedState(onSeek)
     var width by remember { mutableFloatStateOf(1f) }
     val shown = dragging ?: state.progress
     Column(Modifier.fillMaxWidth()) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(36.dp)
+                .height(48.dp)
                 .onSizeChangedWidth { width = it }
                 .pointerSeek(
+                    key = state.track?.messageId to state.track?.chatId,
                     onDrag = { x -> dragging = (x / width).coerceIn(0f, 1f) },
                     onEnd = {
-                        dragging?.let(onSeek)
+                        dragging?.let(seek)
                         dragging = null
-                    }
+                    },
+                    onCancel = { dragging = null }
                 )
-                .semantics { contentDescription = tr("Position in ${state.track?.title ?: "track"}", "Позиция в ${state.track?.title ?: "треке"}") },
+                .semantics(mergeDescendants = true) {
+                    contentDescription = tr("Position in ${state.track?.title ?: "track"}", "Позиция в ${state.track?.title ?: "треке"}")
+                    if (state.durationMs > 0) setProgress { value ->
+                        seek(value.coerceIn(0f, 1f))
+                        true
+                    }
+                },
             contentAlignment = Alignment.Center
         ) {
-            LinearWavyProgressIndicator(progress = { shown }, modifier = Modifier.fillMaxWidth())
+            // Only tint the buffered part ahead of playback. The played wave
+            // retains its own shape and the untouched tail stays subdued.
+            val buffered = if (state.durationMs > 0) (state.bufferedMs.toFloat() / state.durationMs).coerceIn(0f, 1f) else 0f
+            Row(Modifier.fillMaxWidth().height(4.dp)) {
+                if (shown > 0f) Spacer(Modifier.weight(shown))
+                if (buffered > shown) Spacer(Modifier.weight(buffered - shown).fillMaxHeight()
+                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.35f), RoundedCornerShape(2.dp)))
+                val tail = 1f - maxOf(shown, buffered)
+                if (tail > 0f) Spacer(Modifier.weight(tail).fillMaxHeight()
+                    .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(2.dp)))
+            }
+            LinearWavyProgressIndicator(progress = { shown }, trackColor = Color.Transparent, modifier = Modifier.fillMaxWidth())
         }
         Row(Modifier.fillMaxWidth()) {
             Text(formatDuration((state.durationMs * shown / 1000).toLong()), style = MaterialTheme.typography.labelMedium)
@@ -1311,16 +1334,16 @@ private fun Modifier.onSizeChangedWidth(onWidth: (Float) -> Unit): Modifier =
     onSizeChanged { onWidth(it.width.toFloat().coerceAtLeast(1f)) }
 
 /** A tap or a sideways drag along the seeker: where, then done. */
-private fun Modifier.pointerSeek(onDrag: (Float) -> Unit, onEnd: () -> Unit): Modifier =
-    pointerInput(Unit) {
+private fun Modifier.pointerSeek(key: Any, onDrag: (Float) -> Unit, onEnd: () -> Unit, onCancel: () -> Unit): Modifier =
+    pointerInput(key) {
         detectTapGestures(onTap = { offset ->
             onDrag(offset.x)
             onEnd()
         })
-    }.pointerInput(Unit) {
+    }.pointerInput(key) {
         detectHorizontalDragGestures(
             onDragStart = { offset -> onDrag(offset.x) },
             onDragEnd = onEnd,
-            onDragCancel = onEnd
+            onDragCancel = onCancel
         ) { change, _ -> onDrag(change.position.x) }
     }

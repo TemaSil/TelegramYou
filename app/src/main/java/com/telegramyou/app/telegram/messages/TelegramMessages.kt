@@ -385,6 +385,9 @@ interface TelegramMessages {
      */
     suspend fun streamFile(fileId: Int, offset: Long): FileStream? = null
 
+    /** Best effort, without competing with a playing stream or a manual download. */
+    suspend fun warmAudioPrefix(fileId: Int) {}
+
     /** How much of [fileId] is ready from [offset] on, while it streams. */
     suspend fun streamedFrom(fileId: Int, offset: Long): FileStream? = null
 

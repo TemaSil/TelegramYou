@@ -59,42 +59,6 @@ fun GeeksScreen(
     val context = LocalContext.current
     var crash by remember { mutableStateOf(CrashLog.read(context)) }
     var showingCrash by remember { mutableStateOf(false) }
-    var playerLog by remember { mutableStateOf(com.telegramyou.app.music.PlayerLog.read(context)) }
-    var showingPlayerLog by remember { mutableStateOf(false) }
-    if (showingPlayerLog && playerLog != null) {
-        // The newest at the top: the stop being asked about is the last one.
-        val newestFirst = remember(playerLog) { playerLog.orEmpty().lines().filter { it.isNotBlank() }.reversed().joinToString("\n") }
-        AlertDialog(
-            onDismissRequest = { showingPlayerLog = false },
-            title = { Text(tr("Player log", "Журнал плеера")) },
-            text = {
-                SelectionContainer {
-                    Text(
-                        newestFirst,
-                        style = MaterialTheme.typography.bodySmall,
-                        fontFamily = FontFamily.Monospace,
-                        modifier = Modifier
-                            .heightIn(max = 420.dp)
-                            .verticalScroll(rememberScrollState())
-                    )
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    val clipboard = context.getSystemService(ClipboardManager::class.java)
-                    clipboard?.setPrimaryClip(ClipData.newPlainText(tr("TelegramYou player log", "Журнал плеера TelegramYou"), newestFirst))
-                    showingPlayerLog = false
-                }) { Text(tr("Copy", "Копировать")) }
-            },
-            dismissButton = {
-                TextButton(onClick = {
-                    com.telegramyou.app.music.PlayerLog.clear(context)
-                    playerLog = null
-                    showingPlayerLog = false
-                }) { Text(tr("Clear", "Очистить")) }
-            }
-        )
-    }
     if (showingCrash && crash != null) {
         AlertDialog(
             onDismissRequest = { showingCrash = false },
@@ -287,24 +251,13 @@ fun GeeksScreen(
 
             // The last crash, when there has been one: to read and copy into
             // a report. See CrashLog.
-            // And the music player's log (1.7), for music that stops or
-            // skips by itself: what it did, and the reason the system gave.
-            if (crash != null || playerLog != null) {
+            crash?.let { report ->
                 SettingsGroup(tr("Diagnostics", "Диагностика")) {
-                    if (crash != null) {
-                        link(
-                            title = tr("Last crash", "Последний сбой"),
-                            summary = crash!!.lineSequence().drop(2).firstOrNull().orEmpty().ifBlank { tr("Tap to see it", "Нажмите, чтобы посмотреть") },
-                            onClick = { showingCrash = true }
-                        )
-                    }
-                    if (playerLog != null) {
-                        link(
-                            title = tr("Player log", "Журнал плеера"),
-                            summary = tr("Why music last stopped or skipped", "Почему музыка в последний раз остановилась или перескочила"),
-                            onClick = { showingPlayerLog = true }
-                        )
-                    }
+                    link(
+                        title = tr("Last crash", "Последний сбой"),
+                        summary = report.lineSequence().drop(2).firstOrNull().orEmpty().ifBlank { tr("Tap to see it", "Нажмите, чтобы посмотреть") },
+                        onClick = { showingCrash = true }
+                    )
                 }
             }
         }

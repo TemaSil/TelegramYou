@@ -105,8 +105,11 @@ data class MusicQueue(
     val playing: Track? get() = interlude ?: tracks.getOrNull(current)
 
     /** [path] kept on the track wherever it is — the queue, Up next, playing — so it is not fetched twice. */
-    fun withPath(messageId: Long, path: String): MusicQueue {
-        val keep: (Track) -> Track = { if (it.messageId == messageId) it.copy(path = path) else it }
+    fun withPath(source: Track, path: String): MusicQueue {
+        val keep: (Track) -> Track = {
+            if (it.chatId == source.chatId && it.messageId == source.messageId && it.fileId == source.fileId)
+                it.copy(path = path) else it
+        }
         return copy(tracks = tracks.map(keep), upNext = upNext.map(keep), interlude = interlude?.let(keep))
     }
 
@@ -141,6 +144,13 @@ data class MusicQueue(
     }
 
     fun indexOf(messageId: Long): Int = tracks.indexOfFirst { it.messageId == messageId }
+
+    /** Respect repeat-one and the explicit Up next list, even across chats. */
+    fun nextAudioToWarm(): Track? {
+        val currentTrack = playing ?: return null
+        val next = advanced(auto = true)?.playing ?: return null
+        return next.takeIf { it.fileId != null && it.fileId != currentTrack.fileId }
+    }
 
     /** [page] appended, anything already here left out; the order kept. */
     fun withMore(page: List<Track>, complete: Boolean, random: Random = Random.Default): MusicQueue {

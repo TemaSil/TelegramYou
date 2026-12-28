@@ -9,6 +9,27 @@ import kotlin.random.Random
 
 class MusicTest {
 
+    @Test
+    fun `a local file belongs to its chat and revision`() {
+        val a = Track(10, 1, "A", fileId = 7)
+        val b = Track(10, 2, "B", fileId = 8)
+        val q = MusicQueue(tracks = listOf(a), current = 0).playNext(b)
+        assertEquals(b, q.nextAudioToWarm())
+        val warmed = q.withPath(b, "/b")
+        assertNull(warmed.playing?.path)
+        assertEquals("/b", warmed.upNext.first().path)
+        assertNull(q.withPath(a.copy(fileId = 9), "/old").playing?.path)
+    }
+
+    @Test
+    fun `repeat one and a duplicate file never start another transfer`() {
+        val a = Track(10, 1, "A", fileId = 7)
+        val q = MusicQueue(tracks = listOf(a), current = 0)
+        assertNull(q.playNext(a.copy(messageId = 9)).nextAudioToWarm())
+        assertNull(q.copy(repeat = RepeatMode.One).playNext(a.copy(fileId = 8)).nextAudioToWarm())
+        assertNull(q.nextAudioToWarm())
+    }
+
     private fun tracks(vararg ids: Long) = ids.map { Track(messageId = it, chatId = 1, title = "Track $it") }
 
     private fun queue(vararg ids: Long, complete: Boolean = true) =
