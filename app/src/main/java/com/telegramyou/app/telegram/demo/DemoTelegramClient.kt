@@ -1,5 +1,6 @@
 package com.telegramyou.app.telegram.demo
 
+import com.telegramyou.app.telegram.chats.CHAT_PEEK_LIMIT
 import com.telegramyou.app.telegram.model.ReactionSenders
 import com.telegramyou.app.i18n.tr
 
@@ -974,7 +975,7 @@ class DemoTelegramClient(
     override fun retainChat(chatId: Long) = Unit
     override fun releaseChat(chatId: Long) = Unit
 
-    override suspend fun peekMessages(chatId: Long) = chatMessages[chatId].orEmpty().takeLast(5)
+    override suspend fun peekMessages(chatId: Long) = chatMessages[chatId].orEmpty().takeLast(CHAT_PEEK_LIMIT)
 
     override suspend fun openChat(chatId: Long): ChatDetail {
         delay(180)

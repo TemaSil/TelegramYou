@@ -1,5 +1,6 @@
 package com.telegramyou.app.telegram.tdlib
 
+import com.telegramyou.app.telegram.chats.CHAT_PEEK_LIMIT
 import com.telegramyou.app.telegram.model.ReactionSenders
 
 import com.telegramyou.app.i18n.tr
@@ -1420,7 +1421,7 @@ class TdLibTelegramClient(
     override suspend fun peekMessages(chatId: Long): List<ChatMessage> {
         val result = requireEngine().send(
             JSONObject().put("@type", "getChatHistory").put("chat_id", chatId)
-                .put("from_message_id", 0).put("offset", 0).put("limit", 5).put("only_local", true)
+                .put("from_message_id", 0).put("offset", 0).put("limit", CHAT_PEEK_LIMIT).put("only_local", true)
         )
         return parseMessages(chatId, result.optJSONArray("messages"))
     }

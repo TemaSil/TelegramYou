@@ -72,7 +72,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.Constraints
 import com.telegramyou.app.telegram.model.ChatPreview
 import com.telegramyou.app.telegram.model.ChatMessage
-import com.telegramyou.app.telegram.model.EntityType
+import com.telegramyou.app.ui.chat.ChatPeek
 import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
@@ -251,40 +251,12 @@ fun HomeScreen(
                 emptyList()
             }
         }
-        androidx.compose.material3.AlertDialog(
-            onDismissRequest = { preview = null },
-            title = { Text(chat.title, maxLines = 2) },
-            text = {
-                LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    val recent = messages
-                    if (recent == null) item { LoadingIndicator() }
-                    else if (recent.isEmpty()) item { Text(chat.lastMessage, maxLines = 4) }
-                    else items(recent.size) { i ->
-                        val m = recent[i]
-                        val hidden = m.hasSpoiler || m.entities.any { it.type == EntityType.Spoiler }
-                        androidx.compose.material3.Surface(
-                            shape = MaterialTheme.shapes.large,
-                            color = if (m.isOutgoing) MaterialTheme.colorScheme.primaryContainer
-                                else MaterialTheme.colorScheme.surfaceContainerHighest
-                        ) {
-                            Column(Modifier.fillMaxWidth().padding(12.dp)) {
-                                Text(listOfNotNull(if (m.isOutgoing) tr("You", "Вы") else m.senderName, m.timeLabel)
-                                    .joinToString(" · "), style = MaterialTheme.typography.labelMedium)
-                                Text(if (hidden) tr("Spoiler", "Спойлер") else m.text.ifBlank { tr("Media", "Медиа") },
-                                    maxLines = 3, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-                            }
-                        }
-                    }
-                }
-            },
-            confirmButton = {
-                androidx.compose.material3.TextButton(onClick = { preview = null; onOpenChat(chat.id) }) {
-                    Text(tr("Open chat", "Открыть чат"))
-                }
-            },
-            dismissButton = {
-                androidx.compose.material3.TextButton(onClick = { preview = null }) { Text(tr("Close", "Закрыть")) }
-            }
+        ChatPeek(
+            chat = chat,
+            messages = messages,
+            useChatColors = settings.chatColorsFromAvatar,
+            onDismiss = { preview = null },
+            onOpen = { preview = null; onOpenChat(chat.id) }
         )
     }
     pendingRemoval?.let { pending ->

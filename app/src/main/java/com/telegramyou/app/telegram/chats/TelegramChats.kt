@@ -12,6 +12,8 @@ import com.telegramyou.app.telegram.model.InviteLinkPreview
 import com.telegramyou.app.telegram.model.TelegramUser
 import kotlinx.coroutines.flow.StateFlow
 
+internal const val CHAT_PEEK_LIMIT = 20
+
 /** The list of conversations, and opening one. */
 interface TelegramChats {
     val chats: StateFlow<List<ChatPreview>>

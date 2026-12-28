@@ -4857,6 +4857,8 @@ class SmokeTest {
         val unread = demo.chats.value.first { it.id == 2L }.unreadCount
         checkNotNull(device.findObject(avatar)).longClick()
         waitFor(By.text("Open chat"), "read-only chat preview")
+        val latest = kotlinx.coroutines.runBlocking { demo.peekMessages(2L).last() }
+        waitFor(By.descEndsWith(", ${latest.timeLabel}"), "latest cached bubble in the preview")
         screenshot("52m-chat-preview")
         device.pressBack()
         waitFor(avatar, "the same chat row")
