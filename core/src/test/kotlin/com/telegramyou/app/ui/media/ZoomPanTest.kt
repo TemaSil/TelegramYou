@@ -6,6 +6,21 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ZoomPanTest {
+    @Test
+    fun `pan to either edge then page outward and zoom out after rotation`() {
+        for (direction in listOf(-1f, 1f)) {
+            val zoom = Zoom(scale = 2.5f)
+            assertFalse(zoom.pagesAtEdge(direction * 50, 0f, 1080f, 1080f))
+            val edge = zoomAfterGesture(zoom, 1f, direction * 5000, 0f, 1080f, 1920f, 1080f, 720f)
+            assertTrue(edge.pagesAtEdge(direction * 50, 0f, 1080f, 1080f))
+            assertFalse(edge.pagesAtEdge(-direction * 50, 0f, 1080f, 1080f))
+            assertFalse(edge.pagesAtEdge(direction * 50, 100f, 1080f, 1080f))
+            val rotated = zoomAfterGesture(edge, 1f, 0f, 0f, 1920f, 1080f, 1620f, 1080f)
+            assertEquals(edge.offsetX, rotated.offsetX, 0f)
+            assertEquals(Zoom(), zoomAfterGesture(rotated, .4f, 0f, 0f, 1920f, 1080f, 1620f, 1080f))
+        }
+    }
+
 
     private val width = 1000f
     private val height = 2000f
