@@ -1,6 +1,8 @@
 package com.telegramyou.app.telegram.tdlib
 
 import com.telegramyou.app.i18n.tr
+import com.telegramyou.app.telegram.model.RichBlock
+import com.telegramyou.app.telegram.model.RichFile
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -13,6 +15,43 @@ internal fun unsupportedRichMessage(): String =
 
 private const val MAX_RICH_DEPTH = 24
 
+private fun JSONObject.richButtons() = optJSONArray("buttons").objects().mapNotNull { button ->
+    richText(button.optJSONObject("text"), 0).takeIf { it.isNotBlank() }?.let { inlineButton(button, it) }
+}.toList()
+
+internal fun richMessageBlocks(content: JSONObject?): List<RichBlock> {
+    if (content?.optString("@type") != "messageRichMessage") return emptyList()
+    return content.optJSONObject("message")?.optJSONArray("blocks").objects().mapNotNull { block ->
+        val kind = block.optString("@type")
+        when (kind) {
+            "pageBlockTable" -> {
+                val cells = block.optJSONArray("cells") ?: return@mapNotNull null
+                val rows = (0 until cells.length()).map { i ->
+                    cells.optJSONArray(i).objects().map { richText(it.optJSONObject("text"), 0) }.toList()
+                }
+                RichBlock(text = richText(block.optJSONObject("caption"), 0), rows = rows)
+            }
+            "pageBlockButtonRow" -> RichBlock(buttons = block.richButtons())
+            "pageBlockAudio", "pageBlockDocument" -> {
+                val key = if (kind == "pageBlockAudio") "audio" else "document"
+                val info = block.optJSONObject(key)
+                val data = info?.optJSONObject(key)
+                val name = info?.optString("file_name").orEmpty().substringAfterLast('/').substringAfterLast('\\')
+                    .takeUnless { it.isBlank() || it == "." || it == ".." } ?: tr("File", "Файл")
+                val file = data?.optInt("id")?.takeIf { it > 0 }?.let { id ->
+                    val local = data.optJSONObject("local")
+                    RichFile(id, name, info.optString("mime_type").ifBlank { null },
+                        local?.takeIf { it.optBoolean("is_downloading_completed") }?.optString("path")?.ifBlank { null })
+                }
+                RichBlock(text = richText(block.optJSONObject("caption")?.optJSONObject("text"), 0)
+                    .ifBlank { if (file == null) name else "" }, file = file)
+            }
+            else -> RichBlock(richBlock(block, 0).ifBlank { unsupportedRichMessage() },
+                heading = kind in setOf("pageBlockTitle", "pageBlockHeader", "pageBlockSectionHeading"))
+        }
+    }.toList()
+}
+
 private fun richBlocks(blocks: JSONArray?, depth: Int): List<String> =
     blocks.objects().map { richBlock(it, depth) }.filter(String::isNotBlank).toList()
 
@@ -23,6 +62,7 @@ private fun richBlock(block: JSONObject, depth: Int): String {
     fun join(vararg lines: String) = lines.filter(String::isNotBlank).joinToString("\n")
     return when (block.optString("@type")) {
         "pageBlockTitle" -> field("title")
+        "pageBlockButtonRow" -> block.richButtons().joinToString(" · ") { it.text }
         "pageBlockSubtitle" -> field("subtitle")
         "pageBlockHeader", "pageBlockDetails" -> join(field("header"), nested())
         "pageBlockSubheader" -> field("subheader")

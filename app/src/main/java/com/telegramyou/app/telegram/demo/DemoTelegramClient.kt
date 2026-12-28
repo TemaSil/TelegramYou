@@ -974,6 +974,8 @@ class DemoTelegramClient(
     override fun retainChat(chatId: Long) = Unit
     override fun releaseChat(chatId: Long) = Unit
 
+    override suspend fun peekMessages(chatId: Long) = chatMessages[chatId].orEmpty().takeLast(5)
+
     override suspend fun openChat(chatId: Long): ChatDetail {
         delay(180)
         // A public chat found by search is readable before it is joined, and

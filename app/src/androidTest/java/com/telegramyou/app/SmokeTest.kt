@@ -4787,7 +4787,7 @@ class SmokeTest {
             waitFor(By.text(text), "the new reply")
             tap(By.textContains("first sketches"))
             waitFor(By.textContains("Kickoff: first sketches"), "the original outside the loaded messages")
-            val jump = By.desc("Jump to latest")
+            val jump = By.desc("Return to reply")
             waitFor(jump, "the glass arrow")
             device.waitForIdle(IDLE_TIMEOUT)
             val bounds = checkNotNull(device.findObject(jump)).visibleBounds
@@ -4841,6 +4841,43 @@ class SmokeTest {
         } finally {
             kotlinx.coroutines.runBlocking { demo.deleteMessage(chatId, id, forEveryone = true) }
         }
+    }
+
+    @Test
+    fun chatPreviewLeavesUnreadStateAlone() {
+        signIn()
+        waitFor(By.text("Material Design"), "the chat list")
+        awaitNoHeadsUp()
+        val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as TelegramYouApp
+        val demo = checkNotNull(app.demoClient)
+        val avatar = By.desc("Preview Lina Park")
+        scrollChatsTo(avatar)
+        val unread = demo.chats.value.first { it.id == 2L }.unreadCount
+        checkNotNull(device.findObject(avatar)).longClick()
+        waitFor(By.text("Open chat"), "read-only chat preview")
+        screenshot("52m-chat-preview")
+        device.pressBack()
+        waitFor(avatar, "the same chat row")
+        assertEquals(unread, demo.chats.value.first { it.id == 2L }.unreadCount)
+    }
+
+    @Test
+    fun richCardsKeepTableRowsFilesAndButtonActions() {
+        val content = org.json.JSONObject("""
+            {"@type":"messageRichMessage","message":{"blocks":[
+              {"@type":"pageBlockTable","cells":[[{"text":{"@type":"richTextPlain","text":"A"}},
+                {"text":{"@type":"richTextSpoiler","text":{"@type":"richTextPlain","text":"secret"}}}]]},
+              {"@type":"pageBlockDocument","document":{"document":{"id":12},"file_name":"notes.md"}},
+              {"@type":"pageBlockButtonRow","buttons":[{"text":{"@type":"richTextPlain","text":"Copy"},
+                "type":{"@type":"inlineKeyboardButtonTypeCopyText","text":"example"}}]}
+            ]}}
+        """.trimIndent())
+        val cards = com.telegramyou.app.telegram.tdlib.richMessageBlocks(content)
+        assertEquals(3, cards.size)
+        assertEquals("A", cards.first().rows.single().first())
+        assertFalse(cards.toString().contains("secret"))
+        assertEquals("notes.md", cards[1].file?.name)
+        assertEquals(com.telegramyou.app.telegram.model.ButtonAction.CopyText("example"), cards[2].buttons.single().action)
     }
 
     @Test

@@ -2299,7 +2299,13 @@ class ChatViewModel(
             if (open) autoOpenDocument = null
             documentJobs.remove(message.id)
             _uiState.update { state ->
-                val kept = if (path == null) state else state.mapMessage(message.id) { it.copy(documentPath = path) }
+                val kept = if (path == null) state else state.mapMessage(message.id) { original ->
+                    if (original.richBlocks.isEmpty()) original.copy(documentPath = path)
+                    else original.copy(richBlocks = original.richBlocks.map { block ->
+                        val file = block.file
+                        if (file?.id == fileId) block.copy(file = file.copy(path = path)) else block
+                    })
+                }
                 kept.copy(
                     openingFileIds = kept.openingFileIds - message.id,
                     fileToOpen = kept.fileToOpen ?: if (open && path != null) FileToOpen(path, message.mimeType, message.fileName) else null,
@@ -2779,6 +2785,18 @@ class ChatViewModel(
     }
 
     private suspend fun jumpToMessage(messageId: Long, markSeen: Boolean = false) {
+        val current = _uiState.value
+        if (current.isDetached && current.detail?.messages?.any { it.id == messageId } == true &&
+            current.messages.none { it.id == messageId } && current.taggedMessages == null
+        ) {
+            val latest = current.copy(detachedWindow = null, olderMessages = emptyList(),
+                hasMoreOlder = true, isLoadingNewer = false)
+            if (latest.messages.any { it.id == messageId }) {
+                _uiState.value = latest.copy(scrollTarget = messageId, markScrollTargetSeen = markSeen)
+                highlight(messageId)
+                return
+            }
+        }
         if (_uiState.value.messages.any { it.id == messageId }) {
             _uiState.update { it.copy(scrollTarget = messageId, markScrollTargetSeen = markSeen) }
             highlight(messageId)

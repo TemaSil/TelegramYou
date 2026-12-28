@@ -354,6 +354,8 @@ class MusicPlayer(
 
     fun removeUpNext(position: Int) = _state.update { it.copy(queue = it.queue.withoutUpNext(position)) }
 
+    fun moveUpNext(from: Int, to: Int) = _state.update { it.copy(queue = it.queue.moveUpNext(from, to)) }
+
     private fun lineUp(message: ChatMessage, put: (MusicQueue, Track) -> MusicQueue) {
         val track = message.asTrack() ?: return
         if (_state.value.track == null) {

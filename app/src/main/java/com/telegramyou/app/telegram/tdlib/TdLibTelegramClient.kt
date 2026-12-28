@@ -1417,6 +1417,14 @@ class TdLibTelegramClient(
         }
     }
 
+    override suspend fun peekMessages(chatId: Long): List<ChatMessage> {
+        val result = requireEngine().send(
+            JSONObject().put("@type", "getChatHistory").put("chat_id", chatId)
+                .put("from_message_id", 0).put("offset", 0).put("limit", 5).put("only_local", true)
+        )
+        return parseMessages(chatId, result.optJSONArray("messages"))
+    }
+
     override suspend fun openChat(chatId: Long): ChatDetail {
         awaitReady()
         val mapped = parseMessages(chatId, firstPage(chatId))
@@ -5173,8 +5181,9 @@ class TdLibTelegramClient(
                     ?: return
                 val entities = entitiesOf(formattedOf(newContent), text)
                 val known = messagesByChat[chatId]?.firstOrNull { it.id == messageId }
-                if (known != null && known.text == text && known.entities == entities) return
-                emitUpdate(MessageUpdate.Edited(chatId, messageId, text, entities))
+                val blocks = richMessageBlocks(newContent)
+                if (known != null && known.text == text && known.entities == entities && known.richBlocks == blocks) return
+                emitUpdate(MessageUpdate.Edited(chatId, messageId, text, entities, blocks))
             }
             "updateMessageEdited" -> {
                 // Carries the buttons, not the text: a bot paging through a
@@ -5976,6 +5985,8 @@ class TdLibTelegramClient(
             id = message.optLong("id"),
             chatId = chatId,
             text = text,
+            richBlocks = richMessageBlocks(content),
+            replyToChatId = message.optJSONObject("reply_to")?.optLong("chat_id")?.takeIf { it != 0L && it != chatId },
             isOutgoing = message.optBoolean("is_outgoing"),
             timeLabel = formatTime(message.optInt("date")),
             date = message.optInt("date").toLong(),

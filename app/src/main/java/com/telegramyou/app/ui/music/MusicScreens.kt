@@ -113,6 +113,9 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.ui.zIndex
+import kotlin.math.roundToInt
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -148,6 +151,7 @@ class MusicActions(
     val onSave: () -> Unit = {},
     /** An Up next track taken out, by its place there. */
     val onRemoveUpNext: (Int) -> Unit = {},
+    val onMoveUpNext: (Int, Int) -> Unit = { _, _ -> },
     /** A reaction onto the playing track's own message, where its sender sees it. */
     val onReact: (String) -> Unit = {},
     /** A text reply onto the playing track's own message, sent from the player. */
@@ -1275,13 +1279,48 @@ private fun UpNext(state: NowPlaying, actions: MusicActions) {
                 leadingContent = { Icon(Symbols.GraphicEq, contentDescription = tr("Playing", "Играет"), tint = MaterialTheme.colorScheme.primary) }
             )
         }
-        // A few, and how many more: Up next is a short list by nature, and
-        // the queue under it is what the sheet is for.
-        queue.upNext.take(UP_NEXT_SHOWN).forEachIndexed { position, track ->
+        var expanded by remember(queue.chatId) { mutableStateOf(false) }
+        val visible = if (expanded) queue.upNext else queue.upNext.take(UP_NEXT_SHOWN)
+        visible.forEachIndexed { position, track ->
+            var delta by remember(queue.upNext, position) { mutableFloatStateOf(0f) }
+            var rowHeight by remember { mutableFloatStateOf(1f) }
+            var menu by remember(queue.upNext, position) { mutableStateOf(false) }
             ListItem(
+                modifier = Modifier.onSizeChanged { rowHeight = it.height.coerceAtLeast(1).toFloat() }
+                    .zIndex(if (delta == 0f) 0f else 1f).graphicsLayer { translationY = delta },
                 headlineContent = { Text(track.title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 supportingContent = { Text(track.performer.ifBlank { track.senderName }, maxLines = 1) },
-                leadingContent = { Icon(Symbols.QueueMusic, contentDescription = null) },
+                leadingContent = {
+                    if (queue.upNext.size == 1) Icon(Symbols.QueueMusic, contentDescription = null)
+                    else Box {
+                        IconButton(
+                            onClick = { menu = true },
+                            modifier = Modifier.pointerInput(queue.upNext, position, expanded) {
+                                detectVerticalDragGestures(
+                                    onDragCancel = { delta = 0f },
+                                    onDragEnd = {
+                                        val to = position + (delta / rowHeight).roundToInt()
+                                        delta = 0f
+                                        if (position != to) actions.onMoveUpNext(position, to)
+                                    }
+                                ) { change, distance ->
+                                    change.consume()
+                                    delta = (delta + distance).coerceIn(-position * rowHeight, (visible.lastIndex - position) * rowHeight)
+                                }
+                            }
+                        ) { Icon(Symbols.QueueMusic, tr("Move ${track.title}", "Переместить ${track.title}")) }
+                        GlassDropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                            if (position > 0) DropdownMenuItem(
+                                text = { Text(tr("Move up", "Выше")) },
+                                onClick = { menu = false; actions.onMoveUpNext(position, position - 1) }
+                            )
+                            if (position < queue.upNext.lastIndex) DropdownMenuItem(
+                                text = { Text(tr("Move down", "Ниже")) },
+                                onClick = { menu = false; actions.onMoveUpNext(position, position + 1) }
+                            )
+                        }
+                    }
+                },
                 trailingContent = {
                     IconButton(onClick = { actions.onRemoveUpNext(position) }) {
                         Icon(Symbols.Close, contentDescription = tr("Remove ${track.title} from Up next", "Убрать ${track.title} из «Далее»"))
@@ -1291,10 +1330,10 @@ private fun UpNext(state: NowPlaying, actions: MusicActions) {
         }
         if (queue.upNext.size > UP_NEXT_SHOWN) {
             Text(
-                tr("and ${queue.upNext.size - UP_NEXT_SHOWN} more", "и ещё ${queue.upNext.size - UP_NEXT_SHOWN}"),
+                if (expanded) tr("Show less", "Свернуть") else tr("Show all ${queue.upNext.size}", "Показать все ${queue.upNext.size}"),
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp)
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.clickable { expanded = !expanded }.padding(horizontal = 24.dp, vertical = 14.dp)
             )
         }
         HorizontalDivider(Modifier.padding(top = 4.dp))

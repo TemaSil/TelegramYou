@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.unit.IntRect
 
@@ -68,7 +69,11 @@ private class CapturedGlassBackdrop(
                 translate(-left, -top) { drawLayer(contentLayer) }
             }
             layer.renderEffect = effect.asComposeRenderEffect()
-            translate(left, top) { drawLayer(layer) }
+            // RenderEffect can sample the edge pixel outside its input on
+            // some renderers. Never composite that edge over the rest of the chat.
+            clipRect(left, top, bounds.right.toFloat(), bounds.bottom.toFloat()) {
+                translate(left, top) { drawLayer(layer) }
+            }
         }
 
         override fun release() = graphicsContext.releaseGraphicsLayer(layer)

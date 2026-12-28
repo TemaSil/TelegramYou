@@ -414,7 +414,10 @@ internal fun pollOf(poll: JSONObject?): PollContent? {
 /** A bot's inline buttons; empty for anything that is not a set of them. */
 internal fun inlineKeyboardOf(markup: JSONObject?): List<List<InlineButton>> {
     if (markup?.optString("@type") != "replyMarkupInlineKeyboard") return emptyList()
-    return rowsOf(markup) { button ->
+    return rowsOf(markup) { button -> inlineButton(button, button.optString("text")) }
+}
+
+internal fun inlineButton(button: JSONObject, label: String): InlineButton {
         val type = button.optJSONObject("type")
         val action = when (type?.optString("@type")) {
             "inlineKeyboardButtonTypeUrl" -> ButtonAction.OpenUrl(type.optString("url"))
@@ -427,8 +430,7 @@ internal fun inlineKeyboardOf(markup: JSONObject?): List<List<InlineButton>> {
             "inlineKeyboardButtonTypeCopyText" -> ButtonAction.CopyText(type.optString("text"))
             else -> ButtonAction.Unsupported
         }
-        InlineButton(button.optString("text"), action)
-    }
+        return InlineButton(label, action)
 }
 
 /** A bot's keyboard under the composer; null for any other markup. */

@@ -27,6 +27,7 @@ import com.telegramyou.app.settings.LocalGeekSettings
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Dp
 import com.telegramyou.app.telegram.model.InlineButton
+import com.telegramyou.app.telegram.model.RichFile
 import com.telegramyou.app.telegram.model.forwardedLabel
 import com.telegramyou.app.ui.components.personShape
 import androidx.compose.animation.core.animateFloatAsState
@@ -148,6 +149,7 @@ internal fun MessageBubble(
     onVoiceSeek: (Float) -> Unit,
     /** A file tapped: opened in whichever app reads it. */
     onDocumentOpen: () -> Unit = {},
+    onRichFile: (RichFile) -> Unit = {},
     /** The file is being fetched before it can be opened. */
     documentOpening: Boolean = false,
     documentPaused: Boolean = false,
@@ -775,7 +777,9 @@ internal fun MessageBubble(
                             )
                         }
                     }
-                    else -> if (jumbo > 0) {
+                    else -> if (message.richBlocks.isNotEmpty()) {
+                        RichMessageCard(message.richBlocks, !isSelecting, onButton, onRichFile)
+                    } else if (jumbo > 0) {
                         Text(
                             message.text.trim(),
                             fontSize = when (jumbo) {

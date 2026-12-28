@@ -418,6 +418,16 @@ data class VideoContent(
     val mini: String? = null
 )
 
+data class RichBlock(
+    val text: String = "",
+    val heading: Boolean = false,
+    val rows: List<List<String>> = emptyList(),
+    val buttons: List<InlineButton> = emptyList(),
+    val file: RichFile? = null
+)
+
+data class RichFile(val id: Int, val name: String, val mime: String?, val path: String?)
+
 data class ChatMessage(
     val id: Long,
     val chatId: Long,
@@ -612,7 +622,9 @@ data class ChatMessage(
      * A photo, video or GIF sent under a spoiler (2.2): covered until it is
      * tapped, as the sender asked.
      */
-    val hasSpoiler: Boolean = false
+    val hasSpoiler: Boolean = false,
+    val richBlocks: List<RichBlock> = emptyList(),
+    val replyToChatId: Long? = null
 )
 
 /** Where a channel post's comments live: its discussion group, and the thread in it. */

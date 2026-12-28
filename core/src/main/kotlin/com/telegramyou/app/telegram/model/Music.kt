@@ -122,6 +122,13 @@ data class MusicQueue(
     fun withoutUpNext(position: Int): MusicQueue =
         copy(upNext = upNext.filterIndexed { i, _ -> i != position })
 
+    fun moveUpNext(from: Int, to: Int): MusicQueue {
+        if (from == to || from !in upNext.indices || to !in upNext.indices) return this
+        val moved = upNext.toMutableList()
+        moved.add(to, moved.removeAt(from))
+        return copy(upNext = moved)
+    }
+
     /**
      * The queue after the current track: Up next first, then the queue from
      * where it was — or null at the end, or where the next track is not

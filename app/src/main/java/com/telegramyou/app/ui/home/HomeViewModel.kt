@@ -873,6 +873,8 @@ class HomeViewModel(
         }
     }
 
+    suspend fun previewMessages(chatId: Long): List<ChatMessage> = repository.peekMessages(chatId)
+
     fun refresh() {
         // A refresh may bring new chats to the bottom of any list, so every
         // list is worth asking again.

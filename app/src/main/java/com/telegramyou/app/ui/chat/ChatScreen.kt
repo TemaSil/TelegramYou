@@ -215,6 +215,7 @@ fun ChatScreen(
     onLoadOlder: () -> Unit,
     /** A search hit or the pinned message; see ChatViewModel.onJumpToMessage. */
     onJumpToMessage: (Long) -> Unit = {},
+    onExternalReply: (Long, Long) -> Unit = { _, _ -> },
     /** A day picked from a date separator, as the local midnight in epoch seconds (2.0). */
     onJumpToDate: (Long) -> Unit = {},
     onJumpToLatest: () -> Unit = {},
@@ -914,6 +915,26 @@ fun ChatScreen(
     }
 
     val mediaAlbums = remember(state.messages) { mediaAlbumsByMessage(state.messages) }
+    // Keep only message IDs and viewport offsets in this conversation's pane.
+    // List indexes change when more messages arrive or albums regroup.
+    val historyKey = state.detail?.chat?.id to state.forumTopic?.id
+    val returns = remember(historyKey) { androidx.compose.runtime.mutableStateListOf<ReadingAnchor>() }
+    var pendingReply by remember(historyKey) { mutableStateOf<Pair<Long, ReadingAnchor>?>(null) }
+    var returning by remember(historyKey) { mutableStateOf<ReadingAnchor?>(null) }
+    fun followReply(id: Long) {
+        val index = state.messages.lastIndex - listState.firstVisibleItemIndex
+        val anchor = state.messages.getOrNull(index)?.id
+        returning = null
+        pendingReply = anchor?.takeIf { it != id }?.let { id to ReadingAnchor(it, listState.firstVisibleItemScrollOffset) }
+        onJumpToMessage(id)
+    }
+    LaunchedEffect(state.errorMessage) {
+        if (state.errorMessage != null) {
+            pendingReply = null
+            returning?.let { if (returns.lastOrNull() == it) returns.removeAt(returns.lastIndex) }
+            returning = null
+        }
+    }
 
     // A jump: the list goes to the message once it is in the list. Straight
     // there rather than animated — from a stretch of the past there is no
@@ -923,7 +944,19 @@ fun ChatScreen(
         val visibleId = mediaAlbums[target]?.first()?.id ?: target
         val index = state.messages.indexOfFirst { it.id == visibleId }
         if (index < 0) return@LaunchedEffect
-        listState.scrollToItem(listIndexOf(index, state.messages))
+        val back = returning?.takeIf { it.messageId == target }
+        listState.scrollToItem(listIndexOf(index, state.messages), back?.offsetPx ?: 0)
+        val origin = pendingReply?.takeIf { it.first == target }?.second
+        when {
+            back != null -> if (returns.lastOrNull() == back) returns.removeAt(returns.lastIndex)
+            origin != null -> if (returns.lastOrNull() != origin) {
+                if (returns.size >= 32) returns.removeAt(0)
+                returns.add(origin)
+            }
+            else -> returns.clear()
+        }
+        pendingReply = null
+        returning = null
         onScrollTargetReached(target)
     }
 
@@ -961,7 +994,7 @@ fun ChatScreen(
     }
     // Away from the latest messages altogether, however the list is
     // scrolled: the bottom of a stretch of the past is not the latest.
-    val showJump = !atLatest || state.isDetached
+    val showJump = !atLatest || state.isDetached || returns.isNotEmpty()
 
     val detail = state.detail
     val chat = detail?.chat
@@ -1439,7 +1472,7 @@ fun ChatScreen(
                                 // original was not in the window (2.0).
                                 message = (
                                     state.translations[message.id]
-                                        ?.let { message.copy(text = it, entities = emptyList()) }
+                                        ?.let { message.copy(text = it, entities = emptyList(), richBlocks = emptyList()) }
                                         ?: message
                                     ).withFetchedQuote(state.fetchedQuotes),
                                 // Only the last message of a run carries the tail, so a
@@ -1452,7 +1485,10 @@ fun ChatScreen(
                                 onCopy = {
                                     copyToClipboard(message.text)
                                 },
-                                onJumpToMessage = onJumpToMessage,
+                                onJumpToMessage = { target ->
+                                    val other = message.replyToChatId
+                                    if (other != null) onExternalReply(other, target) else followReply(target)
+                                },
                                 onReply = if (detail?.chat?.canReply != false) {
                                     { onReplyTo(message) }
                                 } else {
@@ -1528,6 +1564,10 @@ fun ChatScreen(
                                     if (message.audio != null) onMusicSeek(at) else onVoiceSeek(message, at)
                                 },
                                 onDocumentOpen = { onDocumentOpened(message) },
+                                onRichFile = { file ->
+                                    onDocumentOpened(message.copy(documentFileId = file.id, documentPath = file.path,
+                                        fileName = file.name, mimeType = file.mime))
+                                },
                                 documentOpening = message.id in state.openingFileIds,
                                 documentPaused = message.documentFileId in state.pausedDocuments,
                                 onDocumentPause = { onDocumentPaused(message) },
@@ -1742,7 +1782,12 @@ fun ChatScreen(
                                 contentColor = androidx.compose.material3.contentColorFor(fill),
                                 modifier = glass?.surface(12.dp, fill) ?: Modifier,
                                 onClick = {
-                                    if (state.isDetached) {
+                                    val anchor = returns.lastOrNull()
+                                    if (anchor != null) {
+                                        pendingReply = null
+                                        returning = anchor
+                                        onJumpToMessage(anchor.messageId)
+                                    } else if (state.isDetached) {
                                         // The latest messages replace the stretch
                                         // on screen, and the list starts at their
                                         // end; there is nothing between to glide
@@ -1757,7 +1802,8 @@ fun ChatScreen(
                                 // the wallpaper read as a smudge under it.
                                 elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp)
                             ) {
-                                Icon(Symbols.KeyboardArrowDown, contentDescription = tr("Jump to latest", "К последним"))
+                                Icon(Symbols.KeyboardArrowDown, contentDescription = if (returns.isEmpty())
+                                    tr("Jump to latest", "К последним") else tr("Return to reply", "Вернуться к ответу"))
                             }
                         }
                     }
@@ -1849,7 +1895,7 @@ fun ChatScreen(
                                 ?.let { (quote, _) -> message.copy(text = "“$quote”") }
                                 ?: message,
                             isEditing = bannerEditing,
-                            onOpen = { onJumpToMessage(message.id) },
+                            onOpen = { followReply(message.id) },
                             onCancel = onComposerBannerCancelled,
                             plain = !capsule
                         )
@@ -2547,6 +2593,8 @@ internal const val SETTLE_MILLIS = 900L
  * which is laid out from the bottom with the newest message as item 0.
  */
 internal fun listIndexOf(index: Int, messages: List<ChatMessage>): Int = messages.lastIndex - index
+
+private data class ReadingAnchor(val messageId: Long, val offsetPx: Int)
 
 /** How strongly a jumped-to message is lit: a state layer's weight, not a fill. */
 internal const val HIGHLIGHT_ALPHA = 0.16f

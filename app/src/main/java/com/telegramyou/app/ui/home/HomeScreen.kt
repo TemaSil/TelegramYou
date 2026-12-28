@@ -71,6 +71,8 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.Constraints
 import com.telegramyou.app.telegram.model.ChatPreview
+import com.telegramyou.app.telegram.model.ChatMessage
+import com.telegramyou.app.telegram.model.EntityType
 import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
@@ -165,6 +167,7 @@ fun HomeScreen(
     settings: AppearanceSettings,
     onRefresh: () -> Unit,
     onOpenChat: (Long) -> Unit,
+    previewMessages: suspend (Long) -> List<ChatMessage> = { emptyList() },
     /** The chat open in the pane beside the list, on a wide window (2.8). */
     selectedChatId: Long? = null,
     onOpenStory: (StoryItem) -> Unit,
@@ -236,6 +239,54 @@ fun HomeScreen(
     // dialog is answered. Here rather than in the page: the pager keeps
     // several pages composed, and one dialog belongs to the screen.
     var pendingRemoval by remember { mutableStateOf<PendingRemoval?>(null) }
+    var preview by remember { mutableStateOf<ChatPreview?>(null) }
+    preview?.let { chat ->
+        var messages by remember(chat.id) { mutableStateOf<List<ChatMessage>?>(null) }
+        LaunchedEffect(chat.id) {
+            messages = try {
+                previewMessages(chat.id)
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                emptyList()
+            }
+        }
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { preview = null },
+            title = { Text(chat.title, maxLines = 2) },
+            text = {
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    val recent = messages
+                    if (recent == null) item { LoadingIndicator() }
+                    else if (recent.isEmpty()) item { Text(chat.lastMessage, maxLines = 4) }
+                    else items(recent.size) { i ->
+                        val m = recent[i]
+                        val hidden = m.hasSpoiler || m.entities.any { it.type == EntityType.Spoiler }
+                        androidx.compose.material3.Surface(
+                            shape = MaterialTheme.shapes.large,
+                            color = if (m.isOutgoing) MaterialTheme.colorScheme.primaryContainer
+                                else MaterialTheme.colorScheme.surfaceContainerHighest
+                        ) {
+                            Column(Modifier.fillMaxWidth().padding(12.dp)) {
+                                Text(listOfNotNull(if (m.isOutgoing) tr("You", "Вы") else m.senderName, m.timeLabel)
+                                    .joinToString(" · "), style = MaterialTheme.typography.labelMedium)
+                                Text(if (hidden) tr("Spoiler", "Спойлер") else m.text.ifBlank { tr("Media", "Медиа") },
+                                    maxLines = 3, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = { preview = null; onOpenChat(chat.id) }) {
+                    Text(tr("Open chat", "Открыть чат"))
+                }
+            },
+            dismissButton = {
+                androidx.compose.material3.TextButton(onClick = { preview = null }) { Text(tr("Close", "Закрыть")) }
+            }
+        )
+    }
     pendingRemoval?.let { pending ->
         ChatRemovalDialog(
             pending = pending,
@@ -690,6 +741,7 @@ fun HomeScreen(
                                     selectedChatId = selectedChatId,
                                     onOpenArchive = onOpenArchive,
                                     onOpenChat = onOpenChat,
+                                    onPreview = { preview = it },
                                     onMutedChange = onMutedChange,
                                     onPinnedChange = onPinnedChange,
                                     onMarkRead = onMarkRead,
@@ -806,6 +858,7 @@ private fun ChatListPage(
     selectedChatId: Long? = null,
     onOpenArchive: () -> Unit,
     onOpenChat: (Long) -> Unit,
+    onPreview: (ChatPreview) -> Unit,
     onMutedChange: (Long, Boolean) -> Unit,
     onPinnedChange: (Long, Boolean) -> Unit,
     onMarkRead: (Long) -> Unit,
@@ -903,6 +956,7 @@ private fun ChatListPage(
                     swipeActions = swipeActions,
                     selected = chat.id == selectedChatId,
                     onClick = { onOpenChat(chat.id) },
+                    onPreview = { onPreview(chat) },
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 12.dp)

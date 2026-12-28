@@ -48,6 +48,9 @@ interface TelegramChats {
      */
     suspend fun openChat(chatId: Long): ChatDetail
 
+    /** Local history only. Do not retain, open or mark the chat read. */
+    suspend fun peekMessages(chatId: Long): List<com.telegramyou.app.telegram.model.ChatMessage> = emptyList()
+
     /**
      * A screen showing [chatId] has appeared, and [releaseChat] says it has
      * gone.

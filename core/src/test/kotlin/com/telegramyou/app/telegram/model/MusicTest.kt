@@ -8,6 +8,16 @@ import org.junit.Test
 import kotlin.random.Random
 
 class MusicTest {
+    @Test
+    fun `reordering up next preserves the current track and ignores stale positions`() {
+        val q = queue(1, 2).startingAt(0).copy(upNext = tracks(4, 5, 6))
+        val moved = q.moveUpNext(2, 0)
+        assertEquals(q.playing, moved.playing)
+        assertEquals(tracks(6, 4, 5), moved.upNext)
+        assertEquals(q, moved.moveUpNext(0, 2))
+        assertEquals(q, q.moveUpNext(5, 0))
+        assertEquals(q, q.moveUpNext(0, -1))
+    }
 
     @Test
     fun `a local file belongs to its chat and revision`() {

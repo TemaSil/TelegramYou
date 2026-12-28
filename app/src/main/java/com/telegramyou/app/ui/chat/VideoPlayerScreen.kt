@@ -83,6 +83,7 @@ import com.telegramyou.app.ui.media.PictureInPicture
 import com.telegramyou.app.ui.media.playbackSpeedLabel
 import com.telegramyou.app.ui.media.nextPlaybackSpeed
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.contentDescription
 import com.telegramyou.app.telegram.model.VideoContent
 import androidx.compose.material3.LinearProgressIndicator
@@ -213,6 +214,21 @@ fun VideoPage(
     }
 
     LaunchedEffect(player, speed) { player?.setPlaybackSpeed(speed) }
+    var seekFeedback by remember(player) { mutableStateOf<Pair<Long, Boolean>?>(null) }
+    LaunchedEffect(seekFeedback) {
+        if (seekFeedback != null) {
+            delay(650)
+            seekFeedback = null
+        }
+    }
+    fun skip(forward: Boolean): Boolean {
+        val current = player ?: return false
+        if (!current.isCurrentMediaItemSeekable || current.isCurrentMediaItemLive || duration <= 0) return false
+        position = (current.currentPosition + if (forward) 10_000L else -10_000L).coerceIn(0L, duration)
+        current.seekTo(position)
+        seekFeedback = position to forward
+        return true
+    }
     LaunchedEffect(player, closing) { if (closing) player?.pause() }
 
     // Music pauses for a video watched full screen, and plays on after it is
@@ -282,9 +298,24 @@ fun VideoPage(
             // One tap on the picture: every control away, and the system's
             // bars with them, so the video has the whole screen; another,
             // and they are back. An open caption closes first.
-            .pointerInput(active) {
+            .semantics {
+                if (active && duration > 0) {
+                    this.customActions = listOf(
+                        androidx.compose.ui.semantics.CustomAccessibilityAction(tr("Back 10 seconds", "Назад на 10 секунд")) { skip(false) },
+                        androidx.compose.ui.semantics.CustomAccessibilityAction(tr("Forward 10 seconds", "Вперёд на 10 секунд")) { skip(true) }
+                    )
+                }
+            }
+            .pointerInput(player, active) {
                 detectTapGestures(
-                    onLongPress = {},
+                    onDoubleTap = { point ->
+                        when {
+                            captionOpen -> captionOpen = false
+                            point.x < size.width * 0.4f -> skip(false)
+                            point.x > size.width * 0.6f -> skip(true)
+                            else -> toggleChrome()
+                        }
+                    },
                     onTap = { if (captionOpen) captionOpen = false else toggleChrome() }
                 )
             }
@@ -382,6 +413,10 @@ fun VideoPage(
         }
       }
 
+        seekFeedback?.let { (time, forward) ->
+            VideoSeekTimeBadge(time, Modifier.align(if (forward) Alignment.CenterEnd else Alignment.CenterStart)
+                .padding(horizontal = 32.dp))
+        }
         // Read over a dimmed picture while the caption is open.
         AnimatedVisibility(
             visible = captionOpen && chromeShown && !inPip,

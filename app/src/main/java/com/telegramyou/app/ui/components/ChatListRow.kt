@@ -29,6 +29,7 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
@@ -38,6 +39,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
@@ -82,6 +84,7 @@ fun ChatListRow(
     chat: ChatPreview,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    onPreview: (() -> Unit)? = null,
     /**
      * Where this row sits in its run and how long the run is. Material turns
      * the pair into corners; a row on its own (the default) keeps all four.
@@ -180,6 +183,13 @@ fun ChatListRow(
             leadingContent = {
                 AvatarBubble(
                     title = chat.title,
+                    modifier = if (onPreview == null) Modifier else Modifier.semantics {
+                        contentDescription = tr("Preview ${chat.title}", "Предпросмотр: ${chat.title}")
+                    }.combinedClickable(
+                        onClick = onClick,
+                        onLongClickLabel = tr("Preview without reading", "Посмотреть без прочтения"),
+                        onLongClick = onPreview
+                    ),
                     seed = chat.avatarColor,
                     shape = if (shapedAvatar) {
                         materialShapeAt(avatarShapeIndex(chat.avatarColor, SHAPE_COUNT))
