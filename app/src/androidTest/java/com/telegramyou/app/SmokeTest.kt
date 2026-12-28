@@ -4882,6 +4882,16 @@ class SmokeTest {
         assertFalse(cards.toString().contains("secret"))
         assertEquals("notes.md", cards[1].file?.name)
         assertEquals(com.telegramyou.app.telegram.model.ButtonAction.CopyText("example"), cards[2].buttons.single().action)
+
+        val message = content.getJSONObject("message")
+        val nested = org.json.JSONObject().put("@type", "pageBlockDetails")
+            .put("header", org.json.JSONObject().put("@type", "richTextPlain").put("text", "More"))
+            .put("blocks", message.getJSONArray("blocks"))
+        message.put("blocks", org.json.JSONArray().put(nested))
+        val expanded = com.telegramyou.app.telegram.tdlib.richMessageBlocks(content)
+        assertEquals("More", expanded.first().text)
+        assertTrue(expanded.first().heading)
+        assertEquals(cards, expanded.drop(1))
     }
 
     @Test

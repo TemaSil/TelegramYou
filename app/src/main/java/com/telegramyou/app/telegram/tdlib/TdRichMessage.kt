@@ -21,11 +21,37 @@ private fun JSONObject.richButtons() = optJSONArray("buttons").objects().mapNotN
 
 internal fun richMessageBlocks(content: JSONObject?): List<RichBlock> {
     if (content?.optString("@type") != "messageRichMessage") return emptyList()
-    return content.optJSONObject("message")?.optJSONArray("blocks").objects().mapNotNull { block ->
+    return buildList { appendCards(content.optJSONObject("message")?.optJSONArray("blocks"), 0) }
+}
+
+private fun MutableList<RichBlock>.appendCards(blocks: JSONArray?, depth: Int) {
+    if (depth >= MAX_RICH_DEPTH) return
+    for (block in blocks.objects()) {
         val kind = block.optString("@type")
+        // Preserve actionable children instead of flattening them into the summary.
         when (kind) {
+            "pageBlockDetails", "pageBlockHeader" -> {
+                richText(block.optJSONObject("header"), depth + 1).takeIf { it.isNotBlank() }?.let {
+                    add(RichBlock(it, heading = true))
+                }
+                appendCards(block.optJSONArray("blocks"), depth + 1)
+                continue
+            }
+            "pageBlockBlockQuote", "pageBlockExpandableBlockQuote" -> {
+                appendCards(block.optJSONArray("blocks"), depth + 1)
+                richText(block.optJSONObject("credit"), depth + 1).takeIf { it.isNotBlank() }?.let {
+                    add(RichBlock(it))
+                }
+                continue
+            }
+            "pageBlockCover" -> {
+                block.optJSONObject("cover")?.let { appendCards(JSONArray().put(it), depth + 1) }
+                continue
+            }
+        }
+        val card = when (kind) {
             "pageBlockTable" -> {
-                val cells = block.optJSONArray("cells") ?: return@mapNotNull null
+                val cells = block.optJSONArray("cells") ?: continue
                 val rows = (0 until cells.length()).map { i ->
                     cells.optJSONArray(i).objects().map { richText(it.optJSONObject("text"), 0) }.toList()
                 }
@@ -46,10 +72,11 @@ internal fun richMessageBlocks(content: JSONObject?): List<RichBlock> {
                 RichBlock(text = richText(block.optJSONObject("caption")?.optJSONObject("text"), 0)
                     .ifBlank { if (file == null) name else "" }, file = file)
             }
-            else -> RichBlock(richBlock(block, 0).ifBlank { unsupportedRichMessage() },
-                heading = kind in setOf("pageBlockTitle", "pageBlockHeader", "pageBlockSectionHeading"))
+            else -> RichBlock(richBlock(block, depth).ifBlank { unsupportedRichMessage() },
+                heading = kind in setOf("pageBlockTitle", "pageBlockSectionHeading"))
         }
-    }.toList()
+        add(card)
+    }
 }
 
 private fun richBlocks(blocks: JSONArray?, depth: Int): List<String> =
