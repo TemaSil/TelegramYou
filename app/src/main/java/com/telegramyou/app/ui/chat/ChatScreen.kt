@@ -923,15 +923,20 @@ fun ChatScreen(
     var returning by remember(historyKey) { mutableStateOf<ReadingAnchor?>(null) }
     fun followReply(id: Long) {
         val index = state.messages.lastIndex - listState.firstVisibleItemIndex
-        val anchor = state.messages.getOrNull(index)?.id
+        // Incoming messages can already be in state before the next layout.
+        // Capture the key of the actual visible row, including album leaders.
+        val anchor = listState.layoutInfo.visibleItemsInfo.firstOrNull {
+            it.index == listState.firstVisibleItemIndex
+        }?.key as? Long ?: state.messages.getOrNull(index)?.id
         returning = null
         pendingReply = anchor?.takeIf { it != id }?.let { id to ReadingAnchor(it, listState.firstVisibleItemScrollOffset) }
         onJumpToMessage(id)
     }
-    LaunchedEffect(state.errorMessage) {
-        if (state.errorMessage != null) {
-            pendingReply = null
-            returning?.let { if (returns.lastOrNull() == it) returns.removeAt(returns.lastIndex) }
+    LaunchedEffect(state.failedJumpId) {
+        val failed = state.failedJumpId ?: return@LaunchedEffect
+        if (pendingReply?.first == failed) pendingReply = null
+        returning?.takeIf { it.messageId == failed }?.let {
+            if (returns.lastOrNull() == it) returns.removeAt(returns.lastIndex)
             returning = null
         }
     }

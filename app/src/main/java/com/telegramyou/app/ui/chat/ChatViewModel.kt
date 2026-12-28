@@ -159,6 +159,7 @@ data class ChatUiState(
      * jump and cleared by the screen when it has scrolled.
      */
     val scrollTarget: Long? = null,
+    val failedJumpId: Long? = null,
     val markScrollTargetSeen: Boolean = false,
     val canJumpToChatUnread: Boolean = true,
     /** The message a jump landed on, lit for a moment so the eye finds it. */
@@ -2785,6 +2786,7 @@ class ChatViewModel(
     }
 
     private suspend fun jumpToMessage(messageId: Long, markSeen: Boolean = false) {
+        _uiState.update { it.copy(failedJumpId = null) }
         val current = _uiState.value
         if (current.isDetached && current.detail?.messages?.any { it.id == messageId } == true &&
             current.messages.none { it.id == messageId } && current.taggedMessages == null
@@ -2804,7 +2806,10 @@ class ChatViewModel(
         }
         val failure = tr("Could not open that message", "Не удалось открыть это сообщение")
         var around = emptyList<ChatMessage>()
-        if (!attempt(failure) { around = repository.loadMessagesAround(chatId, messageId) }) return
+        if (!attempt(failure) { around = repository.loadMessagesAround(chatId, messageId) }) {
+            _uiState.update { it.copy(failedJumpId = messageId) }
+            return
+        }
         _uiState.update {
             val window = it.copy(
                 olderMessages = emptyList(),
@@ -2815,7 +2820,7 @@ class ChatViewModel(
                 markScrollTargetSeen = markSeen
             )
             if (window.messages.none { message -> message.id == messageId }) {
-                it.copy(errorMessage = failure)
+                it.copy(errorMessage = failure, failedJumpId = messageId)
             } else {
                 window.joinedIfCaughtUp().takeIf { joined ->
                     joined.messages.any { message -> message.id == messageId }

@@ -279,6 +279,21 @@ class ChatViewModelTest {
     }
 
     @Test
+    fun `a missing reply reports only its own target and a retry clears it`() = runTest {
+        val (vm, client) = viewModel(listOf(message(100)))
+        advanceUntilIdle()
+        client.aroundPage = listOf(message(49), message(51))
+        vm.onJumpToMessage(50)
+        advanceUntilIdle()
+        assertEquals(50L, vm.uiState.value.failedJumpId)
+        assertFalse(vm.uiState.value.isDetached)
+        vm.onJumpToMessage(100)
+        advanceUntilIdle()
+        assertEquals(null, vm.uiState.value.failedJumpId)
+        assertEquals(100L, vm.uiState.value.scrollTarget)
+    }
+
+    @Test
     fun `a message arriving while away from the latest waits there`() = runTest {
         val (vm, client) = viewModel((100L..110L).map { message(it) })
         advanceUntilIdle()
