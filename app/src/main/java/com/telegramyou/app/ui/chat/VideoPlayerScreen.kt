@@ -311,8 +311,8 @@ fun VideoPage(
                     onDoubleTap = { point ->
                         when {
                             captionOpen -> captionOpen = false
-                            point.x < size.width * 0.4f -> skip(false)
-                            point.x > size.width * 0.6f -> skip(true)
+                            point.x < size.width * 0.4f -> if (!skip(false)) toggleChrome()
+                            point.x > size.width * 0.6f -> if (!skip(true)) toggleChrome()
                             else -> toggleChrome()
                         }
                     },
