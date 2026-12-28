@@ -12,6 +12,7 @@ import com.telegramyou.app.ui.chat.OwnActivity
 import com.telegramyou.app.notifications.ScopeNotifications
 import com.telegramyou.app.notifications.NotificationScope
 import com.telegramyou.app.telegram.model.CommentThread
+import com.telegramyou.app.telegram.model.cachedStreamBytes
 import com.telegramyou.app.telegram.model.FileStream
 import com.telegramyou.app.telegram.model.splitLongText
 import com.telegramyou.app.telegram.model.TextSpan
@@ -3888,7 +3889,11 @@ class TdLibTelegramClient(
         val complete = local?.optBoolean("is_downloading_completed") == true
         val ready = if (complete) {
             (size - offset).coerceAtLeast(0)
-        } else {
+        } else cachedStreamBytes(
+            offset,
+            local?.optLong("download_offset", -1L) ?: -1L,
+            local?.optLong("downloaded_prefix_size") ?: 0L
+        ) ?: run {
             requireEngine().send(
                 JSONObject().put("@type", "getFileDownloadedPrefixSize").put("file_id", fileId).put("offset", offset)
             ).optLong("size")

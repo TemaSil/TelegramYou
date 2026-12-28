@@ -8,6 +8,17 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class DownloadsTest {
+    @Test
+    fun `a stream reads only a contiguous cached range and probes gaps`() {
+        assertEquals(524288L, cachedStreamBytes(0, 0, 524288))
+        assertEquals(1L, cachedStreamBytes(524287, 0, 524288))
+        assertNull(cachedStreamBytes(524288, 0, 524288))
+        assertNull(cachedStreamBytes(0, 1024, 524288))
+        assertNull(cachedStreamBytes(0, -1, 524288))
+        assertNull(cachedStreamBytes(0, 0, 0))
+        assertEquals(1024L, cachedStreamBytes(4096, 3072, 2048))
+    }
+
 
     private val mb = 1024L * 1024
 

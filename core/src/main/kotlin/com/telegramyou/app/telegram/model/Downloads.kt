@@ -150,3 +150,11 @@ data class FileStream(
     val readyFromOffset: Long,
     val isComplete: Boolean
 )
+
+/** A TDLib localFile snapshot proves only its contiguous downloaded range.
+ * Outside it, sparse data may still exist and needs a prefix query. */
+fun cachedStreamBytes(offset: Long, start: Long, prefix: Long): Long? {
+    if (start < 0 || offset < start || prefix <= 0) return null
+    val consumed = offset - start
+    return if (consumed < prefix) prefix - consumed else null
+}
