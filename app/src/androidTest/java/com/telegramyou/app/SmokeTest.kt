@@ -3069,9 +3069,11 @@ class SmokeTest {
         setMessageExtras()
 
         tap(By.text("Chats"))
-        waitFor(By.text("Material Design"), "the chat list again")
-        tap(By.text("Material Design"))
-        waitFor(By.text("Welcome to TelegramYou"), "the conversation")
+        // A timed arrival in Material Design can move the menu between
+        // locating Repeat and tapping it. Use a quiet conversation here.
+        scrollChatsTo(By.text("Lina Park"))
+        tap(By.text("Lina Park"))
+        waitFor(By.desc("Emoji, GIFs and stickers"), "the conversation composer")
         type("Translate me please")
         tap(By.desc("Send"))
         val sent = By.text("Translate me please")
