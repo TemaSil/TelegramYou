@@ -156,6 +156,7 @@ internal fun cameraUri(context: Context, file: File): Uri =
 internal fun ComposerBanner(
     message: ChatMessage,
     isEditing: Boolean,
+    onOpen: () -> Unit,
     onCancel: () -> Unit,
     /** Over the plain composer's field rather than over a capsule (2.0): as wide as the field, in its colour. */
     plain: Boolean = false
@@ -180,6 +181,7 @@ internal fun ComposerBanner(
                 bottom = COMPOSER_JOIN_GAP
             )
             .then(glass?.surface(glassCorners, fill) ?: Modifier)
+            .clickable(onClickLabel = tr("Go to original message", "К исходному сообщению"), onClick = onOpen)
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,

@@ -956,8 +956,7 @@ fun ChatScreen(
             // An empty list counts as "at the latest": there is nothing to
             // jump to, and offering the button would be a control that does
             // nothing.
-            val first = listState.layoutInfo.visibleItemsInfo.firstOrNull()
-            first == null || first.index == 0
+            !listState.canScrollBackward
         }
     }
     // Away from the latest messages altogether, however the list is
@@ -1453,6 +1452,7 @@ fun ChatScreen(
                                 onCopy = {
                                     copyToClipboard(message.text)
                                 },
+                                onJumpToMessage = onJumpToMessage,
                                 onReply = if (detail?.chat?.canReply != false) {
                                     { onReplyTo(message) }
                                 } else {
@@ -1706,16 +1706,19 @@ fun ChatScreen(
                     // has grown to. It used to be anchored to the bottom corner
                     // of the list, which the floating composer now covers, and
                     // it was there and could not be seen.
+                    // The glass overlay ignores parent clipping and scaling but
+                    // follows the transformed origin, displacing the whole button.
+                    val glassJumps = LocalChatGlass.current != null
                     AnimatedVisibility(
                         visible = showJump,
                         modifier = Modifier.padding(end = 16.dp, bottom = 4.dp),
                         // Its room opens and closes with it (2.9.2), so the heart
                         // and the @ stacked over it ride up and down rather than
                         // jumping a button's height at once.
-                        enter = fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec()) +
+                        enter = if (glassJumps) EnterTransition.None else fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec()) +
                             scaleIn(MaterialTheme.motionScheme.fastSpatialSpec()) +
                             expandVertically(MaterialTheme.motionScheme.defaultSpatialSpec(), expandFrom = Alignment.Top),
-                        exit = fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()) +
+                        exit = if (glassJumps) ExitTransition.None else fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()) +
                             scaleOut(MaterialTheme.motionScheme.fastEffectsSpec()) +
                             shrinkVertically(MaterialTheme.motionScheme.defaultSpatialSpec(), shrinkTowards = Alignment.Top)
                     ) {
@@ -1846,6 +1849,7 @@ fun ChatScreen(
                                 ?.let { (quote, _) -> message.copy(text = "“$quote”") }
                                 ?: message,
                             isEditing = bannerEditing,
+                            onOpen = { onJumpToMessage(message.id) },
                             onCancel = onComposerBannerCancelled,
                             plain = !capsule
                         )
@@ -2682,12 +2686,13 @@ private fun androidx.compose.foundation.layout.ColumnScope.AnimatedJump(
 ) {
     var shown by remember { mutableStateOf(count) }
     if (count > 0) shown = count
+    val glassJumps = LocalChatGlass.current != null
     AnimatedVisibility(
         visible = count > 0,
-        enter = fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec()) +
+        enter = if (glassJumps) EnterTransition.None else fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec()) +
             scaleIn(MaterialTheme.motionScheme.fastSpatialSpec()) +
             expandVertically(MaterialTheme.motionScheme.defaultSpatialSpec(), expandFrom = Alignment.Bottom),
-        exit = fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()) +
+        exit = if (glassJumps) ExitTransition.None else fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()) +
             scaleOut(MaterialTheme.motionScheme.fastEffectsSpec()) +
             shrinkVertically(MaterialTheme.motionScheme.defaultSpatialSpec(), shrinkTowards = Alignment.Bottom)
     ) {

@@ -895,7 +895,7 @@ fun PlayerScreen(
                             )
                         },
                         menuContent = {
-                            DropdownMenuItem(text = { Text(tr("Order: ${state.queue.order.label}", "Порядок: ${state.queue.order.label}")) }, onClick = {})
+                            OrderOptions(state.queue.order, actions.onOrder)
                         }
                     )
                     customItem(
@@ -1043,22 +1043,25 @@ private fun OrderButton(
             Icon(if (order == QueueOrder.Listed) Symbols.Shuffle else orderIcon(order), contentDescription = tr("Order: ${order.label}", "Порядок: ${order.label}"))
         }
         GlassDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            QueueOrder.entries.forEach { option ->
-                DropdownMenuItem(
-                    text = { Text(option.label) },
-                    leadingIcon = { Icon(orderIcon(option), contentDescription = null) },
-                    trailingIcon = if (option == order) {
-                        { Icon(Symbols.Check, contentDescription = null) }
-                    } else {
-                        null
-                    },
-                    onClick = {
-                        open = false
-                        onOrder(option)
-                    }
-                )
+            OrderOptions(order) { option ->
+                open = false
+                onOrder(option)
             }
         }
+    }
+}
+
+@Composable
+private fun OrderOptions(order: QueueOrder, onOrder: (QueueOrder) -> Unit) {
+    QueueOrder.entries.forEach { option ->
+        DropdownMenuItem(
+            text = { Text(option.label) },
+            leadingIcon = { Icon(orderIcon(option), contentDescription = null) },
+            trailingIcon = if (option == order) {
+                { Icon(Symbols.Check, contentDescription = null) }
+            } else null,
+            onClick = { onOrder(option) }
+        )
     }
 }
 

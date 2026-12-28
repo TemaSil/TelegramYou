@@ -20,6 +20,9 @@ import android.graphics.BitmapFactory
 import android.graphics.Bitmap
 import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.foundation.gestures.calculateZoom
+import androidx.compose.foundation.gestures.calculateCentroid
+import androidx.compose.runtime.derivedStateOf
+import com.telegramyou.app.ui.media.pagesAtEdge
 import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
@@ -121,6 +124,7 @@ fun PhotoPage(
     caption: String,
     onDismiss: () -> Unit,
     onZoomChanged: (Boolean) -> Unit = {},
+    active: Boolean = true,
     /**
      * The gallery is shrinking it back into its bubble: a drag that let it
      * go is undone on the way, so it lands where the bubble is rather than
@@ -170,7 +174,14 @@ fun PhotoPage(
     val scrim = 0.92f * (1f - progress)
     SideEffect { onDismissProgress?.invoke(progress) }
     val dismissScale = 1f - progress * 0.2f
-    LaunchedEffect(zoom.isZoomed) { onZoomChanged(zoom.isZoomed) }
+    val zoomed by remember(path) { derivedStateOf { zoom.isZoomed } }
+    LaunchedEffect(active, path) {
+        if (!active) {
+            zoomAnimation?.cancel()
+            zoom = Zoom()
+        }
+    }
+    LaunchedEffect(zoomed, active) { if (active) onZoomChanged(zoomed) }
     val settle = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
     LaunchedEffect(closing) {
         if (closing && dragY != 0f) {
@@ -203,15 +214,9 @@ fun PhotoPage(
                 .semantics {
                     stateDescription = when {
                         intrinsic.width <= 0f -> tr("Loading image", "Загрузка изображения")
-                        zoom.isZoomed -> tr("Zoomed in", "Увеличено")
+                        zoomed -> tr("Zoomed in", "Увеличено")
                         else -> tr("Original size", "Исходный размер")
                     }
-                }
-                .graphicsLayer {
-                    scaleX = zoom.scale * dismissScale
-                    scaleY = zoom.scale * dismissScale
-                    translationX = zoom.offsetX
-                    translationY = zoom.offsetY + dragY
                 }
                 // Pinch and drag, in one gesture detector because they are
                 // one gesture: two fingers scale, one pans, and which is
@@ -224,11 +229,24 @@ fun PhotoPage(
                     awaitEachGesture {
                         awaitFirstDown(requireUnconsumed = false)
                         zoomAnimation?.cancel()
+                        var travel = Offset.Zero
+                        var captured = false
+                        var paging = false
                         do {
                             val event = awaitPointerEvent()
                             val fingers = event.changes.count { it.pressed }
-                            if (fingers >= 2 || zoom.isZoomed) {
-                                val pan = event.calculatePan()
+                            if (paging || fingers == 0) continue
+                            val pan = event.calculatePan()
+                            if (fingers >= 2) captured = true
+                            if (!captured && zoom.isZoomed) {
+                                travel += pan
+                                if (travel.getDistance() < viewConfiguration.touchSlop) continue
+                                paging = zoom.pagesAtEdge(travel.x, travel.y, size.width.toFloat(), contentWidth)
+                                captured = !paging
+                            }
+                            if (captured) {
+                                val focus = event.calculateCentroid(useCurrent = false)
+                                if (focus == Offset.Unspecified) continue
                                 zoom = zoomAfterGesture(
                                     current = zoom,
                                     scaleChange = event.calculateZoom(),
@@ -237,7 +255,9 @@ fun PhotoPage(
                                     viewportWidth = size.width.toFloat(),
                                     viewportHeight = size.height.toFloat(),
                                     contentWidth = contentWidth,
-                                    contentHeight = contentHeight
+                                    contentHeight = contentHeight,
+                                    focusX = focus.x,
+                                    focusY = focus.y
                                 )
                                 event.changes.forEach { if (it.positionChanged()) it.consume() }
                             }
@@ -248,8 +268,8 @@ fun PhotoPage(
                 // photo is larger than the frame a vertical drag means
                 // "look further down", which is what the detector above
                 // is for.
-                .pointerInput(path, zoom.isZoomed) {
-                    if (zoom.isZoomed) return@pointerInput
+                .pointerInput(path, zoomed) {
+                    if (zoomed) return@pointerInput
                     detectVerticalDragGestures(
                         onDragEnd = {
                             if (shouldDismiss(dragY, size.height.toFloat())) {
@@ -290,6 +310,13 @@ fun PhotoPage(
                         }
                     )
                 }
+                // Keep gesture coordinates in viewport pixels at every scale.
+                .graphicsLayer {
+                    scaleX = zoom.scale * dismissScale
+                    scaleY = zoom.scale * dismissScale
+                    translationX = zoom.offsetX
+                    translationY = zoom.offsetY + dragY
+                }
         )
         if (showCaption && isMediaCaption(caption)) {
             Text(
@@ -302,7 +329,7 @@ fun PhotoPage(
                     .padding(24.dp)
                     // Out of the way of the photo itself once it is being
                     // examined, and back when it is not.
-                    .alpha(if (zoom.isZoomed) 0f else 1f - progress)
+                    .alpha(if (zoomed) 0f else 1f - progress)
             )
         }
         if (showClose) {

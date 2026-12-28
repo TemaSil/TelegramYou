@@ -83,8 +83,24 @@ class ZoomPanTest {
 
     @Test
     fun `double tap zooms in from rest and all the way out from anywhere`() {
-        assertEquals(DOUBLE_TAP_SCALE, zoomToggled(Zoom()).scale, 0f)
-        assertEquals(Zoom(), zoomToggled(Zoom(scale = 3.4f, offsetX = 120f)))
+        assertEquals(DOUBLE_TAP_SCALE, zoomAtPoint(Zoom(), 0f, 0f, width, height).scale, 0f)
+        assertEquals(Zoom(), zoomAtPoint(Zoom(3.4f, 120f), 0f, 0f, width, height))
+    }
+
+    @Test
+    fun `page only outward at the edge including narrow photos`() {
+        val right = Zoom(2f, -500f)
+        assertTrue(right.pagesAtEdge(-20f, 2f, width, width))
+        assertFalse(right.pagesAtEdge(20f, 2f, width, width))
+        assertFalse(right.pagesAtEdge(-10f, 30f, width, width))
+        assertFalse(Zoom(2f).pagesAtEdge(20f, 0f, width, width))
+        assertTrue(Zoom(2f).pagesAtEdge(20f, 0f, width, 400f))
+    }
+
+    @Test
+    fun `pinch tracks the moving focal point after a pan`() {
+        val result = zoomAfterGesture(Zoom(2f, 100f), 1.5f, 10f, 0f, width, height, focusX = 300f)
+        assertEquals(260f, result.offsetX, 0.001f)
     }
 
     @Test

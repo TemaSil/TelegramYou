@@ -60,7 +60,6 @@ private fun ProfilePhotosViewer(
     var error by remember(ownerId) { mutableStateOf(false) }
     var retry by remember(ownerId) { mutableIntStateOf(0) }
     val pager = rememberPagerState { photos.size }
-    var zoomed by remember(pager.currentPage) { mutableStateOf(false) }
     var controls by remember { mutableStateOf(true) }
 
     LaunchedEffect(repository, ownerId, pager.settledPage, retry) {
@@ -83,7 +82,7 @@ private fun ProfilePhotosViewer(
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         Box(Modifier.fillMaxSize().background(Color.Black)) {
             if (photos.isNotEmpty()) {
-                HorizontalPager(state = pager, key = { photos[it].id }, userScrollEnabled = !zoomed,
+                HorizontalPager(state = pager, key = { photos[it].id },
                     modifier = Modifier.fillMaxSize()) { index ->
                     val photo = photos[index]
                     var path by remember(photo) { mutableStateOf(photo.path) }
@@ -106,7 +105,7 @@ private fun ProfilePhotosViewer(
                     if (failed) {
                         PhotoLoadError(Modifier.fillMaxSize()) { retryPhoto++ }
                     } else {
-                        PhotoPage(path, "", onClose, onZoomChanged = { if (index == pager.currentPage) zoomed = it },
+                        PhotoPage(path, "", onClose, active = index == pager.settledPage,
                             showClose = false, onTap = { controls = !controls }, showCaption = false, mini = photo.mini)
                     }
                 }

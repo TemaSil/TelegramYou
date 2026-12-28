@@ -47,22 +47,30 @@ fun zoomAfterGesture(
     viewportWidth: Float,
     viewportHeight: Float,
     contentWidth: Float = viewportWidth,
-    contentHeight: Float = viewportHeight
+    contentHeight: Float = viewportHeight,
+    focusX: Float = viewportWidth / 2f,
+    focusY: Float = viewportHeight / 2f
 ): Zoom {
     val scale = (current.scale * scaleChange).coerceIn(MIN_SCALE, MAX_SCALE)
     // Snapping back to fully zoomed out drops the offset with it, rather than
     // leaving the photo centred-but-not-quite the next time it is opened.
     if (scale <= MIN_SCALE) return Zoom()
+    val growth = scale / current.scale - 1f
+    val x = current.offsetX + panX + (current.offsetX + viewportWidth / 2f - focusX) * growth
+    val y = current.offsetY + panY + (current.offsetY + viewportHeight / 2f - focusY) * growth
     return Zoom(
         scale = scale,
-        offsetX = clampOffset(current.offsetX + panX, scale, viewportWidth, contentWidth),
-        offsetY = clampOffset(current.offsetY + panY, scale, viewportHeight, contentHeight)
+        offsetX = clampOffset(x, scale, viewportWidth, contentWidth),
+        offsetY = clampOffset(y, scale, viewportHeight, contentHeight)
     )
 }
 
-/** Double tap: all the way out if zoomed at all, otherwise part of the way in. */
-fun zoomToggled(current: Zoom): Zoom =
-    if (current.isZoomed) Zoom() else Zoom(scale = DOUBLE_TAP_SCALE)
+/** Only an outward swipe starting at an edge should turn the page. */
+fun Zoom.pagesAtEdge(dx: Float, dy: Float, viewportWidth: Float, contentWidth: Float): Boolean {
+    if (abs(dx) <= abs(dy)) return false
+    val limit = max(0f, (contentWidth * scale - viewportWidth) / 2f)
+    return if (dx > 0) offsetX >= limit - 0.5f else offsetX <= -limit + 0.5f
+}
 
 /**
  * Double tap around the point under the finger. The point stays under it

@@ -120,6 +120,7 @@ internal fun MessageBubble(
     onCopy: () -> Unit,
     /** Null where nothing can be answered — a channel one only reads (2.9.1). */
     onReply: (() -> Unit)?,
+    onJumpToMessage: (Long) -> Unit,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
     onReact: () -> Unit,
@@ -499,8 +500,11 @@ internal fun MessageBubble(
             Column(
                 modifier = if (frameless) Modifier else Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
             ) {
-                if (message.replyToId != null) {
+                message.replyToId?.let { original ->
                     QuotedMessage(
+                        modifier = if (isSelecting) Modifier else Modifier.clickable(
+                            onClickLabel = tr("Go to original message", "К исходному сообщению")
+                        ) { onJumpToMessage(original) },
                         sender = message.replyToSender,
                         text = message.replyToText,
                         onTint = if (outgoing) MaterialTheme.colorScheme.onPrimary
@@ -1363,8 +1367,8 @@ private const val QUICK_REACTIONS = 6
  * fact that this is a reply matters even when the quote cannot be recovered.
  */
 @Composable
-internal fun QuotedMessage(sender: String?, text: String?, onTint: Color) {
-    Row(modifier = Modifier.height(IntrinsicSize.Min)) {
+private fun QuotedMessage(sender: String?, text: String?, onTint: Color, modifier: Modifier) {
+    Row(modifier = modifier.height(IntrinsicSize.Min)) {
         Box(
             modifier = Modifier
                 .width(3.dp)

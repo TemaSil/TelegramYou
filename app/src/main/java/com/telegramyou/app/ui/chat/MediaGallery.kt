@@ -118,8 +118,7 @@ import com.telegramyou.app.telegram.model.MessageContentType
  * Each page is the viewer it always was: a photo zooms, pans and is thrown
  * away by a drag down (PhotoPage), a video plays with its own controls
  * (VideoPage) — only the page in view, so a neighbour holds no player. The
- * pager is still while a photo is zoomed: a sideways drag then moves the
- * photo, not the gallery.
+ * pager receives an outward swipe starting at a zoomed photo's edge.
  *
  * [onPage] is told which message came into view, so what it needs — a
  * photo's full size, a video's file — is fetched as it is reached.
@@ -327,7 +326,7 @@ fun MediaGallery(
             ) {
                 HorizontalPager(
                     state = pager,
-                    userScrollEnabled = !zoomed && fullyOpen,
+                    userScrollEnabled = fullyOpen,
                     key = { page -> items[page].id },
                     modifier = Modifier
                         .fillMaxSize()
@@ -364,6 +363,7 @@ fun MediaGallery(
                             caption = writtenCaption(message),
                             onDismiss = close,
                             onZoomChanged = { if (page == pager.currentPage) zoomed = it },
+                            active = page == pager.settledPage,
                             closing = closing,
                             onDismissProgress = { if (page == pager.currentPage) dragProgress = it },
                             showClose = false,
