@@ -46,6 +46,11 @@ class AppearanceStore(context: Context) {
         preferences.edit().putBoolean(KEY_SHAPED_AVATARS, enabled).apply()
     }
 
+    fun setChatFeed(enabled: Boolean) {
+        _settings.update { it.copy(chatFeed = enabled) }
+        preferences.edit().putBoolean(KEY_CHAT_FEED, enabled).apply()
+    }
+
     fun setTwoLinePreviews(enabled: Boolean) {
         _settings.update { it.copy(twoLinePreviews = enabled) }
         preferences.edit().putBoolean(KEY_TWO_LINE_PREVIEWS, enabled).apply()
@@ -175,6 +180,7 @@ class AppearanceStore(context: Context) {
             theme = ThemeChoice.entries.firstOrNull { it.name == stored } ?: ThemeChoice.System,
             dynamicColor = preferences.getBoolean(KEY_DYNAMIC, true),
             shapedAvatars = preferences.getBoolean(KEY_SHAPED_AVATARS, true),
+            chatFeed = preferences.getBoolean(KEY_CHAT_FEED, false),
             twoLinePreviews = preferences.getBoolean(KEY_TWO_LINE_PREVIEWS, false),
             textScale = TextSize.nearest(preferences.getFloat(KEY_TEXT_SCALE, 1f)),
             accent = preferences.getInt(KEY_ACCENT, Accents.TEAL),
@@ -221,6 +227,7 @@ class AppearanceStore(context: Context) {
         /** Where GeekStore kept the capsule's switch before 2.0.2. */
         const val GEEKS_NAME = "geeks"
         const val GEEKS_KEY_COMPOSER_CAPSULE = "composer_capsule"
+        const val KEY_CHAT_FEED = "chat_feed"
         const val KEY_TWO_LINE_PREVIEWS = "two_line_previews"
         const val KEY_REDUCE_MOTION = "reduce_motion"
         const val KEY_COVER_MOVES = "cover_moves"

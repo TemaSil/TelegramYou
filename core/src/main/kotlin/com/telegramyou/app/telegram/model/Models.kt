@@ -202,7 +202,8 @@ data class ChatPreview(
      * asked for by a user in 1.6.8. Null when the last message is someone
      * else's, and in Saved Messages, where there is nobody to read it.
      */
-    val lastMessageStatus: LastMessageStatus? = null
+    val lastMessageStatus: LastMessageStatus? = null,
+    val feedPreview: FeedPreview? = null
 ) {
     /** Whether a message can be written here; see [channelStanding]. */
     val canPost: Boolean get() = channelStanding == ChannelStanding.Posts
@@ -215,6 +216,9 @@ data class ChatPreview(
      */
     val canReply: Boolean get() = canPost
 }
+
+/** Optional safe caption or cached artwork for the experimental feed. */
+data class FeedPreview(val excerpt: String? = null, val photoPath: String? = null)
 
 /** The account's own last message in a chat, as the row's ticks show it. */
 enum class LastMessageStatus { Sending, Sent, Read, Failed }

@@ -221,6 +221,34 @@ internal fun presenceOf(user: JSONObject): Presence {
 
 internal fun nowSeconds(): Long = System.currentTimeMillis() / 1000
 
+internal fun feedPreview(message: JSONObject?): com.telegramyou.app.telegram.model.FeedPreview? {
+    val content = message?.optJSONObject("content") ?: return null
+    val kind = content.optString("@type")
+    val formatted = content.optJSONObject(if (kind == "messageText") "text" else "caption")
+    val entities = formatted?.optJSONArray("entities")
+    if (content.optBoolean("has_spoiler") || content.optBoolean("is_secret") ||
+        message.optJSONObject("self_destruct_type") != null ||
+        (0 until (entities?.length() ?: 0)).any {
+            entities?.optJSONObject(it)?.optJSONObject("type")?.optString("@type") == "textEntityTypeSpoiler"
+        }
+    ) return com.telegramyou.app.telegram.model.FeedPreview(tr("Spoiler", "Спойлер"))
+    // Never initiate downloads just because a folder is displayed.
+    val path = when (kind) {
+        "messagePhoto" -> {
+            val sizes = content.optJSONObject("photo")?.optJSONArray("sizes")
+            ((sizes?.length() ?: 0) - 1 downTo 0).firstNotNullOfOrNull {
+                sizes?.optJSONObject(it)?.optJSONObject("photo")?.localPathIfDownloaded()
+            }
+        }
+        "messageVideo" -> content.optJSONObject("video")?.optJSONObject("thumbnail")
+            ?.optJSONObject("file")?.localPathIfDownloaded()
+        else -> null
+    }
+    val caption = content.optJSONObject("caption")?.optString("text")?.takeIf { it.isNotBlank() }
+    if (path == null && caption == null) return null
+    return com.telegramyou.app.telegram.model.FeedPreview(caption, path)
+}
+
 internal fun previewText(message: JSONObject?): String {
     message ?: return ""
     val content = message.optJSONObject("content") ?: return ""

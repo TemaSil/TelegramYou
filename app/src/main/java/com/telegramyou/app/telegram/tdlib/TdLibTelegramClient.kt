@@ -5839,6 +5839,7 @@ class TdLibTelegramClient(
             id = id,
             title = if (saved) "Saved Messages" else chat.optString("title").ifBlank { "Chat" },
             lastMessage = previewText(last),
+            feedPreview = feedPreview(last),
             timestampLabel = chatListTimeLabel(
                 epochSeconds = last?.optLong("date") ?: 0L,
                 nowSeconds = nowSeconds(),

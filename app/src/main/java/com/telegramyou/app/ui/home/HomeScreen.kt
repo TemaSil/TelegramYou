@@ -701,6 +701,7 @@ fun HomeScreen(
                                     archiveSummary = if (isAll) archiveLine else null,
                                     birthdayCard = if (isAll) state.birthdayCard else null,
                                     onBirthdayCardDismissed = onBirthdayCardDismissed,
+                                    chatFeed = settings.chatFeed,
                                     shapedAvatars = settings.shapedAvatars,
                                     // A sideways drag is the pager's where there
                                     // is one; see ChatListRow.
@@ -824,6 +825,7 @@ private fun ChatListPage(
     chats: List<ChatPreview>,
     onNearEnd: () -> Unit,
     archiveSummary: String?,
+    chatFeed: Boolean,
     shapedAvatars: Boolean,
     swipeActions: Boolean,
     opensOutOfRows: Boolean,
@@ -924,6 +926,7 @@ private fun ChatListPage(
                     chat = chat,
                     index = index,
                     count = group.size,
+                    feed = chatFeed,
                     shapedAvatar = shapedAvatars,
                     swipeActions = swipeActions,
                     selected = chat.id == selectedChatId,
@@ -931,7 +934,7 @@ private fun ChatListPage(
                     onPreview = { onPreview(chat) },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 12.dp)
+                        .padding(horizontal = 12.dp, vertical = if (chatFeed) 4.dp else 0.dp)
                         .then(
                             if (opensOutOfRows) {
                                 Modifier.containerTransform(chatContainerKey(chat.id), ChatContainerShape, isChat = true)

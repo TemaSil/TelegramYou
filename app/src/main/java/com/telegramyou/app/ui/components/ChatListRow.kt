@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -44,6 +46,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -136,7 +140,8 @@ fun ChatListRow(
      * The chat open in the pane beside the list (2.8), shown in Material's
      * selected colour — the row the conversation on the right belongs to.
      */
-    selected: Boolean = false
+    selected: Boolean = false,
+    feed: Boolean = false
 ) {
     var menuOpen by remember { mutableStateOf(false) }
     val shapes = ListItemDefaults.segmentedShapes(index = index, count = count)
@@ -158,184 +163,197 @@ fun ChatListRow(
     )
 
     val row: @Composable () -> Unit = {
-        SegmentedListItem(
-            onClick = onClick,
-            shapes = shapes,
-            // Long press only where there is something to offer, so a row
-            // without actions does not grow a menu with nothing in it.
-            onLongClick = if (onMutedChange != null) {
-                { menuOpen = true }
-            } else {
-                null
-            },
-            // One colour for every row, pinned or not. The pinned ones used
-            // to be tinted, which was a second way of saying what their own
-            // container already says — and it made the group look striped
-            // rather than whole.
-            colors = ListItemDefaults.segmentedColors(
-                containerColor = if (selected) {
-                    MaterialTheme.colorScheme.secondaryContainer
+        val avatar: @Composable () -> Unit = {
+            AvatarBubble(
+                title = chat.title,
+                modifier = if (onPreview == null) Modifier else Modifier.semantics {
+                    contentDescription = tr("Preview ${chat.title}", "Предпросмотр: ${chat.title}")
+                }.combinedClickable(
+                    onClick = onClick,
+                    onLongClickLabel = tr("Preview without reading", "Посмотреть без прочтения"),
+                    onLongClick = onPreview
+                ),
+                seed = chat.avatarColor,
+                size = if (feed) 48.dp else 52.dp,
+                shape = if (shapedAvatar) {
+                    materialShapeAt(avatarShapeIndex(chat.avatarColor, SHAPE_COUNT))
                 } else {
-                    MaterialTheme.colorScheme.surfaceContainerLowest
-                }
-            ),
-            modifier = Modifier.semantics { this.selected = selected },
-            leadingContent = {
-                AvatarBubble(
-                    title = chat.title,
-                    modifier = if (onPreview == null) Modifier else Modifier.semantics {
-                        contentDescription = tr("Preview ${chat.title}", "Предпросмотр: ${chat.title}")
-                    }.combinedClickable(
-                        onClick = onClick,
-                        onLongClickLabel = tr("Preview without reading", "Посмотреть без прочтения"),
-                        onLongClick = onPreview
-                    ),
-                    seed = chat.avatarColor,
-                    shape = if (shapedAvatar) {
-                        materialShapeAt(avatarShapeIndex(chat.avatarColor, SHAPE_COUNT))
-                    } else {
-                        CircleShape
-                    },
-                    showOnline = chat.isOnline && !chat.isChannel && !chat.isGroup,
-                    typing = chat.isTyping,
-                    photoPath = chat.photoPath,
-                    savedMessages = chat.isSavedMessages
-                )
-            },
-            supportingContent = {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    // What every Telegram client does while someone writes:
-                    // the preview gives way to the fact of it.
-                    if (chat.isTyping) {
-                        Text(
-                            // Who, in a group (2.1): "Lina is typing…".
-                            text = typingLabel(chat.typingNames) + "…",
-                            color = MaterialTheme.colorScheme.primary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    } else if (chat.draft.isNotBlank()) {
-                        // As Telegram marks it: the word in the error colour,
-                        // then what was left unsent, in place of the last
-                        // message — it is what this chat is waiting on.
-                        val mark = MaterialTheme.colorScheme.error
-                        Text(
-                            text = buildAnnotatedString {
-                                withStyle(SpanStyle(color = mark)) { append(tr("Draft: ", "Черновик: ")) }
-                                append(chat.draft.lineSequence().first())
-                            },
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    } else {
-                        Text(
-                            text = chat.lastMessage,
-                            maxLines = if (LocalTwoLinePreviews.current) 2 else 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                }
-            },
-            trailingContent = {
-                Column(
-                    horizontalAlignment = Alignment.End,
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        // Our own last message's ticks before the time, as the
-                        // official client has them — the same icons as in the
-                        // conversation: a clock on its way, one tick sent, two
-                        // read (in the accent, so read is seen at a glance),
-                        // the error mark if it was refused.
-                        chat.lastMessageStatus?.let { status ->
-                            Icon(
-                                imageVector = when (status) {
-                                    LastMessageStatus.Sending -> Symbols.Schedule
-                                    LastMessageStatus.Sent -> Symbols.Done
-                                    LastMessageStatus.Read -> Symbols.DoneAll
-                                    LastMessageStatus.Failed -> Symbols.ErrorOutlineFilled
-                                },
-                                contentDescription = when (status) {
-                                    LastMessageStatus.Sending -> tr("Sending", "Отправляется")
-                                    LastMessageStatus.Sent -> tr("Sent", "Отправлено")
-                                    LastMessageStatus.Read -> tr("Read", "Прочитано")
-                                    LastMessageStatus.Failed -> tr("Not sent", "Не отправлено")
-                                },
-                                tint = when (status) {
-                                    LastMessageStatus.Read -> MaterialTheme.colorScheme.primary
-                                    LastMessageStatus.Failed -> MaterialTheme.colorScheme.error
-                                    else -> MaterialTheme.colorScheme.onSurfaceVariant
-                                },
-                                modifier = Modifier
-                                    .padding(end = 4.dp)
-                                    .size(16.dp)
-                            )
-                        }
-                        Text(
-                            text = chat.timestampLabel,
-                            style = MaterialTheme.typography.labelMedium,
-                            color = if (chat.unreadCount > 0 && !chat.isMuted) {
-                                MaterialTheme.colorScheme.primary
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant
-                            }
-                        )
-                    }
-                    if (chat.unreadCount > 0) {
-                        // A muted chat still counts, but must not shout:
-                        // the badge drops to a surface colour rather than
-                        // primary.
-                        Badge(
-                            containerColor = if (chat.isMuted) {
-                                MaterialTheme.colorScheme.surfaceContainerHighest
-                            } else {
-                                MaterialTheme.colorScheme.primary
-                            },
-                            contentColor = if (chat.isMuted) {
-                                MaterialTheme.colorScheme.onSurface
-                            } else {
-                                MaterialTheme.colorScheme.onPrimary
-                            }
-                        ) {
-                            Text(chat.unreadCount.toString())
-                        }
-                    } else if (chat.isPinned) {
-                        // Where Telegram keeps it: in the corner, in the
-                        // badge's place. Before the preview text it read as
-                        // though the last message were the pinned one.
-                        Icon(
-                            Symbols.PushPinFilled,
-                            contentDescription = tr("Pinned", "Закреплён"),
-                            modifier = Modifier.size(16.dp),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-            },
-            content = {
-                // Muted is a state of the chat, so it sits with the chat's
-                // name, as in every Telegram client — not in front of the
-                // last message, which it says nothing about.
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                    CircleShape
+                },
+                showOnline = chat.isOnline && !chat.isChannel && !chat.isGroup,
+                typing = chat.isTyping,
+                photoPath = chat.photoPath,
+                savedMessages = chat.isSavedMessages
+            )
+        }
+        val preview: @Composable () -> Unit = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                // What every Telegram client does while someone writes:
+                // the preview gives way to the fact of it.
+                if (chat.isTyping) {
                     Text(
-                        text = chat.title,
-                        fontWeight = FontWeight.Bold,
+                        // Who, in a group (2.1): "Lina is typing…".
+                        text = typingLabel(chat.typingNames) + "…",
+                        color = MaterialTheme.colorScheme.primary,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false)
+                        overflow = TextOverflow.Ellipsis
                     )
-                    if (chat.isMuted) {
-                        Spacer(Modifier.width(4.dp))
-                        Icon(
-                            Symbols.VolumeOff,
-                            contentDescription = tr("Muted", "Без звука"),
-                            modifier = Modifier.size(16.dp),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
+                } else if (chat.draft.isNotBlank()) {
+                    // As Telegram marks it: the word in the error colour,
+                    // then what was left unsent, in place of the last
+                    // message — it is what this chat is waiting on.
+                    val mark = MaterialTheme.colorScheme.error
+                    Text(
+                        text = buildAnnotatedString {
+                            withStyle(SpanStyle(color = mark)) { append(tr("Draft: ", "Черновик: ")) }
+                            append(chat.draft.lineSequence().first())
+                        },
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                } else {
+                    Text(
+                        text = if (feed) chat.feedPreview?.excerpt ?: chat.lastMessage else chat.lastMessage,
+                        maxLines = if (feed) { if (chat.isChannel) 5 else 3 } else if (LocalTwoLinePreviews.current) 2 else 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
                 }
             }
-        )
+        }
+        val metadata: @Composable () -> Unit = {
+            Column(
+                horizontalAlignment = Alignment.End,
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    // Our own last message's ticks before the time, as the
+                    // official client has them — the same icons as in the
+                    // conversation: a clock on its way, one tick sent, two
+                    // read (in the accent, so read is seen at a glance),
+                    // the error mark if it was refused.
+                    chat.lastMessageStatus?.let { status ->
+                        Icon(
+                            imageVector = when (status) {
+                                LastMessageStatus.Sending -> Symbols.Schedule
+                                LastMessageStatus.Sent -> Symbols.Done
+                                LastMessageStatus.Read -> Symbols.DoneAll
+                                LastMessageStatus.Failed -> Symbols.ErrorOutlineFilled
+                            },
+                            contentDescription = when (status) {
+                                LastMessageStatus.Sending -> tr("Sending", "Отправляется")
+                                LastMessageStatus.Sent -> tr("Sent", "Отправлено")
+                                LastMessageStatus.Read -> tr("Read", "Прочитано")
+                                LastMessageStatus.Failed -> tr("Not sent", "Не отправлено")
+                            },
+                            tint = when (status) {
+                                LastMessageStatus.Read -> MaterialTheme.colorScheme.primary
+                                LastMessageStatus.Failed -> MaterialTheme.colorScheme.error
+                                else -> MaterialTheme.colorScheme.onSurfaceVariant
+                            },
+                            modifier = Modifier
+                                .padding(end = 4.dp)
+                                .size(16.dp)
+                        )
+                    }
+                    Text(
+                        text = chat.timestampLabel,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = if (chat.unreadCount > 0 && !chat.isMuted) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        }
+                    )
+                }
+                if (chat.unreadCount > 0) {
+                    // A muted chat still counts, but must not shout:
+                    // the badge drops to a surface colour rather than
+                    // primary.
+                    Badge(
+                        containerColor = if (chat.isMuted) {
+                            MaterialTheme.colorScheme.surfaceContainerHighest
+                        } else {
+                            MaterialTheme.colorScheme.primary
+                        },
+                        contentColor = if (chat.isMuted) {
+                            MaterialTheme.colorScheme.onSurface
+                        } else {
+                            MaterialTheme.colorScheme.onPrimary
+                        }
+                    ) {
+                        Text(chat.unreadCount.toString())
+                    }
+                } else if (chat.isPinned) {
+                    // Where Telegram keeps it: in the corner, in the
+                    // badge's place. Before the preview text it read as
+                    // though the last message were the pinned one.
+                    Icon(
+                        Symbols.PushPinFilled,
+                        contentDescription = tr("Pinned", "Закреплён"),
+                        modifier = Modifier.size(16.dp),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+        val title: @Composable () -> Unit = {
+            // Muted is a state of the chat, so it sits with the chat's
+            // name, as in every Telegram client — not in front of the
+            // last message, which it says nothing about.
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = chat.title,
+                    style = if (feed) MaterialTheme.typography.titleMedium else androidx.compose.material3.LocalTextStyle.current,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false)
+                )
+                if (chat.isMuted) {
+                    Spacer(Modifier.width(4.dp))
+                    Icon(
+                        Symbols.VolumeOff,
+                        contentDescription = tr("Muted", "Без звука"),
+                        modifier = Modifier.size(16.dp),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+        if (feed) {
+            FeedCard(
+                chat, selected, onClick, if (onMutedChange == null) null else ({ menuOpen = true }),
+                avatar, title, metadata, preview
+            )
+        } else {
+            SegmentedListItem(
+                onClick = onClick,
+                shapes = shapes,
+                // Long press only where there is something to offer, so a row
+                // without actions does not grow a menu with nothing in it.
+                onLongClick = if (onMutedChange != null) {
+                    { menuOpen = true }
+                } else {
+                    null
+                },
+                // One colour for every row, pinned or not. The pinned ones used
+                // to be tinted, which was a second way of saying what their own
+                // container already says — and it made the group look striped
+                // rather than whole.
+                colors = ListItemDefaults.segmentedColors(
+                    containerColor = if (selected) {
+                        MaterialTheme.colorScheme.secondaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainerLowest
+                    }
+                ),
+                modifier = Modifier.semantics { this.selected = selected },
+                leadingContent = { avatar() },
+                supportingContent = { preview() },
+                trailingContent = { metadata() },
+                content = { title() }
+            )
+        }
     }
 
     Box {
@@ -531,5 +549,68 @@ private fun SwipeAction(
             label = if (isMuted) tr("Unmute", "Включить звук") else tr("Mute", "Выключить звук")
         }
         Icon(icon, contentDescription = label, tint = content)
+    }
+}
+
+/** Keep the same actions, avatar morph, draft priority and receipt semantics as the list. */
+@Composable
+private fun FeedCard(
+    chat: ChatPreview,
+    selected: Boolean,
+    onClick: () -> Unit,
+    onLongClick: (() -> Unit)?,
+    avatar: @Composable () -> Unit,
+    title: @Composable () -> Unit,
+    metadata: @Composable () -> Unit,
+    preview: @Composable () -> Unit
+) {
+    val colors = MaterialTheme.colorScheme
+    val highlighted = chat.unreadCount > 0 && !chat.isMuted
+    val container = when {
+        selected -> colors.secondaryContainer
+        highlighted && chat.isChannel -> colors.tertiaryContainer
+        highlighted -> colors.primaryContainer
+        else -> colors.surfaceContainer
+    }
+    androidx.compose.material3.Surface(
+        color = container,
+        shape = MaterialTheme.shapes.extraLarge,
+        modifier = Modifier.fillMaxWidth().semantics { this.selected = selected }
+            .clip(MaterialTheme.shapes.extraLarge)
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                avatar()
+                Box(Modifier.weight(1f)) { title() }
+                metadata()
+            }
+            if (chat.draft.isBlank()) {
+                chat.feedPreview?.photoPath?.let { path ->
+                    coil3.compose.AsyncImage(
+                        model = java.io.File(path), contentDescription = null,
+                        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                        modifier = Modifier.fillMaxWidth().aspectRatio(2f).clip(MaterialTheme.shapes.large)
+                    )
+                }
+            }
+            val typography = MaterialTheme.typography
+            androidx.compose.material3.ProvideTextStyle(
+                if (chat.isChannel) typography.titleLarge else typography.bodyLarge
+            ) {
+                // Reserve the excerpt's height while typing so later cards don't jump.
+                Box {
+                    if (chat.isTyping) {
+                        Text(
+                            chat.draft.ifBlank { chat.feedPreview?.excerpt ?: chat.lastMessage },
+                            maxLines = if (chat.draft.isNotBlank()) 1 else if (chat.isChannel) 5 else 3,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.clearAndSetSemantics {}.alpha(0f)
+                        )
+                    }
+                    preview()
+                }
+            }
+        }
     }
 }

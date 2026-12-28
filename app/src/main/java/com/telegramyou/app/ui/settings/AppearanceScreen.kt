@@ -8,7 +8,20 @@ import android.os.Build
 import com.telegramyou.app.ui.glass.ChatGlassLayer
 import com.telegramyou.app.ui.glass.LocalChatGlass
 import com.telegramyou.app.ui.glass.MATERIAL_GLASS_MIN_SDK
-import com.telegramyou.app.ui.glass.surface
+import com.telegramyou.app.ui.glass.playerSurface
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.unit.IntOffset
+import kotlin.math.roundToInt
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.height
@@ -82,6 +95,7 @@ class AppearanceActions(
     val onOutgoingToneChange: (OutgoingTone) -> Unit = {},
     val onBubbleCornersChange: (Int) -> Unit = {},
     val onMessageTextScaleChange: (Float) -> Unit = {},
+    val onChatFeedChange: (Boolean) -> Unit = {},
     val onTwoLinePreviewsChange: (Boolean) -> Unit = {},
     val onComposerCapsuleChange: (Boolean) -> Unit = {},
     val onMaterialGlassChange: (Boolean) -> Unit = {},
@@ -292,6 +306,7 @@ fun AppearanceScreen(
                 switch(
                     title = tr("Two-line previews", "Превью в две строки"),
                     summary = tr("Show more of the last message in the chat list", "Больше текста последнего сообщения в списке чатов"),
+                    enabled = !settings.chatFeed,
                     checked = settings.twoLinePreviews,
                     onChange = actions.onTwoLinePreviewsChange
                 )
@@ -315,13 +330,20 @@ fun AppearanceScreen(
                 )
             }
 
-            if (Build.VERSION.SDK_INT >= MATERIAL_GLASS_MIN_SDK) {
-                SettingsGroup(tr("Experimental", "Экспериментальное")) {
+            SettingsGroup(tr("Experimental", "Экспериментальное")) {
+                switch(
+                    title = tr("Chat feed", "Лента чатов"),
+                    summary = tr("Larger cards with message previews in all folders",
+                        "Крупные карточки с превью сообщений во всех папках"),
+                    checked = settings.chatFeed,
+                    onChange = actions.onChatFeedChange
+                )
+                if (Build.VERSION.SDK_INT >= MATERIAL_GLASS_MIN_SDK) {
                     switch(
                         title = "Material Glass",
                         summary = tr(
-                            "Glass effects for chat controls, players, and menus",
-                            "Стекло для элементов чата, плееров и меню"
+                            "Drag the player below to preview the glass effect",
+                            "Потяните плеер внизу, чтобы увидеть эффект стекла"
                         ),
                         checked = settings.materialGlass,
                         below = { MaterialGlassPreview() },
@@ -566,40 +588,51 @@ private fun <T> Choices(options: List<T>, selected: T, label: (T) -> String, onS
 }
 
 
+/** Local demonstration only. Moving the sample never changes player or theme state. */
 @Composable
 private fun MaterialGlassPreview() {
-    val colors = MaterialTheme.colorScheme
+    var width by remember { mutableFloatStateOf(0f) }
+    var lens by remember { mutableFloatStateOf(0f) }
+    var fraction by remember { mutableFloatStateOf(0f) }
+    val travel = ((width - lens) / 2f).coerceAtLeast(0f)
+    val drag = rememberDraggableState { dx ->
+        if (travel > 0) fraction = (fraction + dx / travel).coerceIn(-1f, 1f)
+    }
     Box(
-        Modifier
-            .fillMaxWidth()
-            .padding(bottom = 12.dp)
-            .height(92.dp)
-            .clip(MaterialTheme.shapes.large)
-            .clearAndSetSemantics {}
+        Modifier.fillMaxWidth().padding(bottom = 12.dp).height(148.dp)
+            .clip(MaterialTheme.shapes.large).clearAndSetSemantics {}
+            .draggable(drag, Orientation.Horizontal)
     ) {
         ChatGlassLayer(enabled = true) {
             val glass = LocalChatGlass.current
-            Box(Modifier.fillMaxSize().background(colors.surfaceContainerLowest)) {
-                Box(
-                    Modifier.align(Alignment.TopStart).padding(start = 16.dp, top = 14.dp)
-                        .fillMaxWidth(0.58f).height(34.dp)
-                        .background(colors.primaryContainer, CircleShape)
-                )
-                Box(
-                    Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = 14.dp)
-                        .fillMaxWidth(0.52f).height(34.dp)
-                        .background(colors.tertiaryContainer, CircleShape)
-                )
-                Row(
-                    Modifier.align(Alignment.Center)
-                        .then(glass?.surface(24.dp, colors.surfaceContainerHigh) ?: Modifier)
-                        .padding(horizontal = 16.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(Symbols.Add, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(20.dp))
-                    Icon(Symbols.EmojiEmotions, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(20.dp))
-                    Icon(Symbols.PhotoCamera, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(20.dp))
+            // A fixed wallpaper sample keeps refraction visible even on monochrome themes.
+            Box(
+                Modifier.fillMaxSize().background(Brush.linearGradient(
+                    listOf(Color(0xFF112769), Color(0xFF6461E6), Color(0xFFFF9985))
+                )),
+                contentAlignment = Alignment.Center
+            ) {
+                Box(Modifier.offset(x = (-52).dp, y = 16.dp).rotate(-32f)
+                    .size(212.dp, 104.dp).background(Brush.verticalGradient(
+                        listOf(Color(0xFFBAFBFF), Color(0xFF4175F5), Color(0xFF203187))
+                    ), CircleShape))
+                Box(Modifier.offset(x = 84.dp, y = (-34).dp).rotate(-32f)
+                    .size(172.dp, 92.dp).background(Brush.verticalGradient(
+                        listOf(Color(0xFFFFD6AF), Color(0xFFFE759E), Color(0xFF9438AD))
+                    ), CircleShape))
+                Box(Modifier.fillMaxSize().padding(10.dp).onSizeChanged { width = it.width.toFloat() },
+                    contentAlignment = Alignment.Center) {
+                    Row(
+                        Modifier.offset { IntOffset((fraction * travel).roundToInt(), 0) }
+                            .width(164.dp).height(62.dp).onSizeChanged { lens = it.width.toFloat() }
+                            .then(glass?.playerSurface(31.dp, Color(0xFF11152A), .32f) ?: Modifier),
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(Symbols.SkipPreviousFilled, null, Modifier.size(24.dp), tint = Color.White)
+                        Icon(Symbols.PlayArrowFilled, null, Modifier.size(36.dp), tint = Color.White)
+                        Icon(Symbols.SkipNextFilled, null, Modifier.size(24.dp), tint = Color.White)
+                    }
                 }
             }
         }

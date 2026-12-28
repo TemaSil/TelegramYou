@@ -1336,6 +1336,7 @@ fun TelegramYouNavHost(
                     onOutgoingToneChange = appearance::setOutgoingTone,
                     onBubbleCornersChange = appearance::setBubbleCorners,
                     onMessageTextScaleChange = appearance::setMessageTextScale,
+                    onChatFeedChange = appearance::setChatFeed,
                     onTwoLinePreviewsChange = appearance::setTwoLinePreviews,
                     onComposerCapsuleChange = appearance::setComposerCapsule,
                     onMaterialGlassChange = appearance::setMaterialGlass,

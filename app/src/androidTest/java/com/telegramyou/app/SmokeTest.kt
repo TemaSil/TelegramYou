@@ -4733,6 +4733,43 @@ class SmokeTest {
     }
 
     @Test
+    fun chatFeedRespectsSpoilersAndKeepsTheFolderTabs() {
+        val message = org.json.JSONObject("""
+            {"content":{"@type":"messagePhoto","caption":{"text":"A caption",
+                "entities":[{"type":{"@type":"textEntityTypeSpoiler"}}]}}}
+        """.trimIndent())
+        val masked = checkNotNull(com.telegramyou.app.telegram.tdlib.feedPreview(message))
+        assertFalse(masked.excerpt.orEmpty().contains("A caption"))
+        assertNull(masked.photoPath)
+        message.getJSONObject("content").getJSONObject("caption").remove("entities")
+        assertEquals("A caption", com.telegramyou.app.telegram.tdlib.feedPreview(message)?.excerpt)
+
+        val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as TelegramYouApp
+        val prior = app.appearance.settings.value.chatFeed
+        try {
+            signIn()
+            waitFor(By.text("Material Design"), "the chat list")
+            awaitNoHeadsUp()
+            tap(By.text("Settings"))
+            tap(By.text("Appearance"))
+            val option = By.text("Chat feed")
+            scrollDownTo(option)
+            if (!app.appearance.settings.value.chatFeed) tap(option)
+            assertTrue(app.appearance.settings.value.chatFeed)
+            device.pressBack()
+            tap(By.text("Chats"))
+            waitFor(By.text("Material Design"), "the feed")
+            screenshot("52n-chat-feed")
+            tap(By.text("Work"))
+            waitFor(By.text("Material Design"), "the work folder feed")
+            screenshot("52o-work-feed")
+            tap(By.text("All"))
+        } finally {
+            InstrumentationRegistry.getInstrumentation().runOnMainSync { app.appearance.setChatFeed(prior) }
+        }
+    }
+
+    @Test
     fun materialGlassCanBeEnabledForChatListMenus() {
         if (Build.VERSION.SDK_INT < 34) return
         val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as TelegramYouApp
@@ -4747,6 +4784,8 @@ class SmokeTest {
             scrollDownTo(option)
             if (!app.appearance.settings.value.materialGlass) tap(option)
             assertTrue("Material Glass was not enabled", app.appearance.settings.value.materialGlass)
+            val top = device.findObject(option)?.visibleBounds?.top ?: 0
+            if (top > device.displayHeight * .52) dragList(.72, .42)
             screenshot("52d-material-glass-setting")
             device.pressBack()
             tap(By.text("Chats"))
