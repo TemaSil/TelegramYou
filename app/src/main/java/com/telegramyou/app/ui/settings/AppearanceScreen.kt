@@ -17,8 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.IntOffset
 import kotlin.math.roundToInt
@@ -333,8 +331,8 @@ fun AppearanceScreen(
             SettingsGroup(tr("Experimental", "Экспериментальное")) {
                 switch(
                     title = tr("Chat feed", "Лента чатов"),
-                    summary = tr("Larger cards with message previews in all folders",
-                        "Крупные карточки с превью сообщений во всех папках"),
+                    summary = tr("Show message cards in every folder",
+                        "Показывать карточки сообщений во всех папках"),
                     checked = settings.chatFeed,
                     onChange = actions.onChatFeedChange
                 )
@@ -407,9 +405,9 @@ private fun ChatPreview(modifier: Modifier = Modifier) {
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            PreviewBubble(tr("Did the new colours land?", "Новые цвета применились?"), outgoing = false)
-            PreviewBubble(tr("They did — everything follows the accent now ✨", "Да — теперь всё следует за акцентом ✨"), outgoing = true)
-            PreviewBubble(tr("Looks like home", "Как дома"), outgoing = false)
+            PreviewBubble(tr("Meet at the station?", "Увидимся у метро?"), outgoing = false)
+            PreviewBubble(tr("Yes, at six", "Да, в шесть"), outgoing = true)
+            PreviewBubble(tr("See you there", "До встречи"), outgoing = false)
         }
     }
 }
@@ -599,39 +597,33 @@ private fun MaterialGlassPreview() {
         if (travel > 0) fraction = (fraction + dx / travel).coerceIn(-1f, 1f)
     }
     Box(
-        Modifier.fillMaxWidth().padding(bottom = 12.dp).height(148.dp)
+        Modifier.fillMaxWidth().padding(bottom = 12.dp).height(144.dp)
             .clip(MaterialTheme.shapes.large).clearAndSetSemantics {}
             .draggable(drag, Orientation.Horizontal)
     ) {
         ChatGlassLayer(enabled = true) {
             val glass = LocalChatGlass.current
-            // A fixed wallpaper sample keeps refraction visible even on monochrome themes.
-            Box(
-                Modifier.fillMaxSize().background(Brush.linearGradient(
-                    listOf(Color(0xFF112769), Color(0xFF6461E6), Color(0xFFFF9985))
-                )),
-                contentAlignment = Alignment.Center
-            ) {
-                Box(Modifier.offset(x = (-52).dp, y = 16.dp).rotate(-32f)
-                    .size(212.dp, 104.dp).background(Brush.verticalGradient(
-                        listOf(Color(0xFFBAFBFF), Color(0xFF4175F5), Color(0xFF203187))
-                    ), CircleShape))
-                Box(Modifier.offset(x = 84.dp, y = (-34).dp).rotate(-32f)
-                    .size(172.dp, 92.dp).background(Brush.verticalGradient(
-                        listOf(Color(0xFFFFD6AF), Color(0xFFFE759E), Color(0xFF9438AD))
-                    ), CircleShape))
-                Box(Modifier.fillMaxSize().padding(10.dp).onSizeChanged { width = it.width.toFloat() },
+            val colors = MaterialTheme.colorScheme
+            Box(Modifier.fillMaxSize().chatWallpaper(LocalChatStyle.current.wallpaper)) {
+                Column(
+                    Modifier.fillMaxSize().padding(12.dp),
+                    verticalArrangement = Arrangement.SpaceBetween
+                ) {
+                    PreviewBubble(tr("Listen to this", "Послушай"), outgoing = false)
+                    PreviewBubble(tr("On repeat", "Уже на повторе"), outgoing = true)
+                }
+                Box(Modifier.fillMaxSize().padding(12.dp).onSizeChanged { width = it.width.toFloat() },
                     contentAlignment = Alignment.Center) {
                     Row(
                         Modifier.offset { IntOffset((fraction * travel).roundToInt(), 0) }
-                            .width(164.dp).height(62.dp).onSizeChanged { lens = it.width.toFloat() }
-                            .then(glass?.playerSurface(31.dp, Color(0xFF11152A), .32f) ?: Modifier),
+                            .width(164.dp).height(64.dp).onSizeChanged { lens = it.width.toFloat() }
+                            .then(glass?.playerSurface(32.dp, colors.surfaceContainerHigh, .56f) ?: Modifier),
                         horizontalArrangement = Arrangement.SpaceEvenly,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(Symbols.SkipPreviousFilled, null, Modifier.size(24.dp), tint = Color.White)
-                        Icon(Symbols.PlayArrowFilled, null, Modifier.size(36.dp), tint = Color.White)
-                        Icon(Symbols.SkipNextFilled, null, Modifier.size(24.dp), tint = Color.White)
+                        Icon(Symbols.SkipPreviousFilled, null, Modifier.size(24.dp), tint = colors.onSurface)
+                        Icon(Symbols.PlayArrowFilled, null, Modifier.size(36.dp), tint = colors.onSurface)
+                        Icon(Symbols.SkipNextFilled, null, Modifier.size(24.dp), tint = colors.onSurface)
                     }
                 }
             }

@@ -303,9 +303,9 @@ fun ChatListRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = chat.title,
-                    style = if (feed) MaterialTheme.typography.titleMedium else androidx.compose.material3.LocalTextStyle.current,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
+                    style = if (feed) MaterialTheme.typography.titleLarge else androidx.compose.material3.LocalTextStyle.current,
+                    fontWeight = if (feed) FontWeight.SemiBold else FontWeight.Bold,
+                    maxLines = if (feed) 2 else 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false)
                 )
@@ -565,13 +565,7 @@ private fun FeedCard(
     preview: @Composable () -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
-    val highlighted = chat.unreadCount > 0 && !chat.isMuted
-    val container = when {
-        selected -> colors.secondaryContainer
-        highlighted && chat.isChannel -> colors.tertiaryContainer
-        highlighted -> colors.primaryContainer
-        else -> colors.surfaceContainer
-    }
+    val container = if (selected) colors.secondaryContainer else colors.surfaceContainer
     androidx.compose.material3.Surface(
         color = container,
         shape = MaterialTheme.shapes.extraLarge,
@@ -590,13 +584,13 @@ private fun FeedCard(
                     coil3.compose.AsyncImage(
                         model = java.io.File(path), contentDescription = null,
                         contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                        modifier = Modifier.fillMaxWidth().aspectRatio(2f).clip(MaterialTheme.shapes.large)
+                        modifier = Modifier.fillMaxWidth().aspectRatio(2f).clip(MaterialTheme.shapes.medium)
                     )
                 }
             }
             val typography = MaterialTheme.typography
             androidx.compose.material3.ProvideTextStyle(
-                if (chat.isChannel) typography.titleLarge else typography.bodyLarge
+                if (chat.isChannel) typography.titleMedium else typography.bodyLarge
             ) {
                 // Reserve the excerpt's height while typing so later cards don't jump.
                 Box {
