@@ -1999,7 +1999,9 @@ class DemoTelegramClient(
                 options = options.map { PollOption(it) },
                 isAnonymous = draft.isAnonymous,
                 allowsMultiple = draft.allowsMultiple,
-                allowsRevoting = !draft.isQuiz,
+                allowsRevoting = !draft.isQuiz && draft.allowRevoting,
+                optionOrder = if (draft.shuffleOptions) options.indices.shuffled() else emptyList(),
+                canSeeResults = if (!draft.isQuiz && draft.hideResults) false else null,
                 isQuiz = draft.isQuiz,
                 correctOptions = setOfNotNull(draft.correctIndex),
                 explanation = draft.explanation.trim()

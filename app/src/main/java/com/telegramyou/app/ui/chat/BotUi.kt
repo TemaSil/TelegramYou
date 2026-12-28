@@ -89,8 +89,9 @@ internal fun PollMessage(
             color = onTint.copy(alpha = 0.7f)
         )
         Spacer(Modifier.padding(top = 6.dp))
-        poll.options.forEachIndexed { index, option ->
-            if (poll.showsResults) {
+        poll.displayOrder.forEach { index ->
+            val option = poll.options[index]
+            if (poll.showsResults && !poll.acceptsVotes) {
                 PollResultRow(
                     text = option.text,
                     percentage = option.percentage,
@@ -100,7 +101,7 @@ internal fun PollMessage(
                     onTint = onTint
                 )
             } else if (poll.allowsMultiple) {
-                val checked = index in picked
+                val checked = if (poll.hasVoted) option.isChosen else index in picked
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
@@ -134,14 +135,14 @@ internal fun PollMessage(
                         // One tap votes: a single-answer poll has nothing to
                         // confirm, and Telegram's own clients vote on the tap.
                         .selectable(
-                            selected = false,
+                            selected = option.isChosen,
                             enabled = poll.acceptsVotes,
                             role = Role.RadioButton,
                             onClick = { onVote(setOf(index)) }
                         )
                 ) {
                     RadioButton(
-                        selected = false,
+                        selected = option.isChosen,
                         onClick = null,
                         colors = RadioButtonDefaults.colors(
                             selectedColor = onTint,
@@ -153,7 +154,11 @@ internal fun PollMessage(
                 }
             }
         }
-        if (poll.isQuiz && poll.hasVoted && poll.explanation.isNotBlank()) {
+        if (poll.hasVoted && !poll.showsResults) {
+            Text(tr("Results are hidden", "Результаты скрыты"),
+                style = MaterialTheme.typography.bodySmall, color = onTint.copy(alpha = .85f))
+        }
+        if (poll.isQuiz && poll.showsResults && poll.hasVoted && poll.explanation.isNotBlank()) {
             Spacer(Modifier.padding(top = 4.dp))
             Text(
                 poll.explanation,
@@ -169,7 +174,7 @@ internal fun PollMessage(
                 modifier = Modifier.weight(1f)
             )
             when {
-                poll.allowsMultiple && !poll.showsResults && poll.acceptsVotes -> Button(
+                poll.allowsMultiple && poll.acceptsVotes -> Button(
                     onClick = {
                         onVote(picked)
                         picked = emptySet()

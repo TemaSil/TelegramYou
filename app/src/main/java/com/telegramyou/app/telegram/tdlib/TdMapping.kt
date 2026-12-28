@@ -435,7 +435,11 @@ internal fun pollOf(poll: JSONObject?): PollContent? {
         isQuiz = isQuiz,
         correctOptions = correct,
         explanation = type?.optJSONObject("explanation")?.optString("text").orEmpty(),
-        isClosed = poll.optBoolean("is_closed")
+        isClosed = poll.optBoolean("is_closed"),
+        canSeeResults = if (poll.has("can_see_results")) poll.optBoolean("can_see_results") else null,
+        optionOrder = poll.optJSONArray("option_order")?.let { order ->
+            List(order.length()) { order.optInt(it, -1) }
+        }.orEmpty()
     )
 }
 

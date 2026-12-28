@@ -43,12 +43,17 @@ data class PollContent(
     val correctOptions: Set<Int> = emptySet(),
     /** What a quiz says after it has been answered; often empty. */
     val explanation: String = "",
-    val isClosed: Boolean = false
+    val isClosed: Boolean = false,
+    val canSeeResults: Boolean? = null,
+    val optionOrder: List<Int> = emptyList()
 ) {
     val hasVoted: Boolean get() = options.any { it.isChosen }
 
-    /** Results are shown once we have voted, and to everyone once it closes. */
-    val showsResults: Boolean get() = hasVoted || isClosed
+    /** Keep vote IDs in server order even when the visible rows are shuffled. */
+    val displayOrder: List<Int> get() = if (optionOrder.size == options.size &&
+        optionOrder.toSet() == options.indices.toSet()) optionOrder else options.indices.toList()
+
+    val showsResults: Boolean get() = canSeeResults ?: (hasVoted || isClosed)
 
     /**
      * Whether our vote can be taken back. Never for a quiz — its answer is

@@ -156,6 +156,17 @@ internal fun PollComposer(
                             onChange(draft.copy(allowsMultiple = it))
                         }
                         PollSwitch(tr("Quiz mode", "Викторина"), draft.isQuiz) { onChange(draft.asQuiz(it)) }
+                        PollSwitch(tr("Shuffle options", "Перемешать варианты"), draft.shuffleOptions) {
+                            onChange(draft.copy(shuffleOptions = it))
+                        }
+                        if (!draft.isQuiz) {
+                            PollSwitch(tr("Allow revoting", "Разрешить переголосовать"), draft.allowRevoting) {
+                                onChange(draft.copy(allowRevoting = it))
+                            }
+                            PollSwitch(tr("Hide results until closing", "Скрыть результаты до завершения"), draft.hideResults) {
+                                onChange(draft.copy(hideResults = it))
+                            }
+                        }
                     }
                 }
                 if (draft.isQuiz) {

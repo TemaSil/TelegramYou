@@ -20,6 +20,18 @@ class PollsTest {
     )
 
     @Test
+    fun `shuffled rows vote by original index and hidden results stay hidden`() {
+        val shuffled = poll.copy(optionOrder = listOf(2, 0, 1), canSeeResults = false, allowsRevoting = false)
+        val voted = shuffled.withVote(setOf(shuffled.displayOrder.first()))
+        assertTrue(voted.options[2].isChosen)
+        assertFalse(voted.showsResults)
+        assertFalse(voted.canRetract)
+        assertTrue(voted.copy(canSeeResults = true, isClosed = true).showsResults)
+        assertEquals(listOf(0, 1, 2), voted.copy(optionOrder = listOf(1, 1, 0)).displayOrder)
+        assertEquals(listOf(0, 1, 2), voted.copy(optionOrder = listOf(-1, 0, 2)).displayOrder)
+    }
+
+    @Test
     fun `percentages add up to a hundred however the thirds fall`() {
         assertEquals(listOf(34, 33, 33), pollPercentages(listOf(1, 1, 1)))
         assertEquals(listOf(67, 33, 0), pollPercentages(listOf(2, 1, 0)))

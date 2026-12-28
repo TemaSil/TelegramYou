@@ -24,7 +24,10 @@ data class PollDraft(
     val isQuiz: Boolean = false,
     /** The right answer's position in [options], for a quiz. */
     val correctOption: Int? = null,
-    val explanation: String = ""
+    val explanation: String = "",
+    val shuffleOptions: Boolean = false,
+    val hideResults: Boolean = false,
+    val allowRevoting: Boolean = true
 ) {
     /** The answers actually written, trimmed, in order. */
     val filledOptions: List<String> get() = options.map { it.trim() }.filter { it.isNotEmpty() }
