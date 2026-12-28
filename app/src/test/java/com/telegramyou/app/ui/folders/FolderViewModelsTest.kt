@@ -92,6 +92,26 @@ class FolderViewModelsTest {
     }
 
     @Test
+    fun `a long drag crosses wrapped rows and saves once on drop`() = runTest(dispatcher) {
+        val heights = listOf(70, 110, 70)
+        assertEquals(0, folderDestination(heights, 2, 0, 35f))
+        assertEquals(1, folderDestination(heights, 2, 0, 100f))
+        assertEquals(2, folderDestination(heights, 2, 0, 149f))
+        assertEquals(0, folderDestination(heights, 2, 2, -999f))
+        assertEquals(1, folderDestination(listOf(0, 70), 2, 1, -999f))
+        val client = FakeTelegramClient().apply {
+            setFolders(listOf(ChatFolder(1, "Work"), ChatFolder(2, "People"), ChatFolder(3, "News")))
+        }
+        val vm = FoldersViewModel(TelegramRepository(client))
+        vm.onMove(1, 0)
+        advanceUntilIdle()
+        assertNull(client.folderOrder)
+        vm.onMove(1, 2)
+        advanceUntilIdle()
+        assertEquals(listOf(2, 3, 1), client.folderOrder)
+    }
+
+    @Test
     fun `folders move one place at a time and not past the ends`() = runTest(dispatcher) {
         val client = FakeTelegramClient().apply {
             setFolders(listOf(ChatFolder(1, "Work"), ChatFolder(2, "People"), ChatFolder(3, "News")))

@@ -65,6 +65,10 @@ import org.junit.runner.RunWith
  */
 @RunWith(AndroidJUnit4::class)
 class SmokeTest {
+    @Test
+    @androidx.media3.common.util.UnstableApi
+    fun musicStartsWithAndWithoutAPrefix() = measureMusicStartup()
+
 
     private lateinit var device: UiDevice
 
@@ -5009,6 +5013,22 @@ class SmokeTest {
         waitFor(By.text("Chat folders"), "the settings")
         tap(By.text("Chat folders"))
         waitFor(By.text("Work"), "the demo's folders")
+        fun dragFolder(from: String, to: String) {
+            val start = checkNotNull(device.findObject(By.text(from))).visibleBounds
+            val end = checkNotNull(device.findObject(By.text(to))).visibleBounds
+            device.drag(start.centerX(), start.centerY(), start.centerX(), end.centerY(), 36)
+            val deadline = SystemClock.elapsedRealtime() + STEP_TIMEOUT
+            do {
+                SystemClock.sleep(150)
+                val moved = device.findObject(By.text(from))?.visibleBounds ?: continue
+                if (kotlin.math.abs(moved.centerY() - end.centerY()) < start.height()) return
+            } while (SystemClock.elapsedRealtime() < deadline)
+            screenshot("failed-folder-drag")
+            fail("Folder did not move to $to")
+        }
+        dragFolder("Work", "News")
+        screenshot("folders-reordered")
+        dragFolder("Work", "People")
         tap(By.desc("New folder"))
         waitFor(By.text("New folder"), "the folder editor")
         typeInto("Folder name", "Friends")

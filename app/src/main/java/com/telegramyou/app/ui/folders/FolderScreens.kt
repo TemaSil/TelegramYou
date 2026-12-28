@@ -95,9 +95,7 @@ private fun chatsLabel(count: Int): String = when (count) {
 /**
  * Settings → Chat folders: the folders in the order their tabs are in, each
  * opening its editor, each with a menu to move it or delete it — and a
- * button for a new one. Material has no drag-to-reorder list, and the
- * official client's drag handles are hand-drawn; moving by a place at a
- * time from a menu is what the stock parts offer.
+ * button for a new one. Hold a row to move it across several folders.
  */
 @Composable
 fun FoldersScreen(
@@ -153,19 +151,22 @@ fun FoldersScreen(
         }
     ) { padding ->
         val rows = state.folders
+        val scroll = rememberScrollState()
+        val (bounds, gestures) = folderDragModifiers(rows.map { it.folder.id }, scroll, onMove)
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
-                .verticalScroll(rememberScrollState())
+                .then(bounds)
+                .verticalScroll(scroll)
                 .padding(bottom = 96.dp)
         ) {
             Text(
                 tr(
                     "Folders sort your chats into tabs above the chat list. " +
-                        "A folder takes chats by type, or one by one.",
+                        "Touch and hold a folder, then drag to reorder.",
                     "Папки раскладывают чаты по вкладкам над списком. " +
-                        "В папку попадают чаты по типу или по одному."
+                        "Удерживайте папку и перетащите её на нужное место."
                 ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -176,6 +177,7 @@ fun FoldersScreen(
                     rows.forEachIndexed { index, row ->
                         item(
                             title = row.folder.title,
+                            modifier = gestures[index],
                             summary = chatsLabel(row.chatCount),
                             onClick = { onOpenFolder(row.folder.id) },
                             trailing = {

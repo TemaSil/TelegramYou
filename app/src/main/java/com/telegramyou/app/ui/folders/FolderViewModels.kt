@@ -52,12 +52,12 @@ class FoldersViewModel(private val repository: TelegramRepository) : ViewModel()
             )
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), FoldersUiState())
 
-    /** One place up ([by] -1) or down (+1); the tabs follow. */
+    /** Move by the signed number of rows crossed. The tabs follow. */
     fun onMove(folderId: Int, by: Int) {
         val ids = repository.folders.value.map { it.id }.toMutableList()
         val from = ids.indexOf(folderId)
         val to = from + by
-        if (from < 0 || to !in ids.indices) return
+        if (by == 0 || from < 0 || to !in ids.indices) return
         ids.add(to, ids.removeAt(from))
         run(tr("Could not move the folder", "Не удалось переместить папку")) { repository.reorderFolders(ids) }
     }
