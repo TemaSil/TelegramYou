@@ -9,6 +9,20 @@ import kotlin.random.Random
 
 class MusicTest {
     @Test
+    fun `undo preserves duplicates and playback and refuses stale queues`() {
+        val q = queue(1, 2).startingAt(0).copy(upNext = tracks(4, 5, 4))
+        val after = q.withoutUpNext(1).startingAt(1)
+        assertEquals(q.startingAt(1), after.undoRemoval(q, 1))
+        val edited = after.withoutUpNext(0)
+        assertEquals(edited, edited.undoRemoval(q, 1))
+        val other = after.copy(chatId = q.chatId + 1)
+        assertEquals(other, other.undoRemoval(q, 1))
+        assertEquals(after, after.undoRemoval(q, -1))
+        val last = q.copy(upNext = tracks(4))
+        assertEquals(last, last.withoutUpNext(0).undoRemoval(last, 0))
+    }
+
+    @Test
     fun `reordering up next preserves the current track and ignores stale positions`() {
         val q = queue(1, 2).startingAt(0).copy(upNext = tracks(4, 5, 6))
         val moved = q.moveUpNext(2, 0)

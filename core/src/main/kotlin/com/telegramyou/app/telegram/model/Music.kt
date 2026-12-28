@@ -122,6 +122,13 @@ data class MusicQueue(
     fun withoutUpNext(position: Int): MusicQueue =
         copy(upNext = upNext.filterIndexed { i, _ -> i != position })
 
+    /** Restore only the removed slot. Never rewind playback or overwrite subsequent edits. */
+    fun undoRemoval(before: MusicQueue, position: Int): MusicQueue {
+        val removed = before.upNext.getOrNull(position) ?: return this
+        if (chatId != before.chatId || upNext != before.withoutUpNext(position).upNext) return this
+        return copy(upNext = upNext.toMutableList().apply { add(position, removed) })
+    }
+
     fun moveUpNext(from: Int, to: Int): MusicQueue {
         if (from == to || from !in upNext.indices || to !in upNext.indices) return this
         val moved = upNext.toMutableList()

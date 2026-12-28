@@ -129,6 +129,7 @@ import com.telegramyou.app.music.NowPlaying
 import com.telegramyou.app.telegram.model.QueueOrder
 import com.telegramyou.app.telegram.model.RepeatMode
 import com.telegramyou.app.telegram.model.Track
+import com.telegramyou.app.telegram.model.MusicQueue
 import com.telegramyou.app.ui.chat.formatDuration
 import com.telegramyou.app.ui.icons.Symbols
 import com.telegramyou.app.ui.theme.schemeFromSeed
@@ -150,7 +151,8 @@ class MusicActions(
     val onSleep: (SleepTimer) -> Unit = {},
     val onSave: () -> Unit = {},
     /** An Up next track taken out, by its place there. */
-    val onRemoveUpNext: (Int) -> Unit = {},
+    val onRemoveUpNext: (MusicQueue, Int) -> Unit = { _, _ -> },
+    val onUndoRemoval: (MusicQueue, Int) -> Unit = { _, _ -> },
     val onMoveUpNext: (Int, Int) -> Unit = { _, _ -> },
     /** A reaction onto the playing track's own message, where its sender sees it. */
     val onReact: (String) -> Unit = {},
@@ -1263,6 +1265,24 @@ private fun QueueSheet(state: NowPlaying, actions: MusicActions, onDismiss: () -
 @Composable
 private fun UpNext(state: NowPlaying, actions: MusicActions) {
     val queue = state.queue
+    var removal by remember(queue.chatId) { mutableStateOf<Pair<MusicQueue, Int>?>(null) }
+    LaunchedEffect(removal) {
+        if (removal != null) {
+            kotlinx.coroutines.delay(5000)
+            removal = null
+        }
+    }
+    removal?.let { (before, position) ->
+        if (queue.upNext == before.withoutUpNext(position).upNext) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(tr("Removed from queue", "Удалено из очереди"), Modifier.weight(1f))
+                TextButton(onClick = {
+                    removal = null
+                    actions.onUndoRemoval(before, position)
+                }) { Text(tr("Undo", "Отменить")) }
+            }
+        }
+    }
     if (queue.interlude == null && queue.upNext.isEmpty()) return
     Column(Modifier.fillMaxWidth()) {
         Text(
@@ -1322,7 +1342,10 @@ private fun UpNext(state: NowPlaying, actions: MusicActions) {
                     }
                 },
                 trailingContent = {
-                    IconButton(onClick = { actions.onRemoveUpNext(position) }) {
+                    IconButton(onClick = {
+                        removal = queue to position
+                        actions.onRemoveUpNext(queue, position)
+                    }) {
                         Icon(Symbols.Close, contentDescription = tr("Remove ${track.title} from Up next", "Убрать ${track.title} из «Далее»"))
                     }
                 }

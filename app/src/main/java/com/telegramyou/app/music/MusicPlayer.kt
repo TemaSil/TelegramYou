@@ -352,7 +352,14 @@ class MusicPlayer(
     /** A track from anywhere to the end of Up next. */
     fun addToQueue(message: ChatMessage) = lineUp(message) { queue, track -> queue.addToQueue(track) }
 
-    fun removeUpNext(position: Int) = _state.update { it.copy(queue = it.queue.withoutUpNext(position)) }
+    fun removeUpNext(before: MusicQueue, position: Int) = _state.update {
+        if (it.queue.chatId != before.chatId || it.queue.upNext != before.upNext) it
+        else it.copy(queue = it.queue.withoutUpNext(position))
+    }
+
+    fun undoRemoval(before: MusicQueue, position: Int) = _state.update {
+        it.copy(queue = it.queue.undoRemoval(before, position))
+    }
 
     fun moveUpNext(from: Int, to: Int) = _state.update { it.copy(queue = it.queue.moveUpNext(from, to)) }
 
