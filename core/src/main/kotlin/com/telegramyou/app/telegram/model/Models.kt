@@ -568,6 +568,8 @@ data class ChatMessage(
      * [VideoContent] for why it is a type of its own.
      */
     val video: VideoContent? = null,
+    /** Optional motion paired with a still. Never substitute it for the photo when sharing. */
+    val motionVideo: VideoContent? = null,
     /** The poll, when this message is one. */
     /** A checklist (2.9.1), for [MessageContentType.Checklist]. */
     val checklist: ChecklistContent? = null,

@@ -505,6 +505,12 @@ internal fun <T> rowsOf(markup: JSONObject, button: (JSONObject) -> T): List<Lis
  * under three different names. A GIF keeps its file under `animation`,
  * and a video message is square, with one `length` for both sides.
  */
+internal fun motionVideoOf(content: JSONObject?): VideoContent? {
+    if (content?.optString("@type") != "messagePhoto" || content.optBoolean("is_secret")) return null
+    val clip = content.optJSONObject("video") ?: return null
+    return mappedVideo(clip, "video").takeIf { it.fileId != null || it.path != null }
+}
+
 internal fun videoContent(content: JSONObject?): VideoContent? {
     val (video, fileKey) = when (content?.optString("@type")) {
         "messageVideo" -> content.optJSONObject("video") to "video"
@@ -512,7 +518,10 @@ internal fun videoContent(content: JSONObject?): VideoContent? {
         "messageVideoNote" -> content.optJSONObject("video_note") to "video"
         else -> null to ""
     }
-    if (video == null) return null
+    return video?.let { mappedVideo(it, fileKey) }
+}
+
+private fun mappedVideo(video: JSONObject, fileKey: String): VideoContent {
     val length = video.optInt("length")
     val width = video.optInt("width").takeIf { it > 0 } ?: length
     val height = video.optInt("height").takeIf { it > 0 } ?: length

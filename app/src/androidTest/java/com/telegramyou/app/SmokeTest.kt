@@ -4909,6 +4909,22 @@ class SmokeTest {
     }
 
     @Test
+    fun motionPhotosKeepTheirStillAndVideoSeparate() {
+        val content = org.json.JSONObject("""
+            {"@type":"messagePhoto","video":{"width":720,"height":960,"video":{"id":17}}}
+        """.trimIndent())
+        val motion = checkNotNull(com.telegramyou.app.telegram.tdlib.motionVideoOf(content))
+        assertEquals(17, motion.fileId)
+        assertEquals(.75f, motion.aspect, .001f)
+        assertNull(com.telegramyou.app.telegram.tdlib.videoContent(content))
+        content.put("is_secret", true)
+        assertNull(com.telegramyou.app.telegram.tdlib.motionVideoOf(content))
+        content.remove("video")
+        content.remove("is_secret")
+        assertNull(com.telegramyou.app.telegram.tdlib.motionVideoOf(content))
+    }
+
+    @Test
     fun richCardsKeepTableRowsFilesAndButtonActions() {
         val content = org.json.JSONObject("""
             {"@type":"messageRichMessage","message":{"blocks":[

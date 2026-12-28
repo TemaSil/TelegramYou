@@ -6097,6 +6097,7 @@ class TdLibTelegramClient(
             } ?: 1f,
             photoMini = content?.takeIf { type == "messagePhoto" }?.optJSONObject("photo")?.miniThumbnail(),
             video = videoContent(content),
+            motionVideo = motionVideoOf(content),
             poll = content?.takeIf { type == "messagePoll" }?.optJSONObject("poll")?.let(::pollOf),
             checklist = content?.takeIf { type == "messageChecklist" }?.optJSONObject("list")?.let(::checklistOf),
             contact = content?.takeIf { type == "messageContact" }?.optJSONObject("contact")?.let(::contactOf),

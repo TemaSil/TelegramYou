@@ -221,7 +221,9 @@ fun MediaGallery(
         androidx.activity.compose.BackHandler(enabled = captionOpen) { captionOpen = false }
 
         val current = items.getOrNull(pager.currentPage)
-        val showThumbnails = items.size > 1 && current?.contentType == MessageContentType.Photo
+        // The still is always the initial view. A swipe ends motion, even on a cached page.
+        var motion by remember(current?.id, current?.motionVideo?.fileId) { mutableStateOf(false) }
+        val showThumbnails = !motion && items.size > 1 && current?.contentType == MessageContentType.Photo
         val strip = rememberLazyListState(initialFirstVisibleItemIndex = (pager.currentPage - 2).coerceAtLeast(0))
         LaunchedEffect(showThumbnails, pager.currentPage, reduceMotion) {
             if (showThumbnails) {
@@ -341,8 +343,12 @@ fun MediaGallery(
                         }
                 ) { page ->
                     val message = items[page]
-                    val video = message.video
-                    if (message.contentType == MessageContentType.Video && video != null) {
+                    val video = when {
+                        message.contentType == MessageContentType.Video -> message.video
+                        motion && page == pager.currentPage -> message.motionVideo
+                        else -> null
+                    }
+                    if (video != null) {
                         VideoPage(
                             video = video,
                             title = writtenCaption(message),
@@ -386,7 +392,7 @@ fun MediaGallery(
             ) {
             Box(Modifier.fillMaxSize()) {
             val shownCaption = items.getOrNull(pager.currentPage)
-                ?.takeIf { it.contentType != MessageContentType.Video }
+                ?.takeIf { !motion && it.contentType != MessageContentType.Video }
                 ?.let(::writtenCaption)
                 .orEmpty()
             // The photo dimmed while its caption is open, so the words are
@@ -425,6 +431,19 @@ fun MediaGallery(
                         style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     current?.let { Text(mediaByline(it), color = Color.White.copy(alpha = 0.85f),
                         style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                }
+                if (current?.motionVideo != null) {
+                    PlayerControlButton(
+                        if (motion) Symbols.Image else Symbols.PlayArrowFilled,
+                        if (motion) tr("Show still photo", "Показать фото")
+                        else tr("Play motion photo", "Оживить фото"),
+                        {
+                            zoomed = false
+                            captionOpen = false
+                            motion = !motion
+                        },
+                        Modifier.size(48.dp)
+                    )
                 }
                 Box {
                     PlayerControlButton(Symbols.MoreVert, tr("More", "Ещё"), { menu = true }, Modifier.size(48.dp))
