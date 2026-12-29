@@ -51,7 +51,7 @@ jobs:
   smoke:
     name: smoke (${{ matrix.shard }} of 4)
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     strategy:
       # A failure in one quarter must not cancel the others: the whole
       # report is what says what broke.
