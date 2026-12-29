@@ -165,8 +165,9 @@ fun ChatListRow(
     )
 
     val cover = if (feed && chat.draft.isBlank()) chat.feedPreview?.photoPath else null
-    val compactFeed = feed && (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.15f ||
-        androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 360)
+    val compactFeed = feed && with(androidx.compose.ui.platform.LocalDensity.current) {
+        fontScale > 1.15f || androidx.compose.ui.platform.LocalWindowInfo.current.containerSize.width < 360.dp.roundToPx()
+    }
     val diameter = if (feed) feedDiameter(chat, feedPosition).coerceAtMost(if (compactFeed) 104 else 152) else 52
     val illustrated = feed && diameter >= 132
     val row: @Composable () -> Unit = {

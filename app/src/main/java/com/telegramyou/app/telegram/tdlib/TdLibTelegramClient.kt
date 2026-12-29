@@ -1157,6 +1157,7 @@ class TdLibTelegramClient(
 
     override suspend fun markNewsRead(position: NewsPosition) {
         awaitReady()
+        if (GhostMode.hideReading) return
         requireEngine().send(JSONObject().put("@type", "readNewsfeed").put("position", position.asNewsPosition()))
     }
 

@@ -69,7 +69,7 @@ fun NewsScreen(
                 contentPadding = PaddingValues(bottom = 32.dp)) {
                 items(state.posts, key = { "${it.position.chatId}/${it.position.messageId}" }) { post ->
                     NewsRow(post) {
-                        model.opened(post.position)
+                        if (!com.telegramyou.app.settings.GhostMode.hideReading) model.opened(post.position)
                         onOpen(post.position)
                     }
                     HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)

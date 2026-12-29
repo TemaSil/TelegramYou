@@ -113,18 +113,19 @@ It installs as a separate app.
 
 ---
 
-## For developers
-
-### v5 development preview
+## v5 development preview
 
 The [v5 checklist](V5.md) tracks work in progress. In development builds,
 enable **Settings → For geeks → Experiments → Telegram News**, then choose
 **Chats → ⋮ → Telegram News**. The news feed uses the active account’s
 channel subscriptions and Telegram’s availability rules. Opening a post
-updates the news reading position. Scrolling past a preview leaves it alone.
+updates the news reading position unless Ghost mode hides read receipts.
+Scrolling past a preview leaves it alone.
 
 **Appearance → Chat feed** changes the chat list independently. Both options
 start off. See the [draft update notes](V5-NOTES.md).
+
+## For developers
 
 | Area | Stack |
 |------|-------|

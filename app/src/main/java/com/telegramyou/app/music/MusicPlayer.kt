@@ -5,6 +5,8 @@ import com.telegramyou.app.i18n.tr
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.core.content.edit
+import androidx.core.net.toUri
 import androidx.media3.common.C
 import androidx.media3.common.ForwardingPlayer
 import androidx.media3.common.MediaItem
@@ -545,12 +547,12 @@ class MusicPlayer(
         val track = _state.value.track ?: return
         val player = exo ?: return
         if (track.durationSeconds < com.telegramyou.app.telegram.model.RESUME_MIN_SECONDS) return
-        positions.edit().putLong(positionKey(track), player.currentPosition).apply()
+        positions.edit { putLong(positionKey(track), player.currentPosition) }
     }
 
     private fun forgetPosition() {
         val track = _state.value.track ?: return
-        positions.edit().remove(positionKey(track)).apply()
+        positions.edit { remove(positionKey(track)) }
     }
 
     /**
@@ -836,7 +838,7 @@ class MusicPlayer(
             player.setMediaItem(
                 MediaItem.Builder()
                     .setMediaId(track.messageId.toString())
-                    .setUri(if ("://" in path) Uri.parse(path) else Uri.fromFile(File(path)))
+                    .setUri(if ("://" in path) path.toUri() else Uri.fromFile(File(path)))
                     .setMediaMetadata(
                         MediaMetadata.Builder()
                             .setTitle(track.title)

@@ -1,6 +1,7 @@
 package com.telegramyou.app.settings
 
 import android.content.Context
+import androidx.core.content.edit
 import androidx.compose.runtime.staticCompositionLocalOf
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -28,31 +29,31 @@ class GeekStore(context: Context) {
     fun update(change: (GeekSettings) -> GeekSettings) {
         _settings.update(change)
         val now = _settings.value
-        preferences.edit()
-            .putString(KEY_DOUBLE_TAP, now.doubleTap.name)
-            .putBoolean(KEY_SECONDS, now.showSeconds)
-            .putBoolean(KEY_DETAILS, now.messageDetails)
-            .putBoolean(KEY_SAVE_MEDIA, now.saveMedia)
-            .putBoolean(KEY_FORWARD_COPY, now.forwardWithoutQuote)
-            .putBoolean(KEY_HIDE_STORIES, now.hideStories)
-            .putBoolean(KEY_HIDE_ALL, now.hideAllChatsTab)
-            .putBoolean(KEY_SEARCH_NO_KEYBOARD, now.searchWithoutKeyboard)
-            .putBoolean(KEY_IPV6, now.preferIpv6)
-            .putBoolean(KEY_TELEGRAM_NEWS, now.telegramNews)
-            .putBoolean(KEY_MUSIC_LIBRARY, now.musicLibrary)
-            .putBoolean(KEY_SAVED_NOTES, now.savedNotes)
-            .putBoolean(KEY_MESSAGE_EXTRAS, now.messageExtras)
-            .putBoolean(KEY_ARCHIVE_ON_PULL, now.openArchiveOnPull)
-            .putBoolean(KEY_HIDE_BLOCKED, now.hideBlockedInGroups)
-            .putBoolean(KEY_CONFIRM_RECORDINGS, now.confirmRecordings)
-            .putBoolean(KEY_SILENCE_NON_CONTACTS, now.silenceNonContacts)
-            .putBoolean(KEY_AUTO_TRANSLATE, now.autoTranslate)
-            .putBoolean(KEY_GROUP_FACES, now.groupFaces)
-            .putBoolean(KEY_GHOST_TYPING, now.ghostTyping)
-            .putBoolean(KEY_GHOST_READING, now.ghostReading)
-            .putBoolean(KEY_GHOST_ONLINE, now.ghostOnline)
-            .putBoolean(KEY_GHOST_STORIES, now.ghostStories)
-            .apply()
+        preferences.edit {
+            putString(KEY_DOUBLE_TAP, now.doubleTap.name)
+            putBoolean(KEY_SECONDS, now.showSeconds)
+            putBoolean(KEY_DETAILS, now.messageDetails)
+            putBoolean(KEY_SAVE_MEDIA, now.saveMedia)
+            putBoolean(KEY_FORWARD_COPY, now.forwardWithoutQuote)
+            putBoolean(KEY_HIDE_STORIES, now.hideStories)
+            putBoolean(KEY_HIDE_ALL, now.hideAllChatsTab)
+            putBoolean(KEY_SEARCH_NO_KEYBOARD, now.searchWithoutKeyboard)
+            putBoolean(KEY_IPV6, now.preferIpv6)
+            putBoolean(KEY_TELEGRAM_NEWS, now.telegramNews)
+            putBoolean(KEY_MUSIC_LIBRARY, now.musicLibrary)
+            putBoolean(KEY_SAVED_NOTES, now.savedNotes)
+            putBoolean(KEY_MESSAGE_EXTRAS, now.messageExtras)
+            putBoolean(KEY_ARCHIVE_ON_PULL, now.openArchiveOnPull)
+            putBoolean(KEY_HIDE_BLOCKED, now.hideBlockedInGroups)
+            putBoolean(KEY_CONFIRM_RECORDINGS, now.confirmRecordings)
+            putBoolean(KEY_SILENCE_NON_CONTACTS, now.silenceNonContacts)
+            putBoolean(KEY_AUTO_TRANSLATE, now.autoTranslate)
+            putBoolean(KEY_GROUP_FACES, now.groupFaces)
+            putBoolean(KEY_GHOST_TYPING, now.ghostTyping)
+            putBoolean(KEY_GHOST_READING, now.ghostReading)
+            putBoolean(KEY_GHOST_ONLINE, now.ghostOnline)
+            putBoolean(KEY_GHOST_STORIES, now.ghostStories)
+        }
         AutoTranslate.allow(now.autoTranslate)
         GhostMode.set(now)
     }

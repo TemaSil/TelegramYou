@@ -6,6 +6,7 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.util.Xml
 import androidx.core.graphics.PathParser
+import androidx.core.graphics.createBitmap
 import java.io.ByteArrayInputStream
 import java.io.File
 import java.util.zip.GZIPInputStream
@@ -65,7 +66,7 @@ private fun vectorMask(input: ByteArrayInputStream): Bitmap? {
                 val h = view?.get(3) ?: attr("height")?.removeSuffix("px")?.toFloat() ?: return null
                 require(w in 1f..32768f && h in 1f..32768f && h / w in .125f..8f)
                 val scale = 1080f / maxOf(w, h)
-                val tile = Bitmap.createBitmap((w * scale).toInt(), (h * scale).toInt(), Bitmap.Config.ARGB_8888)
+                val tile = createBitmap((w * scale).toInt(), (h * scale).toInt(), Bitmap.Config.ARGB_8888)
                 bitmap = tile
                 canvas = Canvas(tile).apply {
                     scale(scale, scale)
