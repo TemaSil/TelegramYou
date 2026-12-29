@@ -133,6 +133,11 @@ class AppearanceStore(context: Context) {
         preferences.edit().putBoolean(KEY_CHAT_COLORS, enabled).apply()
     }
 
+    fun setTelegramBackgrounds(enabled: Boolean) {
+        _settings.update { it.copy(telegramBackgrounds = enabled) }
+        preferences.edit().putBoolean(KEY_TELEGRAM_BACKGROUNDS, enabled).apply()
+    }
+
     fun setChatWallpaper(wallpaper: ChatWallpaper) {
         _settings.update { it.copy(chatWallpaper = wallpaper) }
         preferences.edit().putString(KEY_WALLPAPER, wallpaper.name).apply()
@@ -186,6 +191,7 @@ class AppearanceStore(context: Context) {
             accent = preferences.getInt(KEY_ACCENT, Accents.TEAL),
             pureBlack = preferences.getBoolean(KEY_PURE_BLACK, false),
             chatColorsFromAvatar = preferences.getBoolean(KEY_CHAT_COLORS, false),
+            telegramBackgrounds = preferences.getBoolean(KEY_TELEGRAM_BACKGROUNDS, true),
             chatWallpaper = preferences.getString(KEY_WALLPAPER, null)
                 .let { name -> ChatWallpaper.entries.firstOrNull { it.name == name } }
                 // The withdrawn ones — Gradient, Aurora, Waves, Shapes and
@@ -218,6 +224,7 @@ class AppearanceStore(context: Context) {
         const val KEY_ACCENT = "accent"
         const val KEY_PURE_BLACK = "pure_black"
         const val KEY_CHAT_COLORS = "chat_colors_from_avatar"
+        const val KEY_TELEGRAM_BACKGROUNDS = "telegram_backgrounds"
         const val KEY_WALLPAPER = "chat_wallpaper"
         const val KEY_OUTGOING_TONE = "outgoing_tone"
         const val KEY_BUBBLE_CORNERS = "bubble_corners"

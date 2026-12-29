@@ -64,6 +64,7 @@ internal fun ChatPeek(
                         Modifier.weight(1f).fillMaxWidth().chatWallpaper(LocalChatStyle.current.wallpaper),
                         contentAlignment = Alignment.Center
                     ) {
+                        ConversationBackgroundLayer(chat, allowDownload = false)
                         when {
                             messages == null -> LoadingIndicator()
                             messages.isEmpty() -> Text(tr("No cached messages", "Нет сохранённых на устройстве сообщений"))

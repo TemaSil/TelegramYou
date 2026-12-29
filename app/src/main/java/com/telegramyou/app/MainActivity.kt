@@ -178,6 +178,7 @@ open class MainActivity : ComponentActivity() {
                         LocalReduceMotion provides appearance.reduceMotion,
                         LocalChatStyle provides ChatStyle(
                             wallpaper = appearance.chatWallpaper,
+                            telegramBackgrounds = appearance.telegramBackgrounds,
                             outgoingTone = appearance.outgoingTone,
                             bubbleCorners = appearance.bubbleCorners,
                             messageTextScale = appearance.messageTextScale,

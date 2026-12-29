@@ -50,6 +50,7 @@ data class AppearanceSettings(
     /** Two lines of the last message in the chat list rather than one. */
     val twoLinePreviews: Boolean = false,
     val chatFeed: Boolean = false,
+    val telegramBackgrounds: Boolean = true,
     /**
      * How much larger or smaller than the system's own text this app's is,
      * as a multiple — on top of Android's font size, not instead of it, so

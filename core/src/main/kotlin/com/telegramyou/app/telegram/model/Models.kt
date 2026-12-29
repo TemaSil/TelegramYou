@@ -203,7 +203,8 @@ data class ChatPreview(
      * else's, and in Saved Messages, where there is nobody to read it.
      */
     val lastMessageStatus: LastMessageStatus? = null,
-    val feedPreview: FeedPreview? = null
+    val feedPreview: FeedPreview? = null,
+    val background: ConversationBackground? = null
 ) {
     /** Whether a message can be written here; see [channelStanding]. */
     val canPost: Boolean get() = channelStanding == ChannelStanding.Posts
@@ -216,6 +217,16 @@ data class ChatPreview(
      */
     val canReply: Boolean get() = canPost
 }
+
+/** A chat-specific Telegram background, not the profile or chat avatar. */
+data class ConversationBackground(
+    val fileId: Int? = null,
+    val path: String? = null,
+    val blurred: Boolean = false,
+    val colors: List<Int> = emptyList(),
+    val rotation: Int = 0,
+    val dimPercent: Int = 0
+)
 
 /** Optional safe caption or cached artwork for the experimental feed. */
 data class FeedPreview(val excerpt: String? = null, val photoPath: String? = null)

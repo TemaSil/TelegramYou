@@ -1232,21 +1232,13 @@ fun ChatScreen(
             enabled = LocalChatStyle.current.materialGlass,
             topBlurHeight = if (glassHeader) headerInset + 24.dp else 0.dp
         ) {
+        Box(Modifier.fillMaxSize().chatWallpaper(LocalChatStyle.current.wallpaper)) {
+        ConversationBackgroundLayer(detail?.chat, allowDownload = true)
         ChatContentLayout(
             topInset = messageUnderlap,
             composerRoom = composerRoom + botPanelPadding + playerBarPadding + composerLift,
             modifier = Modifier
                 .fillMaxSize()
-                // Background before padding, and the order is the point. A
-                // modifier chain paints where it stands: with the inset
-                // applied first, the gradient stopped where the navigation
-                // bar began and left a band of bare window colour under it —
-                // which is exactly what a transparent system bar shows
-                // through. Painting first and insetting after puts the
-                // conversation under the bar and the content clear of it.
-                // The wallpaper chosen in Appearance — the gradient that was
-                // always here unless another was picked; see chatWallpaper.
-                .chatWallpaper(LocalChatStyle.current.wallpaper)
                 // No bottom inset: the conversation runs under the
                 // navigation bar to the bottom of the screen, as it runs
                 // under the capsule, rather than stopping on a strip of bare
@@ -2205,6 +2197,7 @@ fun ChatScreen(
             }
         }
 
+        }
         }
 
         state.namingTag?.let { tag ->

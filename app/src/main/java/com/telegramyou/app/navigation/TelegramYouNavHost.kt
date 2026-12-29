@@ -1332,6 +1332,7 @@ fun TelegramYouNavHost(
                     onChatColorsFromAvatarChange = appearance::setChatColorsFromAvatar,
                     onShapedAvatarsChange = appearance::setShapedAvatars,
                     onTextScaleChange = appearance::setTextScale,
+                    onTelegramBackgroundsChange = appearance::setTelegramBackgrounds,
                     onChatWallpaperChange = appearance::setChatWallpaper,
                     onOutgoingToneChange = appearance::setOutgoingTone,
                     onBubbleCornersChange = appearance::setBubbleCorners,

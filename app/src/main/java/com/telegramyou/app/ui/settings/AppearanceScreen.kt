@@ -89,6 +89,7 @@ class AppearanceActions(
     val onChatColorsFromAvatarChange: (Boolean) -> Unit = {},
     val onShapedAvatarsChange: (Boolean) -> Unit = {},
     val onTextScaleChange: (Float) -> Unit = {},
+    val onTelegramBackgroundsChange: (Boolean) -> Unit = {},
     val onChatWallpaperChange: (ChatWallpaper) -> Unit = {},
     val onOutgoingToneChange: (OutgoingTone) -> Unit = {},
     val onBubbleCornersChange: (Int) -> Unit = {},
@@ -239,6 +240,13 @@ fun AppearanceScreen(
                             onSelect = actions.onChatWallpaperChange
                         )
                     }
+                )
+                switch(
+                    title = tr("Telegram backgrounds", "Фоны из Telegram"),
+                    summary = tr("Use the photo or fill set for each chat when available",
+                        "Показывать фото или заливку, выбранные для конкретного чата"),
+                    checked = settings.telegramBackgrounds,
+                    onChange = actions.onTelegramBackgroundsChange
                 )
                 item(
                     title = tr("Your messages", "Ваши сообщения"),

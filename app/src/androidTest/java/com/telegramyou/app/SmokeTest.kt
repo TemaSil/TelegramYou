@@ -4909,6 +4909,25 @@ class SmokeTest {
     }
 
     @Test
+    fun telegramWallpaperUsesTheDocumentAndNeverDisplaysPartialFiles() {
+        val value = org.json.JSONObject("""
+            {"dark_theme_dimming":130,"background":{
+              "type":{"@type":"backgroundTypeWallpaper","is_blurred":true},
+              "document":{"document":{"id":17,"local":{"path":"/partial","is_downloading_completed":false}}}
+            }}
+        """.trimIndent())
+        val wallpaper = checkNotNull(com.telegramyou.app.telegram.tdlib.conversationBackground(value))
+        assertEquals(17, wallpaper.fileId)
+        assertTrue(wallpaper.blurred)
+        assertEquals(100, wallpaper.dimPercent)
+        assertNull(wallpaper.path)
+        assertNull(com.telegramyou.app.telegram.tdlib.conversationBackground(null))
+        value.getJSONObject("background").getJSONObject("document").getJSONObject("document")
+            .getJSONObject("local").put("path", "/done").put("is_downloading_completed", true)
+        assertEquals("/done", com.telegramyou.app.telegram.tdlib.conversationBackground(value)?.path)
+    }
+
+    @Test
     fun motionPhotosKeepTheirStillAndVideoSeparate() {
         val content = org.json.JSONObject("""
             {"@type":"messagePhoto","video":{"width":720,"height":960,"video":{"id":17}}}

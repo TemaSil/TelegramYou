@@ -5026,7 +5026,7 @@ class TdLibTelegramClient(
                 chat.optJSONArray("positions")?.let { applyPositions(chatId, it) }
                 requestPublishChats()
             }
-            "updateChatTitle", "updateChatPhoto", "updateChatLastMessage",
+            "updateChatTitle", "updateChatPhoto", "updateChatBackground", "updateChatLastMessage",
             "updateChatReadInbox", "updateChatReadOutbox", "updateChatNotificationSettings",
             "updateChatUnreadMentionCount", "updateMessageMentionRead",
             "updateChatUnreadReactionCount", "updateMessageUnreadReactions",
@@ -5037,6 +5037,7 @@ class TdLibTelegramClient(
                     "updateChatTitle" -> chat.put("title", update.optString("title"))
                     // Kept for the permissions screen, which reads it from here.
                     "updateChatPermissions" -> chat.put("permissions", update.optJSONObject("permissions"))
+                    "updateChatBackground" -> chat.put("background", update.optJSONObject("background"))
                     "updateChatPhoto" -> chat.put("photo", update.optJSONObject("photo"))
                     "updateChatLastMessage" -> {
                         chat.put("last_message", update.optJSONObject("last_message"))
@@ -5842,6 +5843,7 @@ class TdLibTelegramClient(
             title = if (saved) "Saved Messages" else chat.optString("title").ifBlank { "Chat" },
             lastMessage = previewText(last),
             feedPreview = feedPreview(last),
+            background = conversationBackground(chat.optJSONObject("background")),
             timestampLabel = chatListTimeLabel(
                 epochSeconds = last?.optLong("date") ?: 0L,
                 nowSeconds = nowSeconds(),
