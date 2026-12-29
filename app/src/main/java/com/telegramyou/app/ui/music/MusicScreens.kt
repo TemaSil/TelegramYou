@@ -129,6 +129,7 @@ import com.telegramyou.app.music.NowPlaying
 import com.telegramyou.app.telegram.model.QueueOrder
 import com.telegramyou.app.telegram.model.RepeatMode
 import com.telegramyou.app.telegram.model.Track
+import com.telegramyou.app.music.isMusicChat
 import com.telegramyou.app.telegram.model.MusicQueue
 import com.telegramyou.app.ui.chat.formatDuration
 import com.telegramyou.app.ui.icons.Symbols
@@ -162,6 +163,7 @@ class MusicActions(
     val onOpenChat: (Long) -> Unit = {},
     /** Saved Messages' music as the queue; see MusicPlayer.playSaved. */
     val onPlaySaved: (Long) -> Unit = {},
+    val onDownloadTrack: (Track) -> Unit = {},
     val onDownloadAll: () -> Unit = {},
     val onNoticeShown: () -> Unit = {},
     /** The player's audio session, for the platform's equaliser panel. */
@@ -602,7 +604,7 @@ fun PlayerScreen(
                             // A reaction straight onto the message the track
                             // came in: whoever sent it sees it, without the
                             // chat being opened.
-                            if (track != null && track.chatId > 0) {
+                            if (track != null && isMusicChat(track.chatId)) {
                                 Row(
                                     horizontalArrangement = Arrangement.SpaceEvenly,
                                     modifier = Modifier
@@ -665,8 +667,20 @@ fun PlayerScreen(
                                     actions.onSave()
                                 }
                             )
-                            if (state.queue.chatId > 0) {
+                            if (track?.fileId != null && isMusicChat(track.chatId)) {
                                 DropdownMenuItem(
+                                    enabled = state.offline == null,
+                                    text = { Text(tr("Download track", "Скачать трек")) },
+                                    leadingIcon = { Icon(Symbols.Download, contentDescription = null) },
+                                    onClick = {
+                                        menuOpen = false
+                                        actions.onDownloadTrack(track)
+                                    }
+                                )
+                            }
+                            if (isMusicChat(state.queue.chatId)) {
+                                DropdownMenuItem(
+                                    enabled = state.offline == null,
                                     text = { Text(tr("Download all for offline", "Скачать всё для офлайна")) },
                                     leadingIcon = { Icon(Symbols.Download, contentDescription = null) },
                                     onClick = {
@@ -979,7 +993,7 @@ fun PlayerScreen(
                 state.offline?.let { offline ->
                     Column(Modifier.fillMaxWidth().padding(top = 8.dp)) {
                         Text(
-                            tr("Downloading ${offline.done} of ${offline.total} for offline", "Скачивается для офлайна: ${offline.done} из ${offline.total}"),
+                            if (offline.total == 0) tr("Finding tracks…", "Поиск треков…") else tr("Downloading ${offline.done} of ${offline.total} for offline", "Скачивается для офлайна: ${offline.done} из ${offline.total}"),
                             style = MaterialTheme.typography.labelMedium
                         )
                         LinearWavyProgressIndicator(

@@ -283,7 +283,7 @@ fun ChatMediaScreen(
                                     )
                                 } else {
                                     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
-                                        Text(tr("Downloading ${offline.done} of ${offline.total}", "Скачивается ${offline.done} из ${offline.total}"), style = MaterialTheme.typography.bodyMedium)
+                                        Text(if (offline.total == 0) tr("Finding tracks…", "Поиск треков…") else tr("Downloading ${offline.done} of ${offline.total}", "Скачивается ${offline.done} из ${offline.total}"), style = MaterialTheme.typography.bodyMedium)
                                         LinearWavyProgressIndicator(
                                             progress = { if (offline.total > 0) offline.done.toFloat() / offline.total else 0f },
                                             modifier = Modifier.fillMaxWidth().padding(top = 6.dp)

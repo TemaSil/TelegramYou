@@ -231,6 +231,7 @@ fun TelegramYouNavHost(
             onReact = { music?.react(it) },
             onReply = { music?.reply(it) },
             onPlaySaved = { music?.playSaved(it) },
+            onDownloadTrack = { music?.downloadTrack(it) },
             onDownloadAll = { music?.let { m -> m.downloadChat(m.state.value.queue.chatId) } },
             onNoticeShown = { music?.onNoticeShown() },
             audioSession = { music?.audioSessionId ?: 0 },

@@ -31,6 +31,7 @@ import android.media.audiofx.AudioEffect
 import kotlinx.coroutines.withContext
 import com.telegramyou.app.telegram.model.SharedMediaKind
 import com.telegramyou.app.telegram.model.Track
+import com.telegramyou.app.telegram.model.DownloadOutcome
 import com.telegramyou.app.telegram.model.asTrack
 import com.telegramyou.app.telegram.model.nextMusicSpeed
 import kotlinx.coroutines.CoroutineScope
@@ -399,6 +400,7 @@ class MusicPlayer(
     fun stop() {
         keepPosition()
         sleeper?.cancel()
+        downloads?.cancel()
         starting?.cancel()
         prefetching?.cancel()
         warmedFileId = null
@@ -524,7 +526,7 @@ class MusicPlayer(
     fun reply(text: String) {
         val track = _state.value.track ?: return
         val body = text.trim()
-        if (body.isEmpty() || track.chatId <= 0) return
+        if (body.isEmpty() || !isMusicChat(track.chatId)) return
         scope.launch {
             val done = runCatching { repository.sendText(track.chatId, body, replyToId = track.messageId) }.isSuccess
             _state.update { it.copy(notice = if (done) tr("Replied to ${track.title}", "Ответ на ${track.title} отправлен") else tr("Could not send the reply", "Не удалось отправить ответ")) }
@@ -690,32 +692,82 @@ class MusicPlayer(
      * connection: paged through to the first, then downloaded one by one,
      * the progress in [NowPlaying.offline].
      */
-    fun downloadChat(chatId: Long) {
-        if (_state.value.offline != null) return
-        scope.launch {
-            val all = mutableListOf<ChatMessage>()
-            var before = 0L
-            while (true) {
-                val page = runCatching { repository.sharedMedia(chatId, SharedMediaKind.Music, before, PAGE) }
-                    .getOrDefault(emptyList())
-                all += page
-                if (page.size < PAGE) break
-                before = page.last().id
-            }
-            val files = all.mapNotNull { it.asTrack()?.takeIf { track -> track.path == null && track.fileId != null } }
-                .distinctBy { it.fileId }
-            _state.update { it.copy(offline = OfflineProgress(chatId, 0, files.size)) }
-            files.forEachIndexed { index, track ->
-                // Into Downloads, where each can be paused, and where they
-                // are listed afterwards.
-                runCatching { repository.downloadToList(track.chatId, track.messageId, track.fileId!!) }
-                _state.update { it.copy(offline = OfflineProgress(chatId, index + 1, files.size)) }
-            }
-            _state.update {
-                it.copy(
-                    offline = null,
-                    notice = if (files.isEmpty()) tr("All of it is on the phone already", "Всё уже на телефоне") else tr("${files.size} tracks downloaded", "Скачано треков: ${files.size}")
-                )
+    fun downloadChat(chatId: Long) = enqueueDownloads(chatId, null)
+
+    fun downloadTrack(track: Track) {
+        if (track.fileId != null) enqueueDownloads(track.chatId, track)
+    }
+
+    private var downloads: Job? = null
+
+    private fun enqueueDownloads(chatId: Long, single: Track?) {
+        if (!isMusicChat(chatId)) return
+        if (downloads?.isActive == true) {
+            _state.update { it.copy(notice = tr("A download is already running", "Загрузка уже идёт")) }
+            return
+        }
+        val source = repository
+        downloads = scope.launch {
+            _state.update { it.copy(offline = OfflineProgress(chatId, 0, 0)) }
+            try {
+                val files = linkedMapOf<Int, Track>()
+                if (single != null) {
+                    single.fileId?.let { files[it] = single }
+                } else {
+                    var before = 0L
+                    while (true) {
+                        val page = source.sharedMedia(chatId, SharedMediaKind.Music, before, PAGE)
+                        for (message in page) {
+                            val track = message.asTrack() ?: continue
+                            val id = track.fileId ?: continue
+                            files[id] = track
+                        }
+                        if (page.size < PAGE) break
+                        val next = page.last().id
+                        check(next != before && next != 0L)
+                        before = next
+                    }
+                }
+                if (single == null) withContext(Dispatchers.IO) {
+                    files.entries.removeAll { it.value.path?.let(::exists) == true }
+                }
+                var done = 0
+                var failed = 0
+                var stopped = 0
+                for ((id, track) in files) {
+                    _state.update { it.copy(offline = OfflineProgress(chatId, done + failed + stopped, files.size)) }
+                    val result = try {
+                        source.downloadToList(track.chatId, track.messageId, id)
+                    } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                        throw cancelled
+                    } catch (_: Exception) {
+                        DownloadOutcome.Failed
+                    }
+                    when (result) {
+                        is DownloadOutcome.Done -> {
+                            done++
+                            if (single != null && repository === source) {
+                                _state.update { it.copy(queue = it.queue.withPath(track, result.path)) }
+                            }
+                        }
+                        DownloadOutcome.Failed -> failed++
+                        DownloadOutcome.Stopped -> stopped++
+                    }
+                }
+                val notice = when {
+                    files.isEmpty() -> tr("All of it is on the phone already", "Всё уже на телефоне")
+                    single != null && stopped > 0 -> null
+                    single != null && failed > 0 -> tr("Could not download track", "Не удалось скачать трек")
+                    single != null -> tr("Track downloaded", "Трек скачан")
+                    else -> tr("Downloaded $done of ${files.size}", "Скачано $done из ${files.size}")
+                }
+                _state.update { it.copy(notice = notice) }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                _state.update { it.copy(notice = tr("Could not load tracks", "Не удалось получить список треков")) }
+            } finally {
+                if (repository === source) _state.update { it.copy(offline = null) }
             }
         }
     }
@@ -752,12 +804,10 @@ class MusicPlayer(
         _state.update { it.copy(isLoading = true, positionMs = 0, bufferedMs = 0, durationMs = track.durationSeconds * 1000L, coverSeed = null) }
         fetchCover(track)
         exo?.pause()
-        val onPhone = track.path?.let { exists(it) } == true
-        // Not on the phone: played as it downloads (1.9) where the backend
-        // can, rather than fetched whole first — the log showed tracks
-        // skipped past while they were still "fetching".
-        val streamed = !onPhone && track.fileId != null && repository.canStream
         starting = scope.launch {
+            val onPhone = track.path?.let { withContext(Dispatchers.IO) { exists(it) } } == true
+            // Stream remote audio when the backend supports it.
+            val streamed = !onPhone && track.fileId != null && repository.canStream
             // Once more after a moment if the fetch fails: a download that
             // failed used to leave the player silent with nothing said, which
             // read as music stopping by itself.
@@ -834,7 +884,7 @@ class MusicPlayer(
         if (!player.isPlaying || state.sleep == SleepTimer.EndOfTrack) return
         val next = state.queue.nextAudioToWarm() ?: return
         val fileId = next.fileId ?: return
-        if (fileId == warmedFileId || next.path?.let { exists(it) } == true) return
+        if (fileId == warmedFileId) return
         val source = repository
         if (source.canStream) {
             if (player.totalBufferedDuration < 8_000 && player.bufferedPercentage < 100) return
@@ -844,6 +894,7 @@ class MusicPlayer(
         prefetching?.cancel()
         warmedFileId = fileId
         prefetching = scope.launch {
+            if (next.path?.let { withContext(Dispatchers.IO) { exists(it) } } == true) return@launch
             if (source.canStream) {
                 try {
                     source.warmAudioPrefix(fileId)
@@ -884,10 +935,6 @@ class MusicPlayer(
     }
 
     private companion object {
-        /** The queue's chat id for "My music", every chat's tracks. */
-        const val MY_MUSIC = -1L
-        /** The queue's chat id for a collection of the music library. */
-        const val LIBRARY = -2L
         const val PAGE = 50
         const val PREFETCH_WITHIN = 3
         const val RESTART_WITHIN_MS = 3_000L
@@ -900,3 +947,10 @@ class MusicPlayer(
         const val FETCH_RETRY_MS = 2_000L
     }
 }
+
+/** The queue's chat id for "My music", every chat's tracks. */
+private const val MY_MUSIC = -1L
+/** The queue's chat id for a collection of the music library. */
+private const val LIBRARY = -2L
+
+internal fun isMusicChat(id: Long) = id != 0L && id != MY_MUSIC && id != LIBRARY
