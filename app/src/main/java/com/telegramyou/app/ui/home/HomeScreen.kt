@@ -37,6 +37,9 @@ import com.telegramyou.app.update.LocalAppUpdates
 import com.telegramyou.app.update.UpdateState
 import androidx.compose.material3.BadgedBox
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.flow.collectLatest
+import com.telegramyou.app.ui.components.liveFeedCandidate
 import androidx.activity.compose.BackHandler
 import androidx.compose.material3.FloatingActionButtonMenu
 import androidx.compose.material3.FloatingActionButtonMenuItem
@@ -702,6 +705,7 @@ fun HomeScreen(
                                     birthdayCard = if (isAll) state.birthdayCard else null,
                                     onBirthdayCardDismissed = onBirthdayCardDismissed,
                                     chatFeed = settings.chatFeed,
+                                    currentPage = current,
                                     shapedAvatars = settings.shapedAvatars,
                                     // A sideways drag is the pager's where there
                                     // is one; see ChatListRow.
@@ -826,6 +830,7 @@ private fun ChatListPage(
     onNearEnd: () -> Unit,
     archiveSummary: String?,
     chatFeed: Boolean,
+    currentPage: Boolean,
     shapedAvatars: Boolean,
     swipeActions: Boolean,
     opensOutOfRows: Boolean,
@@ -845,6 +850,35 @@ private fun ChatListPage(
     bottom: Dp
 ) {
     val listState = rememberLazyListState()
+    var liveId by remember { mutableStateOf<Long?>(null) }
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val animateFeed = chatFeed && currentPage && !com.telegramyou.app.ui.motion.LocalReduceMotion.current
+    LaunchedEffect(animateFeed, listState, lifecycle) {
+        liveId = null
+        if (!animateFeed) return@LaunchedEffect
+        lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.RESUMED) {
+            var turn = 0
+            snapshotFlow { listState.isScrollInProgress }.collectLatest { scrolling ->
+                if (scrolling) return@collectLatest
+                try {
+                    while (true) {
+                        kotlinx.coroutines.delay(3600)
+                        val info = listState.layoutInfo
+                        val visible = info.visibleItemsInfo.filter {
+                            it.contentType == "live-chat" && it.offset >= info.viewportStartOffset &&
+                                it.offset + it.size <= info.viewportEndOffset
+                        }
+                        if (visible.isEmpty()) continue
+                        liveId = visible[turn++ % visible.size].key as? Long
+                        kotlinx.coroutines.delay(3200)
+                        liveId = null
+                    }
+                } finally {
+                    liveId = null
+                }
+            }
+        }
+    }
     // Near the end rather than at it, so the next chats are on their way
     // before the last row is reached. derivedStateOf keeps a scroll from
     // recomposing the page for every pixel.
@@ -924,13 +958,16 @@ private fun ChatListPage(
         groupChats(chats) { it.isPinned }.forEach { group ->
             val start = nextPosition
             nextPosition += group.size
-            itemsIndexed(group, key = { _, chat -> chat.id }) { index, chat ->
+            itemsIndexed(group, key = { _, chat -> chat.id }, contentType = { index, chat ->
+                if (chatFeed && liveFeedCandidate(chat, start + index)) "live-chat" else null
+            }) { index, chat ->
                 ChatListRow(
                     chat = chat,
                     index = index,
                     count = group.size,
                     feed = chatFeed,
                     feedPosition = start + index,
+                    live = chat.id == liveId,
                     shapedAvatar = shapedAvatars,
                     swipeActions = swipeActions,
                     selected = chat.id == selectedChatId,

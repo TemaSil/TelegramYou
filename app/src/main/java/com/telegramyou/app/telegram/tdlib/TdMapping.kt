@@ -233,20 +233,29 @@ internal fun feedPreview(message: JSONObject?): com.telegramyou.app.telegram.mod
         }
     ) return com.telegramyou.app.telegram.model.FeedPreview(tr("Spoiler", "Спойлер"))
     // Never initiate downloads just because a folder is displayed.
-    val path = when (kind) {
+    val media = when (kind) {
         "messagePhoto" -> {
             val sizes = content.optJSONObject("photo")?.optJSONArray("sizes")
             ((sizes?.length() ?: 0) - 1 downTo 0).firstNotNullOfOrNull {
-                sizes?.optJSONObject(it)?.optJSONObject("photo")?.localPathIfDownloaded()
+                sizes?.optJSONObject(it)?.let { size ->
+                    size.optJSONObject("photo")?.localPathIfDownloaded()?.let { it to size }
+                }
             }
         }
-        "messageVideo" -> content.optJSONObject("video")?.optJSONObject("thumbnail")
-            ?.optJSONObject("file")?.localPathIfDownloaded()
+        "messageVideo" -> content.optJSONObject("video")?.optJSONObject("thumbnail")?.let { thumb ->
+            thumb.optJSONObject("file")?.localPathIfDownloaded()?.let { it to thumb }
+        }
         else -> null
+    }
+    val path = media?.first
+    val ratio = media?.second?.let {
+        val width = it.optInt("width")
+        val height = it.optInt("height")
+        if (width > 0 && height > 0) width.toFloat() / height else null
     }
     val caption = content.optJSONObject("caption")?.optString("text")?.takeIf { it.isNotBlank() }
     if (path == null && caption == null) return null
-    return com.telegramyou.app.telegram.model.FeedPreview(caption, path)
+    return com.telegramyou.app.telegram.model.FeedPreview(caption, path, ratio)
 }
 
 internal fun previewText(message: JSONObject?): String {

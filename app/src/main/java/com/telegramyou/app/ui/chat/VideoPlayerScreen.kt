@@ -316,6 +316,8 @@ fun VideoPage(
                             else -> toggleChrome()
                         }
                     },
+                    // A hold must not fall through to a tap and hide paused controls.
+                    onLongPress = {},
                     onTap = { if (captionOpen) captionOpen = false else toggleChrome() }
                 )
             }

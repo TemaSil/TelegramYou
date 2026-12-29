@@ -229,7 +229,11 @@ data class ConversationBackground(
 )
 
 /** Optional safe caption or cached artwork for the experimental feed. */
-data class FeedPreview(val excerpt: String? = null, val photoPath: String? = null)
+data class FeedPreview(
+    val excerpt: String? = null,
+    val photoPath: String? = null,
+    val aspectRatio: Float? = null
+)
 
 /** The account's own last message in a chat, as the row's ticks show it. */
 enum class LastMessageStatus { Sending, Sent, Read, Failed }
