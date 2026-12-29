@@ -218,7 +218,7 @@ class DemoTelegramClient(
     // Private chats with people can be emptied on both sides, as on Telegram;
     // bots, Saved Messages, groups and channels cannot.
     private val _chats = MutableStateFlow(
-        seedChats().map { chat ->
+        seedChats().map { it.localizedDemoTime() }.map { chat ->
             val withPerson = !chat.isGroup && !chat.isChannel && !chat.isSavedMessages && !chat.isBot
             if (withPerson) chat.copy(canDeleteForEveryone = true) else chat
         }
@@ -915,7 +915,7 @@ class DemoTelegramClient(
                 id = id,
                 title = contact.displayName,
                 lastMessage = "",
-                timestampLabel = "now",
+                timestampLabel = tr("now", "сейчас"),
                 avatarColor = contact.id,
                 canDeleteForEveryone = true
             )
@@ -2870,18 +2870,45 @@ class DemoTelegramClient(
                     chat.copy(
                         lastMessage = when (type) {
                             MessageContentType.Document -> "📎 ${fileName ?: "File"}"
-                            MessageContentType.Photo -> "🖼 Photo"
+                            MessageContentType.Photo -> tr("🖼 Photo", "🖼 Фото")
                             MessageContentType.Poll -> "📊 $text"
                             else -> text
                         },
-                        timestampLabel = "now",
+                        timestampLabel = tr("now", "сейчас"),
                         unreadCount = 0,
                         // One tick: the demo's other side never reads.
                         lastMessageStatus = if (chat.isSavedMessages) null else LastMessageStatus.Sent
                     )
                 } else chat
-            }.sortedByDescending { it.timestampLabel == "now" }
+            }.sortedByDescending { it.timestampLabel == tr("now", "сейчас") }
         }
+    }
+
+    // The demo client outlives the activity when Android switches app languages.
+    fun refreshDemoLabels() {
+        _chats.update { rows ->
+            rows.map { row ->
+                val chat = row.localizedDemoTime()
+                if (chat.lastMessage in listOf("🖼 Photo", "🖼 Фото") &&
+                    chatMessages[chat.id]?.lastOrNull()?.contentType == MessageContentType.Photo
+                ) chat.copy(lastMessage = tr("🖼 Photo", "🖼 Фото")) else chat
+            }
+        }
+    }
+
+    private fun ChatPreview.localizedDemoTime(): ChatPreview {
+        val label = when (timestampLabel) {
+            "now", "сейчас" -> tr("now", "сейчас")
+            "Yesterday", "Вчера" -> tr("Yesterday", "Вчера")
+            "Mon", "пн" -> tr("Mon", "пн")
+            "Sun", "вс" -> tr("Sun", "вс")
+            "Sat", "сб" -> tr("Sat", "сб")
+            "Fri", "пт" -> tr("Fri", "пт")
+            "Thu", "чт" -> tr("Thu", "чт")
+            "Wed", "ср" -> tr("Wed", "ср")
+            else -> return this
+        }
+        return copy(timestampLabel = label)
     }
 
     private fun seedChats(): List<ChatPreview> = listOf(
@@ -3057,7 +3084,7 @@ class DemoTelegramClient(
                     id = id,
                     title = title,
                     lastMessage = firstLine,
-                    timestampLabel = "now",
+                    timestampLabel = tr("now", "сейчас"),
                     isGroup = isGroup,
                     isChannel = isChannel,
                     avatarColor = title.hashCode().toLong()

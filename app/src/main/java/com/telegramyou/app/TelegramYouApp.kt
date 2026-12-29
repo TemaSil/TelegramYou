@@ -84,6 +84,11 @@ class TelegramYouApp : Application() {
     var isSwitchedToDemo: Boolean = false
         private set
 
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        demoClients.values.forEach { it.refreshDemoLabels() }
+    }
+
     override fun onCreate() {
         super.onCreate()
         // First, so a crash anywhere after it is kept; see CrashLog.

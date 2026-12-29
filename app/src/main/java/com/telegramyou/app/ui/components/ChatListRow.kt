@@ -45,8 +45,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Shape
@@ -166,10 +164,12 @@ fun ChatListRow(
 
     val cover = if (feed && chat.draft.isBlank()) chat.feedPreview?.photoPath else null
     val compactFeed = feed && with(androidx.compose.ui.platform.LocalDensity.current) {
-        fontScale > 1.15f || androidx.compose.ui.platform.LocalWindowInfo.current.containerSize.width < 360.dp.roundToPx()
+        fontScale > 1.3f || androidx.compose.ui.platform.LocalWindowInfo.current.containerSize.width < 320.dp.roundToPx()
     }
-    val diameter = if (feed) feedDiameter(chat, feedPosition).coerceAtMost(if (compactFeed) 104 else 152) else 52
-    val illustrated = feed && diameter >= 132
+    val diameter = if (feed) feedDiameter(chat, feedPosition).coerceAtMost(if (compactFeed) 88 else 168) else 52
+    val message = chat.feedPreview?.excerpt ?: chat.lastMessage
+    val inCircle = feed && !compactFeed && chat.draft.isBlank() && message.isNotBlank()
+    val illustrated = feed && diameter >= 148
     val row: @Composable () -> Unit = {
         val avatar: @Composable () -> Unit = {
             AvatarBubble(
@@ -182,7 +182,7 @@ fun ChatListRow(
                     onLongClick = onPreview
                 ),
                 seed = chat.avatarColor,
-                size = diameter.dp,
+                size = if (inCircle) 48.dp else diameter.dp,
                 shape = if (shapedAvatar && !feed) {
                     materialShapeAt(avatarShapeIndex(chat.avatarColor, SHAPE_COUNT))
                 } else {
@@ -337,7 +337,7 @@ fun ChatListRow(
         if (feed) {
             FeedCard(
                 chat, selected, onClick, if (onMutedChange == null) null else ({ menuOpen = true }),
-                avatar, title, metadata, preview, feedPosition, cover, live && !menuOpen && !chat.isTyping && (!compactFeed || cover != null)
+                avatar, title, metadata, preview, feedPosition, cover, live && !menuOpen, diameter, if (inCircle) message else null
             )
         } else {
             SegmentedListItem(
@@ -568,12 +568,13 @@ private fun SwipeAction(
 
 // Keep sizes stable while typing and give neighbouring chats different silhouettes.
 internal fun feedDiameter(chat: ChatPreview, position: Int): Int = when {
-    chat.draft.isNotBlank() || chat.isSavedMessages -> 88
-    position % 5 == 0 -> 152
-    position % 5 == 2 -> 136
-    position % 5 == 4 -> 112
-    chat.feedPreview?.photoPath != null -> 104
-    else -> 80
+    chat.draft.isNotBlank() -> 88
+    chat.isSavedMessages -> 124
+    position % 5 == 0 -> 168
+    position % 5 == 2 -> 148
+    position % 5 == 4 -> 136
+    position % 5 == 3 -> 128
+    else -> 116
 }
 
 internal fun liveFeedCandidate(chat: ChatPreview, position: Int): Boolean {
@@ -584,6 +585,7 @@ internal fun liveFeedCandidate(chat: ChatPreview, position: Int): Boolean {
 }
 
 @Composable
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 private fun FeedCard(
     chat: ChatPreview,
     selected: Boolean,
@@ -595,80 +597,76 @@ private fun FeedCard(
     preview: @Composable () -> Unit,
     position: Int,
     cover: String?,
-    live: Boolean
+    live: Boolean,
+    diameter: Int,
+    message: String?
 ) {
     val colors = MaterialTheme.colorScheme
-    val inside = live && liveFeedCandidate(chat, position)
-    val progress by androidx.compose.animation.core.animateFloatAsState(
-        if (inside) 1f else 0f, androidx.compose.animation.core.tween(420), label = "liveChat"
-    )
+    val right = position % 2 == 1
     val bubble: @Composable () -> Unit = {
-        Box {
-            // Start the shared typing morph from the circular resting shape.
-            androidx.compose.runtime.CompositionLocalProvider(LocalShapedAvatars provides false) {
-                avatar()
+        if (message == null) {
+            androidx.compose.runtime.CompositionLocalProvider(LocalShapedAvatars provides false) { avatar() }
+        } else {
+            val (background, ink) = when (position % 3) {
+                0 -> colors.primaryContainer to colors.onPrimaryContainer
+                1 -> colors.surfaceContainerHigh to colors.onSurface
+                else -> colors.tertiaryContainer to colors.onTertiaryContainer
             }
-            // The original avatar owns taps and long presses throughout the transition.
-            if (!chat.isTyping && progress > 0f) {
-                Box(Modifier.matchParentSize().graphicsLayer {
-                    alpha = progress
-                    scaleX = .84f + .16f * progress
+            val progress by androidx.compose.animation.core.animateFloatAsState(
+                if (live && !chat.isTyping) 1f else 0f,
+                animationSpec = MaterialTheme.motionScheme.slowEffectsSpec(),
+                label = "feedEmphasis"
+            )
+            Box(
+                Modifier.size(diameter.dp).graphicsLayer {
+                    scaleX = 1f + .035f * progress
                     scaleY = scaleX
-                    translationY = size.height * .08f * (1f - progress)
-                }.clip(CircleShape).background(colors.primaryContainer).clearAndSetSemantics {},
-                    contentAlignment = Alignment.Center) {
-                    if (cover != null) {
-                        coil3.compose.AsyncImage(
-                            model = java.io.File(cover), contentDescription = null,
-                            contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                            modifier = Modifier.fillMaxSize()
-                        )
-                    } else {
-                        Text(chat.feedPreview?.excerpt ?: chat.lastMessage,
-                            style = MaterialTheme.typography.titleSmall,
-                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                            maxLines = 3, overflow = TextOverflow.Ellipsis,
-                            color = colors.onPrimaryContainer, modifier = Modifier.padding(18.dp))
-                    }
+                }.clip(CircleShape).background(background),
+                contentAlignment = Alignment.Center
+            ) {
+                if (cover != null) {
+                    coil3.compose.AsyncImage(
+                        model = java.io.File(cover), contentDescription = null,
+                        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                    Box(Modifier.matchParentSize().background(androidx.compose.ui.graphics.Color.Black.copy(alpha = .62f)))
                 }
+                // A centred rectangle 76% wide and 56% tall fits inside the circle.
+                val style = when {
+                    diameter >= 148 && message.length <= 18 -> MaterialTheme.typography.titleLarge
+                    diameter >= 136 -> MaterialTheme.typography.titleMedium
+                    else -> MaterialTheme.typography.titleSmall
+                }
+                val lines = with(androidx.compose.ui.platform.LocalDensity.current) {
+                    (diameter.dp.toPx() * .56f / style.lineHeight.toPx()).toInt().coerceIn(1, 4)
+                }
+                Text(
+                    message, style = style, maxLines = lines, overflow = TextOverflow.Ellipsis,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    color = if (cover == null) ink else androidx.compose.ui.graphics.Color.White,
+                    modifier = Modifier.fillMaxWidth(.76f)
+                )
             }
         }
     }
-    val right = position % 2 == 1
     androidx.compose.material3.Surface(
         color = if (selected) colors.secondaryContainer else colors.surface,
         modifier = Modifier.fillMaxWidth().semantics { this.selected = selected }
             .clip(MaterialTheme.shapes.extraLarge)
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
     ) {
-        Row(Modifier.padding(horizontal = 8.dp, vertical = 12.dp),
+        Row(Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically) {
             if (!right) bubble()
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (message != null) {
+                    androidx.compose.runtime.CompositionLocalProvider(LocalShapedAvatars provides false) { avatar() }
+                }
                 title()
                 metadata()
-                androidx.compose.material3.ProvideTextStyle(MaterialTheme.typography.bodyLarge) {
-                    Box(Modifier.graphicsLayer {
-                        alpha = if (cover == null && !chat.isTyping) 1f - progress else 1f
-                    }) {
-                        if (chat.isTyping) {
-                            Text(chat.draft.ifBlank { chat.feedPreview?.excerpt ?: chat.lastMessage },
-                                maxLines = if (chat.draft.isNotBlank()) 1 else if (chat.isChannel) 5 else 3,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.clearAndSetSemantics {}.alpha(0f))
-                        }
-                        preview()
-                    }
-                }
-                if (cover != null) {
-                    coil3.compose.AsyncImage(
-                        model = java.io.File(cover), contentDescription = null,
-                        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                        modifier = Modifier.size(if ((chat.feedPreview?.aspectRatio ?: 1f) > 1.6f) 72.dp else 56.dp)
-                            .graphicsLayer { alpha = 1f - progress }.clip(CircleShape)
-                    )
-                }
+                if (message == null || chat.isTyping) preview()
             }
             if (right) bubble()
         }

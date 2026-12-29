@@ -122,7 +122,8 @@ channel subscriptions and Telegram’s availability rules. Opening a post
 updates the news reading position unless Ghost mode hides read receipts.
 Scrolling past a preview leaves it alone.
 
-**Appearance → Chat feed** changes the chat list independently. Both options
+**Appearance → Chat feed** shows message excerpts inside circles beside the chat avatars.
+Large font sizes keep the text beside the avatar for readability. Both options
 start off. See the [draft update notes](V5-NOTES.md).
 
 ## For developers
