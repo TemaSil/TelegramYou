@@ -121,7 +121,7 @@ It installs as a separate app.
 | Android | Compile SDK 37.2, target SDK 35, minimum SDK 26 (Android 8.0) |
 | UI | Jetpack Compose alpha BOM 2026.12.00, Material 3 Expressive and adaptive navigation suite 1.6.0-alpha02 |
 | App libraries | Lifecycle 2.11.1, Media3 1.11.1, Coil 3.6.3, CameraX 1.6.2, DataStore 1.2.1, libphonenumber 9.0.44 |
-| Telegram | TDLib JSONJava, pinned to `tdlib-java-d1085f9` |
+| Telegram | TDLib JSONJava, pinned to `tdlib-java-61f2c63` |
 | Tests | JVM tests in `:core` and `:app`, Android UI Automator 2.4.1 |
 
 See the [roadmap](ROADMAP.md), [architecture](ARCHITECTURE.md) and

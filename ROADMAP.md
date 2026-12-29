@@ -832,7 +832,7 @@ splits in three.
 
 - [x] TDLib wired through `JsonClient`, demo backend for offline work
 - [x] Build TDLib workflow (`JSONJava`) publishing the native libraries
-- [x] Unpack `tdlib-java-d1085f9` into `app/src/main/jniLibs/` — `fetchTdlib` in `app/build.gradle.kts` does it for every live build
+- [x] Unpack `tdlib-java-61f2c63` into `app/src/main/jniLibs/` — `fetchTdlib` in `app/build.gradle.kts` does it for every live build
 - [x] CI that builds the APK on push
 - [x] Tests over the pure logic (message grouping); backends still untested
 

@@ -458,8 +458,8 @@ dependencies {
 // is refused rather than packaged. Bumping TDLib means running that workflow
 // and changing both lines together; `sha256sum tdlib-jnilibs-java.zip` gives
 // the second.
-val tdlibRelease = "tdlib-java-d1085f9"
-val tdlibSha256 = "05b7f02abbd95d8b8c4375f934fdf81efc949ea46f6adbcf837146a1c1e50d18"
+val tdlibRelease = "tdlib-java-61f2c63"
+val tdlibSha256 = "4dfeb175c52c07e28334b6159018fc4b0224037b47903b6f1a8eb09eb1809238"
 
 /**
  * Downloads, verifies and unpacks the TDLib release.
