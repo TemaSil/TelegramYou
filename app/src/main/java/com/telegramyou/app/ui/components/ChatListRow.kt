@@ -146,7 +146,7 @@ fun ChatListRow(
      */
     selected: Boolean = false,
     feed: Boolean = false,
-    feedLead: Boolean = false
+    feedPosition: Int = 0
 ) {
     var menuOpen by remember { mutableStateOf(false) }
     val shapes = ListItemDefaults.segmentedShapes(index = index, count = count)
@@ -168,7 +168,18 @@ fun ChatListRow(
     )
 
     val cover = if (feed && chat.draft.isBlank()) chat.feedPreview?.photoPath else null
-    val illustrated = feedLead || cover != null
+    val feedLead = feed && feedPosition == 0
+    val composition = when {
+        feedLead -> FeedLayout.Cover
+        !feed -> FeedLayout.Inline
+        else -> when (feedPosition % 6) {
+            1, 4 -> FeedLayout.Inline
+            2, 0 -> FeedLayout.Portrait
+            3 -> if (cover != null) FeedLayout.Panorama else FeedLayout.Quote
+            else -> if (cover != null) FeedLayout.Cover else FeedLayout.Quote
+        }
+    }
+    val illustrated = composition == FeedLayout.Cover
     val row: @Composable () -> Unit = {
         val avatar: @Composable () -> Unit = {
             AvatarBubble(
@@ -339,7 +350,7 @@ fun ChatListRow(
         if (feed) {
             FeedCard(
                 chat, selected, onClick, if (onMutedChange == null) null else ({ menuOpen = true }),
-                avatar, title, metadata, preview, illustrated, cover
+                avatar, title, metadata, preview, composition, cover
             )
         } else {
             SegmentedListItem(
@@ -568,6 +579,8 @@ private fun SwipeAction(
     }
 }
 
+private enum class FeedLayout { Cover, Inline, Portrait, Quote, Panorama }
+
 /** Keep the same actions, avatar morph, draft priority and receipt semantics as the list. */
 @Composable
 private fun FeedCard(
@@ -579,25 +592,36 @@ private fun FeedCard(
     title: @Composable () -> Unit,
     metadata: @Composable () -> Unit,
     preview: @Composable () -> Unit,
-    illustrated: Boolean,
+    composition: FeedLayout,
     cover: String?
 ) {
     val colors = MaterialTheme.colorScheme
-    val shape = if (selected) MaterialTheme.shapes.extraLarge else androidx.compose.ui.graphics.RectangleShape
+    val illustrated = composition == FeedLayout.Cover
+    val portrait = composition == FeedLayout.Portrait
+    val quote = composition == FeedLayout.Quote
+    val shape = when {
+        selected -> MaterialTheme.shapes.extraLarge
+        quote -> androidx.compose.foundation.shape.RoundedCornerShape(32.dp, 32.dp, 32.dp, 6.dp)
+        else -> androidx.compose.ui.graphics.RectangleShape
+    }
     androidx.compose.material3.Surface(
-        color = if (selected) colors.secondaryContainer else colors.surface,
+        color = when {
+            selected -> colors.secondaryContainer
+            quote -> colors.surfaceContainerHigh
+            else -> colors.surface
+        },
         shape = shape,
         modifier = Modifier.fillMaxWidth().semantics { this.selected = selected }
             .clip(shape)
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
     ) {
-        Column(Modifier.padding(horizontal = 10.dp, vertical = 18.dp),
+        Column(Modifier.padding(horizontal = if (quote) 20.dp else 10.dp, vertical = 18.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                if (!illustrated) avatar()
+                if (!illustrated && !portrait) avatar()
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     title()
-                    if (illustrated) metadata()
+                    if (illustrated || portrait) metadata()
                 }
                 if (illustrated) {
                     // The entire spread opens the chat. Keep one accessibility action.
@@ -605,11 +629,32 @@ private fun FeedCard(
                         .background(colors.primary, CircleShape), contentAlignment = Alignment.Center) {
                         Icon(Symbols.ArrowUpward, null, Modifier.size(32.dp).rotate(45f), tint = colors.onPrimary)
                     }
-                } else metadata()
+                } else if (portrait) avatar() else metadata()
+            }
+            if (cover != null && !illustrated) {
+                val imageShape = when (composition) {
+                    FeedLayout.Panorama -> CircleShape
+                    FeedLayout.Portrait -> androidx.compose.foundation.shape.RoundedCornerShape(64.dp, 10.dp, 64.dp, 10.dp)
+                    else -> MaterialTheme.shapes.extraLarge
+                }
+                coil3.compose.AsyncImage(
+                    model = java.io.File(cover), contentDescription = null,
+                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                    modifier = Modifier.fillMaxWidth().aspectRatio(when (composition) {
+                        FeedLayout.Portrait -> 1.25f
+                        FeedLayout.Panorama -> 2.2f
+                        else -> 1.7f
+                    }).clip(imageShape)
+                )
             }
             val typography = MaterialTheme.typography
             androidx.compose.material3.ProvideTextStyle(
-                if (chat.isChannel) typography.titleMedium else typography.bodyLarge
+                when {
+                    quote -> typography.titleLarge
+                    portrait -> typography.titleMedium
+                    chat.isChannel -> typography.titleMedium
+                    else -> typography.bodyLarge
+                }
             ) {
                 // Reserve the excerpt's height while typing so later cards don't jump.
                 Box {

@@ -920,14 +920,17 @@ private fun ChatListPage(
                 Spacer(Modifier.height(12.dp))
             }
         }
+        var nextPosition = 0
         groupChats(chats) { it.isPinned }.forEach { group ->
+            val start = nextPosition
+            nextPosition += group.size
             itemsIndexed(group, key = { _, chat -> chat.id }) { index, chat ->
                 ChatListRow(
                     chat = chat,
                     index = index,
                     count = group.size,
                     feed = chatFeed,
-                    feedLead = chatFeed && chat.id == chats.firstOrNull()?.id,
+                    feedPosition = start + index,
                     shapedAvatar = shapedAvatars,
                     swipeActions = swipeActions,
                     selected = chat.id == selectedChatId,

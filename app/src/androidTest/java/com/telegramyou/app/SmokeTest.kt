@@ -4764,6 +4764,23 @@ class SmokeTest {
             waitFor(By.text("Material Design"), "the work folder feed")
             screenshot("52o-work-feed")
             tap(By.text("All"))
+            waitFor(By.text("All"), "the all chats feed")
+            dragList(0.78, 0.39)
+            screenshot("52p-feed-scroll")
+            dragList(0.78, 0.45)
+            screenshot("52q-feed-next")
+            if (Build.VERSION.SDK_INT >= 33) {
+                val instrumentation = InstrumentationRegistry.getInstrumentation()
+                val locales = instrumentation.targetContext.getSystemService(android.app.LocaleManager::class.java)
+                val previous = locales.applicationLocales
+                try {
+                    instrumentation.runOnMainSync { locales.applicationLocales = android.os.LocaleList.forLanguageTags("ru") }
+                    waitFor(By.text("Чаты"), "the Russian feed")
+                    screenshot("52r-feed-ru")
+                } finally {
+                    instrumentation.runOnMainSync { locales.applicationLocales = previous }
+                }
+            }
         } finally {
             InstrumentationRegistry.getInstrumentation().runOnMainSync { app.appearance.setChatFeed(prior) }
         }
