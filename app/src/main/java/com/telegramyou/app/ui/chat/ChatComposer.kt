@@ -826,13 +826,16 @@ private fun RecordingRow(
             delay(RECORDING_TICK_MS)
         }
     }
-    val pulse = rememberInfiniteTransition(label = "recordingDot")
-    val dot by pulse.animateFloat(
-        initialValue = 1f,
-        targetValue = 0.25f,
-        animationSpec = infiniteRepeatable(tween(600), RepeatMode.Reverse),
-        label = "recordingDotAlpha"
-    )
+    val dot = if (com.telegramyou.app.ui.motion.LocalReduceMotion.current) {
+        1f
+    } else {
+        rememberInfiniteTransition(label = "recordingDot").animateFloat(
+            initialValue = 1f,
+            targetValue = 0.25f,
+            animationSpec = infiniteRepeatable(tween(600), RepeatMode.Reverse),
+            label = "recordingDotAlpha"
+        ).value
+    }
     val cancelReach = with(LocalDensity.current) { CANCEL_SLIDE.toPx() }
     Row(
         verticalAlignment = Alignment.CenterVertically,

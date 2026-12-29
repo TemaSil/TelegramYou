@@ -222,18 +222,21 @@ fun NewChatScreen(
                             ?.takeIf { it.isNotBlank() }
                             ?.let { handle -> { Text("@$handle") } },
                         leadingContent = {
-                            AvatarBubble(
-                                title = person.displayName,
-                                seed = person.avatarColor,
-                                size = 40.dp,
-                                shape = personShape(person.avatarColor),
-                                photoPath = person.photoPath
-                            )
+                            // Keep selection visible when the Create FAB floats above the keyboard.
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Checkbox(checked = checked, onCheckedChange = null)
+                                AvatarBubble(
+                                    title = person.displayName,
+                                    seed = person.avatarColor,
+                                    size = 40.dp,
+                                    shape = personShape(person.avatarColor),
+                                    photoPath = person.photoPath
+                                )
+                            }
                         },
-                        // The checkbox draws the state; the row takes the tap,
-                        // so the target is the whole row a thumb aims at and a
-                        // screen reader announces one checkbox, not two things.
-                        trailingContent = { Checkbox(checked = checked, onCheckedChange = null) },
                         modifier = Modifier.toggleable(
                             value = checked,
                             role = Role.Checkbox,

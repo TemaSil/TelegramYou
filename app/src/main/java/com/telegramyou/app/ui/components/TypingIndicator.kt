@@ -9,7 +9,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -33,26 +32,13 @@ fun TypingIndicator(
     modifier: Modifier = Modifier,
     color: Color = MaterialTheme.colorScheme.primary
 ) {
-    val transition = rememberInfiniteTransition(label = "typing")
-    // One driver for all three dots. Three separate animations would drift
-    // apart over a long conversation, and the phase offset below is what makes
-    // them a wave instead of a chorus.
-    val phase by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 3f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 1_200),
-            repeatMode = RepeatMode.Restart
-        ),
-        label = "typingPhase"
-    )
-
+    val phase = if (com.telegramyou.app.ui.motion.LocalReduceMotion.current) null else typingPhase()
     Canvas(modifier = modifier.size(width = 24.dp, height = 10.dp)) {
         val radius = size.height / 5f
         val spacing = size.width / 3f
         repeat(3) { index ->
             // Each dot is a third of a cycle behind the one before it.
-            val local = (phase - index).mod(3f)
+            val local = ((phase?.value ?: 0f) - index).mod(3f)
             // Up on the first third of its own cycle, down on the second, flat
             // for the rest — the pause is what keeps it from looking frantic.
             val lift = when {
@@ -67,8 +53,25 @@ fun TypingIndicator(
                     x = spacing * (index + 0.5f),
                     y = size.height / 2f - lift * radius
                 ),
-                alpha = 0.5f + lift * 0.5f
+                alpha = if (phase == null) 1f else 0.5f + lift * 0.5f
             )
         }
     }
+}
+
+@Composable
+private fun typingPhase(): androidx.compose.runtime.State<Float> {
+    val transition = rememberInfiniteTransition(label = "typing")
+    // One driver for all three dots. Three separate animations would drift
+    // apart over a long conversation, and the phase offset below is what makes
+    // them a wave instead of a chorus.
+    return transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 3f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1_200),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "typingPhase"
+    )
 }

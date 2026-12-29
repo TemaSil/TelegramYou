@@ -375,12 +375,10 @@ fun DownloadsScreen(
                         // Telegram's downloads, said once, where they look.
                         Text(
                             tr(
-                                "Downloaded files are kept in Telegram's storage on this phone, where file managers " +
-                                    "do not look. Save to Downloads puts a copy in the phone's Downloads folder. " +
-                                    "A file cleared from Telegram's storage stays on this list, to download again.",
-                                "Скачанное хранится в памяти Telegram на этом телефоне, куда файловые менеджеры " +
-                                    "не заглядывают. «Сохранить в Загрузки» кладёт копию в папку Downloads телефона. " +
-                                    "Файл, удалённый из памяти Telegram, остаётся в списке, чтобы скачать его снова."
+                                "Files stay in the app. Choose “Save to Downloads” to keep a copy on your phone. " +
+                                    "After clearing the cache, you can download them again here.",
+                                "Файлы хранятся в приложении. Чтобы оставить копию на телефоне, выберите «Сохранить в Загрузки». " +
+                                    "После очистки кеша файлы можно скачать здесь снова."
                             ),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,

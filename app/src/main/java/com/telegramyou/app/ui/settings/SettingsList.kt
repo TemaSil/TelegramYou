@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -185,7 +186,8 @@ fun SettingsItem(
         modifier = modifier,
         colors = ListItemDefaults.segmentedColors(containerColor = settingsRowColor()),
         leadingContent = leading,
-        trailingContent = trailing,
+        // A trailing slot reserves its width even below the switch.
+        trailingContent = if (below == null) trailing else null,
         supportingContent = if (summary != null || below != null) {
             {
                 Column {
@@ -194,7 +196,20 @@ fun SettingsItem(
                 }
             }
         } else null,
-        content = { Text(title, color = titleColor) }
+        content = {
+            if (below != null && trailing != null) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(title, color = titleColor, modifier = Modifier.weight(1f))
+                    trailing()
+                }
+            } else {
+                Text(title, color = titleColor)
+            }
+        }
     )
 }
 

@@ -13,7 +13,6 @@ import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -624,7 +623,9 @@ private fun MaterialGlassPreview() {
                     contentAlignment = Alignment.Center) {
                     Row(
                         Modifier.offset { IntOffset((fraction * travel).roundToInt(), 0) }
-                            .width(164.dp).height(64.dp).onSizeChanged { lens = it.width.toFloat() }
+                            // Limit the player to 56% of the preview, up to 260dp on tablets.
+                            .widthIn(min = 132.dp, max = 260.dp / .56f).fillMaxWidth(.56f)
+                            .height(64.dp).onSizeChanged { lens = it.width.toFloat() }
                             .then(glass?.playerSurface(32.dp, colors.surfaceContainerHigh, .56f) ?: Modifier),
                         horizontalArrangement = Arrangement.SpaceEvenly,
                         verticalAlignment = Alignment.CenterVertically

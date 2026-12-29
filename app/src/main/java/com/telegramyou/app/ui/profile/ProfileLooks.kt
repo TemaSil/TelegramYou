@@ -16,7 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DatePicker
@@ -208,7 +208,7 @@ internal fun EmojiStatusDialog(
                     columns = GridCells.Adaptive(STATUS_CELL),
                     modifier = Modifier.heightIn(max = 320.dp)
                 ) {
-                    items(list, key = { it }) { id ->
+                    itemsIndexed(list, key = { _, id -> id }) { index, id ->
                         val chosen = id == currentId
                         Box(
                             contentAlignment = Alignment.Center,
@@ -220,7 +220,7 @@ internal fun EmojiStatusDialog(
                                 )
                                 .clickable { onPick(id) }
                                 .semantics {
-                                    contentDescription = tr("Status $id", "Статус $id")
+                                    contentDescription = tr("Emoji status ${index + 1}", "Эмодзи-статус ${index + 1}")
                                     selected = chosen
                                 }
                         ) {
