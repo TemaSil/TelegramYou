@@ -4945,6 +4945,34 @@ class SmokeTest {
     }
 
     @Test
+    fun telegramPatternKeepsItsFillAndReadsCompressedPaths() {
+        val value = org.json.JSONObject("""
+            {"background":{"type":{"@type":"backgroundTypePattern","intensity":150,"is_inverted":true,
+                "fill":{"@type":"backgroundFillSolid","color":123}},
+                "document":{"document":{"id":25,"local":{"path":"/partial","is_downloading_completed":false}}}}}
+        """.trimIndent())
+        val bg = checkNotNull(com.telegramyou.app.telegram.tdlib.conversationBackground(value))
+        assertEquals(25, bg.fileId)
+        assertEquals(listOf(123), bg.colors)
+        assertEquals(100, bg.patternIntensity)
+        assertTrue(bg.inverted)
+        assertNull(bg.path)
+        val file = java.io.File.createTempFile("pattern", ".tgv", InstrumentationRegistry.getInstrumentation().targetContext.cacheDir)
+        try {
+            java.util.zip.GZIPOutputStream(file.outputStream()).bufferedWriter().use {
+                it.write("""<svg viewBox="0 0 100 50"><path d="M0 0H50V50H0Z"/></svg>""")
+            }
+            val mask = checkNotNull(com.telegramyou.app.ui.chat.readPattern(file))
+            assertEquals(255, android.graphics.Color.alpha(mask.getPixel(10, 10)))
+            assertEquals(0, android.graphics.Color.alpha(mask.getPixel(mask.width - 10, 10)))
+            file.writeText("broken")
+            assertNull(com.telegramyou.app.ui.chat.readPattern(file))
+        } finally {
+            file.delete()
+        }
+    }
+
+    @Test
     fun motionPhotosKeepTheirStillAndVideoSeparate() {
         val content = org.json.JSONObject("""
             {"@type":"messagePhoto","video":{"width":720,"height":960,"video":{"id":17}}}
@@ -4987,6 +5015,25 @@ class SmokeTest {
         assertEquals("More", expanded.first().text)
         assertTrue(expanded.first().heading)
         assertEquals(cards, expanded.drop(1))
+        val item = org.json.JSONObject().put("has_checkbox", true).put("is_checked", true)
+            .put("blocks", org.json.JSONArray().put(nested))
+        val list = org.json.JSONObject().put("@type", "pageBlockList").put("items", org.json.JSONArray().put(item))
+        val slideshow = org.json.JSONObject().put("@type", "pageBlockSlideshow")
+            .put("blocks", org.json.JSONArray().put(list))
+        message.put("blocks", org.json.JSONArray().put(slideshow))
+        val nestedCards = com.telegramyou.app.telegram.tdlib.richMessageBlocks(content)
+        assertEquals("☑ More", nestedCards.first().text)
+        assertEquals(cards, nestedCards.drop(1))
+
+        message.put("blocks", org.json.JSONArray("""
+            [{"@type":"pageBlockPhoto","photo":{"sizes":[{"width":16,"height":10,"photo":{"id":10}},
+              {"width":80,"height":60,"photo":{"id":20}}]}},
+             {"@type":"pageBlockVideo","has_spoiler":true,"video":{"file_name":"hidden.mp4","video":{"id":33}}},
+             {"@type":"pageBlockVoiceNote","voice_note":{"voice":{"id":44}}}]
+        """.trimIndent()))
+        val media = com.telegramyou.app.telegram.tdlib.richMessageBlocks(content)
+        assertEquals(listOf(20, null, 44), media.map { it.file?.id })
+        assertFalse(media.toString().contains("hidden.mp4"))
     }
 
     @Test

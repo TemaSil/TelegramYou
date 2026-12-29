@@ -858,18 +858,20 @@ private fun ChatListPage(
         if (!animateFeed) return@LaunchedEffect
         lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.RESUMED) {
             var turn = 0
-            snapshotFlow { listState.isScrollInProgress }.collectLatest { scrolling ->
-                if (scrolling) return@collectLatest
+            snapshotFlow {
+                if (listState.isScrollInProgress) emptyList() else {
+                    val info = listState.layoutInfo
+                    info.visibleItemsInfo.mapNotNull {
+                        if (it.contentType == "live-chat" && it.offset >= info.viewportStartOffset &&
+                            it.offset + it.size <= info.viewportEndOffset) it.key as? Long else null
+                    }
+                }
+            }.collectLatest { visible ->
+                if (visible.isEmpty()) return@collectLatest
                 try {
                     while (true) {
                         kotlinx.coroutines.delay(3600)
-                        val info = listState.layoutInfo
-                        val visible = info.visibleItemsInfo.filter {
-                            it.contentType == "live-chat" && it.offset >= info.viewportStartOffset &&
-                                it.offset + it.size <= info.viewportEndOffset
-                        }
-                        if (visible.isEmpty()) continue
-                        liveId = visible[turn++ % visible.size].key as? Long
+                        liveId = visible[turn++ % visible.size]
                         kotlinx.coroutines.delay(3200)
                         liveId = null
                     }
