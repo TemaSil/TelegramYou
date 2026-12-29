@@ -54,6 +54,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.draw.rotate
+import androidx.compose.foundation.shape.GenericShape
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import com.telegramyou.app.ui.avatars.avatarShapeIndex
 import com.telegramyou.app.telegram.model.ChatPreview
@@ -141,7 +145,8 @@ fun ChatListRow(
      * selected colour — the row the conversation on the right belongs to.
      */
     selected: Boolean = false,
-    feed: Boolean = false
+    feed: Boolean = false,
+    feedLead: Boolean = false
 ) {
     var menuOpen by remember { mutableStateOf(false) }
     val shapes = ListItemDefaults.segmentedShapes(index = index, count = count)
@@ -162,6 +167,8 @@ fun ChatListRow(
         }
     )
 
+    val cover = if (feed && chat.draft.isBlank()) chat.feedPreview?.photoPath else null
+    val illustrated = feedLead || cover != null
     val row: @Composable () -> Unit = {
         val avatar: @Composable () -> Unit = {
             AvatarBubble(
@@ -174,8 +181,8 @@ fun ChatListRow(
                     onLongClick = onPreview
                 ),
                 seed = chat.avatarColor,
-                size = if (feed) 48.dp else 52.dp,
-                shape = if (shapedAvatar) {
+                size = if (illustrated) 76.dp else if (feed) 64.dp else 52.dp,
+                shape = if (shapedAvatar && !feed) {
                     materialShapeAt(avatarShapeIndex(chat.avatarColor, SHAPE_COUNT))
                 } else {
                     CircleShape
@@ -303,8 +310,17 @@ fun ChatListRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = chat.title,
-                    style = if (feed) MaterialTheme.typography.titleLarge else androidx.compose.material3.LocalTextStyle.current,
-                    fontWeight = if (feed) FontWeight.SemiBold else FontWeight.Bold,
+                    style = when {
+                        feedLead -> MaterialTheme.typography.displaySmall.copy(
+                            fontSize = if (chat.title.length <= 12) 48.sp else 36.sp,
+                            lineHeight = if (chat.title.length <= 12) 46.sp else 37.sp,
+                            letterSpacing = (-1.4).sp
+                        )
+                        illustrated -> MaterialTheme.typography.headlineLarge
+                        feed -> MaterialTheme.typography.headlineSmall
+                        else -> androidx.compose.material3.LocalTextStyle.current
+                    },
+                    fontWeight = if (illustrated) FontWeight.Black else FontWeight.Bold,
                     maxLines = if (feed) 2 else 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false)
@@ -323,7 +339,7 @@ fun ChatListRow(
         if (feed) {
             FeedCard(
                 chat, selected, onClick, if (onMutedChange == null) null else ({ menuOpen = true }),
-                avatar, title, metadata, preview
+                avatar, title, metadata, preview, illustrated, cover
             )
         } else {
             SegmentedListItem(
@@ -562,31 +578,34 @@ private fun FeedCard(
     avatar: @Composable () -> Unit,
     title: @Composable () -> Unit,
     metadata: @Composable () -> Unit,
-    preview: @Composable () -> Unit
+    preview: @Composable () -> Unit,
+    illustrated: Boolean,
+    cover: String?
 ) {
     val colors = MaterialTheme.colorScheme
-    val container = if (selected) colors.secondaryContainer else colors.surfaceContainer
+    val shape = if (selected) MaterialTheme.shapes.extraLarge else androidx.compose.ui.graphics.RectangleShape
     androidx.compose.material3.Surface(
-        color = container,
-        shape = MaterialTheme.shapes.extraLarge,
+        color = if (selected) colors.secondaryContainer else colors.surface,
+        shape = shape,
         modifier = Modifier.fillMaxWidth().semantics { this.selected = selected }
-            .clip(MaterialTheme.shapes.extraLarge)
+            .clip(shape)
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
     ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.padding(horizontal = 10.dp, vertical = 18.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                avatar()
-                Box(Modifier.weight(1f)) { title() }
-                metadata()
-            }
-            if (chat.draft.isBlank()) {
-                chat.feedPreview?.photoPath?.let { path ->
-                    coil3.compose.AsyncImage(
-                        model = java.io.File(path), contentDescription = null,
-                        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                        modifier = Modifier.fillMaxWidth().aspectRatio(2f).clip(MaterialTheme.shapes.medium)
-                    )
+                if (!illustrated) avatar()
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    title()
+                    if (illustrated) metadata()
                 }
+                if (illustrated) {
+                    // The entire spread opens the chat. Keep one accessibility action.
+                    Box(Modifier.widthIn(max = 340.dp).fillMaxWidth(.29f).aspectRatio(1f)
+                        .background(colors.primary, CircleShape), contentAlignment = Alignment.Center) {
+                        Icon(Symbols.ArrowUpward, null, Modifier.size(32.dp).rotate(45f), tint = colors.onPrimary)
+                    }
+                } else metadata()
             }
             val typography = MaterialTheme.typography
             androidx.compose.material3.ProvideTextStyle(
@@ -605,6 +624,72 @@ private fun FeedCard(
                     preview()
                 }
             }
+            if (illustrated) {
+                Box(Modifier.align(Alignment.CenterHorizontally).widthIn(max = 400.dp)
+                    .fillMaxWidth().aspectRatio(1f)) {
+                    FeedCover(chat, cover)
+                    Box(Modifier.align(Alignment.TopStart)) { avatar() }
+                    Box(Modifier.align(Alignment.BottomEnd).fillMaxWidth(.24f).aspectRatio(1f)
+                        .background(colors.tertiaryContainer, CircleShape), contentAlignment = Alignment.Center) {
+                        Icon(
+                            when {
+                                chat.isSavedMessages -> Symbols.BookmarkFilled
+                                chat.isChannel -> Symbols.CampaignFilled
+                                chat.isGroup -> Symbols.ForumFilled
+                                else -> Symbols.ChatFilled
+                            },
+                            null, Modifier.size(28.dp), tint = colors.onTertiaryContainer
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Two semicircles joined on the diagonal. Clip the image so its horizon stays level.
+private val FeedCapsule = GenericShape { size, _ ->
+    val d = size.minDimension
+    val r = .35f * d
+    val far = d - r
+    val delta = r * .70710678f
+    moveTo(r - delta, far - delta)
+    lineTo(far - delta, r - delta)
+    arcTo(androidx.compose.ui.geometry.Rect(far - r, 0f, d, 2 * r), 225f, 180f, false)
+    lineTo(r + delta, far + delta)
+    arcTo(androidx.compose.ui.geometry.Rect(0f, far - r, 2 * r, d), 45f, 180f, false)
+    close()
+}
+
+@Composable
+private fun FeedCover(chat: ChatPreview, cover: String?) {
+    val (base, ink) = avatarTones(chat.avatarColor)
+    Box(Modifier.fillMaxSize().clip(FeedCapsule).background(base), contentAlignment = Alignment.Center) {
+        // Keep a recognisable cover for chats without a downloaded image.
+        androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
+            val radius = size.minDimension
+            for (i in 1..5) {
+                drawCircle(
+                    color = ink.copy(alpha = .14f),
+                    radius = radius * (.26f + i * .065f),
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(radius * .025f)
+                )
+            }
+        }
+        Text(
+            com.telegramyou.app.notifications.avatarInitials(chat.title),
+            style = MaterialTheme.typography.displayLarge,
+            fontWeight = FontWeight.Black,
+            fontSize = 76.sp, lineHeight = 82.sp, maxLines = 1,
+            color = ink,
+            modifier = Modifier.clearAndSetSemantics {}
+        )
+        (cover ?: chat.photoPath)?.let { path ->
+            coil3.compose.AsyncImage(
+                model = java.io.File(path), contentDescription = null,
+                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
         }
     }
 }

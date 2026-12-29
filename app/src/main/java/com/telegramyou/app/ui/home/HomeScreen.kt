@@ -738,7 +738,7 @@ fun HomeScreen(
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .background(MaterialTheme.colorScheme.surfaceContainerLow, PanelShape)
+                                .background(if (settings.chatFeed) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainerLow, PanelShape)
                         ) {
                         if (tabs.isEmpty()) {
                             // No folders, nothing to page between: one list, and
@@ -927,6 +927,7 @@ private fun ChatListPage(
                     index = index,
                     count = group.size,
                     feed = chatFeed,
+                    feedLead = chatFeed && chat.id == chats.firstOrNull()?.id,
                     shapedAvatar = shapedAvatars,
                     swipeActions = swipeActions,
                     selected = chat.id == selectedChatId,

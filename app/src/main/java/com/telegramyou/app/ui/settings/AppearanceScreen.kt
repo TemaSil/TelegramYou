@@ -339,8 +339,8 @@ fun AppearanceScreen(
             SettingsGroup(tr("Experimental", "Экспериментальное")) {
                 switch(
                     title = tr("Chat feed", "Лента чатов"),
-                    summary = tr("Show message cards in every folder",
-                        "Показывать карточки сообщений во всех папках"),
+                    summary = tr("Show large covers and message excerpts in every folder",
+                        "Крупные обложки и фрагменты сообщений во всех папках"),
                     checked = settings.chatFeed,
                     onChange = actions.onChatFeedChange
                 )
