@@ -26,7 +26,8 @@ import androidx.compose.ui.draganddrop.toAndroidDragEvent
 import androidx.compose.ui.draganddrop.DragAndDropEvent
 import androidx.compose.ui.draganddrop.DragAndDropTarget
 import androidx.activity.compose.LocalActivity
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import com.telegramyou.app.ui.chat.MediaMessageAction
 import com.telegramyou.app.ui.chat.ProfileNavigationState
 import androidx.compose.runtime.key
@@ -299,9 +300,11 @@ fun TelegramYouNavHost(
     // a chat opened from the list opens beside it rather than over it.
     // Not a phone on its side, which is as wide but too short for a list
     // and a conversation over each other's shoulders.
-    val configuration = LocalConfiguration.current
-    val twoPanes = configuration.screenWidthDp >= TWO_PANE_WIDTH_DP &&
-        configuration.screenHeightDp >= TWO_PANE_HEIGHT_DP
+    val windowSize = LocalWindowInfo.current.containerSize
+    val windowWidth = with(LocalDensity.current) { windowSize.width.toDp() }
+    val windowHeight = with(LocalDensity.current) { windowSize.height.toDp() }
+    val twoPanes = windowWidth >= TWO_PANE_WIDTH_DP.dp &&
+        windowHeight >= TWO_PANE_HEIGHT_DP.dp
     var paneChatId by rememberSaveable { mutableStateOf<Long?>(null) }
     val openChat: (Long) -> Unit = { id ->
         pendingChatOpen?.cancel()
@@ -1131,11 +1134,11 @@ fun TelegramYouNavHost(
                     val pane = paneChatId
                     BackHandler(enabled = pane != null) { paneChatId = null }
                     Row(Modifier.fillMaxSize()) {
-                        val fullList = configuration.screenWidthDp >= FULL_LIST_WIDTH_DP
+                        val fullList = windowWidth >= FULL_LIST_WIDTH_DP.dp
                         when {
                             // Wide: the whole list, Material's 360dp and the rail.
                             fullList -> {
-                                val listWidth = maxOf(LIST_PANE_DP.dp, (configuration.screenWidthDp * 0.4f).dp)
+                                val listWidth = maxOf(LIST_PANE_DP.dp, windowWidth * 0.4f)
                                 Box(Modifier.width(listWidth).fillMaxHeight()) { home() }
                             }
                             // Narrower, nothing open: the list has the window.

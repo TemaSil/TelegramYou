@@ -512,14 +512,14 @@ private fun ProfileEditor(
                 ProfileTextField(
                     value = draft.firstName,
                     onValueChange = { onDraftChange(draft.copy(firstName = it)) },
-                    label = "First name",
+                    label = tr("First name", "Имя"),
                     error = profile.problemFor(ProfileField.FirstName),
                     enabled = !profile.isSaving
                 )
                 ProfileTextField(
                     value = draft.lastName,
                     onValueChange = { onDraftChange(draft.copy(lastName = it)) },
-                    label = "Last name",
+                    label = tr("Last name", "Фамилия"),
                     error = profile.problemFor(ProfileField.LastName),
                     enabled = !profile.isSaving
                 )
@@ -537,7 +537,7 @@ private fun ProfileEditor(
                 ProfileTextField(
                     value = draft.username,
                     onValueChange = { onDraftChange(draft.copy(username = it)) },
-                    label = "Username",
+                    label = tr("Username", "Имя пользователя"),
                     error = profile.problemFor(ProfileField.Username),
                     enabled = !profile.isSaving,
                     prefix = "@",

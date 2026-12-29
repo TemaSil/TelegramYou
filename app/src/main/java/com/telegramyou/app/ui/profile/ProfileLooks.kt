@@ -169,7 +169,7 @@ internal fun ProfileColorDialog(
                                 .border(2.dp, Color(onContainer).copy(alpha = if (chosen) 1f else 0.25f), CircleShape)
                                 .clickable { onPick(choice.id) }
                                 .semantics {
-                                    contentDescription = "Colour ${index + 1}"
+                                    contentDescription = tr("Colour ${index + 1}", "Цвет ${index + 1}")
                                     selected = chosen
                                 }
                         ) {
@@ -220,7 +220,7 @@ internal fun EmojiStatusDialog(
                                 )
                                 .clickable { onPick(id) }
                                 .semantics {
-                                    contentDescription = "Status $id"
+                                    contentDescription = tr("Status $id", "Статус $id")
                                     selected = chosen
                                 }
                         ) {

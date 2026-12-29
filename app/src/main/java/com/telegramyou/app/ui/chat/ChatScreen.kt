@@ -133,7 +133,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
@@ -2170,7 +2170,7 @@ fun ChatScreen(
                     height = panelHeight,
                     // Up to three quarters of the screen, pulled by its
                     // handle; the header and the composer stay in view.
-                    expandedHeight = LocalConfiguration.current.screenHeightDp.dp * PANEL_EXPANDED_SHARE + navBarHeight,
+                    expandedHeight = with(density) { LocalWindowInfo.current.containerSize.height.toDp() } * PANEL_EXPANDED_SHARE + navBarHeight,
                     stickers = state.stickerPicker,
                     gifs = state.gifPicker,
                     onTab = onExpressionTab,
