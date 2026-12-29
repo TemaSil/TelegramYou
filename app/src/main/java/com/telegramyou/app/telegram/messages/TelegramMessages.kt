@@ -25,7 +25,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 
 /** What can be done to a message once a conversation is open. */
-interface TelegramMessages {
+interface TelegramMessages : NewsSource {
     /** Server-filtered, paged results, never a local filter of a short text search. */
     suspend fun searchMedia(
         query: String,

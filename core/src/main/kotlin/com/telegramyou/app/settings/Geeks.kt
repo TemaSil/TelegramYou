@@ -29,6 +29,7 @@ data class GeekSettings(
     val preferIpv6: Boolean = false,
     /** The music library, an experiment: every chat's music as albums, artists and playlists. */
     val musicLibrary: Boolean = false,
+    val telegramNews: Boolean = false,
     /**
      * More in a message's menu (1.8, after Nekogram): Repeat it here, Save
      * it to Saved Messages, Delete its downloaded file from the phone.

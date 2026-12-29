@@ -1,5 +1,8 @@
 package com.telegramyou.app.telegram.demo
 
+import com.telegramyou.app.telegram.messages.NewsAccess
+import com.telegramyou.app.telegram.messages.NewsPosition
+import com.telegramyou.app.telegram.messages.NewsPost
 import com.telegramyou.app.telegram.chats.CHAT_PEEK_LIMIT
 import com.telegramyou.app.telegram.model.ReactionSenders
 import com.telegramyou.app.i18n.tr
@@ -638,6 +641,26 @@ class DemoTelegramClient(
         val page = hits.drop(offset).take(limit.coerceIn(1, 100))
         val next = (offset + page.size).takeIf { it < hits.size }?.toString()
         return com.telegramyou.app.telegram.model.MediaSearchPage(page, next)
+    }
+
+    private var lastNewsRead: NewsPosition? = null
+
+    override suspend fun newsAccess() = NewsAccess.Available
+
+    override suspend fun newsPage(before: NewsPosition?, resume: Boolean): List<NewsPost> {
+        val posts = _chats.value.filter { it.isChannel }.flatMap { chat ->
+            chatMessages[chat.id].orEmpty().map { message ->
+                NewsPost(NewsPosition(chat.id, message.id, message.date), chat.title,
+                    message.text.ifBlank { chat.lastMessage }, avatar = chat.photoPath)
+            }
+        }.sortedByDescending { it.position.date }
+        val anchor = before ?: lastNewsRead.takeIf { resume }
+        val start = posts.indexOfFirst { it.position == anchor }
+        return posts.drop(if (before != null) start + 1 else start.coerceAtLeast(0)).take(30)
+    }
+
+    override suspend fun markNewsRead(position: NewsPosition) {
+        lastNewsRead = position
     }
 
     override suspend fun searchMessages(query: String, limit: Int): List<MessageHit> {

@@ -1007,6 +1007,9 @@ fun TelegramYouNavHost(
                 playerBar = playerBar,
                 // With the library on, it is where "My music" goes: the
                 // library leads, and the plain searchable list is its search.
+                onOpenNews = if (geekSettings.telegramNews) {
+                    { navController.navigateTo(Route.News) }
+                } else null,
                 onOpenMyMusic = {
                     navController.navigateTo(if (geekSettings.musicLibrary) Route.Library else Route.MyMusic)
                 },
@@ -1566,6 +1569,18 @@ fun TelegramYouNavHost(
                 musicBar = musicBar,
                 playerBar = playerBar
             )
+        }
+        composable(Route.News.PATTERN) {
+            if (!geekSettings.telegramNews) {
+                LaunchedEffect(Unit) { navController.popBackStack() }
+            } else {
+                val news: com.telegramyou.app.ui.news.NewsViewModel = viewModel(factory = viewModelFactory)
+                com.telegramyou.app.ui.news.NewsScreen(
+                    news, onBack = { navController.popBackStack() },
+                    onOpen = { openChatAt(it.chatId, it.messageId) },
+                    playerBar = playerBar
+                )
+            }
         }
         composable(Route.MyMusic.PATTERN) {
             val myMusic: MyMusicViewModel = viewModel(factory = viewModelFactory)

@@ -225,6 +225,12 @@ fun GeeksScreen(
 
             SettingsGroup(tr("Experiments", "Эксперименты")) {
                 switch(
+                    title = "Telegram News",
+                    summary = tr("Show channel news in the ⋮ menu on the Chats screen",
+                        "Добавить новости каналов в меню ⋮ на экране чатов"),
+                    checked = settings.telegramNews
+                ) { on -> onChange { it.copy(telegramNews = on) } }
+                switch(
                     title = tr("Saved Messages as notes", "Избранное как заметки"),
                     summary = tr("Cards in a grid, as Google Keep shows notes; off, Saved Messages is a chat", "Карточки сеткой, как заметки в Google Keep; если выключить, Избранное — обычный чат"),
                     checked = settings.savedNotes

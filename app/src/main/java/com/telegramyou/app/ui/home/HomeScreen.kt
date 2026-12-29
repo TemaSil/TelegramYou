@@ -213,6 +213,7 @@ fun HomeScreen(
     onOpenProxy: () -> Unit = {},
     onOpenSavedMessages: () -> Unit = {},
     onOpenContacts: () -> Unit = {},
+    onOpenNews: (() -> Unit)? = null,
     onOpenMyMusic: () -> Unit = {},
     /** The mini player, above the navigation bar. */
     playerBar: @Composable () -> Unit = {},
@@ -651,6 +652,7 @@ fun HomeScreen(
                             onOpenProxy = onOpenProxy,
                             onOpenSavedMessages = onOpenSavedMessages,
                             onOpenContacts = onOpenContacts,
+                            onOpenNews = onOpenNews,
                             onOpenMyMusic = onOpenMyMusic,
                             onOpenDownloads = onOpenDownloads,
                             onOpenArchive = if (skipped > 0 && archiveLine != null) onOpenArchive else null
@@ -1027,6 +1029,7 @@ private fun HomeTitleBar(
     onOpenProxy: () -> Unit = {},
     onOpenSavedMessages: () -> Unit = {},
     onOpenContacts: () -> Unit = {},
+    onOpenNews: (() -> Unit)? = null,
     onOpenMyMusic: () -> Unit = {},
     onOpenDownloads: () -> Unit = {},
     /** Set when the All tab is hidden, whose top row is the only other way in. */
@@ -1096,6 +1099,16 @@ private fun HomeTitleBar(
                             onOpenSavedMessages()
                         }
                     )
+                    if (onOpenNews != null) {
+                        DropdownMenuItem(
+                            text = { Text("Telegram News") },
+                            leadingIcon = { Icon(Symbols.Campaign, null) },
+                            onClick = {
+                                menuOpen = false
+                                onOpenNews()
+                            }
+                        )
+                    }
                     DropdownMenuItem(
                         text = { Text(tr("My music", "Моя музыка")) },
                         leadingIcon = { Icon(Symbols.LibraryMusic, contentDescription = null) },

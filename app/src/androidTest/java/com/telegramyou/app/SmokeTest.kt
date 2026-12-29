@@ -1300,6 +1300,43 @@ class SmokeTest {
     }
 
     @Test
+    fun telegramNewsIsOptInAndOpensItsSource() {
+        val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as TelegramYouApp
+        val initial = app.geeks.settings.value.telegramNews
+        val news = By.text("Telegram News")
+        try {
+            app.geeks.update { it.copy(telegramNews = false) }
+            signIn()
+            waitFor(By.text("Material Design"), "the chat list")
+            awaitNoHeadsUp()
+            tap(By.desc("More"))
+            waitFor(By.text("Saved Messages"), "the chat menu")
+            assertFalse(device.hasObject(news))
+            device.pressBack()
+            tap(By.text("Settings"))
+            scrollSettingsTo(By.text("For geeks"))
+            tap(By.text("For geeks"))
+            waitFor(By.text("Seconds in message times"), "the geek settings")
+            scrollDownTo(news)
+            tap(news)
+            assertTrue(app.geeks.settings.value.telegramNews)
+            device.pressBack()
+            waitFor(By.text("For geeks"), "settings")
+            tap(By.text("Chats"))
+            tap(By.desc("More"))
+            tap(news)
+            waitFor(By.desc("Resume reading"), "news controls")
+            val channel = By.text(Pattern.compile("TelegramYou News|Material Sound"))
+            waitFor(channel, "a channel post")
+            screenshot("52s-telegram-news")
+            tap(channel)
+            waitFor(By.desc("Photos in this chat"), "the source channel")
+        } finally {
+            app.geeks.update { it.copy(telegramNews = initial) }
+        }
+    }
+
+    @Test
     fun theOverflowMenuOpensSavedMessagesAndProxies() {
         signIn()
         waitFor(By.text("Material Design"), "the chat list")

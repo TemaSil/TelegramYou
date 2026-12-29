@@ -38,6 +38,7 @@ class GeekStore(context: Context) {
             .putBoolean(KEY_HIDE_ALL, now.hideAllChatsTab)
             .putBoolean(KEY_SEARCH_NO_KEYBOARD, now.searchWithoutKeyboard)
             .putBoolean(KEY_IPV6, now.preferIpv6)
+            .putBoolean(KEY_TELEGRAM_NEWS, now.telegramNews)
             .putBoolean(KEY_MUSIC_LIBRARY, now.musicLibrary)
             .putBoolean(KEY_SAVED_NOTES, now.savedNotes)
             .putBoolean(KEY_MESSAGE_EXTRAS, now.messageExtras)
@@ -68,6 +69,7 @@ class GeekStore(context: Context) {
             hideAllChatsTab = preferences.getBoolean(KEY_HIDE_ALL, false),
             searchWithoutKeyboard = preferences.getBoolean(KEY_SEARCH_NO_KEYBOARD, false),
             preferIpv6 = preferences.getBoolean(KEY_IPV6, false),
+            telegramNews = preferences.getBoolean(KEY_TELEGRAM_NEWS, false),
             musicLibrary = preferences.getBoolean(KEY_MUSIC_LIBRARY, false),
             savedNotes = preferences.getBoolean(KEY_SAVED_NOTES, true),
             messageExtras = preferences.getBoolean(KEY_MESSAGE_EXTRAS, false),
@@ -101,6 +103,7 @@ class GeekStore(context: Context) {
         const val KEY_HIDE_ALL = "hide_all_chats_tab"
         const val KEY_SEARCH_NO_KEYBOARD = "search_without_keyboard"
         const val KEY_IPV6 = "prefer_ipv6"
+        const val KEY_TELEGRAM_NEWS = "telegram_news"
         const val KEY_MUSIC_LIBRARY = "music_library"
         const val KEY_SAVED_NOTES = "saved_notes"
         const val KEY_MESSAGE_EXTRAS = "message_extras"

@@ -57,6 +57,7 @@ fun telegramViewModelFactory(
         initializer { com.telegramyou.app.ui.saved.SavedTopicsViewModel(repository, createSavedStateHandle()) }
         initializer { com.telegramyou.app.ui.folders.FolderInviteViewModel(repository, createSavedStateHandle()) }
         initializer { SharedMediaViewModel(repository, createSavedStateHandle()) }
+        initializer { com.telegramyou.app.ui.news.NewsViewModel(repository) }
         initializer { MyMusicViewModel(repository) }
         initializer {
             com.telegramyou.app.ui.music.MusicLibraryViewModel(

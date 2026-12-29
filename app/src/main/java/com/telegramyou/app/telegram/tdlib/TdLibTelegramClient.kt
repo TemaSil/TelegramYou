@@ -1,5 +1,8 @@
 package com.telegramyou.app.telegram.tdlib
 
+import com.telegramyou.app.telegram.messages.NewsAccess
+import com.telegramyou.app.telegram.messages.NewsPosition
+import com.telegramyou.app.telegram.messages.NewsPost
 import com.telegramyou.app.telegram.chats.CHAT_PEEK_LIMIT
 import com.telegramyou.app.telegram.model.ReactionSenders
 
@@ -1111,6 +1114,50 @@ class TdLibTelegramClient(
         hits.groupBy { it.chat.id }.values.forEach { found -> rememberMessages(found.map { it.message }) }
         return com.telegramyou.app.telegram.model.MediaSearchPage(hits,
             page.optString("next_offset").takeIf { it.isNotBlank() && it != cursor })
+    }
+
+    override suspend fun newsAccess(): NewsAccess {
+        awaitReady()
+        val engine = requireEngine()
+        suspend fun flag(name: String) = engine.send(
+            JSONObject().put("@type", "getOption").put("name", name)
+        ).optBoolean("value")
+        if (!flag("is_newsfeed_available")) return NewsAccess.Unavailable
+        if (flag("need_premium_for_newsfeed") &&
+            !engine.send(JSONObject().put("@type", "getMe")).optBoolean("is_premium")
+        ) return NewsAccess.PremiumRequired
+        return NewsAccess.Available
+    }
+
+    private fun NewsPosition.asNewsPosition() = JSONObject().put("@type", "newsfeedPosition")
+        .put("chat_id", chatId).put("message_id", messageId).put("date", date)
+
+    override suspend fun newsPage(before: NewsPosition?, resume: Boolean): List<NewsPost> {
+        awaitReady()
+        val engine = requireEngine()
+        val request = JSONObject().put("@type", "getNewsfeed")
+            .put("from_read_position", before == null && resume).put("offset", 0).put("limit", 30)
+        if (before != null) request.put("from_position", before.asNewsPosition())
+        val messages = engine.send(request).getJSONArray("messages")
+        val posts = mutableListOf<NewsPost>()
+        for (index in 0 until messages.length()) {
+            val raw = messages.getJSONObject(index)
+            val id = raw.getLong("chat_id")
+            val position = NewsPosition(id, raw.getLong("id"), raw.getLong("date"))
+            if (position == before) continue
+            val chat = chatsById[id] ?: engine.send(JSONObject().put("@type", "getChat").put("chat_id", id))
+                .also { chatsById[id] = it }
+            val preview = feedPreview(raw)
+            posts += NewsPost(position, chat.optString("title"),
+                preview?.excerpt ?: previewText(raw), preview?.photoPath,
+                chat.optJSONObject("photo")?.optJSONObject("small")?.localPathIfDownloaded())
+        }
+        return posts
+    }
+
+    override suspend fun markNewsRead(position: NewsPosition) {
+        awaitReady()
+        requireEngine().send(JSONObject().put("@type", "readNewsfeed").put("position", position.asNewsPosition()))
     }
 
     override suspend fun searchMessages(query: String, limit: Int): List<MessageHit> {
