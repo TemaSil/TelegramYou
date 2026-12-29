@@ -221,7 +221,7 @@ fun ChatListRow(
                     )
                 } else {
                     Text(
-                        text = if (feed) chat.feedPreview?.excerpt ?: chat.lastMessage else chat.lastMessage,
+                        text = if (feed) message else chat.lastMessage,
                         maxLines = if (feed) { if (chat.isChannel) 5 else 3 } else if (LocalTwoLinePreviews.current) 2 else 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -614,7 +614,7 @@ private fun FeedCard(
             }
             val progress by androidx.compose.animation.core.animateFloatAsState(
                 if (live && !chat.isTyping) 1f else 0f,
-                animationSpec = MaterialTheme.motionScheme.slowEffectsSpec(),
+                animationSpec = MaterialTheme.motionScheme.slowSpatialSpec(),
                 label = "feedEmphasis"
             )
             Box(
@@ -656,7 +656,7 @@ private fun FeedCard(
             .clip(MaterialTheme.shapes.extraLarge)
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
     ) {
-        Row(Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+        Row(Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically) {
             if (!right) bubble()

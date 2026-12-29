@@ -596,11 +596,13 @@ fun HomeScreen(
             // Worded here rather than kept from the view model, which outlives
             // a change of language: the archive's line stayed English after it.
             val archiveLine = archiveSummary(state.archivedChats, { true }, { it.unreadCount })
-            val skipped = hiddenLeadingTabs(state.folderTabs.map { it.id }, geeks.hideAllChatsTab)
-            val tabs = state.folderTabs.drop(skipped)
+            val allFolderIds = remember(state.folderTabs) { state.folderTabs.map { it.id } }
+            val skipped = hiddenLeadingTabs(allFolderIds, geeks.hideAllChatsTab)
+            val tabs = remember(state.folderTabs, skipped) { state.folderTabs.drop(skipped) }
+            val unreadByTab = remember(state.folderUnread, skipped) { state.folderUnread.drop(skipped) }
             val selectedIndex = tabs.indexOfFirst { it.id == state.selectedFolderId }
                 .coerceAtLeast(0)
-            val folderIds = tabs.map { it.id }
+            val folderIds = remember(allFolderIds, skipped) { allFolderIds.drop(skipped) }
             // The ViewModel already saves the chosen folder. Do not restore a
             // second page number when the full list is recomposed after unfolding.
             val pager = remember(folderIds) { PagerState(currentPage = selectedIndex) { folderIds.size } }
@@ -675,7 +677,7 @@ fun HomeScreen(
                         }
                         FolderTabs(
                             tabs = tabs,
-                            unread = state.folderUnread.drop(skipped),
+                            unread = unreadByTab,
                             // The page being swiped towards, not the one last
                             // settled on: the indicator moves with the finger.
                             selectedIndex = pager.targetPage,

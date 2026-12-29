@@ -25,7 +25,7 @@ import java.io.File
 import java.text.DateFormat
 import java.util.Date
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun NewsScreen(
     model: NewsViewModel,
@@ -34,6 +34,10 @@ fun NewsScreen(
     playerBar: @Composable () -> Unit
 ) {
     val state by model.state.collectAsStateWithLifecycle()
+    val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+    val dateFormat = remember(locale, java.util.TimeZone.getDefault().id) {
+        DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, locale)
+    }
     val host = remember { SnackbarHostState() }
     LaunchedEffect(state.readError) {
         if (state.readError) {
@@ -68,7 +72,7 @@ fun NewsScreen(
             LazyColumn(state = list, modifier = Modifier.fillMaxSize().padding(padding),
                 contentPadding = PaddingValues(bottom = 32.dp)) {
                 items(state.posts, key = { "${it.position.chatId}/${it.position.messageId}" }) { post ->
-                    NewsRow(post) {
+                    NewsRow(post, dateFormat) {
                         if (!com.telegramyou.app.settings.GhostMode.hideReading) model.opened(post.position)
                         onOpen(post.position)
                     }
@@ -78,7 +82,7 @@ fun NewsScreen(
                     Column(Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         when {
-                            state.loading -> CircularProgressIndicator()
+                            state.loading -> LoadingIndicator()
                             state.failed -> {
                                 Text(tr("Couldn’t load the news", "Не удалось загрузить новости"))
                                 FilledTonalButton(onClick = model::retryPage) { Text(tr("Retry", "Повторить")) }
@@ -107,9 +111,9 @@ fun NewsScreen(
 }
 
 @Composable
-private fun NewsRow(post: NewsPost, onOpen: () -> Unit) {
-    val date = remember(post.position.date) {
-        DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(post.position.date * 1000))
+private fun NewsRow(post: NewsPost, dateFormat: DateFormat, onOpen: () -> Unit) {
+    val date = remember(post.position.date, dateFormat) {
+        dateFormat.format(Date(post.position.date * 1000))
     }
     Column(Modifier.fillMaxWidth().clickable(onClick = onOpen).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {

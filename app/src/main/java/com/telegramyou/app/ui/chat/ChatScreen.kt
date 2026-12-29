@@ -1756,7 +1756,7 @@ fun ChatScreen(
                             scaleIn(MaterialTheme.motionScheme.fastSpatialSpec()) +
                             expandVertically(MaterialTheme.motionScheme.defaultSpatialSpec(), expandFrom = Alignment.Top),
                         exit = if (glassJumps) ExitTransition.None else fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()) +
-                            scaleOut(MaterialTheme.motionScheme.fastEffectsSpec()) +
+                            scaleOut(MaterialTheme.motionScheme.fastSpatialSpec(), targetScale = .8f) +
                             shrinkVertically(MaterialTheme.motionScheme.defaultSpatialSpec(), shrinkTowards = Alignment.Top)
                     ) {
                         val unread = detail?.chat?.unreadCount ?: 0
@@ -2739,7 +2739,7 @@ private fun androidx.compose.foundation.layout.ColumnScope.AnimatedJump(
             scaleIn(MaterialTheme.motionScheme.fastSpatialSpec()) +
             expandVertically(MaterialTheme.motionScheme.defaultSpatialSpec(), expandFrom = Alignment.Bottom),
         exit = if (glassJumps) ExitTransition.None else fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()) +
-            scaleOut(MaterialTheme.motionScheme.fastEffectsSpec()) +
+            scaleOut(MaterialTheme.motionScheme.fastSpatialSpec(), targetScale = .8f) +
             shrinkVertically(MaterialTheme.motionScheme.defaultSpatialSpec(), shrinkTowards = Alignment.Bottom)
     ) {
         Box(Modifier.padding(top = 8.dp)) { UnreadJump(icon, shown, label, onClick, containerColor) }
