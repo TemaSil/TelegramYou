@@ -39,7 +39,8 @@ import androidx.compose.material3.BadgedBox
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.flow.collectLatest
-import com.telegramyou.app.ui.components.liveFeedCandidate
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.offset
 import androidx.activity.compose.BackHandler
 import androidx.compose.material3.FloatingActionButtonMenu
 import androidx.compose.material3.FloatingActionButtonMenuItem
@@ -898,6 +899,40 @@ private fun ChatListPage(
     LaunchedEffect(nearEnd, chats.size) {
         if (nearEnd && chats.isNotEmpty()) onNearEnd()
     }
+    val renderChat: @Composable (ChatPreview, Int, Int, Dp?) -> Unit = { chat, index, count, diameter ->
+        ChatListRow(
+            chat = chat,
+            index = index,
+            count = count,
+            circleSize = diameter,
+            live = chat.id == liveId,
+            shapedAvatar = shapedAvatars,
+            swipeActions = swipeActions,
+            selected = chat.id == selectedChatId,
+            onClick = { onOpenChat(chat.id) },
+            onPreview = { onPreview(chat) },
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = if (diameter == null) 12.dp else 0.dp)
+                .then(
+                    if (opensOutOfRows) {
+                        Modifier.containerTransform(chatContainerKey(chat.id), ChatContainerShape, isChat = true)
+                    } else {
+                        Modifier
+                    }
+                ),
+            onMutedChange = { muted -> onMutedChange(chat.id, muted) },
+            onPinnedChange = { pinned ->
+                onPinnedChange(chat.id, pinned)
+            },
+            onMarkRead = { onMarkRead(chat.id) },
+            onArchivedChange = { archived ->
+                onArchivedChange(chat.id, archived)
+            },
+            onClearHistory = { onClearHistory(chat) },
+            onRemove = { onRemove(chat) }
+        )
+    }
     LazyColumn(
         state = listState,
         // The lighter panel the chats sit on — Material's "contain content
@@ -960,46 +995,33 @@ private fun ChatListPage(
                 Spacer(Modifier.height(12.dp))
             }
         }
-        var nextPosition = 0
-        groupChats(chats) { it.isPinned }.forEach { group ->
-            val start = nextPosition
-            nextPosition += group.size
-            itemsIndexed(group, key = { _, chat -> chat.id }, contentType = { index, chat ->
-                if (chatFeed && liveFeedCandidate(chat, start + index)) "live-chat" else null
-            }) { index, chat ->
-                ChatListRow(
-                    chat = chat,
-                    index = index,
-                    count = group.size,
-                    feed = chatFeed,
-                    feedPosition = start + index,
-                    live = chat.id == liveId,
-                    shapedAvatar = shapedAvatars,
-                    swipeActions = swipeActions,
-                    selected = chat.id == selectedChatId,
-                    onClick = { onOpenChat(chat.id) },
-                    onPreview = { onPreview(chat) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = if (chatFeed) 4.dp else 0.dp)
-                        .then(
-                            if (opensOutOfRows) {
-                                Modifier.containerTransform(chatContainerKey(chat.id), ChatContainerShape, isChat = true)
-                            } else {
-                                Modifier
+        if (chatFeed) {
+            var start = 0
+            var pattern = 0
+            while (start < chats.size) {
+                val first = start
+                val slots = feedSlots(pattern++, chats.size - first)
+                start += slots.size
+                item(key = chats[first].id, contentType = "live-chat") {
+                    BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
+                        val span = minOf(maxWidth, 540.dp)
+                        val margin = (maxWidth - span) / 2
+                        Spacer(Modifier.height(span * slots.maxOf { it.y + it.size }))
+                        slots.forEachIndexed { index, slot ->
+                            val chat = chats[first + index]
+                            val diameter = span * slot.size
+                            androidx.compose.runtime.key(chat.id) {
+                                Box(Modifier.offset(margin + span * slot.x, span * slot.y).size(diameter)) {
+                                    renderChat(chat, 0, 1, diameter)
+                                }
                             }
-                        ),
-                    onMutedChange = { muted -> onMutedChange(chat.id, muted) },
-                    onPinnedChange = { pinned ->
-                        onPinnedChange(chat.id, pinned)
-                    },
-                    onMarkRead = { onMarkRead(chat.id) },
-                    onArchivedChange = { archived ->
-                        onArchivedChange(chat.id, archived)
-                    },
-                    onClearHistory = { onClearHistory(chat) },
-                    onRemove = { onRemove(chat) }
-                )
+                        }
+                    }
+                }
+            }
+        } else groupChats(chats) { it.isPinned }.forEach { group ->
+            itemsIndexed(group, key = { _, chat -> chat.id }) { index, chat ->
+                renderChat(chat, index, group.size, null)
             }
             // Between containers, not between rows: the gap is
             // what makes two groups read as two.

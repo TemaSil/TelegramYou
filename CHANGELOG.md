@@ -9,6 +9,17 @@ where the rest lives. When a version is released, its notes go at the top
 here and its one-paragraph summary replaces the "Latest" section of
 README.md.
 
+## 4.0
+
+- 📰 Turn on Telegram News in Settings → For geeks → Experiments, then open it from ⋮ in Chats. Tap a post to open the channel at that message. Use the history button to resume from your last read position. Availability depends on your Telegram account.
+- 💬 Try Chat feed in Appearance. Chat photos and avatars form a grid of circles with message badges. Watch the avatar change shape when someone types. The classic list stays on by default.
+- 📌 Hold an avatar to peek without marking messages as read. Drag folders to reorder them. Jump back after following a reply.
+- 🎧 Download a single track, reorder Up next and undo a removal.
+- 🖼 See Telegram chat backgrounds, play received motion photos and swipe between zoomed photos at their edges.
+- 📋 Open attachments in rich posts and choose whether voters can change their answers.
+
+- ✨ Centered the Material Glass preview and improved reduced motion and accessibility.
+
 ## 3.3.2 hotfix
 
 - ✨ Extended optional Material Glass to channel actions, video preview controls, and floating buttons across the app.

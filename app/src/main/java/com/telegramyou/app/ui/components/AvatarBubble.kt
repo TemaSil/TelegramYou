@@ -184,7 +184,7 @@ fun AvatarBubble(
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .size(size * 0.28f)
+                    .size((size * 0.28f).coerceAtMost(20.dp))
                     .clip(CircleShape)
                     .background(MaterialTheme.colorScheme.surface)
                     .border(2.dp, MaterialTheme.colorScheme.surface, CircleShape)

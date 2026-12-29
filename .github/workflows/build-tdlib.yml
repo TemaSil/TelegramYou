@@ -139,6 +139,7 @@ jobs:
       - name: Publish as a release
         uses: softprops/action-gh-release@v3
         with:
+          make_latest: false
           tag_name: tdlib-java-${{ steps.rev.outputs.sha }}
           name: TDLib ${{ steps.rev.outputs.sha }} (Android, JSONJava)
           body: |

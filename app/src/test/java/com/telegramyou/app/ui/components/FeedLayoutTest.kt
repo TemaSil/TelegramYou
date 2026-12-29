@@ -1,32 +1,33 @@
 package com.telegramyou.app.ui.components
 
-import com.telegramyou.app.telegram.model.ChatPreview
-import com.telegramyou.app.telegram.model.FeedPreview
+import com.telegramyou.app.ui.home.feedSlots
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class FeedLayoutTest {
-    private val chat = ChatPreview(1L, "Travel", "Hello", "12:30")
-
-    @Test fun onlyEligibleCirclesReceiveRhythmicEmphasis() {
-        assertEquals(true, liveFeedCandidate(chat, 0))
-        assertEquals(false, liveFeedCandidate(chat, 1))
-        val media = chat.copy(feedPreview = FeedPreview(photoPath = "cached"))
-        assertEquals(true, liveFeedCandidate(media, 1))
-        assertEquals(false, liveFeedCandidate(media.copy(draft = "Edit"), 1))
-        assertEquals(false, liveFeedCandidate(chat.copy(lastMessage = "Story ".repeat(20)), 0))
+    @Test fun everyChatHasOneNonOverlappingTarget() {
+        for (total in 1..100) {
+            var remaining = total
+            var pattern = 0
+            while (remaining > 0) {
+                val slots = feedSlots(pattern++, remaining)
+                assertTrue(slots.size in 1..remaining)
+                slots.forEachIndexed { index, a ->
+                    assertTrue(a.x >= 0 && a.x + a.size <= 1.00001f && a.y >= 0 && a.size >= .34f)
+                    for (b in slots.drop(index + 1)) {
+                        assertTrue(a.x + a.size <= b.x || b.x + b.size <= a.x ||
+                            a.y + a.size <= b.y || b.y + b.size <= a.y)
+                    }
+                }
+                remaining -= slots.size
+            }
+            assertEquals(0, remaining)
+        }
     }
 
-    @Test fun consecutiveMessagesVaryInSizeWithoutDependingOnAnimation() {
-        val sizes = (0..4).map { feedDiameter(chat, it) }
-        assertEquals(5, sizes.distinct().size)
-        assertEquals(sizes, (0..4).map { feedDiameter(chat.copy(lastMessage = "Story ".repeat(20)), it) })
-    }
-
-    @Test fun typingKeepsTheAvatarStillAtTheSameSize() {
-        val typing = chat.copy(isTyping = true)
-        assertEquals(feedDiameter(chat, 0), feedDiameter(typing, 0))
-        assertEquals(false, liveFeedCandidate(typing, 0))
-        assertEquals(false, liveFeedCandidate(chat.copy(isSavedMessages = true), 0))
+    @Test fun mixesFullWidthPicturesWithPairsAndClusters() {
+        assertEquals(setOf(1, 2, 3), (0..6).map { feedSlots(it, 20).size }.toSet())
+        assertTrue(feedSlots(1, 10).single().size >= .9f)
     }
 }

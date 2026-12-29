@@ -55,12 +55,12 @@ wallpaper.
 - **Sign in** — phone, QR code, login email, two-step password. Tablets
   get a navigation rail.
 
-## Latest: 3.3.2
+## Latest: 4.0
 
-📝 Saved Messages notes have labeled actions for editing, reminders and deletion.
-✨ Optional Material Glass in Appearance adds clear player controls, a softly
-faded chat header, a pinned-message capsule, and glass attachment buttons and
-context menus. See the [changelog](CHANGELOG.md).
+💬 Try a grid of circular chats with message badges, peek at a conversation
+by holding its avatar, and drag folders to reorder them. Telegram News
+brings channel posts together for eligible accounts. Music now supports
+per-track downloads and queue editing. See the [changelog](CHANGELOG.md).
 
 ## Screenshots
 
@@ -113,18 +113,16 @@ It installs as a separate app.
 
 ---
 
-## v5 development preview
+## Optional feeds
 
-The [v5 checklist](V5.md) tracks work in progress. In development builds,
-enable **Settings → For geeks → Experiments → Telegram News**, then choose
+Enable **Settings → For geeks → Experiments → Telegram News**, then choose
 **Chats → ⋮ → Telegram News**. The news feed uses the active account’s
 channel subscriptions and Telegram’s availability rules. Opening a post
 updates the news reading position unless Ghost mode hides read receipts.
 Scrolling past a preview leaves it alone.
 
-**Appearance → Chat feed** shows message excerpts inside circles beside the chat avatars.
-Large font sizes keep the text beside the avatar for readability. Both options
-start off. See the [draft update notes](V5-NOTES.md).
+**Appearance → Chat feed** shows chats as circles with message badges. Both options
+start off. See the [bilingual update notes](V4-NOTES.md).
 
 ## For developers
 

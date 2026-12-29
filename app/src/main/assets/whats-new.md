@@ -1,8 +1,8 @@
-# 📝 Saved Messages and Material Glass
+# 💬 Chat circles and Telegram News
 
-- 📝 Saved Messages notes have clear Edit, Remind me and Delete actions.
-- ✨ Preview experimental Material Glass in Appearance on Android 14+.
-- ✏️ The glass compose button morphs into its menu.
-- 🫧 Glass menus, attachments, pinned messages, search and player controls.
-- 🎬 Glass on channel actions, video previews and floating buttons.
-- 💬 Soft header blur and glass on the composer while replying or editing.
+- 🫧 Try a grid of chat circles with message badges in Appearance → Chat feed.
+- 📰 Enable Telegram News in For geeks if your account supports it.
+- 👀 Hold an avatar to peek without marking messages as read. Drag folders to reorder.
+- 🎧 Download tracks, reorder the queue and undo removals.
+- 🖼 See Telegram chat backgrounds and play motion photos.
+- 📌 Jump back after following replies and swipe between zoomed photos at their edges.

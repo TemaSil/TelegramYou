@@ -4643,9 +4643,9 @@ class SmokeTest {
 
         scrollDownTo(By.text("Emoji status"))
         tap(By.text("Emoji status"))
-        waitFor(By.descStartsWith("Status "), "the emoji statuses")
+        waitFor(By.desc("Emoji status 1"), "the emoji statuses")
         screenshot("42c-emoji-status")
-        tap(By.descStartsWith("Status "))
+        tap(By.desc("Emoji status 1"))
         assertTrue("the statuses stayed open", device.wait(Until.gone(By.text("Done")), STEP_TIMEOUT))
         assertTrue("no emoji status on your profile", device.hasObject(By.text("After your name")))
     }
