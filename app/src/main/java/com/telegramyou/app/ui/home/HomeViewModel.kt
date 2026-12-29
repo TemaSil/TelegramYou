@@ -26,6 +26,7 @@ import com.telegramyou.app.ui.profile.profileDraftOf
 import com.telegramyou.app.ui.profile.validateProfile
 import com.telegramyou.app.ui.failureText
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -554,10 +555,18 @@ class HomeViewModel(
             if (search.value.scope == SearchScope.Music) searchMusic(query)
             try {
                 val chats = repository.searchChats(query)
-                val global = try { repository.searchPublicChats(query) }
+                if (generation != searchGeneration) return@launch
+                // Local matches stay useful even if the network is slow or unavailable.
+                search.update { it.copy(chats = mergeChatResults(chats, emptyList())) }
+                val publicChats = async {
+                    try { repository.searchPublicChats(query) }
                     catch (e: CancellationException) { throw e }
                     catch (_: Exception) { emptyList() }
+                }
                 val messages = repository.searchMessages(query)
+                if (generation != searchGeneration) return@launch
+                search.update { it.copy(messages = messages) }
+                val global = publicChats.await()
                 search.update { current ->
                     if (generation != searchGeneration) current else current.copy(
                         chats = mergeChatResults(chats, global), messages = messages, isSearching = false

@@ -165,7 +165,9 @@ fun ChatListRow(
     )
 
     val cover = if (feed && chat.draft.isBlank()) chat.feedPreview?.photoPath else null
-    val diameter = if (feed) feedDiameter(chat, feedPosition) else 52
+    val compactFeed = feed && (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.15f ||
+        androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 360)
+    val diameter = if (feed) feedDiameter(chat, feedPosition).coerceAtMost(if (compactFeed) 104 else 152) else 52
     val illustrated = feed && diameter >= 132
     val row: @Composable () -> Unit = {
         val avatar: @Composable () -> Unit = {
@@ -226,10 +228,7 @@ fun ChatListRow(
             }
         }
         val metadata: @Composable () -> Unit = {
-            Column(
-                horizontalAlignment = Alignment.End,
-                verticalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
+            val parts: @Composable () -> Unit = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     // Our own last message's ticks before the time, as the
                     // official client has them — the same icons as in the
@@ -300,6 +299,11 @@ fun ChatListRow(
                     )
                 }
             }
+            if (feed) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) { parts() }
+            } else {
+                Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(6.dp)) { parts() }
+            }
         }
         val title: @Composable () -> Unit = {
             // Muted is a state of the chat, so it sits with the chat's
@@ -313,7 +317,7 @@ fun ChatListRow(
                         feed -> MaterialTheme.typography.titleLarge
                         else -> androidx.compose.material3.LocalTextStyle.current
                     },
-                    fontWeight = if (illustrated) FontWeight.Black else FontWeight.Bold,
+                    fontWeight = if (feed) FontWeight.SemiBold else FontWeight.Bold,
                     maxLines = if (feed) 2 else 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false)
@@ -332,7 +336,7 @@ fun ChatListRow(
         if (feed) {
             FeedCard(
                 chat, selected, onClick, if (onMutedChange == null) null else ({ menuOpen = true }),
-                avatar, title, metadata, preview, feedPosition, cover, live && !menuOpen && !chat.isTyping
+                avatar, title, metadata, preview, feedPosition, cover, live && !menuOpen && !chat.isTyping && (!compactFeed || cover != null)
             )
         } else {
             SegmentedListItem(
@@ -593,8 +597,7 @@ private fun FeedCard(
     live: Boolean
 ) {
     val colors = MaterialTheme.colorScheme
-    val inside = live && liveFeedCandidate(chat, position) &&
-        (cover != null || androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.15f)
+    val inside = live && liveFeedCandidate(chat, position)
     val progress by androidx.compose.animation.core.animateFloatAsState(
         if (inside) 1f else 0f, androidx.compose.animation.core.tween(420), label = "liveChat"
     )
@@ -637,11 +640,11 @@ private fun FeedCard(
             .clip(MaterialTheme.shapes.extraLarge)
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
     ) {
-        Row(Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
+        Row(Modifier.padding(horizontal = 8.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically) {
             if (!right) bubble()
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 title()
                 metadata()
                 androidx.compose.material3.ProvideTextStyle(MaterialTheme.typography.bodyLarge) {

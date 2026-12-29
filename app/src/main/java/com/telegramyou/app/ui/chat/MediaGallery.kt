@@ -474,11 +474,13 @@ fun MediaGallery(
                     .fillMaxWidth()
             ) {
                 if (shownCaption.isNotEmpty()) {
-                    ViewerCaption(
-                        text = shownCaption,
-                        open = captionOpen,
-                        onOpenChange = { captionOpen = it }
-                    )
+                    androidx.compose.runtime.key(current?.id) {
+                        ViewerCaption(
+                            text = shownCaption,
+                            open = captionOpen,
+                            onOpenChange = { captionOpen = it }
+                        )
+                    }
                 }
                 Column(
                     Modifier
@@ -545,6 +547,7 @@ fun MediaGallery(
  */
 @Composable
 private fun ViewerCaption(text: String, open: Boolean, onOpenChange: (Boolean) -> Unit) {
+    val dragThreshold = with(androidx.compose.ui.platform.LocalDensity.current) { 20.dp.toPx() }
     var long by remember(text) { mutableStateOf(false) }
     var travel by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
     val dragState = androidx.compose.foundation.gestures.rememberDraggableState { delta -> travel += delta }
@@ -562,8 +565,8 @@ private fun ViewerCaption(text: String, open: Boolean, onOpenChange: (Boolean) -
                 onDragStarted = { travel = 0f },
                 onDragStopped = {
                     when {
-                        travel < -CAPTION_DRAG && !open && long -> onOpenChange(true)
-                        travel > CAPTION_DRAG && open -> onOpenChange(false)
+                        travel < -dragThreshold && !open && long -> onOpenChange(true)
+                        travel > dragThreshold && open -> onOpenChange(false)
                     }
                 }
             )
@@ -604,9 +607,6 @@ private const val CAPTION_DIM = 0.55f
 
 /** How tall an open caption grows before it scrolls. */
 private val CAPTION_OPEN_MAX = 360.dp
-
-/** How far a drag on the caption goes before it opens or shuts it, in pixels. */
-private const val CAPTION_DRAG = 48f
 
 /** A photo's or a video's width over its height, as the bubble reserved it. */
 private fun aspectOf(message: ChatMessage): Float =

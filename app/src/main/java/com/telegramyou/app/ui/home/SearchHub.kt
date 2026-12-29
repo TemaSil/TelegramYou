@@ -129,7 +129,7 @@ internal fun SearchPage(
     val keyboard = LocalSoftwareKeyboardController.current
     val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
     val withoutKeyboard = LocalGeekSettings.current.searchWithoutKeyboard
-    val mediaPositions = key(search.query) { rememberSaveableStateHolder() }
+    val resultPositions = key(search.query) { rememberSaveableStateHolder() }
     // Once for each time search is opened, not each time it is composed: Home
     // is composed again under a chat closing back into it, and when the app
     // returns, and each of those brought the keyboard up over the page
@@ -225,12 +225,12 @@ internal fun SearchPage(
                     )
                 }
             }
-            if (search.scope.showsMedia) {
-                mediaPositions.SaveableStateProvider(search.scope.name) {
+            resultPositions.SaveableStateProvider(search.scope.name) {
+                if (search.scope.showsMedia) {
                     SearchMediaResults(search, messageActions, bottom)
+                } else {
+                    SearchResults(search = search, actions = messageActions, open = open, grows = grows, padding = bottom)
                 }
-            } else {
-                SearchResults(search = search, actions = messageActions, open = open, grows = grows, padding = bottom)
             }
         }
     }

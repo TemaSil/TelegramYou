@@ -40,6 +40,7 @@ internal fun ReactionSendersSheet(
     var names by remember { mutableStateOf(emptyList<String>()) }
     var nextOffset by remember { mutableStateOf<String?>("") }
     var loading by remember { mutableStateOf(false) }
+    val visited = remember { mutableSetOf<String>() }
     var failed by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     suspend fun fetch() {
@@ -50,7 +51,8 @@ internal fun ReactionSendersSheet(
         try {
             val page = loadPage(offset)
             names = names + page.names
-            nextOffset = page.nextOffset.takeIf { it.isNotBlank() && it != offset }
+            visited.add(offset)
+            nextOffset = page.nextOffset.takeIf { it.isNotBlank() && it !in visited }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
@@ -68,22 +70,27 @@ internal fun ReactionSendersSheet(
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             ReactionGlyph(emoji, size = 24.dp)
             Text(tr("Who reacted", "Кто поставил реакцию"), style = MaterialTheme.typography.titleLarge)
         }
         LazyColumn(Modifier.fillMaxWidth().heightIn(max = 360.dp).padding(horizontal = 24.dp)) {
-            items(names) { name -> Text(name, Modifier.padding(vertical = 12.dp)) }
+            items(names) { name ->
+                Text(name, Modifier.fillMaxWidth().padding(vertical = 12.dp), style = MaterialTheme.typography.bodyLarge)
+            }
             item {
                 when {
                     loading -> CircularProgressIndicator(Modifier.padding(12.dp))
                     failed -> TextButton(onClick = { scope.launch { fetch() } }) {
                         Text(tr("Couldn't load reactions. Retry", "Не удалось загрузить реакции. Повторить"))
                     }
-                    nextOffset != null -> TextButton(onClick = { scope.launch { fetch() } }) {
-                        Text(tr("Load more", "Показать ещё"))
+                    nextOffset != null -> {
+                        LaunchedEffect(nextOffset) { scope.launch { fetch() } }
+                        TextButton(onClick = { scope.launch { fetch() } }) {
+                            Text(tr("Load more", "Показать ещё"))
+                        }
                     }
                     names.isEmpty() -> Text(
                         tr("No reaction authors available", "Данные об авторах реакций недоступны"),
