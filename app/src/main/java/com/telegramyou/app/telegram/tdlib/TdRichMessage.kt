@@ -30,6 +30,30 @@ private fun MutableList<RichBlock>.appendCards(blocks: JSONArray?, depth: Int) {
         val kind = block.optString("@type")
         // Preserve actionable children instead of flattening them into the summary.
         when (kind) {
+            "pageBlockList" -> {
+                for (item in block.optJSONArray("items").objects()) {
+                    val start = size
+                    appendCards(item.optJSONArray("blocks"), depth + 1)
+                    if (size == start) continue
+                    val marker = when {
+                        !item.optBoolean("has_checkbox") -> item.optString("label").ifBlank { "•" }
+                        item.optBoolean("is_checked") -> "☑"
+                        else -> "☐"
+                    }
+                    this[start] = this[start].copy(text = "$marker ${this[start].text}".trimEnd())
+                }
+                continue
+            }
+            "pageBlockCollage", "pageBlockSlideshow", "pageBlockEmbeddedPost" -> {
+                appendCards(block.optJSONArray("blocks"), depth + 1)
+                val caption = block.optJSONObject("caption")
+                for (key in listOf("text", "credit")) {
+                    richText(caption?.optJSONObject(key), depth + 1).takeIf { it.isNotBlank() }?.let {
+                        add(RichBlock(it))
+                    }
+                }
+                continue
+            }
             "pageBlockDetails", "pageBlockHeader" -> {
                 richText(block.optJSONObject("header"), depth + 1).takeIf { it.isNotBlank() }?.let {
                     add(RichBlock(it, heading = true))
@@ -58,15 +82,32 @@ private fun MutableList<RichBlock>.appendCards(blocks: JSONArray?, depth: Int) {
                 RichBlock(text = richText(block.optJSONObject("caption"), 0), rows = rows)
             }
             "pageBlockButtonRow" -> RichBlock(buttons = block.richButtons())
-            "pageBlockAudio", "pageBlockDocument" -> {
-                val key = if (kind == "pageBlockAudio") "audio" else "document"
+            "pageBlockAudio", "pageBlockDocument", "pageBlockVoiceNote", "pageBlockVideo",
+            "pageBlockPhoto", "pageBlockAnimation" -> {
+                val key = when (kind) {
+                    "pageBlockVoiceNote" -> "voice_note"
+                    else -> kind.removePrefix("pageBlock").lowercase()
+                }
                 val info = block.optJSONObject(key)
-                val data = info?.optJSONObject(key)
-                val name = info?.optString("file_name").orEmpty().substringAfterLast('/').substringAfterLast('\\')
-                    .takeUnless { it.isBlank() || it == "." || it == ".." } ?: tr("File", "Файл")
+                val data = when {
+                    block.optBoolean("has_spoiler") -> null
+                    key == "photo" -> info?.optJSONArray("sizes").objects()
+                        .maxByOrNull { it.optInt("width").toLong() * it.optInt("height") }?.optJSONObject("photo")
+                    else -> info?.optJSONObject(if (key == "voice_note") "voice" else key)
+                }
+                val fallback = when {
+                    block.optBoolean("has_spoiler") -> tr("Spoiler", "Спойлер")
+                    key == "photo" -> tr("Photo", "Фото")
+                    key == "voice_note" -> tr("Voice message", "Голосовое сообщение")
+                    key == "video" -> tr("Video", "Видео")
+                    key == "animation" -> tr("Animation", "Анимация")
+                    else -> tr("File", "Файл")
+                }
+                val name = if (block.optBoolean("has_spoiler")) fallback else info?.optString("file_name").orEmpty().substringAfterLast('/').substringAfterLast('\\')
+                    .takeUnless { it.isBlank() || it == "." || it == ".." } ?: fallback
                 val file = data?.optInt("id")?.takeIf { it > 0 }?.let { id ->
                     val local = data.optJSONObject("local")
-                    RichFile(id, name, info.optString("mime_type").ifBlank { null },
+                    RichFile(id, name, info?.optString("mime_type")?.ifBlank { null } ?: if (key == "photo") "image/jpeg" else null,
                         local?.takeIf { it.optBoolean("is_downloading_completed") }?.optString("path")?.ifBlank { null })
                 }
                 RichBlock(text = richText(block.optJSONObject("caption")?.optJSONObject("text"), 0)
