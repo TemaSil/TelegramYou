@@ -16,6 +16,10 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.center
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.ImageShader
+import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.ShaderBrush
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
@@ -55,7 +59,7 @@ internal fun ConversationBackgroundLayer(chat: ChatPreview?, allowDownload: Bool
                 if (dim > 0) drawRect(Color.Black.copy(alpha = dim))
             }
         })
-        return
+        if (bg.patternIntensity == null || bg.patternIntensity == 0) return
     }
 
     val id = bg.fileId ?: return
@@ -77,7 +81,27 @@ internal fun ConversationBackgroundLayer(chat: ChatPreview?, allowDownload: Bool
             } else null
         }
         val file = path
-        if (file != null) {
+        if (file != null && bg.patternIntensity != null) {
+            val mask by produceState<android.graphics.Bitmap?>(null, file) {
+                value = withContext(Dispatchers.IO) { readPattern(File(file)) }
+            }
+            mask?.let { bitmap ->
+                val intensity = (bg.patternIntensity ?: 0) / 100f
+                val inverted = bg.inverted && MaterialTheme.colorScheme.surface.luminance() < .5f
+                Box(Modifier.fillMaxSize().drawWithCache {
+                    val shader = ImageShader(bitmap.asImageBitmap(), TileMode.Repeated, TileMode.Repeated)
+                    val scale = 360.dp.toPx() / bitmap.width
+                    shader.setLocalMatrix(android.graphics.Matrix().apply { setScale(scale, scale) })
+                    val brush = ShaderBrush(shader)
+                    // In dark inverted patterns only the motif lets the fill through.
+                    val filter = ColorFilter.colorMatrix(ColorMatrix(floatArrayOf(
+                        0f,0f,0f,0f,0f, 0f,0f,0f,0f,0f, 0f,0f,0f,0f,0f,
+                        0f,0f,0f,if (inverted) -intensity else intensity,if (inverted) 255f else 0f
+                    )))
+                    onDrawBehind { drawRect(brush, colorFilter = filter) }
+                })
+            }
+        } else if (file != null) {
             val request = remember(context, file, bg.blurred) {
                 ImageRequest.Builder(context).data(File(file)).apply {
                     if (bg.blurred) size(450, 450)

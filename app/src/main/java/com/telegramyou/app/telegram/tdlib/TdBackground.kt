@@ -33,7 +33,16 @@ internal fun conversationBackground(value: JSONObject?): ConversationBackground?
                 else -> return null
             }
             if (colors.any { it !in 0..0xFFFFFF }) return null
-            ConversationBackground(colors = colors, rotation = fill.optInt("rotation_angle"), dimPercent = dim)
+            val pattern = type.optString("@type") == "backgroundTypePattern"
+            val file = if (pattern) background.optJSONObject("document")?.optJSONObject("document") else null
+            ConversationBackground(
+                colors = colors, rotation = fill.optInt("rotation_angle"), dimPercent = dim,
+                fileId = file?.optInt("id")?.takeIf { it > 0 },
+                path = file?.optJSONObject("local")?.takeIf { it.optBoolean("is_downloading_completed") }
+                    ?.optString("path")?.takeIf { it.isNotBlank() },
+                patternIntensity = if (pattern) type.optInt("intensity").coerceIn(0, 100) else null,
+                inverted = pattern && type.optBoolean("is_inverted")
+            )
         }
         else -> null
     }

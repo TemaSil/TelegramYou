@@ -225,7 +225,9 @@ data class ConversationBackground(
     val blurred: Boolean = false,
     val colors: List<Int> = emptyList(),
     val rotation: Int = 0,
-    val dimPercent: Int = 0
+    val dimPercent: Int = 0,
+    val patternIntensity: Int? = null,
+    val inverted: Boolean = false
 )
 
 /** Optional safe caption or cached artwork for the experimental feed. */
