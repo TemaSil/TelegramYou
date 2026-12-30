@@ -58,7 +58,7 @@ wallpaper.
 ## Latest: 4.1.1
 
 🎧 The music player and mini player follow your app theme. The original
-playback bar is back. See the [changelog](CHANGELOG.md).
+playback bar is back, and album art pulses through three softer shapes. See the [changelog](CHANGELOG.md).
 
 ## Screenshots
 

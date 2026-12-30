@@ -3,8 +3,6 @@ package com.telegramyou.app.ui.music
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import kotlin.math.abs
-import kotlin.math.hypot
 
 class CoverPulseTest {
 
@@ -56,37 +54,27 @@ class CoverPulseTest {
     }
 
     @Test
-    fun `the square and the cookie are the same vertices at two depths`() {
-        val square = scallopedSquare(3, depth = 0f)
-        val cookie = scallopedSquare(3, depth = 0.1f)
-        assertEquals(square.size, cookie.size)
-        assertEquals(4 * 6 * 2, square.size)
-        // Every vertex of the square is on its edge.
-        for (i in square.indices step 2) {
-            assertTrue(abs(square[i]) == 1f || abs(square[i + 1]) == 1f)
+    fun `attack and release follow elapsed time on different displays`() {
+        fun sample(hz: Int, start: Float, target: Float): Float {
+            var level = start
+            repeat(hz / 4) { level = followCover(level, target, 1000f / hz) }
+            return level
         }
+        for (start in listOf(0f, 1f)) {
+            assertEquals(sample(60, start, 1f - start), sample(120, start, 1f - start), 0.0001f)
+        }
+        assertTrue(sample(60, 0f, 1f) > 0.9f)
+        assertTrue(sample(60, 1f, 0f) in 0.3f..0.5f)
     }
 
     @Test
-    fun `corners and bulges stay put, dents go in by the depth`() {
-        val square = scallopedSquare(3, depth = 0f)
-        val cookie = scallopedSquare(3, depth = 0.1f)
-        var moved = 0
-        for (v in 0 until square.size / 2) {
-            val dx = cookie[v * 2] - square[v * 2]
-            val dy = cookie[v * 2 + 1] - square[v * 2 + 1]
-            val distance = hypot(dx, dy)
-            if (v % 6 % 2 == 1) {
-                assertEquals(0.1f, distance, 0.0001f)
-                moved++
-            } else {
-                assertEquals(0f, distance, 0f)
-            }
-            assertTrue(cookie[v * 2] in -1f..1f && cookie[v * 2 + 1] in -1f..1f)
+    fun `contours crossfade without a jump or overlap at the loop`() {
+        for (step in 0..300) {
+            val phase = step / 100f
+            val weights = (0..2).map { coverWeight(phase, it) }
+            assertTrue(weights.all { it in 0f..1f })
+            assertEquals(1f, weights.sum(), 0.0001f)
+            if (step % 100 == 0) assertEquals(1f, weights[step / 100 % 3], 0f)
         }
-        assertEquals(12, moved)
-        // The first vertex is the top-left corner.
-        assertEquals(-1f, cookie[0], 0f)
-        assertEquals(-1f, cookie[1], 0f)
     }
 }

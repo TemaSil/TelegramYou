@@ -57,38 +57,17 @@ fun loudness16(samples: ShortArray, from: Int = 0, to: Int = samples.size): Floa
     return sqrt(sum / (to - from)).toFloat()
 }
 
-/**
- * The vertices of a square with [scallops] scallops along each edge, as x, y
- * pairs from -1 to 1, clockwise from the top-left corner — the cookie the
- * player's cover breathes into on the beat (PulsingCover). Every edge runs
- * corner, bulge, dent, bulge, … dent, bulge, and the dents sit [depth] in
- * from the edge; the corners and the bulges stay on it.
- *
- * With [depth] 0 the dents are on the edge too and it is the plain square,
- * with exactly the same vertices in the same order. That is the point: the
- * rounded square and the cookie are one outline at two depths, so morphing
- * between them moves points rather than rebuilding a shape.
- */
-fun scallopedSquare(scallops: Int, depth: Float): FloatArray {
-    val perEdge = scallops * 2
-    val out = FloatArray(4 * perEdge * 2)
-    // Each edge: where it starts, which way it runs, which way is in.
-    val edges = arrayOf(
-        floatArrayOf(-1f, -1f, 1f, 0f, 0f, 1f),
-        floatArrayOf(1f, -1f, 0f, 1f, -1f, 0f),
-        floatArrayOf(1f, 1f, -1f, 0f, 0f, -1f),
-        floatArrayOf(-1f, 1f, 0f, -1f, 1f, 0f)
-    )
-    var i = 0
-    for (edge in edges) {
-        for (k in 0 until perEdge) {
-            val along = 2f * k / perEdge
-            // Odd steps are the dents; the corner (k = 0) and the even steps
-            // are on the edge.
-            val inset = if (k % 2 == 1) depth else 0f
-            out[i++] = edge[0] + edge[2] * along + edge[4] * inset
-            out[i++] = edge[1] + edge[3] * along + edge[5] * inset
-        }
-    }
-    return out
+/** Time constants in milliseconds stay the same across display refresh rates. */
+fun followCover(level: Float, beat: Float, elapsedMs: Float): Float {
+    val target = beat.coerceIn(0f, 1f)
+    val time = if (target > level) 65f else 260f
+    return level + (target - level) * (1f - exp(-elapsedMs.coerceIn(0f, 80f) / time))
+}
+
+/** A slow cycle through rounded square, one broad dip and two soft dips.
+ * Each weight has a flat derivative at both ends, including the wrap. */
+fun coverWeight(phase: Float, index: Int): Float {
+    val distance = kotlin.math.abs(phase - index)
+    val t = (1f - minOf(distance, 3f - distance)).coerceIn(0f, 1f)
+    return t * t * (3f - 2f * t)
 }

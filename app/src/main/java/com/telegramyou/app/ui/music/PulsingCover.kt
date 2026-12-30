@@ -1,22 +1,19 @@
 package com.telegramyou.app.ui.music
 
 import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.MutableFloatState
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Outline
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.graphics.asComposePath
-import androidx.graphics.shapes.CornerRounding
-import androidx.graphics.shapes.Morph
-import androidx.graphics.shapes.RoundedPolygon
-import androidx.graphics.shapes.toPath
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Density
@@ -24,22 +21,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import com.telegramyou.app.ui.motion.LocalReduceMotion
 
-/**
- * The player's cover, a rounded square that breathes on the beat into a
- * cookie — the scalloped square of Material's shape library, the family the
- * avatars morph through — and back. On unless switched off in Appearance.
- *
- * Its first version rippled the edges with a wave that also crept round
- * them, and on a phone that read as twitching. This is a morph between two
- * shapes instead, shallow, rising with a hit and settling slowly after it:
- * the artwork stays whole, and the shape says the music is playing. Still
- * with Less motion on, and settling back while paused rather than stopping
- * mid-breath.
- *
- * The shape is set on the layer rather than through clip(): the beat is read
- * every frame, and reading it in the layer's block redraws the layer without
- * recomposing the screen around it.
- */
+/** Only the clip moves. The artwork and layout stay still. */
 @Composable
 fun Modifier.pulsingCover(
     corner: Dp,
@@ -50,73 +32,77 @@ fun Modifier.pulsingCover(
 ): Modifier {
     val moving = enabled && !LocalReduceMotion.current
     val level = remember { mutableFloatStateOf(0f) }
-    val morph = remember { CoverMorph() }
+    val phase = remember { mutableFloatStateOf(0f) }
+    val currentBeat = rememberUpdatedState(beat)
     DisposableEffect(moving) {
         onWatched(moving)
         onDispose { onWatched(false) }
     }
     LaunchedEffect(moving, playing) {
-        if (moving && playing) follow(beat, level) else settle(level)
+        if (!moving) {
+            level.floatValue = 0f
+        } else if (!playing) {
+            if (level.floatValue > 0f) {
+                animate(level.floatValue, 0f, animationSpec = tween(320)) { value, _ -> level.floatValue = value }
+            }
+        } else {
+            var previous = withFrameNanos { it }
+            while (true) {
+                withFrameNanos { now ->
+                    val ms = ((now - previous) / 1_000_000f).coerceIn(0f, 80f)
+                    previous = now
+                    level.floatValue = followCover(level.floatValue, currentBeat.value(), ms)
+                    phase.floatValue = (phase.floatValue + ms / 6000f) % 3f
+                }
+            }
+        }
     }
+    val resting = remember(corner) { RoundedCornerShape(corner) }
     return graphicsLayer {
-        shape = if (level.floatValue <= 0f) RoundedCornerShape(corner) else MorphShape(morph.shape, level.floatValue)
+        val amount = level.floatValue
+        shape = if (!moving || amount < 0.001f) resting else CoverShape(corner, amount, phase.floatValue)
         clip = true
     }
 }
 
-/** Frame by frame: quick to rise with a hit, slow to settle after it. */
-private suspend fun follow(beat: () -> Float, level: MutableFloatState) {
-    while (true) {
-        withFrameNanos {
-            val target = beat().coerceIn(0f, 1f)
-            val rate = if (target > level.floatValue) RISE else SETTLE
-            level.floatValue += (target - level.floatValue) * rate
-        }
-    }
-}
-
-private suspend fun settle(level: MutableFloatState) {
-    if (level.floatValue == 0f) return
-    animate(level.floatValue, 0f) { value, _ -> level.floatValue = value }
-}
-
-/**
- * The rounded square and the cookie, as one morph. Built from the same
- * outline at two depths (scallopedSquare in :core): corners rounded to
- * about the cover's 16 dp in both, the scallops rounded only in the cookie.
- */
-private class CoverMorph {
-    val shape: Morph = Morph(polygon(0f), polygon(COOKIE_DEPTH))
-
-    private fun polygon(depth: Float): RoundedPolygon {
-        val vertices = scallopedSquare(SCALLOPS, depth)
-        val perEdge = SCALLOPS * 2
-        val rounding = List(vertices.size / 2) { v ->
-            when {
-                v % perEdge == 0 -> CornerRounding(CORNER, smoothing = 1f)
-                depth > 0f -> CornerRounding(SCALLOP, smoothing = 1f)
-                else -> CornerRounding.Unrounded
-            }
-        }
-        return RoundedPolygon(vertices = vertices, perVertexRounding = rounding).normalized()
-    }
-}
-
-/** One moment of the morph, scaled from its unit square to the cover. */
-private class MorphShape(private val morph: Morph, private val progress: Float) : Shape {
+private class CoverShape(val corner: Dp, val level: Float, val phase: Float) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
-        val path = morph.toPath(progress)
-        path.transform(android.graphics.Matrix().apply { setScale(size.width, size.height) })
-        return Outline.Generic(path.asComposePath())
+        val side = size.minDimension
+        val base = with(density) { corner.toPx() }.coerceAtMost(side * 0.5f)
+        val radius = base + (side * (0.15f + 0.065f * coverWeight(phase, 0)) - base).coerceAtLeast(0f) * level
+        val broad = side * 0.032f * level * coverWeight(phase, 1)
+        val twin = side * 0.022f * level * coverWeight(phase, 2)
+        val path = Path()
+        path.moveTo(radius, 0f)
+
+        // Local x runs along the edge, y points inwards. Each quarter has
+        // matching tangents at the joins and meets the corner horizontally.
+        fun edge(x: Float, y: Float, dx: Float, dy: Float, length: Float) {
+            fun curve(a: Float, b: Float, c: Float, d: Float, e: Float, f: Float) {
+                path.cubicTo(x + dx * a - dy * b, y + dy * a + dx * b,
+                    x + dx * c - dy * d, y + dy * c + dx * d,
+                    x + dx * e - dy * f, y + dy * e + dx * f)
+            }
+            val q = (length - 2f * radius) / 4f
+            val mid = broad / 2f + twin
+            val tangent = broad / 4f
+            fun quarter(i: Int, a: Float, b: Float, finish: Float) {
+                val start = radius + i * q
+                val end = start + q
+                curve(start + q / 3f, a, end - q / 3f, b, end, finish)
+            }
+            quarter(0, 0f, mid - tangent, mid)
+            quarter(1, mid + tangent, broad, broad)
+            quarter(2, broad, mid + tangent, mid)
+            quarter(3, mid - tangent, 0f, 0f)
+            val inset = radius * 0.44771525f
+            curve(length - inset, 0f, length, inset, length, radius)
+        }
+        edge(0f, 0f, 1f, 0f, size.width)
+        edge(size.width, 0f, 0f, 1f, size.height)
+        edge(size.width, size.height, -1f, 0f, size.width)
+        edge(0f, size.height, 0f, -1f, size.height)
+        path.close()
+        return Outline.Generic(path)
     }
 }
-
-/** Three scallops a side: enough to read as a cookie, few enough to stay soft. */
-private const val SCALLOPS = 3
-/** How deep the scallops go at the biggest hit, of the square's half-width. */
-private const val COOKIE_DEPTH = 0.07f
-/** The corners, of the half-width: about 16 dp on a phone's cover. */
-private const val CORNER = 0.09f
-private const val SCALLOP = 0.16f
-private const val RISE = 0.35f
-private const val SETTLE = 0.07f

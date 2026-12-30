@@ -759,10 +759,8 @@ fun PlayerScreen(
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            // Square-cornered enough to read as a cover
-                            // rather than a button: Material's large shape.
                             .pulsingCover(
-                                corner = 16.dp,
+                                corner = 32.dp,
                                 playing = state.isPlaying,
                                 enabled = coverMoves,
                                 beat = actions.pulse,
