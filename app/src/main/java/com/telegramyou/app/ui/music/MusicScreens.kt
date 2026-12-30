@@ -48,7 +48,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.ui.graphics.luminance
+import com.telegramyou.app.ui.theme.pureBlack
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -57,7 +58,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -182,15 +182,15 @@ class MusicActions(
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun TrackTheme(track: Track?, coverSeed: Int? = null, content: @Composable () -> Unit) {
-    val dark = isSystemInDarkTheme()
-    val seed = remember(track?.messageId, coverSeed) {
+    val surface = MaterialTheme.colorScheme.surface
+    val seed = remember(track?.performer, track?.title, coverSeed) {
         coverSeed ?: run {
             val name = (track?.performer.orEmpty() + track?.title.orEmpty()).hashCode()
             // A hue from the name, at the saturation and lightness a seed needs.
             android.graphics.Color.HSVToColor(floatArrayOf(((name ushr 1) % 360).toFloat(), 0.55f, 0.75f))
         }
     }
-    val scheme = remember(seed, dark) { schemeFromSeed(seed, dark).toColorScheme(dark) }
+    val scheme = remember(seed, surface) { trackScheme(seed, surface) }
     MaterialExpressiveTheme(
         colorScheme = scheme,
         motionScheme = MaterialTheme.motionScheme,
@@ -198,6 +198,13 @@ internal fun TrackTheme(track: Track?, coverSeed: Int? = null, content: @Composa
         shapes = MaterialTheme.shapes,
         content = content
     )
+}
+
+// The app can override Android's night mode. Keep the cover accent in every mode.
+internal fun trackScheme(seed: Int, surface: Color): androidx.compose.material3.ColorScheme {
+    val dark = surface.luminance() < 0.5f
+    val scheme = schemeFromSeed(seed, dark).toColorScheme(dark)
+    return if (surface == Color.Black) scheme.pureBlack() else scheme
 }
 
 /** The mini player's corners. */
@@ -354,13 +361,13 @@ private fun PlayPauseButton(
     val buttonColors = IconButtonDefaults.filledIconButtonColors()
     FilledIconButton(
         onClick = onToggle,
+        enabled = !state.isLoading,
         shape = RoundedCornerShape(corner),
         interactionSource = interactionSource,
         colors = if (glass == null) buttonColors else buttonColors.copy(containerColor = Color.Transparent),
         modifier = modifier.then(glass?.playerSurface(corner, buttonColors.containerColor, tintStrength = 0.9f) ?: Modifier)
     ) {
         when {
-            state.isLoading -> LoadingIndicator(Modifier.size((size * 0.6f).dp), color = buttonColors.contentColor)
             state.isPlaying -> Icon(Symbols.PauseFilled, contentDescription = tr("Pause", "Пауза"), modifier = Modifier.size((size * 0.45f).dp))
             else -> Icon(Symbols.PlayArrowFilled, contentDescription = tr("Play", "Играть"), modifier = Modifier.size((size * 0.45f).dp))
         }
@@ -1133,18 +1140,7 @@ private fun Seeker(state: NowPlaying, onSeek: (Float) -> Unit) {
                 },
             contentAlignment = Alignment.Center
         ) {
-            // Only tint the buffered part ahead of playback. The played wave
-            // retains its own shape and the untouched tail stays subdued.
-            val buffered = if (state.durationMs > 0) (state.bufferedMs.toFloat() / state.durationMs).coerceIn(0f, 1f) else 0f
-            Row(Modifier.fillMaxWidth().height(4.dp)) {
-                if (shown > 0f) Spacer(Modifier.weight(shown))
-                if (buffered > shown) Spacer(Modifier.weight(buffered - shown).fillMaxHeight()
-                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.35f), RoundedCornerShape(2.dp)))
-                val tail = 1f - maxOf(shown, buffered)
-                if (tail > 0f) Spacer(Modifier.weight(tail).fillMaxHeight()
-                    .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(2.dp)))
-            }
-            LinearWavyProgressIndicator(progress = { shown }, trackColor = Color.Transparent, modifier = Modifier.fillMaxWidth())
+            LinearWavyProgressIndicator(progress = { shown }, modifier = Modifier.fillMaxWidth())
         }
         Row(Modifier.fillMaxWidth()) {
             Text(formatDuration((state.durationMs * shown / 1000).toLong()), style = MaterialTheme.typography.labelMedium)

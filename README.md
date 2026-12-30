@@ -55,11 +55,10 @@ wallpaper.
 - **Sign in** — phone, QR code, login email, two-step password. Tablets
   get a navigation rail.
 
-## Latest: 4.1
+## Latest: 4.1.1
 
-📰 Telegram News now sits next to Search when enabled in For geeks.
-Chat previews let you retry, reaction lists load as you scroll, and
-large text gets more room in Chat feed. See the [changelog](CHANGELOG.md).
+🎧 The music player and mini player follow your app theme. The original
+playback bar is back. See the [changelog](CHANGELOG.md).
 
 ## Screenshots
 

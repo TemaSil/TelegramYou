@@ -56,7 +56,6 @@ data class NowPlaying(
     /** The playing track's file is being fetched. */
     val isLoading: Boolean = false,
     val positionMs: Long = 0,
-    val bufferedMs: Long = 0,
     val durationMs: Long = 0,
     val speed: Float = 1f,
     /** More of the chat's music is being paged in. */
@@ -803,7 +802,7 @@ class MusicPlayer(
         starting?.cancel()
         prefetching?.cancel()
         warmedFileId = null
-        _state.update { it.copy(isLoading = true, positionMs = 0, bufferedMs = 0, durationMs = track.durationSeconds * 1000L, coverSeed = null) }
+        _state.update { it.copy(isLoading = true, positionMs = 0, durationMs = track.durationSeconds * 1000L, coverSeed = null) }
         fetchCover(track)
         exo?.pause()
         starting = scope.launch {
@@ -925,7 +924,6 @@ class MusicPlayer(
                 _state.update {
                     it.copy(
                         positionMs = player.currentPosition,
-                        bufferedMs = player.bufferedPosition,
                         durationMs = player.duration.coerceAtLeast(it.durationMs)
                     )
                 }

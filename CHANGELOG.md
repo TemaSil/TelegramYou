@@ -9,6 +9,11 @@ where the rest lives. When a version is released, its notes go at the top
 here and its one-paragraph summary replaces the "Latest" section of
 README.md.
 
+## 4.1.1
+
+- ☀️ The full player and mini player now follow your TelegramYou theme, including pure black, even when Android uses a different theme.
+- 🎵 Restored the original playback bar and removed the loading animation from the play button.
+
 ## 4.1
 
 - 📰 Turn on Telegram News in Settings → For geeks → Experiments to see News next to Search. Availability depends on your account.
