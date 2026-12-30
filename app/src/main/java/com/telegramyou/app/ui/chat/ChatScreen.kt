@@ -1263,7 +1263,7 @@ fun ChatScreen(
             val pinnedMessage = detail?.pinnedMessage
             Column {
                 topPlaybackBars(
-                    if (pinnedMessage != null) {
+                    if (pinnedMessage != null && LocalChatGlass.current == null) {
                         Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh)
                     } else {
                         Modifier
