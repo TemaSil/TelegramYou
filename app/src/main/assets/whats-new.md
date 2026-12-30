@@ -1,8 +1,7 @@
-# 💬 Chat circles and Telegram News
+# 📰 News gets its own tab
 
-- 🫧 Try a grid of chat circles with message badges in Appearance → Chat feed.
-- 📰 Enable Telegram News in For geeks if your account supports it.
-- 👀 Hold an avatar to peek without marking messages as read. Drag folders to reorder.
-- 🎧 Download tracks, reorder the queue and undo removals.
-- 🖼 See Telegram chat backgrounds and play motion photos.
-- 📌 Jump back after following replies and swipe between zoomed photos at their edges.
+- 📰 Turn on Telegram News in Settings → For geeks → Experiments to see News next to Search. Availability depends on your account.
+- 💬 Retry a chat preview if it fails to load. Scroll to see more people who reacted.
+- 🫧 With large text, Chat feed shows one large circle per row so message badges have more room.
+- ✨ Material Glass keeps the background clear behind voice playback above pinned messages. Media controls are easier to see.
+- 🎧 Fixed repeated reads while the player waits for music to download after seeking.

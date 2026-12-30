@@ -55,12 +55,11 @@ wallpaper.
 - **Sign in** — phone, QR code, login email, two-step password. Tablets
   get a navigation rail.
 
-## Latest: 4.0
+## Latest: 4.1
 
-💬 Try a grid of circular chats with message badges, peek at a conversation
-by holding its avatar, and drag folders to reorder them. Telegram News
-brings channel posts together for eligible accounts. Music now supports
-per-track downloads and queue editing. See the [changelog](CHANGELOG.md).
+📰 Telegram News now sits next to Search when enabled in For geeks.
+Chat previews let you retry, reaction lists load as you scroll, and
+large text gets more room in Chat feed. See the [changelog](CHANGELOG.md).
 
 ## Screenshots
 

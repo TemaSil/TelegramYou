@@ -9,6 +9,14 @@ where the rest lives. When a version is released, its notes go at the top
 here and its one-paragraph summary replaces the "Latest" section of
 README.md.
 
+## 4.1
+
+- 📰 Turn on Telegram News in Settings → For geeks → Experiments to see News next to Search. Availability depends on your account.
+- 💬 Retry a chat preview if it fails to load. Scroll to see more people who reacted.
+- 🫧 With large text, Chat feed shows one large circle per row so message badges have more room.
+- ✨ Material Glass keeps the background clear behind voice playback above pinned messages. Media controls are easier to see.
+- 🎧 Fixed repeated reads while the player waits for music to download after seeking.
+
 ## 4.0
 
 - 📰 Turn on Telegram News in Settings → For geeks → Experiments, then open it from ⋮ in Chats. Tap a post to open the channel at that message. Use the history button to resume from your last read position. Availability depends on your Telegram account.
