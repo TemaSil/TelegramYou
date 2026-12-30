@@ -1,11 +1,11 @@
 package com.telegramyou.app.update
 
+import androidx.core.net.toUri
 import com.telegramyou.app.i18n.tr
 
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.provider.Settings
 import android.util.Log
 import androidx.core.content.FileProvider
@@ -143,7 +143,7 @@ class AppUpdates(private val context: Context) {
             launch(
                 Intent(
                     Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                    Uri.parse("package:${context.packageName}")
+                    "package:${context.packageName}".toUri()
                 )
             )
             return

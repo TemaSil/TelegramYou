@@ -1,5 +1,6 @@
 package com.telegramyou.app.settings
 
+import androidx.core.content.edit
 import android.content.Context
 import com.telegramyou.app.telegram.model.remembering
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -44,7 +45,7 @@ class QueryHistoryStore(context: Context) : InMemoryQueryHistory() {
 
     override fun change(transform: (List<String>) -> List<String>) {
         super.change(transform)
-        preferences.edit().putString(KEY, state.value.joinToString("\n")).apply()
+        preferences.edit { putString(KEY, state.value.joinToString("\n")) }
     }
 
     private companion object {

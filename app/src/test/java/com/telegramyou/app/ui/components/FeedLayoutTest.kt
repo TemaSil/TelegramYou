@@ -6,6 +6,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class FeedLayoutTest {
+    @Test fun largeTextUsesTheFullPaneForEveryBadge() {
+        for (index in 0..12) assertTrue(feedSlots(index, 20, largeText = true).single().size >= .9f)
+    }
+
     @Test fun everyChatHasOneNonOverlappingTarget() {
         for (total in 1..100) {
             var remaining = total

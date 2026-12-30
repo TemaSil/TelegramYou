@@ -1,5 +1,6 @@
 package com.telegramyou.app.notifications
 
+import androidx.core.graphics.createBitmap
 import com.telegramyou.app.i18n.tr
 
 import android.content.Context
@@ -104,7 +105,7 @@ object ConversationShortcuts {
     fun avatar(context: Context, chat: ChatPreview, sizeDp: Int = ICON_DP): Bitmap {
         val size = (sizeDp * context.resources.displayMetrics.density).toInt().coerceAtLeast(48)
         val photo = chat.photoPath?.let { path -> runCatching { BitmapFactory.decodeFile(path) }.getOrNull() }
-        val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        val bitmap = createBitmap(size, size)
         val canvas = Canvas(bitmap)
         val radius = size / 2f
         if (photo != null) {

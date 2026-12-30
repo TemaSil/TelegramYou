@@ -1,5 +1,6 @@
 package com.telegramyou.app.settings
 
+import androidx.core.content.edit
 import android.content.Context
 import android.os.SystemClock
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -36,33 +37,33 @@ class AppLockStore(context: Context) {
         val salt = AppLock.newSalt()
         val hash = AppLock.hash(pin, salt)
         _settings.update { it.copy(pinHash = hash, pinSalt = salt, pinLength = pin.length) }
-        preferences.edit()
-            .putString(KEY_HASH, hash)
-            .putString(KEY_SALT, salt)
-            .putInt(KEY_LENGTH, pin.length)
-            .apply()
+        preferences.edit {
+            putString(KEY_HASH, hash)
+            putString(KEY_SALT, salt)
+            putInt(KEY_LENGTH, pin.length)
+        }
     }
 
     /** The lock off, and the PIN forgotten with it. */
     fun disable() {
         _settings.update { it.copy(pinHash = null, pinSalt = null, pinLength = 0) }
         _locked.value = false
-        preferences.edit().remove(KEY_HASH).remove(KEY_SALT).remove(KEY_LENGTH).apply()
+        preferences.edit { remove(KEY_HASH).remove(KEY_SALT).remove(KEY_LENGTH) }
     }
 
     fun setBiometric(enabled: Boolean) {
         _settings.update { it.copy(biometric = enabled) }
-        preferences.edit().putBoolean(KEY_BIOMETRIC, enabled).apply()
+        preferences.edit { putBoolean(KEY_BIOMETRIC, enabled) }
     }
 
     fun setAutoLock(autoLock: AutoLock) {
         _settings.update { it.copy(autoLock = autoLock) }
-        preferences.edit().putString(KEY_AUTO_LOCK, autoLock.name).apply()
+        preferences.edit { putString(KEY_AUTO_LOCK, autoLock.name) }
     }
 
     fun setHideInRecents(hide: Boolean) {
         _settings.update { it.copy(hideInRecents = hide) }
-        preferences.edit().putBoolean(KEY_HIDE, hide).apply()
+        preferences.edit { putBoolean(KEY_HIDE, hide) }
     }
 
     /** Unlocks if [pin] is the one; answers whether it was. Slow on purpose — call it off the main thread. */

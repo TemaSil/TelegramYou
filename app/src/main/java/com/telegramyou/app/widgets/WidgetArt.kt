@@ -1,5 +1,6 @@
 package com.telegramyou.app.widgets
 
+import androidx.core.graphics.createBitmap
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -46,7 +47,7 @@ internal object WidgetArt {
         sizePx: Int,
         upright: Boolean = false
     ): Bitmap {
-        val bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
+        val bitmap = createBitmap(sizePx, sizePx)
         val canvas = Canvas(bitmap)
         val outline = outline(shapeIndex, sizePx.toFloat(), upright)
         val photo = photoPath?.let { decode(it, sizePx) }
@@ -82,7 +83,7 @@ internal object WidgetArt {
      */
     fun tile(context: Context, shapeIndex: Int, sizeDp: Int, upright: Boolean = false): Bitmap {
         val size = px(context, sizeDp)
-        return Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888).also { bitmap ->
+        return createBitmap(size, size).also { bitmap ->
             Canvas(bitmap).drawPath(
                 outline(shapeIndex, size.toFloat(), upright),
                 Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }

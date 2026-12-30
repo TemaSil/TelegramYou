@@ -1,5 +1,6 @@
 package com.telegramyou.app
 
+import androidx.core.content.edit
 import com.telegramyou.app.settings.AppLockStore
 import android.app.Application
 import android.content.Intent
@@ -215,7 +216,7 @@ class TelegramYouApp : Application() {
     fun setDemoMode(enabled: Boolean) {
         if (!BuildConfig.DEMO_ALLOWED || BuildConfig.USE_DEMO_CLIENT) return
         // commit, not apply: the process ends two lines down.
-        getSharedPreferences(PREFS, MODE_PRIVATE).edit().putBoolean(KEY_DEMO, enabled).commit()
+        getSharedPreferences(PREFS, MODE_PRIVATE).edit(commit = true) { putBoolean(KEY_DEMO, enabled) }
         val launch = packageManager.getLaunchIntentForPackage(packageName) ?: return
         launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         startActivity(launch)

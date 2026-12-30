@@ -1,5 +1,6 @@
 package com.telegramyou.app.ui.theme
 
+import androidx.core.graphics.scale
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -67,7 +68,7 @@ fun ChatColors(chat: ChatPreview?, enabled: Boolean, content: @Composable () -> 
 private fun seedFromPhoto(path: String): Int? = try {
     val options = BitmapFactory.Options().apply { inSampleSize = 4 }
     BitmapFactory.decodeFile(path, options)?.let { decoded ->
-        val small = Bitmap.createScaledBitmap(decoded, SAMPLE_SIZE, SAMPLE_SIZE, true)
+        val small = decoded.scale(SAMPLE_SIZE, SAMPLE_SIZE)
         val pixels = IntArray(SAMPLE_SIZE * SAMPLE_SIZE)
         small.getPixels(pixels, 0, SAMPLE_SIZE, 0, 0, SAMPLE_SIZE, SAMPLE_SIZE)
         if (small !== decoded) small.recycle()

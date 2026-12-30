@@ -68,4 +68,23 @@ class NewsViewModelTest {
         assertEquals(post(2).position, source.read)
         assertTrue(source.calls.last().second)
     }
+
+    @Test fun failedRefreshKeepsTheIndexAndSuccessfulRefreshReplacesIt() = runTest(dispatcher) {
+        val source = Source().apply { posts = listOf(post(1), post(2)) }
+        val model = NewsViewModel(source)
+        runCurrent()
+        source.fail = true
+        model.load()
+        runCurrent()
+        assertTrue(model.state.value.failed)
+        source.fail = false
+        source.posts = listOf(post(2), post(3), post(3))
+        model.load(more = true)
+        runCurrent()
+        assertEquals(listOf(post(1), post(2), post(3)), model.state.value.posts)
+        model.load(resume = true)
+        runCurrent()
+        assertEquals(listOf(post(2), post(3)), model.state.value.posts)
+        assertEquals(null to true, source.calls.last())
+    }
 }

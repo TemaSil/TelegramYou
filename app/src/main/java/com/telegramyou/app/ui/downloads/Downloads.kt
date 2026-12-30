@@ -1,5 +1,6 @@
 package com.telegramyou.app.ui.downloads
 
+import androidx.core.content.edit
 import com.telegramyou.app.i18n.tr
 
 import com.telegramyou.app.ui.components.withoutBottom
@@ -246,7 +247,7 @@ private class SavedCopies(context: Context) {
     private val prefs = context.getSharedPreferences("downloads_saved", Context.MODE_PRIVATE)
     fun ids(): Set<Int> = prefs.getStringSet(KEY, emptySet()).orEmpty().mapNotNull { it.toIntOrNull() }.toSet()
     fun add(fileId: Int) {
-        prefs.edit().putStringSet(KEY, ids().map { it.toString() }.toSet() + fileId.toString()).apply()
+        prefs.edit { putStringSet(KEY, ids().map { it.toString() }.toSet() + fileId.toString()) }
     }
 
     private companion object {

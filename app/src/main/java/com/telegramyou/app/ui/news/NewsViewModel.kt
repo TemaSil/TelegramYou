@@ -27,6 +27,8 @@ class NewsViewModel(private val source: NewsSource) : ViewModel() {
     val state = current.asStateFlow()
     private var retry: () -> Unit = {}
 
+    private val seen = hashSetOf<Pair<Long, Long>>()
+
     init { load() }
 
     fun retryPage() = retry()
@@ -40,13 +42,15 @@ class NewsViewModel(private val source: NewsSource) : ViewModel() {
             try {
                 val access = if (more) old.access else source.newsAccess()
                 if (access != NewsAccess.Available) {
+                    seen.clear()
                     current.value = NewsState(access = access)
                     return@launch
                 }
                 val previous = if (more) old.posts else emptyList()
                 val page = source.newsPage(previous.lastOrNull()?.position, resume)
                 // Message IDs are only unique within a channel. TDLib can repeat the boundary.
-                val seen = previous.mapTo(hashSetOf()) { it.position.chatId to it.position.messageId }
+                // Keep the old page index intact if a refresh fails.
+                if (!more) seen.clear()
                 val fresh = page.filter { seen.add(it.position.chatId to it.position.messageId) }
                 current.update {
                     it.copy(posts = previous + fresh, loading = false, access = access,

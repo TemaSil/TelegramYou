@@ -491,7 +491,12 @@ internal fun MessageBubble(
                     // single tap wait to see whether a second is coming.
                     onDoubleClick = when (geeks.doubleTap) {
                         DoubleTapAction.Nothing -> null
-                        DoubleTapAction.React -> ({ if (!isSelecting) onReactionToggled(QUICK_REACTION) })
+                        DoubleTapAction.React -> ({
+                            if (!isSelecting) {
+                                haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                                onReactionToggled(QUICK_REACTION)
+                            }
+                        })
                         DoubleTapAction.Reply -> onReply?.let { reply -> { if (!isSelecting) reply() } }
                         // Nothing to copy from a photo or a sticker with no
                         // caption, and copying "" emptied the clipboard.

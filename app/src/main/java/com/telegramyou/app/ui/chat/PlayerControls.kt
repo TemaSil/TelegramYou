@@ -18,12 +18,13 @@ internal fun PlayerControlButton(
     icon: ImageVector,
     description: String,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier.size(48.dp)
+    modifier: Modifier = Modifier
 ) {
     val glass = LocalChatGlass.current
     FilledIconButton(
         onClick = onClick,
-        modifier = modifier.then(glass?.playerSurface(100.dp, Color.Black) ?: Modifier),
+        // Even over white video the control remains dark enough for a white icon.
+        modifier = modifier.size(48.dp).then(glass?.playerSurface(100.dp, Color.Black, .56f) ?: Modifier),
         shape = CircleShape,
         colors = IconButtonDefaults.filledIconButtonColors(
             containerColor = if (glass == null) Color.Black.copy(alpha = 0.4f) else Color.Transparent,

@@ -1,5 +1,6 @@
 package com.telegramyou.app.settings
 
+import androidx.core.content.edit
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
@@ -33,52 +34,52 @@ class AppearanceStore(context: Context) {
 
     fun setTheme(choice: ThemeChoice) {
         _settings.update { it.copy(theme = choice) }
-        preferences.edit().putString(KEY_THEME, choice.name).apply()
+        preferences.edit { putString(KEY_THEME, choice.name) }
     }
 
     fun setDynamicColor(enabled: Boolean) {
         _settings.update { it.copy(dynamicColor = enabled) }
-        preferences.edit().putBoolean(KEY_DYNAMIC, enabled).apply()
+        preferences.edit { putBoolean(KEY_DYNAMIC, enabled) }
     }
 
     fun setShapedAvatars(enabled: Boolean) {
         _settings.update { it.copy(shapedAvatars = enabled) }
-        preferences.edit().putBoolean(KEY_SHAPED_AVATARS, enabled).apply()
+        preferences.edit { putBoolean(KEY_SHAPED_AVATARS, enabled) }
     }
 
     fun setChatFeed(enabled: Boolean) {
         _settings.update { it.copy(chatFeed = enabled) }
-        preferences.edit().putBoolean(KEY_CHAT_FEED, enabled).apply()
+        preferences.edit { putBoolean(KEY_CHAT_FEED, enabled) }
     }
 
     fun setTwoLinePreviews(enabled: Boolean) {
         _settings.update { it.copy(twoLinePreviews = enabled) }
-        preferences.edit().putBoolean(KEY_TWO_LINE_PREVIEWS, enabled).apply()
+        preferences.edit { putBoolean(KEY_TWO_LINE_PREVIEWS, enabled) }
     }
 
     fun setMaterialGlass(enabled: Boolean) {
         _settings.update { it.copy(materialGlass = enabled) }
-        preferences.edit().putBoolean(KEY_MATERIAL_GLASS, enabled).apply()
+        preferences.edit { putBoolean(KEY_MATERIAL_GLASS, enabled) }
     }
 
     fun setReduceMotion(enabled: Boolean) {
         _settings.update { it.copy(reduceMotion = enabled) }
-        preferences.edit().putBoolean(KEY_REDUCE_MOTION, enabled).apply()
+        preferences.edit { putBoolean(KEY_REDUCE_MOTION, enabled) }
     }
 
     fun setCoverMoves(enabled: Boolean) {
         _settings.update { it.copy(coverMoves = enabled) }
-        preferences.edit().putBoolean(KEY_COVER_MOVES, enabled).apply()
+        preferences.edit { putBoolean(KEY_COVER_MOVES, enabled) }
     }
 
     fun setFindCovers(enabled: Boolean) {
         _settings.update { it.copy(findCovers = enabled) }
-        preferences.edit().putBoolean(KEY_FIND_COVERS, enabled).apply()
+        preferences.edit { putBoolean(KEY_FIND_COVERS, enabled) }
     }
 
     fun setMiniPlayerOnTop(enabled: Boolean) {
         _settings.update { it.copy(miniPlayerOnTop = enabled) }
-        preferences.edit().putBoolean(KEY_MINI_PLAYER_ON_TOP, enabled).apply()
+        preferences.edit { putBoolean(KEY_MINI_PLAYER_ON_TOP, enabled) }
     }
 
     /**
@@ -115,54 +116,54 @@ class AppearanceStore(context: Context) {
     fun setTextScale(scale: Float) {
         val step = TextSize.nearest(scale)
         _settings.update { it.copy(textScale = step) }
-        preferences.edit().putFloat(KEY_TEXT_SCALE, step).apply()
+        preferences.edit { putFloat(KEY_TEXT_SCALE, step) }
     }
 
     fun setAccent(seed: Int) {
         _settings.update { it.copy(accent = seed) }
-        preferences.edit().putInt(KEY_ACCENT, seed).apply()
+        preferences.edit { putInt(KEY_ACCENT, seed) }
     }
 
     fun setPureBlack(enabled: Boolean) {
         _settings.update { it.copy(pureBlack = enabled) }
-        preferences.edit().putBoolean(KEY_PURE_BLACK, enabled).apply()
+        preferences.edit { putBoolean(KEY_PURE_BLACK, enabled) }
     }
 
     fun setChatColorsFromAvatar(enabled: Boolean) {
         _settings.update { it.copy(chatColorsFromAvatar = enabled) }
-        preferences.edit().putBoolean(KEY_CHAT_COLORS, enabled).apply()
+        preferences.edit { putBoolean(KEY_CHAT_COLORS, enabled) }
     }
 
     fun setTelegramBackgrounds(enabled: Boolean) {
         _settings.update { it.copy(telegramBackgrounds = enabled) }
-        preferences.edit().putBoolean(KEY_TELEGRAM_BACKGROUNDS, enabled).apply()
+        preferences.edit { putBoolean(KEY_TELEGRAM_BACKGROUNDS, enabled) }
     }
 
     fun setChatWallpaper(wallpaper: ChatWallpaper) {
         _settings.update { it.copy(chatWallpaper = wallpaper) }
-        preferences.edit().putString(KEY_WALLPAPER, wallpaper.name).apply()
+        preferences.edit { putString(KEY_WALLPAPER, wallpaper.name) }
     }
 
     fun setOutgoingTone(tone: OutgoingTone) {
         _settings.update { it.copy(outgoingTone = tone) }
-        preferences.edit().putString(KEY_OUTGOING_TONE, tone.name).apply()
+        preferences.edit { putString(KEY_OUTGOING_TONE, tone.name) }
     }
 
     fun setBubbleCorners(corners: Int) {
         val settled = BubbleCorners.settle(corners.toFloat())
         _settings.update { it.copy(bubbleCorners = settled) }
-        preferences.edit().putInt(KEY_BUBBLE_CORNERS, settled).apply()
+        preferences.edit { putInt(KEY_BUBBLE_CORNERS, settled) }
     }
 
     fun setMessageTextScale(scale: Float) {
         val step = TextSize.nearest(scale)
         _settings.update { it.copy(messageTextScale = step) }
-        preferences.edit().putFloat(KEY_MESSAGE_TEXT_SCALE, step).apply()
+        preferences.edit { putFloat(KEY_MESSAGE_TEXT_SCALE, step) }
     }
 
     fun setComposerCapsule(enabled: Boolean) {
         _settings.update { it.copy(composerCapsule = enabled) }
-        preferences.edit().putBoolean(KEY_COMPOSER_CAPSULE, enabled).apply()
+        preferences.edit { putBoolean(KEY_COMPOSER_CAPSULE, enabled) }
     }
 
     /**

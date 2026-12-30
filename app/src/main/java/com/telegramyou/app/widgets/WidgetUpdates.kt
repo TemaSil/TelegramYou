@@ -1,5 +1,6 @@
 package com.telegramyou.app.widgets
 
+import androidx.core.content.edit
 import android.content.Context
 import android.os.Build
 import androidx.glance.appwidget.GlanceAppWidget
@@ -111,7 +112,7 @@ object WidgetUpdates {
                     manager.setWidgetPreviews(PersonWidgetReceiver::class)
                 )
             }.isSuccess
-            if (published) prefs.edit().putInt(PREVIEWS_FOR, BuildConfig.VERSION_CODE).apply()
+            if (published) prefs.edit { putInt(PREVIEWS_FOR, BuildConfig.VERSION_CODE) }
         }
     }
 

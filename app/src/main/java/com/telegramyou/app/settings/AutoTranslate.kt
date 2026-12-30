@@ -1,5 +1,6 @@
 package com.telegramyou.app.settings
 
+import androidx.core.content.edit
 import android.content.Context
 import android.content.SharedPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -39,6 +40,6 @@ object AutoTranslate {
     fun set(chatId: Long, on: Boolean) {
         val now = if (on) _chats.value + chatId else _chats.value - chatId
         _chats.value = now
-        preferences?.edit()?.putStringSet(KEY_CHATS, now.map { it.toString() }.toSet())?.apply()
+        preferences?.edit { putStringSet(KEY_CHATS, now.map { it.toString() }.toSet()) }
     }
 }

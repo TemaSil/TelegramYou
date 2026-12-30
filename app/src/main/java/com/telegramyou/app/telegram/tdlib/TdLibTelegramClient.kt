@@ -1,5 +1,6 @@
 package com.telegramyou.app.telegram.tdlib
 
+import androidx.core.net.toUri
 import com.telegramyou.app.telegram.messages.NewsAccess
 import com.telegramyou.app.telegram.messages.NewsPosition
 import com.telegramyou.app.telegram.messages.NewsPost
@@ -6396,7 +6397,7 @@ class TdLibTelegramClient(
 
     private suspend fun copyUriToCache(uriString: String, preferredName: String): String =
         withContext(Dispatchers.IO) {
-            val uri = Uri.parse(uriString)
+            val uri = uriString.toUri()
             val name = queryDisplayName(uri) ?: preferredName
             val safe = name.replace(Regex("[\\\\/:*?\"<>|]"), "_")
             val out = File(uploadCache, "${System.currentTimeMillis()}_$safe")

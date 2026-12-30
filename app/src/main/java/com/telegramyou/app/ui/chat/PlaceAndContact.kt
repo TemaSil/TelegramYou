@@ -1,10 +1,10 @@
 package com.telegramyou.app.ui.chat
 
+import androidx.core.net.toUri
 import com.telegramyou.app.i18n.tr
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -130,7 +130,7 @@ internal fun LocationCard(location: LocationContent, outgoing: Boolean) {
         FilledTonalButton(
             onClick = {
                 try {
-                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(geoUri(location))))
+                    context.startActivity(Intent(Intent.ACTION_VIEW, geoUri(location).toUri()))
                 } catch (_: ActivityNotFoundException) {
                     Toast.makeText(context, tr("No maps app to open it", "Нет приложения карт, чтобы открыть"), Toast.LENGTH_SHORT).show()
                 }

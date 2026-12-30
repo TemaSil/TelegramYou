@@ -1,5 +1,6 @@
 package com.telegramyou.app.telegram
 
+import androidx.core.content.edit
 import com.telegramyou.app.i18n.tr
 
 import com.telegramyou.app.telegram.model.ChatPreview
@@ -330,12 +331,12 @@ class TelegramForegroundService : Service() {
                         )
                     }.getOrDefault(false)
                 }
-                prefs.edit()
-                    .putStringSet(
+                prefs.edit {
+                    putStringSet(
                         BIRTHDAY_KEY,
                         announced + posted.map { com.telegramyou.app.telegram.model.birthdayNoticeKey(it.userId, today) }
                     )
-                    .apply()
+                }
             }
         }
     }

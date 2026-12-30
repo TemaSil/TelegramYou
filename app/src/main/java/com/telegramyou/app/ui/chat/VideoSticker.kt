@@ -1,12 +1,13 @@
 package com.telegramyou.app.ui.chat
 
+import androidx.core.graphics.createBitmap
+import androidx.core.net.toUri
 import android.content.Context
 import android.graphics.Bitmap
 import android.media.Image
 import android.media.MediaCodec
 import android.media.MediaCodecInfo
 import android.media.MediaFormat
-import android.net.Uri
 import android.os.SystemClock
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.size
@@ -64,7 +65,7 @@ internal fun VideoSticker(
             val h = (video.height * scale).toInt().coerceAtLeast(1)
             // Two, taking turns: the one on screen is never the one being
             // written.
-            val pages = Array(2) { Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888) }
+            val pages = Array(2) { createBitmap(w, h) }
             try {
                 StickerDecoder(video, w, h).use { decoder ->
                     var turn = 0
@@ -109,7 +110,7 @@ internal fun VideoSticker(
 /** A file path, or a resource or content URI — the demo's stickers are resources. */
 private fun readVideo(context: Context, path: String): WebmVideo? {
     val bytes = if (path.contains("://")) {
-        context.contentResolver.openInputStream(Uri.parse(path))?.use { it.readBytes() }
+        context.contentResolver.openInputStream(path.toUri())?.use { it.readBytes() }
     } else {
         File(path).takeIf { it.length() in 1..MAX_FILE_BYTES }?.readBytes()
     } ?: return null

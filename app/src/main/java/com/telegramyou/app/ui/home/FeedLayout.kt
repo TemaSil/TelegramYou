@@ -9,7 +9,8 @@ private val trio = listOf(FeedSlot(0f, .10f, .58f), FeedSlot(.62f, 0f, .38f), Fe
 private fun List<FeedSlot>.mirror() = map { it.copy(x = (1f - it.x - it.size).coerceAtLeast(0f)) }
 private val rhythm = listOf(trio, single, pair.mirror(), trio.mirror(), pair, single, pair.mirror())
 
-internal fun feedSlots(pattern: Int, remaining: Int): List<FeedSlot> {
+internal fun feedSlots(pattern: Int, remaining: Int, largeText: Boolean = false): List<FeedSlot> {
+    if (largeText) return single
     val slots = rhythm[pattern % rhythm.size]
     return when {
         remaining == 1 -> single

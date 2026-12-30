@@ -56,6 +56,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import com.telegramyou.app.ui.glass.GlassDropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import com.telegramyou.app.settings.isDark
 import com.telegramyou.app.ui.components.personShape
@@ -140,6 +141,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.telegramyou.app.ui.components.LargeTitle
 import com.telegramyou.app.ui.components.withoutBottom
 import com.telegramyou.app.telegram.model.StoryItem
@@ -245,18 +247,23 @@ fun HomeScreen(
     // several pages composed, and one dialog belongs to the screen.
     var pendingRemoval by remember { mutableStateOf<PendingRemoval?>(null) }
     var preview by remember { mutableStateOf<ChatPreview?>(null) }
+    var peekAttempt by remember { mutableIntStateOf(0) }
     preview?.let { chat ->
         var messages by remember(chat.id) { mutableStateOf<List<ChatMessage>?>(null) }
-        LaunchedEffect(chat.id) {
+        var failed by remember(chat.id, peekAttempt) { mutableStateOf(false) }
+        LaunchedEffect(chat.id, peekAttempt) {
+            messages = null
             messages = try {
                 previewMessages(chat.id)
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
+                failed = true
                 emptyList()
             }
         }
         ChatPeek(
+            onRetry = if (failed) ({ peekAttempt++ }) else null,
             chat = chat,
             messages = messages,
             useChatColors = settings.chatColorsFromAvatar,
@@ -322,11 +329,18 @@ fun HomeScreen(
     val updateState = updates?.state?.collectAsStateWithLifecycle()?.value
     val updateWaiting = updateState is UpdateState.Available || updateState is UpdateState.Ready
     val newsState = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
+    val destinations = remember(musicPage != null, newsPage != null) {
+        HomeTab.visible(musicPage != null, newsPage != null)
+    }
+    val tabFeedback = LocalHapticFeedback.current
     val navigationItems: NavigationSuiteScope.() -> Unit = {
-        HomeTab.visible(musicPage != null, newsPage != null).forEach { entry ->
+        destinations.forEach { entry ->
             item(
                 selected = tab == entry,
-                onClick = { onTabSelected(entry) },
+                onClick = {
+                    if (entry != tab) tabFeedback.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                    onTabSelected(entry)
+                },
                 icon = {
                     val me = state.me
                     if (entry == HomeTab.Profile && me != null) {
@@ -357,7 +371,16 @@ fun HomeScreen(
                         }
                     }
                 },
-                label = { Text(entry.label, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }
+                label = {
+                    Text(
+                        entry.label,
+                        maxLines = 1,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                        autoSize = if (destinations.size >= 5) androidx.compose.foundation.text.TextAutoSize.StepBased(
+                            minFontSize = 10.sp, maxFontSize = 12.sp, stepSize = 0.5.sp
+                        ) else null
+                    )
+                }
             )
         }
     }
@@ -863,6 +886,7 @@ private fun ChatListPage(
     val listState = rememberLazyListState()
     var liveId by remember { mutableStateOf<Long?>(null) }
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val largeFeedText = chatFeed && androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f
     val animateFeed = chatFeed && currentPage && !com.telegramyou.app.ui.motion.LocalReduceMotion.current
     LaunchedEffect(animateFeed, listState, lifecycle) {
         liveId = null
@@ -1006,7 +1030,7 @@ private fun ChatListPage(
             var pattern = 0
             while (start < chats.size) {
                 val first = start
-                val slots = feedSlots(pattern++, chats.size - first)
+                val slots = feedSlots(pattern++, chats.size - first, largeFeedText)
                 start += slots.size
                 item(key = chats[first].id, contentType = "live-chat") {
                     BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {

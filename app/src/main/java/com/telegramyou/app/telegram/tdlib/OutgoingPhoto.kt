@@ -1,5 +1,6 @@
 package com.telegramyou.app.telegram.tdlib
 
+import androidx.core.graphics.createBitmap
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -38,7 +39,7 @@ internal suspend fun preparePhoto(context: Context, uri: String, directory: File
         val width = (source.width * scale).toInt().coerceAtLeast(1)
         val height = (source.height * scale).toInt().coerceAtLeast(1)
         val bitmap = if (source.hasAlpha() || scale < 1f) {
-            Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888).also {
+            createBitmap(width, height).also {
                 Canvas(it).apply {
                     drawColor(Color.WHITE)
                     drawBitmap(source, null, android.graphics.Rect(0, 0, width, height),

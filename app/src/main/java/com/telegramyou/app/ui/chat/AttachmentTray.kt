@@ -1,5 +1,6 @@
 package com.telegramyou.app.ui.chat
 
+import androidx.core.net.toUri
 import com.telegramyou.app.i18n.tr
 
 import android.content.Context
@@ -329,7 +330,7 @@ private val FIELD_TILE_WIDTH = 96.dp
 private fun VideoFrame(uri: String, description: String) {
     val context = LocalContext.current
     val frame by produceState<ImageBitmap?>(null, uri) {
-        value = withContext(Dispatchers.IO) { videoFrame(context, Uri.parse(uri))?.asImageBitmap() }
+        value = withContext(Dispatchers.IO) { videoFrame(context, uri.toUri())?.asImageBitmap() }
     }
     Box(
         contentAlignment = Alignment.Center,

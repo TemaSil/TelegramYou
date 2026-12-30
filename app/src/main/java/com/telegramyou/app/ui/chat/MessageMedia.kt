@@ -461,7 +461,7 @@ internal fun PhotoMessage(
  * The tap that uncovers is only that; the next one opens it.
  */
 @Composable
-internal fun SpoilerCover(messageId: Long, mini: String?, path: String? = null, modifier: Modifier = Modifier) {
+internal fun SpoilerCover(messageId: Long, mini: String?, path: String?, modifier: Modifier = Modifier) {
     var revealed by rememberSaveable(messageId) { mutableStateOf(false) }
     if (revealed) return
     Box(

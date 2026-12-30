@@ -260,7 +260,7 @@ fun MiniPlayer(state: NowPlaying, actions: MusicActions, onOpen: () -> Unit) {
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
-                        PlayPauseButton(state, actions.onToggle, size = 40)
+                        PlayPauseButton(state, actions.onToggle, size = 40, modifier = Modifier.size(40.dp))
                         IconButton(onClick = actions.onNext) { Icon(Symbols.SkipNext, contentDescription = tr("Next track", "Следующий трек")) }
                         IconButton(onClick = actions.onStop) { Icon(Symbols.Close, contentDescription = tr("Stop music", "Остановить музыку")) }
                     }
@@ -341,7 +341,7 @@ private fun PlayPauseButton(
     state: NowPlaying,
     onToggle: () -> Unit,
     size: Int,
-    modifier: Modifier = Modifier.size(size.dp),
+    modifier: Modifier,
     interactionSource: MutableInteractionSource? = null,
     useGlass: Boolean = false
 ) {
@@ -1049,7 +1049,7 @@ fun PlayerScreen(
 private fun OrderButton(
     order: QueueOrder,
     onOrder: (QueueOrder) -> Unit,
-    modifier: Modifier = Modifier.size(56.dp),
+    modifier: Modifier,
     interactionSource: MutableInteractionSource? = null
 ) {
     var open by remember { mutableStateOf(false) }

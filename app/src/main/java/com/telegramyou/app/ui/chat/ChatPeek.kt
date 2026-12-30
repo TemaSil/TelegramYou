@@ -31,6 +31,7 @@ import com.telegramyou.app.ui.theme.ChatColors
 internal fun ChatPeek(
     chat: ChatPreview,
     messages: List<ChatMessage>?,
+    onRetry: (() -> Unit)?,
     useChatColors: Boolean,
     onDismiss: () -> Unit,
     onOpen: () -> Unit
@@ -45,7 +46,7 @@ internal fun ChatPeek(
             ) {
                 Column {
                     Row(
-                        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+                        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
@@ -66,12 +67,15 @@ internal fun ChatPeek(
                     ) {
                         ConversationBackgroundLayer(chat, allowDownload = false)
                         when {
+                            onRetry != null -> androidx.compose.material3.TextButton(onClick = onRetry) {
+                                Text(tr("Preview unavailable. Retry", "Не удалось открыть предпросмотр. Повторить"))
+                            }
                             messages == null -> LoadingIndicator()
                             messages.isEmpty() -> Text(tr("No cached messages", "Нет сохранённых на устройстве сообщений"))
                             else -> PeekHistory(messages, chat.isGroup)
                         }
                     }
-                    FilledTonalButton(onClick = onOpen, modifier = Modifier.fillMaxWidth().padding(10.dp)) {
+                    FilledTonalButton(onClick = onOpen, modifier = Modifier.fillMaxWidth().padding(12.dp)) {
                         Text(tr("Open chat", "Открыть чат"))
                     }
                 }

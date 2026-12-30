@@ -1,11 +1,13 @@
 package com.telegramyou.app.ui.chat
 
+import androidx.core.graphics.createBitmap
+import androidx.core.net.toUri
+import androidx.core.content.edit
 import com.telegramyou.app.ui.glass.GlassDropdownMenu
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Color as AndroidColor
 import android.graphics.pdf.PdfRenderer
-import android.net.Uri
 import android.os.ParcelFileDescriptor
 import android.util.LruCache
 import androidx.compose.foundation.Image
@@ -58,7 +60,7 @@ internal class PdfDocument(private val context: Context, private val path: Strin
     private fun reader(): PdfRenderer {
         check(!closed.get())
         return renderer ?: run {
-            val uri = Uri.parse(path)
+            val uri = path.toUri()
             val fd = if (uri.scheme == "content" || uri.scheme == "android.resource") {
                 checkNotNull(context.contentResolver.openFileDescriptor(uri, "r"))
             } else ParcelFileDescriptor.open(File(if (uri.scheme == "file") uri.path.orEmpty() else path), ParcelFileDescriptor.MODE_READ_ONLY)
@@ -81,7 +83,7 @@ internal class PdfDocument(private val context: Context, private val path: Strin
             pages.get(key) ?: reader().openPage(index).use { page ->
                 val aspect = page.width.toFloat() / page.height.coerceAtLeast(1)
                 val targetWidth = minOf(width, kotlin.math.sqrt(2_000_000f * aspect).toInt().coerceAtLeast(1))
-                val bitmap = Bitmap.createBitmap(targetWidth, (targetWidth / aspect).toInt().coerceAtLeast(1), Bitmap.Config.ARGB_8888)
+                val bitmap = createBitmap(targetWidth, (targetWidth / aspect).toInt().coerceAtLeast(1))
                 bitmap.eraseColor(AndroidColor.WHITE)
                 try { page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY) }
                 catch (error: Exception) { bitmap.recycle(); throw error }
@@ -209,7 +211,7 @@ private fun PdfViewer(file: FileToOpen, onClose: () -> Unit) {
                             scope.launch { horizontal.scrollBy(-pan.x); list.scrollBy(-pan.y) }
                         }
                         LaunchedEffect(list, positionKey) {
-                            snapshotFlow { visiblePage }.collect { preferences.edit().putInt(positionKey, it).apply() }
+                            snapshotFlow { visiblePage }.collect { preferences.edit { putInt(positionKey, it) } }
                         }
                         Box(Modifier.fillMaxSize().transformable(gestures, canPan = { zoom > 1f }).horizontalScroll(horizontal)) {
                             LazyColumn(state = list, modifier = Modifier.width(width).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(bottom = 56.dp)) {

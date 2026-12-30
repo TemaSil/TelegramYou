@@ -1,5 +1,6 @@
 package com.telegramyou.app.ui.home
 
+import androidx.core.content.edit
 import android.content.Context
 
 /**
@@ -25,7 +26,7 @@ class PrefsBirthdayDismissals(context: Context) : BirthdayDismissals {
     private val prefs = context.applicationContext.getSharedPreferences("birthday-card", Context.MODE_PRIVATE)
     override fun isDismissed(key: String) = prefs.getString(KEY, null) == key
     override fun dismiss(key: String) {
-        prefs.edit().putString(KEY, key).apply()
+        prefs.edit { putString(KEY, key) }
     }
 
     private companion object {

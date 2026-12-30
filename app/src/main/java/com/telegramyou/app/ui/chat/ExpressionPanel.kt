@@ -107,6 +107,7 @@ data class GifPickerState(
 fun ExpressionPanel(
     tab: ExpressionTab,
     height: Dp,
+    modifier: Modifier = Modifier,
     /**
      * How tall it may be pulled: the keyboard's height is a cramped room for
      * forty stickers, so, as in the official client, the handle on top
@@ -134,8 +135,7 @@ fun ExpressionPanel(
     onGifVisible: (GifItem) -> Unit,
     onGifPicked: (GifItem) -> Unit,
     /** The navigation bar's height, which the panel runs under and keeps clear. */
-    bottomInset: Dp = 0.dp,
-    modifier: Modifier = Modifier
+    bottomInset: Dp = 0.dp
 ) {
     val density = LocalDensity.current
     val low = with(density) { height.toPx() }

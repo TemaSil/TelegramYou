@@ -1,5 +1,7 @@
 package com.telegramyou.app.ui.chat
 
+import androidx.core.graphics.createBitmap
+import androidx.core.net.toUri
 import android.content.ClipData
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
@@ -136,7 +138,7 @@ object MediaActions {
 
     /** A file path, or a Uri — the demo's media is packaged as resources. */
     private fun open(context: Context, path: String): InputStream? =
-        if (path.contains("://")) context.contentResolver.openInputStream(Uri.parse(path))
+        if (path.contains("://")) context.contentResolver.openInputStream(path.toUri())
         else File(path).takeIf { it.exists() }?.inputStream()
 
     private fun displayName(path: String): String {
@@ -161,7 +163,7 @@ internal suspend fun stickerAsPicture(
     val source = sticker.path ?: sticker.fileId?.let { id -> loader?.invoke(id) } ?: return null
     return withContext(Dispatchers.IO) {
         val drawn = BitmapFactory.decodeFile(source) ?: return@withContext null
-        val flat = Bitmap.createBitmap(drawn.width, drawn.height, Bitmap.Config.ARGB_8888)
+        val flat = createBitmap(drawn.width, drawn.height)
         Canvas(flat).apply {
             drawColor(android.graphics.Color.WHITE)
             drawBitmap(drawn, 0f, 0f, null)

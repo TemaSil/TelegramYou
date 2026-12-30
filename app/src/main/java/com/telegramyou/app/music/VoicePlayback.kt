@@ -1,5 +1,6 @@
 package com.telegramyou.app.music
 
+import androidx.core.content.edit
 import android.content.SharedPreferences
 import com.telegramyou.app.telegram.TelegramRepository
 import com.telegramyou.app.telegram.model.ChatMessage
@@ -89,7 +90,7 @@ class VoicePlayback(
     fun cycleSpeed() {
         val next = VOICE_SPEEDS[(VOICE_SPEEDS.indexOfFirst { it == _state.value.speed } + 1).mod(VOICE_SPEEDS.size)]
         player.setSpeed(next)
-        prefs?.edit()?.putFloat(KEY_SPEED, next)?.apply()
+        prefs?.edit { putFloat(KEY_SPEED, next) }
         _state.update { it.copy(speed = next) }
     }
 

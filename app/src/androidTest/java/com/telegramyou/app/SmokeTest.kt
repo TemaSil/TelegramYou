@@ -1,5 +1,7 @@
 package com.telegramyou.app
 
+import com.telegramyou.app.media.TelegramFileDataSource
+import com.telegramyou.app.telegram.model.FileStream
 import com.telegramyou.app.telegram.model.MessageUpdate
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
@@ -68,6 +70,41 @@ class SmokeTest {
     @Test
     @androidx.media3.common.util.UnstableApi
     fun musicStartsWithAndWithoutAPrefix() = measureMusicStartup()
+    @Test
+    @androidx.media3.common.util.UnstableApi
+    fun streamReadsFromSeekPositionAcrossAStaleCacheBoundary() {
+        val dir = InstrumentationRegistry.getInstrumentation().targetContext.cacheDir
+        val file = java.io.File.createTempFile("stream", ".bin", dir)
+        val demo = com.telegramyou.app.telegram.demo.DemoTelegramClient()
+        val files = object : com.telegramyou.app.telegram.messages.TelegramMessages by demo {
+            override suspend fun streamFile(fileId: Int, offset: Long) =
+                FileStream(file.path, 6L, 6L - offset, false)
+
+            override suspend fun streamedFrom(fileId: Int, offset: Long): FileStream {
+                assertEquals(4L, offset)
+                file.appendBytes(byteArrayOf(4, 5))
+                return FileStream(file.path, 6L, 2L, true)
+            }
+        }
+        val stream = TelegramFileDataSource(files)
+        try {
+            file.writeBytes(byteArrayOf(0, 1, 2, 3))
+            val spec = androidx.media3.datasource.DataSpec.Builder()
+                .setUri(TelegramFileDataSource.uriOf(42)).setPosition(2L).build()
+            assertEquals(4L, stream.open(spec))
+            val bytes = ByteArray(4)
+            assertEquals(1, stream.read(bytes, 0, 1))
+            assertEquals(1, stream.read(bytes, 1, 1))
+            assertEquals(2, stream.read(bytes, 2, 2))
+            org.junit.Assert.assertArrayEquals(byteArrayOf(2, 3, 4, 5), bytes)
+            assertEquals(-1, stream.read(bytes, 0, 1))
+        } finally {
+            stream.close()
+            demo.shutdown()
+            file.delete()
+        }
+    }
+
 
 
     private lateinit var device: UiDevice
@@ -1302,10 +1339,10 @@ class SmokeTest {
     @Test
     fun telegramNewsIsOptInAndOpensItsSource() {
         val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as TelegramYouApp
-        val initial = app.geeks.settings.value.telegramNews
+        val initial = app.geeks.settings.value
         val news = By.text("Telegram News")
         try {
-            app.geeks.update { it.copy(telegramNews = false) }
+            app.geeks.update { it.copy(telegramNews = false, musicLibrary = true) }
             signIn()
             waitFor(By.text("Material Design"), "the chat list")
             awaitNoHeadsUp()
@@ -1332,11 +1369,27 @@ class SmokeTest {
             waitFor(By.desc("Resume reading"), "news controls after switching tabs")
             val channel = By.text(Pattern.compile("TelegramYou News|Material Sound"))
             waitFor(channel, "a channel post")
+            waitFor(By.text("Music"), "the music tab alongside news")
             screenshot("52s-telegram-news")
+            if (Build.VERSION.SDK_INT >= 33) {
+                val instrumentation = InstrumentationRegistry.getInstrumentation()
+                val locales = instrumentation.targetContext.getSystemService(android.app.LocaleManager::class.java)
+                val previous = locales.applicationLocales
+                try {
+                    instrumentation.runOnMainSync { locales.applicationLocales = android.os.LocaleList.forLanguageTags("ru") }
+                    waitFor(By.text("Новости"), "the Russian news tab")
+                    waitFor(By.text("Музыка"), "the Russian music tab")
+                    screenshot("52t-six-tabs-ru")
+                } finally {
+                    instrumentation.runOnMainSync { locales.applicationLocales = previous }
+                }
+                waitFor(By.desc("Resume reading"), "English news after restoring the locale")
+                waitFor(channel, "news after a locale switch")
+            }
             tap(channel)
             waitFor(By.desc("Photos in this chat"), "the source channel")
         } finally {
-            app.geeks.update { it.copy(telegramNews = initial) }
+            app.geeks.update { it.copy(telegramNews = initial.telegramNews, musicLibrary = initial.musicLibrary) }
         }
     }
 

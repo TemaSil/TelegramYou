@@ -7,7 +7,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -30,7 +31,7 @@ import com.telegramyou.app.telegram.model.ReactionSenders
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun ReactionSendersSheet(
     emoji: String,
@@ -62,7 +63,6 @@ internal fun ReactionSendersSheet(
         }
     }
 
-    LaunchedEffect(Unit) { fetch() }
     val sheetState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
@@ -80,19 +80,16 @@ internal fun ReactionSendersSheet(
             items(names) { name ->
                 Text(name, Modifier.fillMaxWidth().padding(vertical = 12.dp), style = MaterialTheme.typography.bodyLarge)
             }
-            item {
+            item(key = "reaction-page") {
+                LaunchedEffect(nextOffset) {
+                    if (!failed && nextOffset != null) fetch()
+                }
                 when {
-                    loading -> CircularProgressIndicator(Modifier.padding(12.dp))
+                    loading -> LoadingIndicator(Modifier.padding(12.dp))
                     failed -> TextButton(onClick = { scope.launch { fetch() } }) {
                         Text(tr("Couldn't load reactions. Retry", "Не удалось загрузить реакции. Повторить"))
                     }
-                    nextOffset != null -> {
-                        LaunchedEffect(nextOffset) { scope.launch { fetch() } }
-                        TextButton(onClick = { scope.launch { fetch() } }) {
-                            Text(tr("Load more", "Показать ещё"))
-                        }
-                    }
-                    names.isEmpty() -> Text(
+                    nextOffset == null && names.isEmpty() -> Text(
                         tr("No reaction authors available", "Данные об авторах реакций недоступны"),
                         Modifier.padding(vertical = 12.dp)
                     )

@@ -1,5 +1,6 @@
 package com.telegramyou.app.telegram.accounts
 
+import androidx.core.content.edit
 import android.content.Context
 import android.util.Log
 import com.telegramyou.app.telegram.TelegramClient
@@ -213,7 +214,7 @@ class AccountManager(
 
     private fun save(accounts: Accounts) {
         _accounts.value = accounts
-        prefs.edit().putString(KEY_ACCOUNTS, accounts.encode()).apply()
+        prefs.edit { putString(KEY_ACCOUNTS, accounts.encode()) }
     }
 
     private fun deleteFiles(id: Int) {

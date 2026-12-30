@@ -1,5 +1,6 @@
 package com.telegramyou.app.media
 
+import androidx.core.net.toUri
 import android.content.Context
 import android.net.Uri
 import androidx.media3.common.C
@@ -70,23 +71,25 @@ class TelegramFileDataSource(private val files: TelegramMessages) : BaseDataSour
 
     override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
         if (length == 0) return 0
+        val deadline = android.os.SystemClock.elapsedRealtime() + STALL_MS
         while (true) {
             if (bytesRemaining == 0L || (size > 0 && position >= size)) return C.RESULT_END_OF_INPUT
-            waitForBytes()
+            waitForBytes(deadline)
             if (size > 0 && position >= size) return C.RESULT_END_OF_INPUT
             val where = path ?: throw IOException("No file yet for $fileId")
             val reader = file?.takeIf { openPath == where } ?: RandomAccessFile(where, "r").also {
                 file?.close()
                 file = it
                 openPath = where
+                it.seek(position)
             }
             var wanted = minOf(length.toLong(), readyEnd - position)
             if (bytesRemaining != C.LENGTH_UNSET.toLong()) wanted = minOf(wanted, bytesRemaining)
-            reader.seek(position)
             val read = reader.read(buffer, offset, wanted.toInt())
             if (read <= 0) {
                 // Said to be there and is not yet: asked again.
                 readyEnd = position
+                pauseUntilRetry(deadline)
                 continue
             }
             position += read
@@ -97,23 +100,26 @@ class TelegramFileDataSource(private val files: TelegramMessages) : BaseDataSour
     }
 
     /** Until something is ready at [position], or the download has stalled too long. */
-    private fun waitForBytes() {
-        val deadline = System.currentTimeMillis() + STALL_MS
+    private fun waitForBytes(deadline: Long) {
         while (position >= readyEnd) {
             val stream = ask { files.streamedFrom(fileId, position) }
             stream.path?.let { path = it }
             if (stream.size > 0) size = stream.size
             readyEnd = position + stream.readyFromOffset
             if (position < readyEnd || (size > 0 && position >= size)) return
-            if (System.currentTimeMillis() > deadline) {
-                throw DataSourceException(PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT)
-            }
-            try {
-                Thread.sleep(POLL_MS)
-            } catch (e: InterruptedException) {
-                Thread.currentThread().interrupt()
-                throw InterruptedIOException()
-            }
+            pauseUntilRetry(deadline)
+        }
+    }
+
+    private fun pauseUntilRetry(deadline: Long) {
+        if (android.os.SystemClock.elapsedRealtime() >= deadline) {
+            throw DataSourceException(PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT)
+        }
+        try {
+            Thread.sleep(POLL_MS)
+        } catch (e: InterruptedException) {
+            Thread.currentThread().interrupt()
+            throw InterruptedIOException()
         }
     }
 
@@ -183,7 +189,7 @@ class TelegramFileDataSource(private val files: TelegramMessages) : BaseDataSour
         const val SCHEME = "tgfile"
 
         /** How [fileId] is addressed to a player that streams it. */
-        fun uriOf(fileId: Int): Uri = Uri.parse("$SCHEME://$fileId")
+        fun uriOf(fileId: Int): Uri = "$SCHEME://$fileId".toUri()
 
         /** How often an empty read looks again for bytes that have landed. */
         private const val POLL_MS = 40L

@@ -1,9 +1,9 @@
 package com.telegramyou.app.ui.chat
 
+import androidx.core.net.toUri
 import android.content.Context
 import android.graphics.Bitmap
 import android.media.MediaMetadataRetriever
-import android.net.Uri
 import android.os.Build
 import android.util.LruCache
 import androidx.compose.foundation.Image
@@ -44,8 +44,9 @@ internal class VideoPreviewFrames(private val context: Context, private val path
             try {
                 val reader = decoder ?: MediaMetadataRetriever().also { fresh ->
                     try {
-                        if (Uri.parse(path).scheme in listOf("content", "android.resource")) fresh.setDataSource(context, Uri.parse(path))
-                        else fresh.setDataSource(if (Uri.parse(path).scheme == "file") Uri.parse(path).path else path)
+                        val uri = path.toUri()
+                        if (uri.scheme == "content" || uri.scheme == "android.resource") fresh.setDataSource(context, uri)
+                        else fresh.setDataSource(if (uri.scheme == "file") uri.path else path)
                         decoder = fresh
                     } catch (e: Exception) { fresh.release(); throw e }
                 }
