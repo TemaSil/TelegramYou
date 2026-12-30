@@ -33,6 +33,7 @@ import androidx.compose.animation.togetherWith
 import com.telegramyou.app.ui.motion.containerTransform
 import com.telegramyou.app.ui.motion.chatContainerKey
 import com.telegramyou.app.ui.motion.ChatContainerShape
+import com.telegramyou.app.ui.motion.FeedContainerShape
 import com.telegramyou.app.update.LocalAppUpdates
 import com.telegramyou.app.update.UpdateState
 import androidx.compose.material3.BadgedBox
@@ -946,7 +947,11 @@ private fun ChatListPage(
                 .padding(horizontal = if (diameter == null) 12.dp else 0.dp)
                 .then(
                     if (opensOutOfRows) {
-                        Modifier.containerTransform(chatContainerKey(chat.id), ChatContainerShape, isChat = true)
+                        Modifier.containerTransform(
+                            chatContainerKey(chat.id),
+                            if (diameter != null) FeedContainerShape else ChatContainerShape,
+                            isChat = true
+                        )
                     } else {
                         Modifier
                     }

@@ -9,7 +9,10 @@ import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.unit.Density
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -43,6 +46,21 @@ val LocalNavAnimatedScope = compositionLocalOf<AnimatedVisibilityScope?> { null 
 
 /** A chat row's corners, which the conversation opens out of and closes back into. */
 val ChatContainerShape: Shape = RoundedCornerShape(20.dp)
+
+// Both overlays see the same animated bounds, including during predictive back.
+// Ease from the usual screen corners to a true circle as the bounds become square.
+internal object FeedCorner : CornerSize {
+    override fun toPx(shapeSize: Size, density: Density): Float {
+        val diameter = shapeSize.minDimension
+        if (diameter <= 0f) return 0f
+        val radius = diameter / 2f
+        val screen = with(density) { 20.dp.toPx() }.coerceAtMost(radius)
+        val t = (1f - (shapeSize.maxDimension - diameter) / diameter).coerceIn(0f, 1f)
+        return screen + (radius - screen) * t * t * (3f - 2f * t)
+    }
+}
+
+internal val FeedContainerShape: Shape = RoundedCornerShape(FeedCorner)
 
 /**
  * A story circle's corners: half of its 64dp, so it is a circle at the size

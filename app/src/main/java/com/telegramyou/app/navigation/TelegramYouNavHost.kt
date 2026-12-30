@@ -54,6 +54,7 @@ import com.telegramyou.app.ui.motion.LocalReduceMotion
 import com.telegramyou.app.ui.motion.chatContainerKey
 import com.telegramyou.app.ui.motion.storyContainerKey
 import com.telegramyou.app.ui.motion.ChatContainerShape
+import com.telegramyou.app.ui.motion.FeedContainerShape
 import com.telegramyou.app.ui.motion.StoryContainerShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -306,6 +307,8 @@ fun TelegramYouNavHost(
     val twoPanes = windowWidth >= TWO_PANE_WIDTH_DP.dp &&
         windowHeight >= TWO_PANE_HEIGHT_DP.dp
     var paneChatId by rememberSaveable { mutableStateOf<Long?>(null) }
+    // Search rows remain rectangular even when the Chats tab uses circles.
+    var returningToChats by rememberSaveable { mutableStateOf(false) }
     val openChat: (Long) -> Unit = { id ->
         pendingChatOpen?.cancel()
         val source = navController.currentBackStackEntry
@@ -624,7 +627,12 @@ fun TelegramYouNavHost(
                 // beside the list there is no row it grows out of.
                 .then(
                     if (animatedScope != null) {
-                        Modifier.containerTransform(chatContainerKey(openedChatId), ChatContainerShape, isScreen = true, isChat = true)
+                        Modifier.containerTransform(
+                            chatContainerKey(openedChatId),
+                            if (chatAppearance.chatFeed && returningToChats) FeedContainerShape else ChatContainerShape,
+                            isScreen = true,
+                            isChat = true
+                        )
                     } else {
                         Modifier
                     }
@@ -998,6 +1006,7 @@ fun TelegramYouNavHost(
             // not about the account: nothing outside the screen asks which
             // tab is showing.
             var tab by rememberSaveable { mutableStateOf(HomeTab.Chats) }
+            androidx.compose.runtime.SideEffect { returningToChats = tab == HomeTab.Chats }
             LaunchedEffect(geekSettings.musicLibrary, geekSettings.telegramNews) {
                 if (tab !in HomeTab.visible(geekSettings.musicLibrary, geekSettings.telegramNews)) {
                     tab = HomeTab.Chats
