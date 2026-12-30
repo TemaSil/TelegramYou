@@ -77,4 +77,12 @@ class CoverPulseTest {
             if (step % 100 == 0) assertEquals(1f, weights[step / 100 % 3], 0f)
         }
     }
+
+    @Test
+    fun `a delayed frame cannot snap the cover to a peak`() {
+        val afterDelay = followCover(0f, 1f, 1000f)
+        assertTrue(afterDelay in 0.6f..0.8f)
+        assertEquals(afterDelay, followCover(0f, 2f, 80f), 0.0001f)
+        assertEquals(afterDelay, followCover(afterDelay, 0f, 0f), 0f)
+    }
 }
