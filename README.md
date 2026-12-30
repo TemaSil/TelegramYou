@@ -116,7 +116,7 @@ It installs as a separate app.
 ## Optional feeds
 
 Enable **Settings → For geeks → Experiments → Telegram News**, then choose
-**Chats → ⋮ → Telegram News**. The news feed uses the active account’s
+the **News** tab. The news feed uses the active account’s
 channel subscriptions and Telegram’s availability rules. Opening a post
 updates the news reading position unless Ghost mode hides read receipts.
 Scrolling past a preview leaves it alone.

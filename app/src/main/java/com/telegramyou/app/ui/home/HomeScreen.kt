@@ -214,7 +214,7 @@ fun HomeScreen(
     onOpenProxy: () -> Unit = {},
     onOpenSavedMessages: () -> Unit = {},
     onOpenContacts: () -> Unit = {},
-    onOpenNews: (() -> Unit)? = null,
+    newsPage: (@Composable () -> Unit)? = null,
     onOpenMyMusic: () -> Unit = {},
     /** The mini player, above the navigation bar. */
     playerBar: @Composable () -> Unit = {},
@@ -321,8 +321,9 @@ fun HomeScreen(
     val updates = LocalAppUpdates.current
     val updateState = updates?.state?.collectAsStateWithLifecycle()?.value
     val updateWaiting = updateState is UpdateState.Available || updateState is UpdateState.Ready
+    val newsState = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
     val navigationItems: NavigationSuiteScope.() -> Unit = {
-        HomeTab.entries.filter { it != HomeTab.Music || musicPage != null }.forEach { entry ->
+        HomeTab.visible(musicPage != null, newsPage != null).forEach { entry ->
             item(
                 selected = tab == entry,
                 onClick = { onTabSelected(entry) },
@@ -356,7 +357,7 @@ fun HomeScreen(
                         }
                     }
                 },
-                label = { Text(entry.label) }
+                label = { Text(entry.label, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }
             )
         }
     }
@@ -422,7 +423,7 @@ fun HomeScreen(
             // field's own placeholder; the field is the top of the page, as
             // in Gmail — see SearchPage.
             when (tab) {
-                HomeTab.Chats, HomeTab.Profile, HomeTab.Music -> return@Scaffold
+                HomeTab.Chats, HomeTab.Profile, HomeTab.Music, HomeTab.News -> return@Scaffold
                 // Named large, as Settings is, over its field — asked for
                 // again in 1.6.7 so the three pages of the bar match.
                 HomeTab.Search -> LargeTopAppBar(
@@ -547,6 +548,12 @@ fun HomeScreen(
                     )
                     return@AnimatedContent
                 }
+                HomeTab.News -> {
+                    Box(Modifier.fillMaxSize().padding(bottom = padding.calculateBottomPadding())) {
+                        newsState.SaveableStateProvider("news") { newsPage?.invoke() }
+                    }
+                    return@AnimatedContent
+                }
                 HomeTab.Music -> {
                     // Its own page with its own bar, which reaches under the
                     // status bar itself; Home's padding would do that twice.
@@ -655,7 +662,6 @@ fun HomeScreen(
                             onOpenProxy = onOpenProxy,
                             onOpenSavedMessages = onOpenSavedMessages,
                             onOpenContacts = onOpenContacts,
-                            onOpenNews = onOpenNews,
                             onOpenMyMusic = onOpenMyMusic,
                             onOpenDownloads = onOpenDownloads,
                             onOpenArchive = if (skipped > 0 && archiveLine != null) onOpenArchive else null
@@ -1053,7 +1059,6 @@ private fun HomeTitleBar(
     onOpenProxy: () -> Unit = {},
     onOpenSavedMessages: () -> Unit = {},
     onOpenContacts: () -> Unit = {},
-    onOpenNews: (() -> Unit)? = null,
     onOpenMyMusic: () -> Unit = {},
     onOpenDownloads: () -> Unit = {},
     /** Set when the All tab is hidden, whose top row is the only other way in. */
@@ -1123,16 +1128,6 @@ private fun HomeTitleBar(
                             onOpenSavedMessages()
                         }
                     )
-                    if (onOpenNews != null) {
-                        DropdownMenuItem(
-                            text = { Text("Telegram News") },
-                            leadingIcon = { Icon(Symbols.Campaign, null) },
-                            onClick = {
-                                menuOpen = false
-                                onOpenNews()
-                            }
-                        )
-                    }
                     DropdownMenuItem(
                         text = { Text(tr("My music", "Моя музыка")) },
                         leadingIcon = { Icon(Symbols.LibraryMusic, contentDescription = null) },

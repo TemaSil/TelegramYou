@@ -4,11 +4,10 @@ import com.telegramyou.app.ui.icons.Symbols
 import androidx.compose.ui.graphics.vector.ImageVector
 
 /**
- * The destinations of Home's bottom bar: four, and Music as a fifth while
- * the music library is on.
+ * The home destinations. News and Music are independently optional.
  *
  * Tabs rather than routes, and deliberately: a bottom bar's whole promise is
- * that the four are siblings a tap apart, with no back stack between them.
+ * that the tabs are siblings a tap apart, with no back stack between them.
  * Pushing each onto the navigation graph would give every switch an entry to
  * press Back through, which is not how any other app on the phone behaves.
  *
@@ -24,6 +23,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 enum class HomeTab(private val en: String, private val ru: String, val icon: ImageVector, val selectedIcon: ImageVector) {
     Chats("Chats", "Чаты", Symbols.Chat, Symbols.ChatFilled),
     Search("Search", "Поиск", Symbols.Search, Symbols.SearchFilled),
+    News("News", "Новости", Symbols.Campaign, Symbols.CampaignFilled),
     // Only while the music library is on (For geeks → Experiments): it is
     // the library, a tap away rather than behind the chat list's menu.
     Music("Music", "Музыка", Symbols.LibraryMusic, Symbols.LibraryMusicFilled),
@@ -31,6 +31,16 @@ enum class HomeTab(private val en: String, private val ru: String, val icon: Ima
     // way the official client places it — the owner's call.
     Settings("Settings", "Настройки", Symbols.Settings, Symbols.SettingsFilled),
     Profile("Profile", "Профиль", Symbols.Person, Symbols.PersonFilled);
+
+    companion object {
+        fun visible(music: Boolean, news: Boolean) = entries.filter {
+            when (it) {
+                Music -> music
+                News -> news
+                else -> true
+            }
+        }
+    }
 
     /** Read each time, so a language picked for the app is the bar's at once. */
     val label: String get() = com.telegramyou.app.i18n.tr(en, ru)

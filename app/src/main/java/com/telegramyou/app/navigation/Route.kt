@@ -164,11 +164,6 @@ sealed interface Route {
         override val path = PATTERN
     }
 
-    data object News : Route {
-        const val PATTERN = "telegram-news"
-        override val path = PATTERN
-    }
-
     /** Every chat's music in one place; see MyMusicScreen. */
     data object MyMusic : Route {
         const val PATTERN = "music"

@@ -226,8 +226,8 @@ fun GeeksScreen(
             SettingsGroup(tr("Experiments", "Эксперименты")) {
                 switch(
                     title = "Telegram News",
-                    summary = tr("Show channel news in the ⋮ menu on the Chats screen",
-                        "Добавить новости каналов в меню ⋮ на экране чатов"),
+                    summary = tr("Show the News tab in the navigation bar",
+                        "Добавить вкладку «Новости» на панель навигации"),
                     checked = settings.telegramNews
                 ) { on -> onChange { it.copy(telegramNews = on) } }
                 switch(

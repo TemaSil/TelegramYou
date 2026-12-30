@@ -29,9 +29,7 @@ import java.util.Date
 @Composable
 fun NewsScreen(
     model: NewsViewModel,
-    onBack: () -> Unit,
-    onOpen: (NewsPosition) -> Unit,
-    playerBar: @Composable () -> Unit
+    onOpen: (NewsPosition) -> Unit
 ) {
     val state by model.state.collectAsStateWithLifecycle()
     val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
@@ -47,13 +45,9 @@ fun NewsScreen(
     }
     Scaffold(
         snackbarHost = { SnackbarHost(host) },
-        bottomBar = playerBar,
         topBar = {
             TopAppBar(
                 title = { Text("Telegram News", maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Symbols.ArrowBack, tr("Back", "Назад")) }
-                },
                 actions = {
                     if (state.access == NewsAccess.Available) {
                         IconButton(enabled = !state.loading, onClick = { model.load(resume = true) }) {

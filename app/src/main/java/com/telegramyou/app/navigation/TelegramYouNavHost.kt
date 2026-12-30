@@ -998,20 +998,22 @@ fun TelegramYouNavHost(
             // not about the account: nothing outside the screen asks which
             // tab is showing.
             var tab by rememberSaveable { mutableStateOf(HomeTab.Chats) }
-            // The Music tab goes with the library: switched off in For geeks
-            // while it was open, the bar lands back on Chats.
-            LaunchedEffect(geekSettings.musicLibrary) {
-                if (!geekSettings.musicLibrary && tab == HomeTab.Music) tab = HomeTab.Chats
+            LaunchedEffect(geekSettings.musicLibrary, geekSettings.telegramNews) {
+                if (tab !in HomeTab.visible(geekSettings.musicLibrary, geekSettings.telegramNews)) {
+                    tab = HomeTab.Chats
+                }
             }
+            BackHandler(enabled = tab == HomeTab.News) { tab = HomeTab.Chats }
 
             val home: @Composable () -> Unit = {
             HomeScreen(
                 musicBar = musicBar,
                 playerBar = playerBar,
-                // With the library on, it is where "My music" goes: the
-                // library leads, and the plain searchable list is its search.
-                onOpenNews = if (geekSettings.telegramNews) {
-                    { navController.navigateTo(Route.News) }
+                newsPage = if (geekSettings.telegramNews) {
+                    {
+                        val news: com.telegramyou.app.ui.news.NewsViewModel = viewModel(factory = viewModelFactory)
+                        com.telegramyou.app.ui.news.NewsScreen(news) { openChatAt(it.chatId, it.messageId) }
+                    }
                 } else null,
                 onOpenMyMusic = {
                     navController.navigateTo(if (geekSettings.musicLibrary) Route.Library else Route.MyMusic)
@@ -1152,8 +1154,7 @@ fun TelegramYouNavHost(
                                     containerColor = MaterialTheme.colorScheme.surface,
                                     modifier = Modifier.fillMaxHeight()
                                 ) {
-                                    HomeTab.entries
-                                        .filter { it != HomeTab.Music || geekSettings.musicLibrary }
+                                    HomeTab.visible(geekSettings.musicLibrary, geekSettings.telegramNews)
                                         .forEach { entry ->
                                             val chosen = entry == HomeTab.Chats
                                             NavigationRailItem(
@@ -1572,18 +1573,6 @@ fun TelegramYouNavHost(
                 musicBar = musicBar,
                 playerBar = playerBar
             )
-        }
-        composable(Route.News.PATTERN) {
-            if (!geekSettings.telegramNews) {
-                LaunchedEffect(Unit) { navController.popBackStack() }
-            } else {
-                val news: com.telegramyou.app.ui.news.NewsViewModel = viewModel(factory = viewModelFactory)
-                com.telegramyou.app.ui.news.NewsScreen(
-                    news, onBack = { navController.popBackStack() },
-                    onOpen = { openChatAt(it.chatId, it.messageId) },
-                    playerBar = playerBar
-                )
-            }
         }
         composable(Route.MyMusic.PATTERN) {
             val myMusic: MyMusicViewModel = viewModel(factory = viewModelFactory)
