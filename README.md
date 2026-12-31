@@ -55,19 +55,21 @@ wallpaper.
 - **Sign in** — phone, QR code, login email, two-step password. Tablets
   get a navigation rail.
 
-## In development: 4.2
+## Latest: 4.2
 
-In-chat search keeps the query when you open a result. The down arrow
-returns to your reading position after a jump to a pinned message.
-Try the new circle layouts in Appearance or preview News, saved notes,
-music and group headers in For geeks without changing your settings.
+🔎 Chat search keeps your query. After jumping to a pinned message, tap
+the down arrow to return to your reading position. Video controls fade
+after four seconds. Tap once to bring them back.
 
-## Latest: 4.1.1
-
-🎧 The music player and mini player follow your app theme. The original
-playback bar is back, and album art pulses through three softer shapes. See the [changelog](CHANGELOG.md).
+🟣 Preview **Chat feed** in **Settings → Appearance**. Large photos,
+circles and angled avatars carry your latest messages across all folders.
+The standard list stays on by default. See the [English and Russian release notes](CHANGELOG.md#42).
 
 ## Screenshots
+
+| Chat feed | Лента чатов | News preview |
+|:---:|:---:|:---:|
+| <img src="https://raw.githubusercontent.com/TemaSil/TelegramYou/gallery/latest/52p-feed-scroll.jpg" width="240" alt="Photo avatars with message previews"> | <img src="https://raw.githubusercontent.com/TemaSil/TelegramYou/gallery/latest/52r-feed-ru.jpg" width="240" alt="Лента чатов на русском"> | <img src="https://raw.githubusercontent.com/TemaSil/TelegramYou/gallery/latest/52u-news-preview.jpg" width="240" alt="News preview in settings"> |
 
 | Music player | Queue | Shared files |
 |:---:|:---:|:---:|

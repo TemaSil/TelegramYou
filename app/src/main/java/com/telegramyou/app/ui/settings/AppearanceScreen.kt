@@ -338,8 +338,8 @@ fun AppearanceScreen(
             SettingsGroup(tr("Experimental", "Экспериментальное")) {
                 switch(
                     title = tr("Chat feed", "Лента чатов"),
-                    summary = tr("Show message previews inside circles in every folder",
-                        "Превью сообщений внутри кругов во всех папках"),
+                    summary = tr("Show messages on large chat avatars in all folders",
+                        "Превью сообщений на крупных аватарках во всех папках"),
                     checked = settings.chatFeed,
                     below = { ExperimentPreview(Experiment.Feed) },
                     onChange = actions.onChatFeedChange

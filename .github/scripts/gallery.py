@@ -29,6 +29,9 @@ from PIL import Image
 # The smoke test's own names, in the order the front page shows them. A test
 # renamed or removed just drops out of the showcase rather than failing it.
 SHOWCASE = [
+    ("52p-feed-scroll", "Chat feed"),
+    ("52r-feed-ru", "Chat feed in Russian"),
+    ("52u-news-preview", "News preview"),
     ("03-chats", "Chat list"),
     ("04-chat", "Conversation"),
     ("06-group-header", "Group"),

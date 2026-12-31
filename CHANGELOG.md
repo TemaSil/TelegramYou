@@ -9,14 +9,29 @@ where the rest lives. When a version is released, its notes go at the top
 here and its one-paragraph summary replaces the "Latest" section of
 README.md.
 
-## 4.2 (unreleased)
+## 4.2
 
-- 🔎 Search starts with the latest match and keeps your query when you pick a result.
-- 🎬 Video controls hide after 4 seconds of playback. Tap the video to show them.
-- 📌 Tap the down arrow after a pinned message to return to where you were reading.
-- 🫧 Round glass buttons keep unread counts visible above the icons.
-- 🟣 Chat feed has more circle layouts. Try a preview before enabling it.
-- 📰 Preview News, notes, music and group headers in For geeks.
+💬 Pick up where you left off
+
+- 🔎 Chat search opens the newest match and keeps your query when you select a result.
+- 📌 After jumping to a pinned message, tap the down arrow to return to your reading position.
+- 🎬 Video controls hide after four seconds of playback. Tap the video to bring them back.
+- 🫧 Material Glass keeps unread counts visible on round reaction and scroll buttons.
+- 🟣 Try Chat feed in Appearance. Message previews sit on circles and wide or angled avatars. The online dot stays with the name.
+- 📰 Preview News, notes, music and group headers in For geeks before changing your settings.
+- ⚡ Typing a draft no longer rebuilds the visible message history on every keystroke.
+
+### Русский
+
+💬 Продолжайте с того места, где остановились
+
+- 🔎 Поиск в чате открывает самое свежее совпадение и сохраняет запрос при выборе результата.
+- 📌 Перешли к закреплённому сообщению? Нажмите стрелку вниз, чтобы вернуться к месту чтения.
+- 🎬 Кнопки видеоплеера скрываются через четыре секунды воспроизведения. Коснитесь видео, чтобы вернуть их.
+- 🫧 В Material Glass счётчики видны поверх круглых кнопок реакций и прокрутки.
+- 🟣 Попробуйте «Ленту чатов» в разделе «Оформление». Превью сообщений появляются на круглых, широких и наклонных аватарках. Индикатор онлайн остаётся рядом с именем.
+- 📰 В разделе «Для гиков» можно посмотреть примеры новостей, заметок, музыки и шапок групп до включения функций.
+- ⚡ При наборе текста приложение больше не пересобирает историю сообщений после каждого нажатия.
 
 ## 4.1.1
 

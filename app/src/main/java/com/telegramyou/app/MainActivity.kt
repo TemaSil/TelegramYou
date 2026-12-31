@@ -125,9 +125,9 @@ open class MainActivity : ComponentActivity() {
         // What the player wants, handed to the window as it changes: with a
         // video playing, leaving the app takes it into PiP by itself.
         lifecycleScope.launch {
-            snapshotFlow { PictureInPicture.wanted.value }.collect { aspect ->
+            snapshotFlow { PictureInPicture.wanted.value to PictureInPicture.sourceRect.value }.collect { (aspect, bounds) ->
                 try {
-                    setPictureInPictureParams(PictureInPicture.params(aspect))
+                    setPictureInPictureParams(PictureInPicture.params(aspect, bounds))
                 } catch (_: IllegalStateException) {
                 } catch (_: IllegalArgumentException) {
                 }

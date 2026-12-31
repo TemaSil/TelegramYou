@@ -93,7 +93,8 @@ class PlaybackService : MediaSessionService() {
             .build()
     )
 
-    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = session
+    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? =
+        session?.takeIf { controllerInfo.uid == applicationInfo.uid || controllerInfo.isTrusted }
 
     /** Swiped away from Recents while paused: nothing left to keep alive. */
     override fun onTaskRemoved(rootIntent: Intent?) {

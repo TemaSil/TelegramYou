@@ -8,6 +8,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionOnScreen
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.fadeIn
@@ -259,7 +261,12 @@ fun VideoPage(
     LaunchedEffect(player, isPlaying) {
         PictureInPicture.wanted.value = if (player != null && isPlaying) pipAspect else null
     }
-    DisposableEffect(Unit) { onDispose { PictureInPicture.wanted.value = null } }
+    DisposableEffect(Unit) {
+        onDispose {
+            PictureInPicture.wanted.value = null
+            PictureInPicture.sourceRect.value = null
+        }
+    }
     // Sent away for good — the PiP window closed, or the app left without
     // one — it stops, rather than playing on where nobody can see it.
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
@@ -422,6 +429,17 @@ fun VideoPage(
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(video.aspect.coerceIn(0.4f, 2.5f))
+                    .onGloballyPositioned { coordinates ->
+                        // The player lives in a dialog. PiP needs screen coordinates.
+                        if (!inPip && !closing && dragY == 0f) {
+                            val origin = coordinates.positionOnScreen()
+                            val x = origin.x.toInt()
+                            val y = origin.y.toInt()
+                            PictureInPicture.sourceRect.value = android.graphics.Rect(
+                                x, y, x + coordinates.size.width, y + coordinates.size.height
+                            )
+                        }
+                    }
                     .alpha(if (firstFrame) 1f else 0.001f)
             )
             if (buffering) LoadingIndicator()

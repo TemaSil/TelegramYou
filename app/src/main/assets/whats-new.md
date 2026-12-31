@@ -1,8 +1,8 @@
-# 💬 Find your place in a chat
+# 💬 Pick up where you left off
 
-- 🔎 Search starts with the latest match and keeps your query when you pick a result.
-- 🎬 Video controls hide after 4 seconds of playback. Tap the video to show them.
-- 📌 Tap the down arrow after a pinned message to return to where you were reading.
-- 🫧 Round glass buttons keep unread counts visible above the icons.
-- 🟣 Chat feed has more circle layouts. Try a preview before enabling it.
+- 🔎 Chat search opens the newest match and keeps your query when you select a result.
+- 📌 After jumping to a pinned message, tap the down arrow to return to your place.
+- 🎬 Video controls hide after four seconds of playback. Tap to show them again.
+- 🫧 Round Material Glass buttons keep unread counts visible above the icons.
+- 🟣 Preview Chat feed in Appearance with circles, wide photos and angled avatars.
 - 📰 Preview News, notes, music and group headers in For geeks.

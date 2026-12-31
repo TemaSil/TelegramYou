@@ -22,6 +22,7 @@ import androidx.compose.runtime.mutableStateOf
  */
 object PictureInPicture {
     val wanted = mutableStateOf<Rational?>(null)
+    val sourceRect = mutableStateOf<android.graphics.Rect?>(null)
     val active = mutableStateOf(false)
 
     /** A video's width over height as PiP takes it, inside the range Android allows. */
@@ -31,10 +32,11 @@ object PictureInPicture {
     }
 
     /** The window's PiP settings for [aspect]: auto-enter only while a video wants it. */
-    fun params(aspect: Rational?): PictureInPictureParams =
+    fun params(aspect: Rational?, bounds: android.graphics.Rect? = sourceRect.value): PictureInPictureParams =
         PictureInPictureParams.Builder()
             .setAspectRatio(aspect ?: Rational(16, 9))
             .apply {
+                if (aspect != null && bounds != null && !bounds.isEmpty) setSourceRectHint(bounds)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     setAutoEnterEnabled(aspect != null)
                     setSeamlessResizeEnabled(true)
