@@ -335,7 +335,7 @@ data class ChatUiState(
     /** Whether what is on screen is away from the latest messages. */
     val isDetached: Boolean get() = detachedWindow != null
 
-    val selectedMessages: List<ChatMessage> get() = if (selection.isEmpty()) emptyList() else messages.filter { it.id in selection }
+    val selectedMessages: List<ChatMessage> get() = if (!selection.isActive) emptyList() else messages.filter { it.id in selection }
 
     /**
      * What the toolbar may offer, computed rather than stored: it is a
