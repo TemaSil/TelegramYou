@@ -776,9 +776,8 @@ class TdLibTelegramClient(
             Log.w(TAG, "searchChatMessages: ${e.message}")
             return emptyList()
         }
-        // parseMessages reverses into chronological order, which is what the
-        // rest of this client returns and what the result list renders.
-        return parseMessages(chatId, found.optJSONArray("messages"))
+        // Resolve replies in conversation order, then restore TDLib's newest-first search order.
+        return parseMessages(chatId, found.optJSONArray("messages")).asReversed()
     }
 
     override suspend fun chatMedia(chatId: Long, limit: Int): List<ChatMessage> {

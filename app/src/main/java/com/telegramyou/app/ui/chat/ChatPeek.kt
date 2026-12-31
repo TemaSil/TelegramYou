@@ -1,5 +1,6 @@
 package com.telegramyou.app.ui.chat
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -55,8 +56,15 @@ internal fun ChatPeek(
                             shape = personShape(chat.avatarColor), photoPath = chat.photoPath,
                             savedMessages = chat.isSavedMessages
                         )
-                        Text(chat.title, Modifier.weight(1f), maxLines = 1,
-                            overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleLarge)
+                        Text(
+                            chat.title,
+                            Modifier.weight(1f)
+                                .clickable(onClickLabel = tr("Open chat", "Открыть чат"), onClick = onOpen)
+                                .padding(vertical = 12.dp),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            style = MaterialTheme.typography.titleLarge
+                        )
                         IconButton(onClick = onDismiss) {
                             Icon(Symbols.Close, contentDescription = tr("Close", "Закрыть"))
                         }

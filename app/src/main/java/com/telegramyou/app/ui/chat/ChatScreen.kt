@@ -281,6 +281,7 @@ fun ChatScreen(
     /** In-chat search (2.9.1): a hit older (true) or newer, and the hits as a list or not. */
     onSearchStep: (Boolean) -> Unit = {},
     onSearchAsList: (Boolean) -> Unit = {},
+    onSearchHit: (Long) -> Unit = onJumpToMessage,
     /** The oldest unseen mention, or with true the oldest unseen reaction (2.9.1). */
     onNextUnread: (Boolean) -> Unit = {},
     /** A round video tapped, and one played to its end (2.9.1); see ChatViewModel. */
@@ -846,6 +847,10 @@ fun ChatScreen(
     // Leave room to scroll the last message above the floating buttons when
     // the panel raises the composer and the buttons into the conversation.
     val jumpButtonsPadding = if (panelOpen) with(density) { jumpButtonsHeight.toDp() } else 0.dp
+    fun backFromSearch() {
+        if (state.search.asList) onSearchAsList(false) else onSearchOpenChange(false)
+    }
+    BackHandler(enabled = state.search.isOpen) { backFromSearch() }
     BackHandler(enabled = panelOpen) {
         onExpressionsClose()
         onAttachmentSheetOpenChange(false)
@@ -919,9 +924,9 @@ fun ChatScreen(
     // List indexes change when more messages arrive or albums regroup.
     val historyKey = state.detail?.chat?.id to state.forumTopic?.id
     val returns = remember(historyKey) { androidx.compose.runtime.mutableStateListOf<ReadingAnchor>() }
-    var pendingReply by remember(historyKey) { mutableStateOf<Pair<Long, ReadingAnchor>?>(null) }
+    var pendingJumpOrigin by remember(historyKey) { mutableStateOf<Pair<Long, ReadingAnchor>?>(null) }
     var returning by remember(historyKey) { mutableStateOf<ReadingAnchor?>(null) }
-    fun followReply(id: Long) {
+    fun followMessage(id: Long, fromPin: Boolean = false) {
         val index = state.messages.lastIndex - listState.firstVisibleItemIndex
         // Incoming messages can already be in state before the next layout.
         // Capture the key of the actual visible row, including album leaders.
@@ -929,12 +934,12 @@ fun ChatScreen(
             it.index == listState.firstVisibleItemIndex
         }?.key as? Long ?: state.messages.getOrNull(index)?.id
         returning = null
-        pendingReply = anchor?.takeIf { it != id }?.let { id to ReadingAnchor(it, listState.firstVisibleItemScrollOffset) }
+        pendingJumpOrigin = anchor?.takeIf { it != id }?.let { id to ReadingAnchor(it, listState.firstVisibleItemScrollOffset, fromPin) }
         onJumpToMessage(id)
     }
     LaunchedEffect(state.failedJumpId) {
         val failed = state.failedJumpId ?: return@LaunchedEffect
-        if (pendingReply?.first == failed) pendingReply = null
+        if (pendingJumpOrigin?.first == failed) pendingJumpOrigin = null
         returning?.takeIf { it.messageId == failed }?.let {
             if (returns.lastOrNull() == it) returns.removeAt(returns.lastIndex)
             returning = null
@@ -951,7 +956,7 @@ fun ChatScreen(
         if (index < 0) return@LaunchedEffect
         val back = returning?.takeIf { it.messageId == target }
         listState.scrollToItem(listIndexOf(index, state.messages), back?.offsetPx ?: 0)
-        val origin = pendingReply?.takeIf { it.first == target }?.second
+        val origin = pendingJumpOrigin?.takeIf { it.first == target }?.second
         when {
             back != null -> if (returns.lastOrNull() == back) returns.removeAt(returns.lastIndex)
             origin != null -> if (returns.lastOrNull() != origin) {
@@ -960,7 +965,7 @@ fun ChatScreen(
             }
             else -> returns.clear()
         }
-        pendingReply = null
+        pendingJumpOrigin = null
         returning = null
         onScrollTargetReached(target)
     }
@@ -1058,7 +1063,7 @@ fun ChatScreen(
                     )
                 } else Modifier,
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = { if (state.search.isOpen) backFromSearch() else onBack() }) {
                         Icon(Symbols.ArrowBack, contentDescription = tr("Back", "Назад"))
                     }
                 },
@@ -1284,7 +1289,7 @@ fun ChatScreen(
                     PinnedMessageBar(
                         message = pinned,
                         // An old pin is fetched with the history around it, like a search hit.
-                        onClick = { onJumpToMessage(pinned.id) }
+                        onClick = { followMessage(pinned.id, fromPin = true) }
                     )
                 }
             }
@@ -1309,8 +1314,8 @@ fun ChatScreen(
                     // Any hit, however old. One older than what is loaded used
                     // to do nothing at all when tapped.
                     onOpen = { hit ->
-                        onSearchOpenChange(false)
-                        onJumpToMessage(hit.id)
+                        keyboardController?.hide()
+                        onSearchHit(hit.id)
                     }
                 )
             } else {
@@ -1484,7 +1489,7 @@ fun ChatScreen(
                                 },
                                 onJumpToMessage = { target ->
                                     val other = message.replyToChatId
-                                    if (other != null) onExternalReply(other, target) else followReply(target)
+                                    if (other != null) onExternalReply(other, target) else followMessage(target)
                                 },
                                 onReply = if (detail?.chat?.canReply != false) {
                                     { onReplyTo(message) }
@@ -1719,7 +1724,7 @@ fun ChatScreen(
                     ChatSearchBar(
                         search = lastSearch,
                         onStep = onSearchStep,
-                        onAsList = { onSearchAsList(true) }
+                        onAsList = { keyboardController?.hide(); onSearchAsList(true) }
                     )
                 }
                 Column(
@@ -1781,7 +1786,7 @@ fun ChatScreen(
                                 onClick = {
                                     val anchor = returns.lastOrNull()
                                     if (anchor != null) {
-                                        pendingReply = null
+                                        pendingJumpOrigin = null
                                         returning = anchor
                                         onJumpToMessage(anchor.messageId)
                                     } else if (state.isDetached) {
@@ -1799,8 +1804,11 @@ fun ChatScreen(
                                 // the wallpaper read as a smudge under it.
                                 elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp)
                             ) {
-                                Icon(Symbols.KeyboardArrowDown, contentDescription = if (returns.isEmpty())
-                                    tr("Jump to latest", "К последним") else tr("Return to reply", "Вернуться к ответу"))
+                                Icon(Symbols.KeyboardArrowDown, contentDescription = when (returns.lastOrNull()?.fromPin) {
+                                    null -> tr("Jump to latest", "К последним")
+                                    true -> tr("Return to reading", "Вернуться к месту чтения")
+                                    false -> tr("Return to reply", "Вернуться к ответу")
+                                })
                             }
                         }
                     }
@@ -1892,7 +1900,7 @@ fun ChatScreen(
                                 ?.let { (quote, _) -> message.copy(text = "“$quote”") }
                                 ?: message,
                             isEditing = bannerEditing,
-                            onOpen = { followReply(message.id) },
+                            onOpen = { followMessage(message.id) },
                             onCancel = onComposerBannerCancelled,
                             plain = !capsule
                         )
@@ -2592,7 +2600,7 @@ internal const val SETTLE_MILLIS = 900L
  */
 internal fun listIndexOf(index: Int, messages: List<ChatMessage>): Int = messages.lastIndex - index
 
-private data class ReadingAnchor(val messageId: Long, val offsetPx: Int)
+private data class ReadingAnchor(val messageId: Long, val offsetPx: Int, val fromPin: Boolean)
 
 /** How strongly a jumped-to message is lit: a state layer's weight, not a fill. */
 internal const val HIGHLIGHT_ALPHA = 0.16f

@@ -205,6 +205,18 @@ class ChatViewModelTest {
     }
 
     @Test
+    fun `a delayed date lookup cannot overwrite a more recent jump`() = runTest(mainDispatcher.scheduler) {
+        val (vm, client) = viewModel(listOf(message(10), message(11)))
+        advanceUntilIdle()
+        client.dateResult = { kotlinx.coroutines.delay(500); 10L }
+        vm.onJumpToDate(1L)
+        vm.onJumpToMessage(11L)
+        advanceUntilIdle()
+        assertEquals(11L, vm.uiState.value.scrollTarget)
+        assertNull(vm.uiState.value.notice)
+    }
+
+    @Test
     fun `jumping to a message already loaded only scrolls to it`() = runTest {
         val (vm, client) = viewModel((10L..20L).map { message(it) })
         advanceUntilIdle()
@@ -549,6 +561,48 @@ class ChatViewModelTest {
 
         assertEquals(1, client.chatSearchCount)
         assertEquals(listOf(10L), vm.uiState.value.search.results.map { it.id })
+    }
+
+    @Test
+    fun `a list hit keeps the query and arrows continue from that hit`() = runTest(mainDispatcher.scheduler) {
+        val (vm, _) = viewModel((10L..12L).map { message(it, "needle") })
+        vm.onSearchOpenChange(true)
+        vm.onSearchQueryChange("needle")
+        advanceUntilIdle()
+        vm.onSearchAsList(true)
+        val hits = vm.uiState.value.search.results
+        assertEquals(listOf(12L, 11L, 10L), hits.map { it.id })
+        assertEquals(12L, vm.uiState.value.scrollTarget)
+        vm.onSearchHit(hits[1].id)
+        val state = vm.uiState.value
+        assertTrue(state.search.isOpen)
+        assertFalse(state.search.asList)
+        assertEquals("needle", state.search.query)
+        assertEquals(1, state.search.current)
+        assertEquals(hits[1].id, state.scrollTarget)
+        vm.onSearchStep(true)
+        assertEquals(10L, vm.uiState.value.scrollTarget)
+        vm.onSearchStep(false)
+        assertEquals(11L, vm.uiState.value.scrollTarget)
+    }
+
+    @Test
+    fun `an edited query cannot jump to a previous match`() = runTest(mainDispatcher.scheduler) {
+        val (vm, _) = viewModel((10L..12L).map { message(it, "needle") })
+        vm.onSearchOpenChange(true)
+        vm.onSearchQueryChange("needle")
+        advanceUntilIdle()
+        vm.onSearchStep(true)
+        val hit = vm.uiState.value.scrollTarget!!
+        vm.onScrollTargetReached(hit)
+        vm.onSearchQueryChange("missing")
+        vm.onSearchStep(false)
+        vm.onSearchHit(hit)
+        assertNull(vm.uiState.value.scrollTarget)
+        assertEquals(0, vm.uiState.value.search.current)
+        assertTrue(vm.uiState.value.search.results.isEmpty())
+        advanceUntilIdle()
+        assertTrue(vm.uiState.value.search.isEmpty)
     }
 
     @Test

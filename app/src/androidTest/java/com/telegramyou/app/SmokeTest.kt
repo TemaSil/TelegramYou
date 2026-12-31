@@ -380,9 +380,13 @@ class SmokeTest {
         // The result row; the words are bold inside it, so by containment.
         waitFor(By.textContains("first sketches"), "the old search hit")
         tap(By.textContains("first sketches"))
-        // The results close first, so the line found after that is the
-        // message in the conversation and not its row in the results.
-        device.wait(Until.gone(field), STEP_TIMEOUT)
+        waitFor(By.text("1 of 1"), "the selected result in context")
+        tap(By.text("Show as list"))
+        waitFor(By.textContains("first sketches"), "reopened results")
+        device.pressBack()
+        waitFor(By.text("1 of 1"), "Back keeps the query")
+        tap(By.desc("Back"))
+        waitFor(By.desc("Search in chat"), "Back closes search but stays in chat")
         waitFor(By.textContains("first sketches"), "the old message in the conversation")
         assertFalse(
             "the latest messages should have given way to the history around the hit",

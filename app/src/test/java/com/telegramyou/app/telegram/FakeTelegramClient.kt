@@ -307,6 +307,9 @@ class FakeTelegramClient(
     val newerPages = mutableListOf<List<ChatMessage>>()
     var lastNewerAfter: Long? = null
 
+    var dateResult: suspend () -> Long? = { null }
+    override suspend fun firstMessageFrom(chatId: Long, from: Long): Long? = dateResult()
+
     override suspend fun loadMessagesAround(
         chatId: Long,
         messageId: Long,
@@ -511,7 +514,7 @@ class FakeTelegramClient(
     ): List<ChatMessage> {
         chatSearchCount++
         if (query.isBlank()) return emptyList()
-        return window.filter { it.text.contains(query, ignoreCase = true) }
+        return window.filter { it.text.contains(query, ignoreCase = true) }.takeLast(limit).asReversed()
     }
 
     /** The one forward that was asked for, as (from, ids, to). */

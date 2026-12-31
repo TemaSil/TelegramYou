@@ -1666,7 +1666,7 @@ class DemoTelegramClient(
         if (query.isBlank()) return emptyList()
         return chatMessages[chatId].orEmpty()
             .filter { it.text.contains(query, ignoreCase = true) }
-            .takeLast(limit)
+            .takeLast(limit).asReversed()
     }
 
     /** Messages waiting to go, by chat; see scheduledMessages. */

@@ -749,6 +749,7 @@ fun TelegramYouNavHost(
                     onChecklistToggle = chatViewModel::onChecklistToggle,
                     onSendChecklist = chatViewModel::onSendChecklist,
                     onSearchAsList = chatViewModel::onSearchAsList,
+                    onSearchHit = chatViewModel::onSearchHit,
                     onVideoNoteEnded = chatViewModel::onVideoNoteEnded,
                     onVoiceSpeed = chatViewModel::onVoiceSpeed,
                     onSavedTagNaming = chatViewModel::onSavedTagNaming,

@@ -52,6 +52,8 @@ import kotlinx.coroutines.flow.map
 import com.telegramyou.app.telegram.model.toggleReaction
 import com.telegramyou.app.ui.failureText
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -2383,41 +2385,40 @@ class ChatViewModel(
     /** Cancelled on each keystroke, which is what makes the delay a debounce. */
     private var searchJob: Job? = null
 
-    fun onSearchOpenChange(open: Boolean) {
+    private var searchJump: Job? = null
+
+    private fun cancelSearch() {
         searchJob?.cancel()
-        // Closing clears it: a query left behind would still be filtering the
-        // next time the field is opened, with nothing on screen saying so.
-        _uiState.update {
-            it.copy(search = if (open) ChatSearchState(isOpen = true) else ChatSearchState())
-        }
+        searchJump?.cancel()
+        searchJump = null
+    }
+
+    fun onSearchOpenChange(open: Boolean) {
+        cancelSearch()
+        _uiState.update { it.copy(search = ChatSearchState(isOpen = open)) }
     }
 
     fun onSearchQueryChange(query: String) {
-        searchJob?.cancel()
-        if (query.isBlank()) {
-            _uiState.update {
-                it.copy(
-                    search = it.search.copy(
-                        query = query,
-                        results = emptyList(),
-                        isSearching = false
-                    )
-                )
-            }
-            return
+        cancelSearch()
+        // The arrows must never navigate the previous query during the debounce.
+        val active = query.isNotBlank()
+        _uiState.update {
+            it.copy(search = it.search.copy(query = query, results = emptyList(),
+                current = 0, isSearching = active, asList = active && it.search.asList))
         }
-        _uiState.update { it.copy(search = it.search.copy(query = query, isSearching = true)) }
+        if (!active) return
         searchJob = viewModelScope.launch {
             // Long enough that typing a word is one request rather than five,
             // short enough that it does not feel like waiting. Same figure as
             // the chat list's search, for the same reason.
             delay(SEARCH_DEBOUNCE_MS)
             val hits = repository.searchChatMessages(chatId, query)
+            currentCoroutineContext().ensureActive()
             _uiState.update {
                 it.copy(search = it.search.copy(results = hits, isSearching = false, current = 0))
             }
             // The newest hit, in the conversation, as Telegram shows it.
-            if (!_uiState.value.search.asList) hits.firstOrNull()?.let { onJumpToMessage(it.id) }
+            if (!_uiState.value.search.asList && hits.isNotEmpty()) openSearchHit(0)
         }
     }
 
@@ -2425,13 +2426,25 @@ class ChatViewModel(
     fun onSearchStep(older: Boolean) {
         val search = _uiState.value.search
         val next = searchStep(search.current, search.results.size, older)
-        val hit = search.results.getOrNull(next) ?: return
-        _uiState.update { it.copy(search = it.search.copy(current = next)) }
+        if (next != search.current) openSearchHit(next)
+    }
+
+    fun onSearchHit(messageId: Long) {
+        openSearchHit(_uiState.value.search.results.indexOfFirst { it.id == messageId })
+    }
+
+    private fun openSearchHit(index: Int) {
+        val hit = _uiState.value.search.results.getOrNull(index) ?: return
+        _uiState.update { it.copy(search = it.search.copy(current = index, asList = false)) }
         onJumpToMessage(hit.id)
+        searchJump = jumpJob
     }
 
     /** The hits as a list, or back to going through them in the conversation. */
-    fun onSearchAsList(asList: Boolean) = _uiState.update { it.copy(search = it.search.copy(asList = asList)) }
+    fun onSearchAsList(asList: Boolean) {
+        _uiState.update { it.copy(search = it.search.copy(asList = asList)) }
+        if (asList) searchJump?.cancel() else openSearchHit(_uiState.value.search.current)
+    }
 
     // ── selecting ────────────────────────────────────────────────────────
 
@@ -2763,12 +2776,14 @@ class ChatViewModel(
      * seconds, and the list lands on that day's first message.
      */
     fun onJumpToDate(dayStart: Long) {
-        viewModelScope.launch {
+        jumpJob?.cancel()
+        jumpJob = viewModelScope.launch {
             val id = runCatching { repository.firstMessageFrom(chatId, dayStart) }.getOrNull()
+            currentCoroutineContext().ensureActive()
             if (id == null) {
                 _uiState.update { it.copy(notice = tr("Nothing was sent that day or after", "В этот день и позже ничего не отправлялось")) }
             } else {
-                onJumpToMessage(id)
+                jumpToMessage(id)
             }
         }
     }
@@ -2810,6 +2825,7 @@ class ChatViewModel(
             _uiState.update { it.copy(failedJumpId = messageId) }
             return
         }
+        currentCoroutineContext().ensureActive()
         _uiState.update {
             val window = it.copy(
                 olderMessages = emptyList(),

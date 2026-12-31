@@ -191,13 +191,12 @@ fun MediaGallery(
         val pager = rememberPagerState(
             initialPage = items.indexOfFirst { it.id == startId }.coerceAtLeast(0)
         ) { items.size }
-        var zoomed by remember { mutableStateOf(false) }
-        val latestItems by rememberUpdatedState(items)
-        val latestOnPage by rememberUpdatedState(onPage)
-        LaunchedEffect(pager.currentPage) {
-            zoomed = false
-            latestItems.getOrNull(pager.currentPage)?.let(latestOnPage)
-        }
+        // currentPage can cross the midpoint and come back during a cancelled
+        // swipe. Keep the zoom flag as long as PhotoPage itself stays active.
+        val settled = items.getOrNull(pager.settledPage)
+        var zoomed by remember(settled?.id) { mutableStateOf(false) }
+        // Crossing a video while swiping should not download it.
+        LaunchedEffect(settled?.id) { settled?.let(onPage) }
 
         LaunchedEffect(viewport != null, closing) {
             if (closing) {
@@ -214,7 +213,7 @@ fun MediaGallery(
         // A photo's caption, three lines until it is opened (2.9.2); shut
         // again on every new page, so the next photo is not under words.
         var captionOpen by remember { mutableStateOf(false) }
-        LaunchedEffect(pager.currentPage) {
+        LaunchedEffect(pager.settledPage) {
             chrome = true
             captionOpen = false
         }
@@ -368,7 +367,7 @@ fun MediaGallery(
                             mini = message.photoMini,
                             caption = writtenCaption(message),
                             onDismiss = close,
-                            onZoomChanged = { if (page == pager.currentPage) zoomed = it },
+                            onZoomChanged = { if (page == pager.settledPage) zoomed = it },
                             active = page == pager.settledPage,
                             closing = closing,
                             onDismissProgress = { if (page == pager.currentPage) dragProgress = it },
