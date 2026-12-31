@@ -1885,6 +1885,11 @@ class DemoTelegramClient(
     // Lina's voice messages say what the demo has her say; anything else
     // recorded offline is answered with a line saying so.
     /** The demo's one unseen reaction and one unseen mention (2.9.1), each seen once gone to. */
+    /** Recreate Lina's reaction after another demo session already viewed it. */
+    fun simulateUnreadReaction() {
+        _chats.update { rows -> rows.map { if (it.id == 2L) it.copy(unreadReactionCount = 1) else it } }
+    }
+
     override suspend fun nextUnread(chatId: Long, reactions: Boolean): Long? {
         val chat = _chats.value.firstOrNull { it.id == chatId } ?: return null
         return when {

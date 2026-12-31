@@ -594,6 +594,17 @@ class SmokeTest {
             label != null && !label.startsWith("0:00")
         )
 
+        // The clock is moving, so inactivity should hide the controls on its own.
+        assertTrue("idle video controls stayed visible", device.wait(Until.gone(clock), 8_000))
+        device.click(device.displayWidth / 2, device.displayHeight / 3)
+        waitFor(By.desc("Pause"), "the controls restored by a tap")
+        tap(By.desc("Pause"))
+        waitFor(By.desc("Play"), "the paused video")
+        SystemClock.sleep(4_500)
+        assertTrue("paused video controls disappeared", device.hasObject(By.desc("Play")))
+        tap(By.desc("Play"))
+        waitFor(By.desc("Pause"), "the resumed video")
+
         // The speed steps on a tap, and says so.
         tap(By.desc("Playback speed 1×"))
         waitFor(By.desc("Playback speed 1.5×"), "the video at one and a half")
@@ -604,7 +615,7 @@ class SmokeTest {
 
         // One tap on the picture and every control goes, so the video has
         // the screen (2.0); another, and they are back.
-        device.click(device.displayWidth / 2, device.displayHeight / 2)
+        device.click(device.displayWidth / 2, device.displayHeight / 3)
         assertTrue(
             "the controls stayed up after a tap on the picture",
             device.wait(Until.gone(By.desc("Pause")), STEP_TIMEOUT)
@@ -1166,6 +1177,7 @@ class SmokeTest {
         signIn()
         waitFor(By.text("Material Design"), "the chat list")
         awaitNoHeadsUp()
+        checkNotNull((InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as TelegramYouApp).demoClient).simulateUnreadReaction()
         scrollChatsTo(By.text("Lina Park"))
         tap(By.text("Lina Park"))
         waitFor(By.desc("Unread reactions"), "the heart for an unseen reaction")
@@ -4944,6 +4956,7 @@ class SmokeTest {
         signIn()
         waitFor(By.text("Material Design"), "the chat list")
         awaitNoHeadsUp()
+        checkNotNull(app.demoClient).simulateUnreadReaction()
         scrollChatsTo(By.text("Lina Park"))
         tap(By.text("Lina Park"))
         val heart = By.desc("Unread reactions")
@@ -4982,6 +4995,7 @@ class SmokeTest {
         val prior = app.appearance.settings.value.materialGlass
         try {
             InstrumentationRegistry.getInstrumentation().runOnMainSync { app.appearance.setMaterialGlass(true) }
+            checkNotNull(app.demoClient).simulateUnreadReaction()
             scrollChatsTo(By.text("Lina Park"))
             tap(By.text("Lina Park"))
             val heart = By.desc("Unread reactions")

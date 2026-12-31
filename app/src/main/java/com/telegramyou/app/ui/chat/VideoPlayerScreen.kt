@@ -137,6 +137,8 @@ fun VideoPage(
      */
     chrome: Boolean? = null,
     onToggleChrome: (() -> Unit)? = null,
+    autoHide: Boolean = true,
+    lastRelease: Long = 0L,
     /** The gallery is shrinking it back into its bubble; see PhotoPage. */
     closing: Boolean = false,
     galleryInset: Dp = 0.dp,
@@ -242,6 +244,17 @@ fun VideoPage(
     // leaving the app keeps it going in a small window; in that window the
     // controls have no room and are left out.
     val inPip by PictureInPicture.active
+    val timeout = androidx.compose.ui.platform.LocalAccessibilityManager.current
+        ?.calculateRecommendedTimeoutMillis(4_000L, containsIcons = true, containsText = true, containsControls = true)
+        ?: 4_000L
+    val hideWhenIdle = active && autoHide && chromeShown && isPlaying && !buffering &&
+        !inPip && !closing && !captionOpen && !scrubbing && dragY == 0f
+    LaunchedEffect(player, hideWhenIdle, lastRelease, timeout) {
+        if (hideWhenIdle) {
+            delay(timeout)
+            toggleChrome()
+        }
+    }
     val pipAspect = remember(video.aspect) { PictureInPicture.aspectOf(video.aspect) }
     LaunchedEffect(player, isPlaying) {
         PictureInPicture.wanted.value = if (player != null && isPlaying) pipAspect else null

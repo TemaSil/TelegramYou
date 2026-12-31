@@ -14,6 +14,8 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.text.style.TextOverflow
 import com.telegramyou.app.telegram.model.withPermissions
@@ -210,6 +212,8 @@ fun MediaGallery(
         // The controls, up or tapped away on a video (2.0); back with each
         // new page, so a photo swiped to is never left without its Close.
         var chrome by remember { mutableStateOf(true) }
+        var touching by remember { mutableStateOf(false) }
+        var lastRelease by remember { mutableLongStateOf(0L) }
         // A photo's caption, three lines until it is opened (2.9.2); shut
         // again on every new page, so the next photo is not under words.
         var captionOpen by remember { mutableStateOf(false) }
@@ -308,6 +312,17 @@ fun MediaGallery(
         Box(
             Modifier
                 .fillMaxSize()
+                // Observe without consuming touches, including children such as the slider.
+                .pointerInput(Unit) {
+                    awaitPointerEventScope {
+                        while (true) {
+                            val event = awaitPointerEvent(PointerEventPass.Initial)
+                            val pressed = event.changes.any { it.pressed }
+                            if (touching && !pressed) lastRelease = event.changes.first().uptimeMillis
+                            touching = pressed
+                        }
+                    }
+                }
                 .onGloballyPositioned { viewport = Rect(it.positionOnScreen(), it.size.toSize()) }
                 .drawBehind {
                     drawRect(Color.Black.copy(alpha = progress.value * (1f - 0.8f * dragProgress)))
@@ -357,6 +372,9 @@ fun MediaGallery(
                             showClose = false,
                             chrome = chrome && fullyOpen,
                             onToggleChrome = { chrome = !chrome },
+                            autoHide = message.contentType == MessageContentType.Video &&
+                                !touching && !menu && !captionOpen,
+                            lastRelease = lastRelease,
                             closing = closing,
                             onDismissProgress = { if (page == pager.currentPage) dragProgress = it },
                             galleryInset = controlsInset.coerceAtLeast(28.dp)
