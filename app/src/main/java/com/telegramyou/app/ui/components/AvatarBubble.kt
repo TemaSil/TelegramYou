@@ -105,7 +105,7 @@ fun AvatarBubble(
     ) {
         Box(
             modifier = Modifier
-                .size(size)
+                .matchParentSize()
                 .then(
                     if (ring) {
                         // Two states, two flat colours: the accent for a

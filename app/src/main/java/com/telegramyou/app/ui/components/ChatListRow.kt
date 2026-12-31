@@ -139,7 +139,8 @@ fun ChatListRow(
      * selected colour — the row the conversation on the right belongs to.
      */
     selected: Boolean = false,
-    circleSize: androidx.compose.ui.unit.Dp? = null,
+    feedWidth: androidx.compose.ui.unit.Dp? = null,
+    feedShape: androidx.compose.ui.graphics.Shape = CircleShape,
     live: Boolean = false
 ) {
     var menuOpen by remember { mutableStateOf(false) }
@@ -161,26 +162,26 @@ fun ChatListRow(
         }
     )
 
-    val feed = circleSize != null
-    val diameter = circleSize ?: 52.dp
+    val feed = feedWidth != null
+    val diameter = feedWidth ?: 52.dp
     val cover = chat.feedPreview?.photoPath?.takeIf { feed && chat.draft.isBlank() && !chat.isTyping }
     val row: @Composable () -> Unit = {
         val avatar: @Composable () -> Unit = {
             AvatarBubble(
                 title = chat.title,
-                modifier = if (onPreview == null) Modifier else Modifier.semantics {
+                modifier = (if (feed) Modifier.fillMaxSize() else Modifier).then(if (onPreview == null) Modifier else Modifier.semantics {
                     contentDescription = tr("Preview ${chat.title}", "Предпросмотр: ${chat.title}")
                 }.combinedClickable(
                     onClick = onClick,
                     onLongClickLabel = tr("Preview without reading", "Посмотреть без прочтения"),
                     onLongClick = onPreview
-                ),
+                )),
                 seed = chat.avatarColor,
                 size = diameter,
                 shape = if (shapedAvatar && !feed) {
                     materialShapeAt(avatarShapeIndex(chat.avatarColor, SHAPE_COUNT))
                 } else {
-                    CircleShape
+                    feedShape
                 },
                 showOnline = chat.isOnline && !chat.isChannel && !chat.isGroup,
                 typing = chat.isTyping,
@@ -581,7 +582,7 @@ private fun FeedCard(
         animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
         label = "feedBadge"
     )
-    Box(Modifier.size(diameter).semantics { this.selected = selected }) {
+    Box(Modifier.fillMaxSize().semantics { this.selected = selected }) {
         androidx.compose.runtime.CompositionLocalProvider(LocalShapedAvatars provides false) { avatar() }
         // Hold the picture for a peek, or the message badge for chat actions.
         Column(

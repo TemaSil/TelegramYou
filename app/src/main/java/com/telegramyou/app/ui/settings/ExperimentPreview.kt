@@ -68,11 +68,11 @@ private fun Sample(kind: Experiment, page: Int) {
         Experiment.Feed -> BoxWithConstraints(Modifier.fillMaxWidth().aspectRatio(1f)) {
             val slots = feedSlots(page, 3)
             val span = maxWidth
-            val top = span * ((1f - slots.maxOf { it.y + it.size }) / 2f)
+            val top = span * ((1f - slots.maxOf { it.y + it.height }) / 2f)
             slots.forEachIndexed { index, slot ->
                 val diameter = span * slot.size
-                Box(Modifier.offset(span * slot.x, top + span * slot.y).size(diameter)
-                    .clip(CircleShape).background(colors.secondaryContainer), contentAlignment = Alignment.Center) {
+                Box(Modifier.offset(span * slot.x, top + span * slot.y).size(diameter, span * slot.height)
+                    .clip(slot.shape).background(colors.secondaryContainer), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(names[index].take(1), style = MaterialTheme.typography.headlineSmall,
                             color = colors.onSecondaryContainer)

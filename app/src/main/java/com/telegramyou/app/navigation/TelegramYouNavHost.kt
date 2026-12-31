@@ -55,6 +55,8 @@ import com.telegramyou.app.ui.motion.chatContainerKey
 import com.telegramyou.app.ui.motion.storyContainerKey
 import com.telegramyou.app.ui.motion.ChatContainerShape
 import com.telegramyou.app.ui.motion.FeedContainerShape
+import com.telegramyou.app.ui.home.FeedOrigin
+import com.telegramyou.app.ui.home.LocalFeedOrigin
 import com.telegramyou.app.ui.motion.StoryContainerShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -478,6 +480,7 @@ fun TelegramYouNavHost(
     }
     SharedTransitionLayout {
     CompositionLocalProvider(
+        LocalFeedOrigin provides remember { FeedOrigin() },
         LocalSharedTransitionScope provides this,
         LocalFileLoader provides fileLoader,
         LocalCustomEmojiLoader provides customEmojiLoader
@@ -629,7 +632,9 @@ fun TelegramYouNavHost(
                     if (animatedScope != null) {
                         Modifier.containerTransform(
                             chatContainerKey(openedChatId),
-                            if (chatAppearance.chatFeed && returningToChats) FeedContainerShape else ChatContainerShape,
+                            if (chatAppearance.chatFeed && returningToChats) {
+                                LocalFeedOrigin.current?.takeIf { it.chatId == openedChatId }?.mask ?: FeedContainerShape
+                            } else ChatContainerShape,
                             isScreen = true,
                             isChat = true
                         )

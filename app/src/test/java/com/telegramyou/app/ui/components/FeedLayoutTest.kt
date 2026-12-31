@@ -21,13 +21,20 @@ class FeedLayoutTest {
                     assertTrue(a.x >= 0 && a.x + a.size <= 1.00001f && a.y >= 0 && a.size >= .34f)
                     for (b in slots.drop(index + 1)) {
                         assertTrue(a.x + a.size <= b.x || b.x + b.size <= a.x ||
-                            a.y + a.size <= b.y || b.y + b.size <= a.y)
+                            a.y + a.height <= b.y || b.y + b.height <= a.y)
                     }
                 }
                 remaining -= slots.size
             }
             assertEquals(0, remaining)
         }
+    }
+
+    @Test fun alternatesPortraitLandscapeAndDistinctMasks() {
+        val slots = (0..13).flatMap { feedSlots(it, 50) }
+        assertTrue(slots.any { it.size > .9f && it.height < .7f })
+        assertTrue(slots.any { it.height > it.size * 1.25f })
+        assertTrue(slots.map { it.shape }.distinct().size >= 3)
     }
 
     @Test fun mixesFullWidthPicturesWithPairsAndClusters() {

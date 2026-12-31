@@ -33,7 +33,6 @@ import androidx.compose.animation.togetherWith
 import com.telegramyou.app.ui.motion.containerTransform
 import com.telegramyou.app.ui.motion.chatContainerKey
 import com.telegramyou.app.ui.motion.ChatContainerShape
-import com.telegramyou.app.ui.motion.FeedContainerShape
 import com.telegramyou.app.update.LocalAppUpdates
 import com.telegramyou.app.update.UpdateState
 import androidx.compose.material3.BadgedBox
@@ -930,26 +929,36 @@ private fun ChatListPage(
     LaunchedEffect(nearEnd, chats.size) {
         if (nearEnd && chats.isNotEmpty()) onNearEnd()
     }
-    val renderChat: @Composable (ChatPreview, Int, Int, Dp?) -> Unit = { chat, index, count, diameter ->
+    val origin = LocalFeedOrigin.current
+    val renderChat: @Composable (ChatPreview, Int, Int, Dp?, FeedSlot?) -> Unit = { chat, index, count, span, slot ->
+        val width = slot?.let { requireNotNull(span) * it.size }
+        val mask = if (slot != null && span != null) {
+            remember(slot, span) { FeedMask(span * slot.height, slot.shape) }
+        } else ChatContainerShape
         ChatListRow(
             chat = chat,
             index = index,
             count = count,
-            circleSize = diameter,
+            feedWidth = width,
+            feedShape = slot?.shape ?: androidx.compose.foundation.shape.CircleShape,
             live = chat.id == liveId,
             shapedAvatar = shapedAvatars,
             swipeActions = swipeActions,
             selected = chat.id == selectedChatId,
-            onClick = { onOpenChat(chat.id) },
+            onClick = {
+                origin?.chatId = chat.id
+                origin?.mask = mask
+                onOpenChat(chat.id)
+            },
             onPreview = { onPreview(chat) },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = if (diameter == null) 12.dp else 0.dp)
+                .padding(horizontal = if (width == null) 12.dp else 0.dp)
                 .then(
                     if (opensOutOfRows) {
                         Modifier.containerTransform(
                             chatContainerKey(chat.id),
-                            if (diameter != null) FeedContainerShape else ChatContainerShape,
+                            mask,
                             isChat = true
                         )
                     } else {
@@ -1041,13 +1050,13 @@ private fun ChatListPage(
                     BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
                         val span = minOf(maxWidth, 540.dp)
                         val margin = (maxWidth - span) / 2
-                        Spacer(Modifier.height(span * slots.maxOf { it.y + it.size }))
+                        Spacer(Modifier.height(span * slots.maxOf { it.y + it.height }))
                         slots.forEachIndexed { index, slot ->
                             val chat = chats[first + index]
                             val diameter = span * slot.size
                             androidx.compose.runtime.key(chat.id) {
-                                Box(Modifier.offset(margin + span * slot.x, span * slot.y).size(diameter)) {
-                                    renderChat(chat, 0, 1, diameter)
+                                Box(Modifier.offset(margin + span * slot.x, span * slot.y).size(diameter, span * slot.height)) {
+                                    renderChat(chat, 0, 1, span, slot)
                                 }
                             }
                         }
@@ -1056,7 +1065,7 @@ private fun ChatListPage(
             }
         } else groupChats(chats) { it.isPinned }.forEach { group ->
             itemsIndexed(group, key = { _, chat -> chat.id }) { index, chat ->
-                renderChat(chat, index, group.size, null)
+                renderChat(chat, index, group.size, null, null)
             }
             // Between containers, not between rows: the gap is
             // what makes two groups read as two.
