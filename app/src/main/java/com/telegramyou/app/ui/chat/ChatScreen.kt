@@ -1765,52 +1765,32 @@ fun ChatScreen(
                             shrinkVertically(MaterialTheme.motionScheme.defaultSpatialSpec(), shrinkTowards = Alignment.Top)
                     ) {
                         val unread = detail?.chat?.unreadCount ?: 0
-                        BadgedBox(
-                            badge = {
-                                // Primary, as the chat list counts: unread is not
-                                // an error, which is the badge's default colour.
-                                if (unread > 0) {
-                                    Badge(
-                                        containerColor = MaterialTheme.colorScheme.primary,
-                                        contentColor = MaterialTheme.colorScheme.onPrimary
-                                    ) { Text(if (unread > 99) "99+" else unread.toString()) }
+                        UnreadJump(
+                            icon = Symbols.KeyboardArrowDown,
+                            count = unread,
+                            label = when (returns.lastOrNull()?.fromPin) {
+                                null -> tr("Jump to latest", "К последним")
+                                true -> tr("Return to reading", "Вернуться к месту чтения")
+                                false -> tr("Return to reply", "Вернуться к ответу")
+                            },
+                            containerColor = FloatingActionButtonDefaults.containerColor,
+                            onClick = {
+                                val anchor = returns.lastOrNull()
+                                if (anchor != null) {
+                                    pendingJumpOrigin = null
+                                    returning = anchor
+                                    onJumpToMessage(anchor.messageId)
+                                } else if (state.isDetached) {
+                                    // The latest messages replace the stretch
+                                    // on screen, and the list starts at their
+                                    // end; there is nothing between to glide
+                                    // through.
+                                    onJumpToLatest()
+                                } else {
+                                    scope.launch { listState.animateScrollToItem(0) }
                                 }
-                            }
-                        ) {
-                            val glass = LocalChatGlass.current
-                            val fill = FloatingActionButtonDefaults.containerColor
-                            SmallFloatingActionButton(
-                                containerColor = if (glass == null) fill else Color.Transparent,
-                                contentColor = androidx.compose.material3.contentColorFor(fill),
-                                modifier = glass?.surface(12.dp, fill) ?: Modifier,
-                                onClick = {
-                                    val anchor = returns.lastOrNull()
-                                    if (anchor != null) {
-                                        pendingJumpOrigin = null
-                                        returning = anchor
-                                        onJumpToMessage(anchor.messageId)
-                                    } else if (state.isDetached) {
-                                        // The latest messages replace the stretch
-                                        // on screen, and the list starts at their
-                                        // end; there is nothing between to glide
-                                        // through.
-                                        onJumpToLatest()
-                                    } else {
-                                        scope.launch { listState.animateScrollToItem(0) }
-                                    }
-                                },
-                                // Flat, at the owner's request: it floats over the
-                                // conversation, not over a page, and a shadow on
-                                // the wallpaper read as a smudge under it.
-                                elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp)
-                            ) {
-                                Icon(Symbols.KeyboardArrowDown, contentDescription = when (returns.lastOrNull()?.fromPin) {
-                                    null -> tr("Jump to latest", "К последним")
-                                    true -> tr("Return to reading", "Вернуться к месту чтения")
-                                    false -> tr("Return to reply", "Вернуться к ответу")
-                                })
-                            }
-                        }
+                            },
+                        )
                     }
                 }
 
@@ -2763,9 +2743,12 @@ private fun UnreadJump(
     containerColor: Color
 ) {
     val glass = LocalChatGlass.current
+    // Glass lifts its entire subtree into an overlay. Keep the Material badge
+    // inside that subtree, outside the button clip, so it paints above the icon.
     BadgedBox(
+        modifier = glass?.surface(100.dp, containerColor) ?: Modifier,
         badge = {
-            Badge(
+            if (count > 0) Badge(
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary
             ) { Text(if (count > 99) "99+" else count.toString()) }
@@ -2775,7 +2758,7 @@ private fun UnreadJump(
             onClick = onClick,
             containerColor = if (glass == null) containerColor else Color.Transparent,
             contentColor = androidx.compose.material3.contentColorFor(containerColor),
-            modifier = glass?.surface(12.dp, containerColor) ?: Modifier,
+            shape = CircleShape,
             elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp)
         ) {
             Icon(icon, contentDescription = label)

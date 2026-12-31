@@ -4921,6 +4921,31 @@ class SmokeTest {
     }
 
     @Test
+    fun glassReactionBadgeRemainsVisibleUntilOpened() {
+        if (Build.VERSION.SDK_INT < 34) return
+        signIn()
+        waitFor(By.text("Material Design"), "the chat list")
+        awaitNoHeadsUp()
+        val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as TelegramYouApp
+        val prior = app.appearance.settings.value.materialGlass
+        try {
+            InstrumentationRegistry.getInstrumentation().runOnMainSync { app.appearance.setMaterialGlass(true) }
+            scrollChatsTo(By.text("Lina Park"))
+            tap(By.text("Lina Park"))
+            val heart = By.desc("Unread reactions")
+            waitFor(heart, "the glass heart")
+            waitFor(By.text("1"), "the reaction count")
+            device.waitForIdle(IDLE_TIMEOUT)
+            screenshot("147-glass-reactions")
+            tap(heart)
+            waitFor(By.text("Yes — and the split send button feels great."), "the message reacted to")
+            assertTrue(device.wait(Until.gone(heart), STEP_TIMEOUT))
+        } finally {
+            InstrumentationRegistry.getInstrumentation().runOnMainSync { app.appearance.setMaterialGlass(prior) }
+        }
+    }
+
+    @Test
     fun glassReplyOpensHistoryAndJumpStaysPut() {
         if (Build.VERSION.SDK_INT < 34) return
         signIn()
