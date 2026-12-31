@@ -9,6 +9,14 @@ where the rest lives. When a version is released, its notes go at the top
 here and its one-paragraph summary replaces the "Latest" section of
 README.md.
 
+## 4.2 (unreleased)
+
+- 🔎 Search starts with the latest match and keeps your query when you pick a result.
+- 📌 Tap the down arrow after a pinned message to return to where you were reading.
+- 🫧 Round glass buttons keep unread counts visible above the icons.
+- 🟣 Chat feed has more circle layouts. Try a preview before enabling it.
+- 📰 Preview News, notes, music and group headers in For geeks.
+
 ## 4.1.1
 
 - ☀️ The full player and mini player now follow your TelegramYou theme, including pure black, even when Android uses a different theme.

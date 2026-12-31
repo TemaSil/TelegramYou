@@ -55,6 +55,13 @@ wallpaper.
 - **Sign in** — phone, QR code, login email, two-step password. Tablets
   get a navigation rail.
 
+## In development: 4.2
+
+In-chat search keeps the query when you open a result. The down arrow
+returns to your reading position after a jump to a pinned message.
+Try the new circle layouts in Appearance or preview News, saved notes,
+music and group headers in For geeks without changing your settings.
+
 ## Latest: 4.1.1
 
 🎧 The music player and mini player follow your app theme. The original

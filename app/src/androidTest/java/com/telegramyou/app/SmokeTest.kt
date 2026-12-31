@@ -1359,7 +1359,15 @@ class SmokeTest {
             assertFalse(device.hasObject(By.text("News")))
             tap(By.text("For geeks"))
             waitFor(By.text("Seconds in message times"), "the geek settings")
-            scrollDownTo(news)
+            val preview = By.desc("Preview Telegram News")
+            scrollDownTo(preview)
+            tap(preview)
+            waitFor(By.text("City guide"), "the offline sample")
+            tap(By.text("Next example"))
+            waitFor(By.text("New posters at the gallery"), "the next sample")
+            screenshot("52u-news-preview")
+            tap(By.text("Close"))
+            assertFalse(app.geeks.settings.value.telegramNews)
             tap(news)
             assertTrue(app.geeks.settings.value.telegramNews)
             device.pressBack()
@@ -4851,7 +4859,15 @@ class SmokeTest {
             tap(By.text("Settings"))
             tap(By.text("Appearance"))
             val option = By.text("Chat feed")
-            scrollDownTo(option)
+            val sample = By.desc("Preview Chat feed")
+            scrollDownTo(sample)
+            tap(sample)
+            waitFor(By.text("Next example"), "the circle preview")
+            screenshot("52v-feed-preview")
+            tap(By.text("Next example"))
+            waitFor(By.text("Coffee at six?"), "a full-sized feed circle")
+            tap(By.text("Close"))
+            assertEquals(prior, app.appearance.settings.value.chatFeed)
             if (!app.appearance.settings.value.chatFeed) tap(option)
             assertTrue(app.appearance.settings.value.chatFeed)
             device.pressBack()
@@ -4917,6 +4933,42 @@ class SmokeTest {
             )
         } finally {
             InstrumentationRegistry.getInstrumentation().runOnMainSync { app.appearance.setMaterialGlass(prior) }
+        }
+    }
+
+    @Test
+    fun chatSurfacesFollowEveryThemeWithAndWithoutGlass() {
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val app = instrumentation.targetContext.applicationContext as TelegramYouApp
+        val initial = app.appearance.settings.value
+        signIn()
+        waitFor(By.text("Material Design"), "the chat list")
+        awaitNoHeadsUp()
+        scrollChatsTo(By.text("Lina Park"))
+        tap(By.text("Lina Park"))
+        val heart = By.desc("Unread reactions")
+        waitFor(heart, "the reaction jump")
+        try {
+            for (glass in listOf(false, true)) {
+                if (glass && Build.VERSION.SDK_INT < 34) continue
+                for (mode in listOf("light", "dark", "amoled")) {
+                    instrumentation.runOnMainSync {
+                        app.appearance.setTheme(if (mode == "light") com.telegramyou.app.settings.ThemeChoice.Light
+                            else com.telegramyou.app.settings.ThemeChoice.Dark)
+                        app.appearance.setPureBlack(mode == "amoled")
+                        app.appearance.setMaterialGlass(glass)
+                    }
+                    SystemClock.sleep(600)
+                    waitFor(heart, "the reaction jump after changing colours")
+                    screenshot("171-$mode-" + if (glass) "glass" else "native")
+                }
+            }
+        } finally {
+            instrumentation.runOnMainSync {
+                app.appearance.setTheme(initial.theme)
+                app.appearance.setPureBlack(initial.pureBlack)
+                app.appearance.setMaterialGlass(initial.materialGlass)
+            }
         }
     }
 

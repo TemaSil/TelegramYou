@@ -297,7 +297,7 @@ fun ChatListRow(
             if (feed) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) { parts() }
             } else {
-                Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(6.dp)) { parts() }
+                Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) { parts() }
             }
         }
         val title: @Composable () -> Unit = {
@@ -587,7 +587,7 @@ private fun FeedCard(
         Column(
             Modifier.align(Alignment.BottomCenter).fillMaxWidth(if (large) .82f else .96f)
                 .graphicsLayer { scaleX = scale; scaleY = scale }
-                .clip(androidx.compose.foundation.shape.RoundedCornerShape(if (large) 24.dp else 16.dp))
+                .clip(if (large) MaterialTheme.shapes.extraLarge else MaterialTheme.shapes.large)
                 .background(if (selected) colors.primaryContainer else colors.surfaceContainerHigh)
                 .combinedClickable(onClick = onClick, onLongClick = onLongClick)
                 .padding(horizontal = if (large) 16.dp else 8.dp, vertical = if (large) 12.dp else 8.dp),

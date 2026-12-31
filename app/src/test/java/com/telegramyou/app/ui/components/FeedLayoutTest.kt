@@ -34,4 +34,19 @@ class FeedLayoutTest {
         assertEquals(setOf(1, 2, 3), (0..6).map { feedSlots(it, 20).size }.toSet())
         assertTrue(feedSlots(1, 10).single().size >= .9f)
     }
+
+    @Test fun consecutiveGroupsChangeSilhouetteIncludingShortFolders() {
+        assertTrue((0..13).map { feedSlots(it, 30) }.distinct().size >= 12)
+        for (total in 2..80) {
+            var remaining = total
+            var pattern = 0
+            var previous = emptyList<com.telegramyou.app.ui.home.FeedSlot>()
+            while (remaining > 0) {
+                val next = feedSlots(pattern++, remaining)
+                assertTrue(next != previous || next.size == 1)
+                remaining -= next.size
+                previous = next
+            }
+        }
+    }
 }

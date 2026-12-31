@@ -61,7 +61,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.foundation.clickable
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -341,6 +341,7 @@ fun AppearanceScreen(
                     summary = tr("Show message previews inside circles in every folder",
                         "Превью сообщений внутри кругов во всех папках"),
                     checked = settings.chatFeed,
+                    below = { ExperimentPreview(Experiment.Feed) },
                     onChange = actions.onChatFeedChange
                 )
                 if (Build.VERSION.SDK_INT >= MATERIAL_GLASS_MIN_SDK) {
@@ -366,7 +367,7 @@ fun AppearanceScreen(
                 )
                 switch(
                     title = tr("Cover moves with the music", "Обложка двигается под музыку"),
-                    summary = if (settings.reduceMotion) tr("Held still by Less motion", "Неподвижна из-за «Меньше анимации»") else tr("The player's cover breathes into a scalloped shape on the beat", "Обложка в плеере дышит фигурной формой в такт"),
+                    summary = if (settings.reduceMotion) tr("Held still by Less motion", "Неподвижна из-за «Меньше анимации»") else tr("The cover changes shape with the beat", "Обложка меняет форму в такт музыке"),
                     checked = settings.coverMoves,
                     onChange = actions.onCoverMovesChange
                 )
@@ -605,7 +606,10 @@ private fun MaterialGlassPreview() {
     }
     Box(
         Modifier.fillMaxWidth().padding(bottom = 12.dp).height(144.dp)
-            .clip(MaterialTheme.shapes.large).clearAndSetSemantics {}
+            .clip(MaterialTheme.shapes.large)
+            .clickable(onClickLabel = tr("Move player", "Переместить плеер")) {
+                fraction = when { fraction < 0f -> 0f; fraction > 0f -> -1f; else -> 1f }
+            }
             .draggable(drag, Orientation.Horizontal)
     ) {
         ChatGlassLayer(enabled = true) {

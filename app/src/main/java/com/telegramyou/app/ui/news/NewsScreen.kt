@@ -109,8 +109,12 @@ private fun NewsRow(post: NewsPost, dateFormat: DateFormat, onOpen: () -> Unit) 
     val date = remember(post.position.date, dateFormat) {
         dateFormat.format(Date(post.position.date * 1000))
     }
-    Column(Modifier.fillMaxWidth().clickable(onClick = onOpen).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    NewsPostContent(post, date, Modifier.fillMaxWidth().clickable(onClick = onOpen).padding(16.dp))
+}
+
+@Composable
+internal fun NewsPostContent(post: NewsPost, date: String, modifier: Modifier = Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             AvatarBubble(title = post.channel, seed = post.position.chatId, photoPath = post.avatar, size = 44.dp)
             Column(Modifier.weight(1f)) {

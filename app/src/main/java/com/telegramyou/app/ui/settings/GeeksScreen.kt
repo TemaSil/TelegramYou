@@ -228,22 +228,26 @@ fun GeeksScreen(
                     title = "Telegram News",
                     summary = tr("Show the News tab in the navigation bar",
                         "Добавить вкладку «Новости» на панель навигации"),
-                    checked = settings.telegramNews
+                    checked = settings.telegramNews,
+                    below = { ExperimentPreview(Experiment.News) }
                 ) { on -> onChange { it.copy(telegramNews = on) } }
                 switch(
                     title = tr("Saved Messages as notes", "Избранное как заметки"),
-                    summary = tr("Cards in a grid, as Google Keep shows notes; off, Saved Messages is a chat", "Карточки сеткой, как заметки в Google Keep; если выключить, Избранное — обычный чат"),
-                    checked = settings.savedNotes
+                    summary = tr("Show saved messages in a grid", "Показывать сохранённые сообщения сеткой"),
+                    checked = settings.savedNotes,
+                    below = { ExperimentPreview(Experiment.Notes) }
                 ) { on -> onChange { it.copy(savedNotes = on) } }
                 switch(
                     title = tr("Music library", "Музыкальная библиотека"),
-                    summary = tr("Every chat's music as albums, artists and playlists, in the chat list's menu", "Музыка из всех чатов — альбомы, исполнители и плейлисты в меню списка чатов"),
-                    checked = settings.musicLibrary
+                    summary = tr("Show albums, artists and playlists in the Music tab", "Альбомы, исполнители и плейлисты на вкладке «Музыка»"),
+                    checked = settings.musicLibrary,
+                    below = { ExperimentPreview(Experiment.Library) }
                 ) { on -> onChange { it.copy(musicLibrary = on) } }
                 switch(
                     title = tr("Members in a group's header (beta)", "Участники в шапке группы (бета)"),
                     summary = tr("A group or channel shows the faces of the people in it rather than its own picture", "Группа или канал показывает лица участников вместо своей картинки"),
-                    checked = settings.groupFaces
+                    checked = settings.groupFaces,
+                    below = { ExperimentPreview(Experiment.Members) }
                 ) { on -> onChange { it.copy(groupFaces = on) } }
             }
 

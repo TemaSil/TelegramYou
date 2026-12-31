@@ -1,5 +1,7 @@
-# 🎧 Music player fixes
+# 💬 Find your place in a chat
 
-- ☀️ The full player and mini player now follow your TelegramYou theme.
-- 🎵 Restored the original playback bar and removed the play button’s loading animation.
-- 🫧 Album art pulses through three rounded shapes and settles on pause.
+- 🔎 Search starts with the latest match and keeps your query when you pick a result.
+- 📌 Tap the down arrow after a pinned message to return to where you were reading.
+- 🫧 Round glass buttons keep unread counts visible above the icons.
+- 🟣 Chat feed has more circle layouts. Try a preview before enabling it.
+- 📰 Preview News, notes, music and group headers in For geeks.
