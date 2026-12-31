@@ -151,6 +151,7 @@ val maskedApiHash: Pair<String, String> = run {
 }
 
 android {
+    if (!isLiveBuild) sourceSets.getByName("main").assets.directories.add("src/demo/assets")
     namespace = "com.telegramyou.app"
     // Compose UI 1.14.0-alpha02 requires SDK 37.2. The target SDK controls runtime behavior separately.
     compileSdk {

@@ -181,15 +181,7 @@ fun AvatarBubble(
             // In the corner of the box rather than of the shape, with a ring
             // of background around it: wherever the outline happens to run
             // underneath, the dot stays a whole dot and stays legible.
-            Box(
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .size((size * 0.28f).coerceAtMost(20.dp))
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.surface)
-                    .border(2.dp, MaterialTheme.colorScheme.surface, CircleShape)
-                    .background(Color(0xFF2ED573), CircleShape)
-            )
+            OnlineDot(Modifier.align(Alignment.BottomEnd).size((size * 0.28f).coerceAtMost(20.dp)))
         }
     }
 }
@@ -218,3 +210,13 @@ internal fun avatarTones(seed: Long): Pair<Color, Color> {
 
 /** Each hue's pair, worked out once for the process: a scheme per avatar row is not free. */
 private val AVATAR_TONES = java.util.concurrent.ConcurrentHashMap<Pair<Int, Boolean>, Pair<Int, Int>>()
+
+
+@Composable
+internal fun OnlineDot(modifier: Modifier) {
+    Box(
+        modifier.clip(CircleShape)
+            .border(2.dp, MaterialTheme.colorScheme.surface, CircleShape)
+            .background(Color(0xFF2ED573), CircleShape)
+    )
+}

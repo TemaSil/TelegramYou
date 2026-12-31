@@ -53,6 +53,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.offset
 import com.telegramyou.app.ui.avatars.avatarShapeIndex
 import com.telegramyou.app.telegram.model.ChatPreview
 import com.telegramyou.app.telegram.model.chatRemovalOf
@@ -140,6 +141,7 @@ fun ChatListRow(
      */
     selected: Boolean = false,
     feedWidth: androidx.compose.ui.unit.Dp? = null,
+    feedHeight: androidx.compose.ui.unit.Dp? = null,
     feedShape: androidx.compose.ui.graphics.Shape = CircleShape,
     live: Boolean = false
 ) {
@@ -183,7 +185,7 @@ fun ChatListRow(
                 } else {
                     feedShape
                 },
-                showOnline = chat.isOnline && !chat.isChannel && !chat.isGroup,
+                showOnline = !feed && chat.isOnline && !chat.isChannel && !chat.isGroup,
                 typing = chat.isTyping,
                 photoPath = cover ?: chat.photoPath,
                 savedMessages = chat.isSavedMessages
@@ -217,7 +219,12 @@ fun ChatListRow(
                 } else {
                     Text(
                         text = if (feed) chat.feedPreview?.excerpt ?: chat.lastMessage else chat.lastMessage,
-                        maxLines = if (feed) { if (diameter >= 220.dp) 2 else 1 } else if (LocalTwoLinePreviews.current) 2 else 1,
+                        maxLines = when {
+                            feed -> if (feedHeight != null && feedHeight >= 120.dp * androidx.compose.ui.platform.LocalDensity.current.fontScale) 2 else 1
+                            LocalTwoLinePreviews.current -> 2
+                            else -> 1
+                        },
+                        textAlign = if (feed) androidx.compose.ui.text.style.TextAlign.Center else null,
                         overflow = TextOverflow.Ellipsis
                     )
                 }
@@ -585,19 +592,26 @@ private fun FeedCard(
     Box(Modifier.fillMaxSize().semantics { this.selected = selected }) {
         androidx.compose.runtime.CompositionLocalProvider(LocalShapedAvatars provides false) { avatar() }
         // Hold the picture for a peek, or the message badge for chat actions.
-        Column(
-            Modifier.align(Alignment.BottomCenter).fillMaxWidth(if (large) .82f else .96f)
+        Box(
+            Modifier.align(Alignment.BottomCenter).fillMaxWidth(if (large) .82f else 1f)
                 .graphicsLayer { scaleX = scale; scaleY = scale }
-                .clip(if (large) MaterialTheme.shapes.extraLarge else MaterialTheme.shapes.large)
-                .background(if (selected) colors.primaryContainer else colors.surfaceContainerHigh)
-                .combinedClickable(onClick = onClick, onLongClick = onLongClick)
-                .padding(horizontal = if (large) 16.dp else 8.dp, vertical = if (large) 12.dp else 8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            title()
-            androidx.compose.material3.ProvideTextStyle(
-                if (large) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodySmall
-            ) { preview() }
+            Column(
+                Modifier.fillMaxWidth()
+                    .clip(if (large) MaterialTheme.shapes.extraLarge else MaterialTheme.shapes.large)
+                    .background(if (selected) colors.primaryContainer else colors.surfaceContainerHigh)
+                    .combinedClickable(onClick = onClick, onLongClick = onLongClick)
+                    .padding(horizontal = if (large) 16.dp else 6.dp, vertical = if (large) 12.dp else 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                title()
+                androidx.compose.material3.ProvideTextStyle(
+                    if (large) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodySmall
+                ) { preview() }
+            }
+            if (chat.isOnline && !chat.isChannel && !chat.isGroup) {
+                OnlineDot(Modifier.align(Alignment.TopCenter).offset(y = (-6).dp).size(12.dp))
+            }
         }
         if (large) {
             Box(Modifier.align(Alignment.TopCenter).clip(CircleShape)

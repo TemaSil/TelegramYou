@@ -271,9 +271,41 @@ class DemoTelegramClient(
         )
     }
 
+    // Use real file paths so profile photos and the feed share the live client's loader.
+    private fun loadDemoAvatars() {
+        val ctx = context ?: return
+        scope.launch(Dispatchers.IO) {
+            val names = mapOf(1L to "material", 2L to "lina", 3L to "design",
+                4L to "news", 5L to "artem", 7L to "night")
+            val photos = names.mapValues { (_, name) ->
+                val file = java.io.File(ctx.cacheDir, "avatar-$name.jpg")
+                try {
+                    val atomic = android.util.AtomicFile(file)
+                    ctx.assets.open("avatars/$name.jpg").use { input ->
+                        val output = atomic.startWrite()
+                        try {
+                            input.copyTo(output)
+                            atomic.finishWrite(output)
+                        } catch (e: java.io.IOException) {
+                            atomic.failWrite(output)
+                            throw e
+                        }
+                    }
+                    file.absolutePath
+                } catch (_: java.io.IOException) {
+                    null // Keep the normal initials or bundled group icon.
+                }
+            }
+            _chats.update { chats ->
+                chats.map { chat -> photos[chat.id]?.let { chat.copy(photoPath = it) } ?: chat }
+            }
+        }
+    }
+
     override fun start() {
         _authState.value = AuthUiState(state = AuthState.WaitPhoneNumber, isLoading = false)
         seedMessages()
+        loadDemoAvatars()
         if (signedIn) {
             _authState.value = AuthUiState(
                 state = AuthState.Ready,

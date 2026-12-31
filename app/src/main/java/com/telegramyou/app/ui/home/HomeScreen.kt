@@ -940,6 +940,7 @@ private fun ChatListPage(
             index = index,
             count = count,
             feedWidth = width,
+            feedHeight = slot?.let { requireNotNull(span) * it.height },
             feedShape = slot?.shape ?: androidx.compose.foundation.shape.CircleShape,
             live = chat.id == liveId,
             shapedAvatar = shapedAvatars,
