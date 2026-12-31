@@ -624,7 +624,7 @@ internal fun VideoMessage(
                             shape = CircleShape,
                             color = if (glass == null) Color.Black.copy(alpha = 0.45f) else Color.Transparent,
                             contentColor = Color.White,
-                            modifier = Modifier.size(52.dp).then(glass?.shadedMediaSurface(26.dp) ?: Modifier)
+                            modifier = Modifier.size(52.dp).shadedMediaSurface(glass, 26.dp)
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(

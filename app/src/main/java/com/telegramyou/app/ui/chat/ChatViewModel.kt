@@ -323,23 +323,19 @@ data class ChatUiState(
     /** Polls go to groups and channels, as in every Telegram client. */
     val canSendPolls: Boolean get() = detail?.chat?.let { it.isGroup || it.isChannel } == true
 
-    val messages: List<ChatMessage>
-        // A tag chosen in Saved Messages (2.7): its messages in the
-        // conversation's place, until it is chosen again.
-        get() = taggedMessages ?: (olderMessages + (detachedWindow ?: detail?.messages.orEmpty())).let { all ->
-            val shown = if (hiddenSenders.isEmpty()) all else all.filter { it.senderId !in hiddenSenders }
-            // The thread's post at the very top, once the top is what is on
-            // screen: the history paged back to its start, or a thread with
-            // no comments at all. Earlier it would stand over a gap.
-            val post = threadPost.filter { p -> shown.none { it.id == p.id } }
-            val atTop = !hasMoreOlder || (detail != null && shown.isEmpty() && detachedWindow == null)
-            if (post.isNotEmpty() && atTop) post + shown else shown
-        }
+    // Key only the inputs that can change the visible history. Drafts, player
+    // progress and downloads can update far more often than the conversation.
+    internal val history get() = MessageWindow(
+        taggedMessages, olderMessages, detachedWindow ?: detail?.messages.orEmpty(),
+        hiddenSenders, threadPost, hasMoreOlder, detail != null && detachedWindow == null
+    )
+
+    val messages: List<ChatMessage> get() = history.visible()
 
     /** Whether what is on screen is away from the latest messages. */
     val isDetached: Boolean get() = detachedWindow != null
 
-    val selectedMessages: List<ChatMessage> get() = messages.filter { it.id in selection }
+    val selectedMessages: List<ChatMessage> get() = if (selection.isEmpty()) emptyList() else messages.filter { it.id in selection }
 
     /**
      * What the toolbar may offer, computed rather than stored: it is a
@@ -348,6 +344,26 @@ data class ChatUiState(
      * function it calls so neither reads as the other.
      */
     val availableActions: SelectionActions get() = selectionActions(selectedMessages)
+}
+
+internal data class MessageWindow(
+    val tagged: List<ChatMessage>?,
+    val older: List<ChatMessage>,
+    val current: List<ChatMessage>,
+    val hidden: Set<Long>,
+    val threadPost: List<ChatMessage>,
+    val hasMoreOlder: Boolean,
+    val atLiveWindow: Boolean
+) {
+    fun visible(): List<ChatMessage> {
+        tagged?.let { return it }
+        val all = if (older.isEmpty()) current else older + current
+        val shown = if (hidden.isEmpty()) all else all.filter { it.senderId !in hidden }
+        // A thread post belongs above the first comment, never above a gap.
+        if (threadPost.isEmpty() || (hasMoreOlder && !(atLiveWindow && shown.isEmpty()))) return shown
+        val post = threadPost.filter { p -> shown.none { it.id == p.id } }
+        return if (post.isEmpty()) shown else post + shown
+    }
 }
 
 class ChatViewModel(
@@ -1805,13 +1821,11 @@ class ChatViewModel(
      */
     private fun fetchMissingQuotes() {
         viewModelScope.launch {
-            _uiState
-                .map { state ->
-                    state.messages.filter { it.replyToId != null && it.replyToSender == null }.map { it.id }
-                }
-                .distinctUntilChanged()
-                .collect { ids ->
-                    ids.filter { askedQuotes.add(it) }.forEach { id ->
+            _uiState.map { it.history }.distinctUntilChanged()
+                .collect { history ->
+                    for (reply in history.visible()) {
+                        if (reply.replyToId == null || reply.replyToSender != null || !askedQuotes.add(reply.id)) continue
+                        val id = reply.id
                         launch {
                             val original = runCatching { repository.repliedMessage(chatId, id) }.getOrNull()
                             val quote = if (original == null) {
@@ -1840,13 +1854,12 @@ class ChatViewModel(
             combine(
                 combine(AutoTranslate.chats, AutoTranslate.allowed) { chats, allowed -> allowed && chatId in chats }
                     .distinctUntilChanged(),
-                _uiState.map { state ->
-                    state.messages.filter { !it.isOutgoing && it.text.isNotBlank() }.map { it.id }
-                }.distinctUntilChanged()
-            ) { on, ids -> on to ids }
+                _uiState.map { it.history }.distinctUntilChanged()
+            ) { on, history -> if (on) history else null }
+                .distinctUntilChanged()
                 .conflate()
-                .collect { (on, ids) ->
-                    if (!on) {
+                .collect { history ->
+                    if (history == null) {
                         autoTranslated.clear()
                         if (_uiState.value.translations.isNotEmpty()) {
                             _uiState.update { it.copy(translations = emptyMap()) }
@@ -1854,7 +1867,10 @@ class ChatViewModel(
                         return@collect
                     }
                     val language = java.util.Locale.getDefault().language.ifBlank { "en" }
-                    for (id in ids.takeLast(AUTO_TRANSLATE_WINDOW)) {
+                    val ids = history.visible().asReversed().asSequence()
+                        .filter { !it.isOutgoing && it.text.isNotBlank() }
+                        .take(AUTO_TRANSLATE_WINDOW).map { it.id }.toList()
+                    for (id in ids.asReversed()) {
                         if (!autoTranslated.add(id)) continue
                         val message = _uiState.value.messages.firstOrNull { it.id == id } ?: continue
                         val text = try {

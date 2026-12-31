@@ -548,7 +548,7 @@ internal fun VideoTile(
                         shape = CircleShape,
                         color = if (glass == null) Color.Black.copy(alpha = 0.45f) else Color.Transparent,
                         contentColor = Color.White,
-                        modifier = Modifier.size(36.dp).then(glass?.shadedMediaSurface(18.dp) ?: Modifier)
+                        modifier = Modifier.size(36.dp).shadedMediaSurface(glass, 18.dp)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(

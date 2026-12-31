@@ -630,7 +630,7 @@ private fun MaterialGlassPreview() {
                             // Limit the player to 56% of the preview, up to 260dp on tablets.
                             .widthIn(min = 132.dp, max = 260.dp / .56f).fillMaxWidth(.56f)
                             .height(64.dp).onSizeChanged { lens = it.width.toFloat() }
-                            .then(glass?.playerSurface(32.dp, colors.surfaceContainerHigh, .56f) ?: Modifier),
+                            .playerSurface(glass, 32.dp, colors.surfaceContainerHigh, .56f),
                         horizontalArrangement = Arrangement.SpaceEvenly,
                         verticalAlignment = Alignment.CenterVertically
                     ) {

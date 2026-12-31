@@ -71,7 +71,7 @@ fun VoiceBar(
             modifier = modifier
                 .fillMaxWidth()
                 .padding(horizontal = 12.dp, vertical = 4.dp)
-                .then(glass?.surface(20.dp, tint) ?: Modifier)
+                .surface(glass, 20.dp, tint)
                 .clip(RoundedCornerShape(20.dp))
                 .semantics { contentDescription = tr("Voice message from $who", "Голосовое от $who") }
         ) {

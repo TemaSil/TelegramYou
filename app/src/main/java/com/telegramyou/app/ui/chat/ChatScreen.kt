@@ -908,9 +908,11 @@ fun ChatScreen(
     // a spring once the first page arrived, and the older page that loaded
     // meanwhile moved the index it was aiming at — so opening a chat showed
     // its history sliding past and stopping somewhere above the latest line.
-    LaunchedEffect(state.messages.lastOrNull()?.id) {
+    val history = state.history
+    val messages = remember(history) { history.visible() }
+    LaunchedEffect(messages.lastOrNull()?.id) {
         if (state.scrollTarget != null || state.isDetached) return@LaunchedEffect
-        val newest = state.messages.lastOrNull() ?: return@LaunchedEffect
+        val newest = messages.lastOrNull() ?: return@LaunchedEffect
         // One from the start: the list may or may not have laid out the new
         // item by the time this runs.
         // Not while in a stretch of the past: its newest message changes as
@@ -919,7 +921,7 @@ fun ChatScreen(
         if (newest.isOutgoing || following) listState.animateScrollToItem(0)
     }
 
-    val mediaAlbums = remember(state.messages) { mediaAlbumsByMessage(state.messages) }
+    val mediaAlbums = remember(messages) { mediaAlbumsByMessage(messages) }
     // Keep only message IDs and viewport offsets in this conversation's pane.
     // List indexes change when more messages arrive or albums regroup.
     val historyKey = state.detail?.chat?.id to state.forumTopic?.id
@@ -927,12 +929,12 @@ fun ChatScreen(
     var pendingJumpOrigin by remember(historyKey) { mutableStateOf<Pair<Long, ReadingAnchor>?>(null) }
     var returning by remember(historyKey) { mutableStateOf<ReadingAnchor?>(null) }
     fun followMessage(id: Long, fromPin: Boolean = false) {
-        val index = state.messages.lastIndex - listState.firstVisibleItemIndex
+        val index = messages.lastIndex - listState.firstVisibleItemIndex
         // Incoming messages can already be in state before the next layout.
         // Capture the key of the actual visible row, including album leaders.
         val anchor = listState.layoutInfo.visibleItemsInfo.firstOrNull {
             it.index == listState.firstVisibleItemIndex
-        }?.key as? Long ?: state.messages.getOrNull(index)?.id
+        }?.key as? Long ?: messages.getOrNull(index)?.id
         returning = null
         pendingJumpOrigin = anchor?.takeIf { it != id }?.let { id to ReadingAnchor(it, listState.firstVisibleItemScrollOffset, fromPin) }
         onJumpToMessage(id)
@@ -949,13 +951,13 @@ fun ChatScreen(
     // A jump: the list goes to the message once it is in the list. Straight
     // there rather than animated — from a stretch of the past there is no
     // path between here and there to animate along.
-    LaunchedEffect(state.scrollTarget, state.messages) {
+    LaunchedEffect(state.scrollTarget, messages) {
         val target = state.scrollTarget ?: return@LaunchedEffect
         val visibleId = mediaAlbums[target]?.first()?.id ?: target
-        val index = state.messages.indexOfFirst { it.id == visibleId }
+        val index = messages.indexOfFirst { it.id == visibleId }
         if (index < 0) return@LaunchedEffect
         val back = returning?.takeIf { it.messageId == target }
-        listState.scrollToItem(listIndexOf(index, state.messages), back?.offsetPx ?: 0)
+        listState.scrollToItem(listIndexOf(index, messages), back?.offsetPx ?: 0)
         val origin = pendingJumpOrigin?.takeIf { it.first == target }?.second
         when {
             back != null -> if (returns.lastOrNull() == back) returns.removeAt(returns.lastIndex)
@@ -1105,10 +1107,13 @@ fun ChatScreen(
                                     // not: a channel has no members, and a
                                     // group that will not answer should still
                                     // show a header.
-                                    detail?.members
-                                        ?.takeIf { it.isNotEmpty() }
-                                        ?.map { ClusterMember(name = it.displayName, seed = it.id, photoPath = it.photoPath) }
-                                        ?: clusterMembers(state.messages)
+                                    val participants = detail?.members.orEmpty()
+                                    if (participants.isEmpty()) remember(messages) { clusterMembers(messages) }
+                                    else remember(participants) {
+                                        participants.take(4).map {
+                                            ClusterMember(name = it.displayName, seed = it.id, photoPath = it.photoPath)
+                                        }
+                                    }
                                 } else {
                                     emptyList()
                                 }
@@ -1329,7 +1334,7 @@ fun ChatScreen(
                 // looked at it on a phone and withdrew it.
                 if (savedNotes) {
                     SavedNotesGrid(
-                        messages = state.messages,
+                        messages = messages,
                         hasMoreOlder = state.hasMoreOlder,
                         onLoadOlder = onLoadOlder,
                         contentPadding = PaddingValues(
@@ -1368,7 +1373,6 @@ fun ChatScreen(
                     verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.Bottom),
                     reverseLayout = true
                 ) {
-                    val messages = state.messages
                     val unreadFrom = unreadDividerIndex(
                         messages,
                         detail?.chat?.unreadCount ?: 0
@@ -1664,7 +1668,7 @@ fun ChatScreen(
             if (pinnedMessage == null) {
                 FloatingDay(
                     listState = listState,
-                    messages = state.messages,
+                    messages = messages,
                     modifier = Modifier.align(Alignment.TopCenter).padding(top = messageUnderlap),
                     onPickDate = { datePicking = true }
                 )
@@ -2214,7 +2218,7 @@ fun ChatScreen(
         // One gallery for both: a photo or a video opens among the
         // chat's others, a swipe apart. See MediaGallery.
         (state.viewingPhoto ?: state.viewingVideo)?.let { opened ->
-            val gallery = remember(state.messages, opened) { galleryOf(state.messages, opened) }
+            val gallery = remember(messages, opened) { galleryOf(messages, opened) }
             MediaGallery(
                 items = gallery,
                 startId = opened.id,
@@ -2423,7 +2427,7 @@ private fun DaySeparator(date: Long, onClick: (() -> Unit)?, floating: Boolean) 
             shape = MaterialTheme.shapes.large,
             color = if (glass == null) tint else Color.Transparent,
             modifier = Modifier
-                .then(glass?.surface(16.dp, tint) ?: Modifier)
+                .surface(glass, 16.dp, tint)
                 .clip(MaterialTheme.shapes.large)
                 .clickable(enabled = onClick != null) { onClick?.invoke() }
                 .semantics { if (onClick != null) contentDescription = tr("$label, go to a date", "$label, перейти к дате") }
@@ -2461,7 +2465,7 @@ internal fun PinnedMessageBar(
     val glassCapsule = glass?.let {
         Modifier
             .padding(horizontal = 12.dp, vertical = 4.dp)
-            .then(it.surface(100.dp, fill))
+            .surface(it, 100.dp, fill)
             .clip(shape)
     } ?: Modifier
     Surface(
@@ -2563,6 +2567,7 @@ internal fun clusterMembers(messages: List<ChatMessage>): List<ClusterMember> =
             )
         }
         .distinctBy { it.seed }
+        .take(4)
         .toList()
 
 /** How small a new message starts before it springs to size. */
@@ -2746,7 +2751,7 @@ private fun UnreadJump(
     // Glass lifts its entire subtree into an overlay. Keep the Material badge
     // inside that subtree, outside the button clip, so it paints above the icon.
     BadgedBox(
-        modifier = glass?.surface(100.dp, containerColor) ?: Modifier,
+        modifier = Modifier.surface(glass, 100.dp, containerColor),
         badge = {
             if (count > 0) Badge(
                 containerColor = MaterialTheme.colorScheme.primary,
@@ -2781,7 +2786,7 @@ private fun ChatSearchBar(search: ChatSearchState, onStep: (Boolean) -> Unit, on
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 6.dp)
-            .then(glass?.surface(100.dp, fill) ?: Modifier)
+            .surface(glass, 100.dp, fill)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 4.dp)) {
             val count = search.results.size

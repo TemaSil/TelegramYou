@@ -57,8 +57,7 @@ fun AvatarCluster(
     val shown = members.take(maxShown)
     if (shown.isEmpty()) return
 
-    val shapes = materialShapeSet()
-    val indices = avatarShapeIndices(shown.map { it.seed }, shapes.size)
+    val indices = avatarShapeIndices(shown.map { it.seed }, SHAPE_COUNT)
 
     // A third of a step of overlap: enough to read as a group rather than a
     // row, not so much that an outline is lost behind its neighbour — which
@@ -71,7 +70,7 @@ fun AvatarCluster(
                 title = member.name,
                 seed = member.seed,
                 size = size,
-                shape = shapes[indices[position]],
+                shape = materialShapeAt(indices[position]),
                 photoPath = member.photoPath,
                 // Drawn in order, so each avatar laps the one before it. The
                 // leftmost ends up furthest back, which is the way a hand of
@@ -89,10 +88,6 @@ fun AvatarCluster(
  * every one of that object's thirty-five shapes is `internal` in
  * material3 1.5.0-alpha28. `javap` shows their lazy accessors, which is what
  * fooled the first attempt at this — the compiler then refused all twelve.
- *
- * And alpha28 is not merely what this project pins — it is the newest
- * material3 there is, checked against Google's Maven rather than assumed.
- * There is no version to wait for.
  *
  * So they are made from `androidx.graphics:graphics-shapes`, which is the
  * library the Material catalogue is itself built on and, unlike the
@@ -120,14 +115,6 @@ fun AvatarCluster(
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-internal fun materialShapeSet(): List<Shape> = SHAPE_SPECS.indices.map { materialShapeAt(it) }
-
-/**
- * One entry of [materialShapeSet], for a caller that needs only the one —
- * which is every avatar.
- */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
 internal fun materialShapeAt(index: Int): Shape = POLYGONS[index]?.toShape() ?: CircleShape
 
 /**
@@ -143,7 +130,7 @@ private val POLYGONS: List<RoundedPolygon?> by lazy {
     }
 }
 
-/** How many shapes [materialShapeSet] holds. */
+/** Number of available avatar shapes. */
 internal val SHAPE_COUNT: Int get() = SHAPE_SPECS.size
 
 /** One entry of the set, as the recipe it is built from. */

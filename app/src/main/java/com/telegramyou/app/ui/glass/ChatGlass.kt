@@ -34,18 +34,23 @@ private fun SupportedChatGlassLayer(topBlurHeight: Dp, content: @Composable () -
     }
 }
 
-internal fun GlassScope.surface(radius: Dp, tint: Color): Modifier =
-    surface(GlassCorners(radius), tint)
+internal fun Modifier.surface(scope: GlassScope?, radius: Dp, tint: Color): Modifier =
+    if (scope == null) this else surface(scope, GlassCorners(radius), tint)
 
-internal fun GlassScope.surface(corners: GlassCorners, tint: Color): Modifier =
-    Modifier.glass(corners, tint = tint.copy(alpha = 0.78f))
+internal fun Modifier.surface(scope: GlassScope?, corners: GlassCorners, tint: Color): Modifier =
+    if (scope == null) this else with(scope) { this@surface.glass(corners, tint = tint.copy(alpha = 0.78f)) }
 
-internal fun GlassScope.shadedMediaSurface(radius: Dp): Modifier =
-    Modifier.glass(cornerRadius = radius)
-        .background(Color.Black.copy(alpha = 0.12f), RoundedCornerShape(radius))
+internal fun Modifier.shadedMediaSurface(scope: GlassScope?, radius: Dp): Modifier =
+    if (scope == null) this else with(scope) {
+        this@shadedMediaSurface.glass(cornerRadius = radius)
+            .background(Color.Black.copy(alpha = 0.12f), RoundedCornerShape(radius))
+    }
 
-internal fun GlassScope.playerSurface(
+internal fun Modifier.playerSurface(
+    scope: GlassScope?,
     radius: Dp,
     tint: Color,
     tintStrength: Float = 0.48f
-): Modifier = Modifier.glass(cornerRadius = radius, tint = tint.copy(alpha = tintStrength))
+): Modifier = if (scope == null) this else with(scope) {
+    this@playerSurface.glass(cornerRadius = radius, tint = tint.copy(alpha = tintStrength))
+}

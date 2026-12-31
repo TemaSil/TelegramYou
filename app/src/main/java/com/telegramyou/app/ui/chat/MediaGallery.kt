@@ -439,8 +439,8 @@ fun MediaGallery(
                 val titleGlass = LocalChatGlass.current
                 Column(
                     Modifier.weight(1f).then(
-                        titleGlass?.shadedMediaSurface(24.dp)?.padding(horizontal = 8.dp, vertical = 4.dp)
-                            ?: Modifier
+                        if (titleGlass == null) Modifier else Modifier.shadedMediaSurface(titleGlass, 24.dp)
+                            .padding(horizontal = 8.dp, vertical = 4.dp)
                     ),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {

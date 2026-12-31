@@ -24,7 +24,7 @@ internal fun PlayerControlButton(
     FilledIconButton(
         onClick = onClick,
         // Even over white video the control remains dark enough for a white icon.
-        modifier = modifier.size(48.dp).then(glass?.playerSurface(100.dp, Color.Black, .56f) ?: Modifier),
+        modifier = modifier.size(48.dp).playerSurface(glass, 100.dp, Color.Black, .56f),
         shape = CircleShape,
         colors = IconButtonDefaults.filledIconButtonColors(
             containerColor = if (glass == null) Color.Black.copy(alpha = 0.4f) else Color.Transparent,

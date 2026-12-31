@@ -322,7 +322,7 @@ private fun AttachButton(action: AttachAction, modifier: Modifier) {
             ),
             modifier = Modifier
                 .size(IconButtonDefaults.mediumContainerSize(IconButtonDefaults.IconButtonWidthOption.Wide))
-                .then(glass?.surface(100.dp, fill) ?: Modifier)
+                .surface(glass, 100.dp, fill)
                 .semantics { contentDescription = action.label }
         ) {
             Icon(action.icon, contentDescription = null, modifier = Modifier.size(IconButtonDefaults.mediumIconSize))

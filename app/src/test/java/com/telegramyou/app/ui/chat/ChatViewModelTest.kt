@@ -37,6 +37,17 @@ import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ChatViewModelTest {
+    @Test fun historyReusesUnfilteredListAcrossDraftChanges() {
+        val rows = listOf(message(1), message(2))
+        val state = ChatUiState(detachedWindow = rows)
+        org.junit.Assert.assertSame(rows, state.history.visible())
+        assertEquals(state.history, state.copy(draft = "hi").history)
+        val post = message(3)
+        val thread = state.copy(threadPost = listOf(post, rows.first()), hasMoreOlder = false)
+        assertEquals(listOf(post) + rows, thread.history.visible())
+        assertEquals(rows, thread.copy(hasMoreOlder = true).history.visible())
+    }
+
 
     /**
      * Held rather than created inline, so a test that has to advance virtual

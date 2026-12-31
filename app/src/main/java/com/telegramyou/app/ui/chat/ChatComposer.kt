@@ -180,7 +180,7 @@ internal fun ComposerBanner(
                 end = if (plain) PLAIN_GUTTER + PLAIN_BUTTON + PLAIN_GAP else 16.dp,
                 bottom = COMPOSER_JOIN_GAP
             )
-            .then(glass?.surface(glassCorners, fill) ?: Modifier)
+            .surface(glass, glassCorners, fill)
             .clickable(onClickLabel = tr("Go to original message", "К исходному сообщению"), onClick = onOpen)
     ) {
         Row(
@@ -580,7 +580,7 @@ internal fun ComposerBar(
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .then(glass?.surface(glassCorners, fill) ?: Modifier.background(fill, fieldShape))
+                    .then(if (glass == null) Modifier.background(fill, fieldShape) else Modifier.surface(glass, glassCorners, fill))
                     .clip(fieldShape)
                     // The field growing up round the pictures, and back,
                     // rather than jumping to its new height.
@@ -689,7 +689,7 @@ private fun CapsuleComposer(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .then(glass?.surface(glassCorners, fill) ?: Modifier.background(fill, capsuleShape))
+                .then(if (glass == null) Modifier.background(fill, capsuleShape) else Modifier.surface(glass, glassCorners, fill))
                 .onSizeChanged {
                     if (!recording && (restingHeight == 0 || it.height < restingHeight)) restingHeight = it.height
                 }
@@ -1002,7 +1002,7 @@ private fun VoiceSendButton(
             ),
             modifier = Modifier
                 .size(size)
-                .then(glass?.surface(size / 2, fill) ?: Modifier)
+                .surface(glass, size / 2, fill)
                 .graphicsLayer {
                     scaleX = swell
                     scaleY = swell
@@ -1237,7 +1237,7 @@ internal fun ChannelFooter(
         Button(
             onClick = onJoin,
             colors = joinColors,
-            modifier = modifier.then(glass?.surface(100.dp, colors.primary) ?: Modifier)
+            modifier = modifier.surface(glass, 100.dp, colors.primary)
         ) {
             Text(
                 if (isGroup) tr("Join group", "Вступить в группу") else tr("Join channel", "Вступить в канал"),
@@ -1250,7 +1250,7 @@ internal fun ChannelFooter(
                 onClick = onMuteToggle,
                 colors = actionColors,
                 modifier = Modifier.weight(1f).heightIn(min = 56.dp)
-                    .then(glass?.surface(100.dp, colors.secondaryContainer) ?: Modifier)
+                    .surface(glass, 100.dp, colors.secondaryContainer)
             ) {
                 Icon(
                     if (isMuted) Symbols.Notifications else Symbols.NotificationsOff,
@@ -1265,7 +1265,7 @@ internal fun ChannelFooter(
                     onClick = discuss,
                     colors = actionColors,
                     modifier = Modifier.weight(1f).heightIn(min = 56.dp)
-                        .then(glass?.surface(100.dp, colors.secondaryContainer) ?: Modifier)
+                        .surface(glass, 100.dp, colors.secondaryContainer)
                 ) {
                     Icon(Symbols.Forum, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))

@@ -42,7 +42,7 @@ internal fun GlassExtendedFab(
     val fill = FloatingActionButtonDefaults.containerColor
     ExtendedFloatingActionButton(
         onClick = onClick,
-        modifier = modifier.then(glass?.surface(16.dp, fill) ?: Modifier),
+        modifier = modifier.surface(glass, 16.dp, fill),
         icon = icon,
         text = text,
         containerColor = if (glass == null) fill else Color.Transparent,
