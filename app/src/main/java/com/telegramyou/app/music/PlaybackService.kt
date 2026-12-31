@@ -93,6 +93,8 @@ class PlaybackService : MediaSessionService() {
             .build()
     )
 
+    // Keep the service discoverable for system media controls, but reject untrusted apps.
+    @OptIn(UnstableApi::class)
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? =
         session?.takeIf { controllerInfo.uid == applicationInfo.uid || controllerInfo.isTrusted }
 
