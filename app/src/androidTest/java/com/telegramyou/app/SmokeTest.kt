@@ -1379,8 +1379,14 @@ class SmokeTest {
             waitFor(By.text("New posters at the gallery"), "the next sample")
             screenshot("52u-news-preview")
             tap(By.text("Close"))
+            // The dialog title and settings row both say Telegram News.
+            assertTrue("preview still open", device.wait(Until.gone(By.text("Next example")), STEP_TIMEOUT))
+            waitFor(preview, "the news preview button back in settings")
             assertFalse(app.geeks.settings.value.telegramNews)
             tap(news)
+            kotlinx.coroutines.runBlocking {
+                withTimeout(STEP_TIMEOUT) { app.geeks.settings.first { it.telegramNews } }
+            }
             assertTrue(app.geeks.settings.value.telegramNews)
             device.pressBack()
             waitFor(By.text("For geeks"), "settings")
@@ -4879,6 +4885,8 @@ class SmokeTest {
             tap(By.text("Next example"))
             waitFor(By.text("Coffee at six?"), "a full-sized feed circle")
             tap(By.text("Close"))
+            assertTrue("preview still open", device.wait(Until.gone(By.text("Next example")), STEP_TIMEOUT))
+            waitFor(sample, "the feed preview button back in settings")
             assertEquals(prior, app.appearance.settings.value.chatFeed)
             if (!app.appearance.settings.value.chatFeed) tap(option)
             assertTrue(app.appearance.settings.value.chatFeed)
