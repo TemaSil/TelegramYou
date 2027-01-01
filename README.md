@@ -61,15 +61,15 @@ wallpaper.
 the down arrow to return to your reading position. Video controls fade
 after four seconds. Tap once to bring them back.
 
-🟣 Preview **Chat feed** in **Settings → Appearance**. Large photos,
+🟣 Enable **Chat feed** in **Settings → Appearance**. Large photos,
 circles and angled avatars carry your latest messages across all folders.
 The standard list stays on by default. See the [English and Russian release notes](CHANGELOG.md#42).
 
 ## Screenshots
 
-| Chat feed | Лента чатов | News preview |
+| Chat feed | Лента чатов | Telegram News |
 |:---:|:---:|:---:|
-| <img src="https://raw.githubusercontent.com/TemaSil/TelegramYou/gallery/latest/52p-feed-scroll.jpg" width="240" alt="Photo avatars with message previews"> | <img src="https://raw.githubusercontent.com/TemaSil/TelegramYou/gallery/latest/52r-feed-ru.jpg" width="240" alt="Лента чатов на русском"> | <img src="https://raw.githubusercontent.com/TemaSil/TelegramYou/gallery/latest/52u-news-preview.jpg" width="240" alt="News preview in settings"> |
+| <img src="https://raw.githubusercontent.com/TemaSil/TelegramYou/gallery/latest/52p-feed-scroll.jpg" width="240" alt="Photo avatars with message previews"> | <img src="https://raw.githubusercontent.com/TemaSil/TelegramYou/gallery/latest/52r-feed-ru.jpg" width="240" alt="Лента чатов на русском"> | <img src="https://raw.githubusercontent.com/TemaSil/TelegramYou/gallery/latest/52s-telegram-news.jpg" width="240" alt="Telegram News tab"> |
 
 | Music player | Queue | Shared files |
 |:---:|:---:|:---:|

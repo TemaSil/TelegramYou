@@ -31,7 +31,7 @@ from PIL import Image
 SHOWCASE = [
     ("52p-feed-scroll", "Chat feed"),
     ("52r-feed-ru", "Chat feed in Russian"),
-    ("52u-news-preview", "News preview"),
+    ("52s-telegram-news", "Telegram News"),
     ("03-chats", "Chat list"),
     ("04-chat", "Conversation"),
     ("06-group-header", "Group"),

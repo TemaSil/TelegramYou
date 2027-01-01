@@ -341,7 +341,6 @@ fun AppearanceScreen(
                     summary = tr("Show messages on large chat avatars in all folders",
                         "Превью сообщений на крупных аватарках во всех папках"),
                     checked = settings.chatFeed,
-                    below = { ExperimentPreview(Experiment.Feed) },
                     onChange = actions.onChatFeedChange
                 )
                 if (Build.VERSION.SDK_INT >= MATERIAL_GLASS_MIN_SDK) {
