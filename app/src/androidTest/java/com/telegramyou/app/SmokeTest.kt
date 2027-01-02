@@ -355,7 +355,8 @@ class SmokeTest {
     @Test
     fun senderFilterNarrowsGroupSearchAndCanBeCleared() {
         signIn()
-        waitFor(By.text(GROUP_CHAT), "the chat list")
+        waitFor(By.text("Material Design"), "the chat list")
+        scrollChatsTo(By.text(GROUP_CHAT))
         tap(By.text(GROUP_CHAT))
         waitFor(GROUP_OPEN, "the group")
         tap(By.desc("Search in chat"))
@@ -365,7 +366,7 @@ class SmokeTest {
         waitFor(By.text("1 of 1"), "the old hit")
         tap(By.desc("Search by sender"))
         waitFor(By.text("Search by sender"), "sender picker")
-        tap(By.text("Ivan"))
+        tap(By.text("Lina Park"))
         waitFor(By.text("Nothing found"), "the hit belongs to Maya")
         screenshot("28b-sender-filter")
         tap(By.desc("Clear sender"))
