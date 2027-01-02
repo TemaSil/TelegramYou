@@ -2381,7 +2381,13 @@ class ChatViewModel(
             }
             _uiState.update { state ->
                 val withFile: (ChatMessage) -> ChatMessage = {
-                    it.copy(video = it.video?.copy(path = path))
+                    when {
+                        it.video?.fileId == fileId -> it.copy(video = it.video?.copy(path = path))
+                        it.linkPreview?.video?.fileId == fileId -> it.copy(
+                            linkPreview = it.linkPreview?.copy(video = video.copy(path = path))
+                        )
+                        else -> it
+                    }
                 }
                 state.mapMessage(message.id, withFile).copy(
                     // The open dialog holds its own copy of the message from

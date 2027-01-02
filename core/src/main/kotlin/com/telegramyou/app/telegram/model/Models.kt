@@ -399,11 +399,18 @@ data class LinkPreview(
     val siteName: String = "",
     val title: String = "",
     val description: String = "",
-    /** The preview image, once it is on this device. */
-    val photoPath: String? = null
+    /** Only Telegram-hosted thumbnails are loaded before a tap. */
+    val photoPath: String? = null,
+    val photoFileId: Int? = null,
+    val aspect: Float = 16f / 9f,
+    val mini: String? = null,
+    val video: VideoContent? = null,
+    val externalVideo: Boolean = false,
+    val duration: Int = 0
 ) {
     val hasContent: Boolean
-        get() = siteName.isNotBlank() || title.isNotBlank() || description.isNotBlank()
+        get() = siteName.isNotBlank() || title.isNotBlank() || description.isNotBlank() ||
+            photoPath != null || photoFileId != null || video != null || externalVideo || mini != null
 }
 
 /**

@@ -1588,6 +1588,9 @@ fun ChatScreen(
                                 onPhotoVisible = { onPhotoVisible(message) },
                                 onPhotoOpened = { onPhotoOpened(message) },
                                 onVideoOpened = { onVideoOpened(message) },
+                                onLinkVideo = { video ->
+                                    onVideoOpened(message.copy(contentType = MessageContentType.Video, video = video))
+                                },
                                 album = album,
                                 onAlbumItemVisible = onPhotoVisible,
                                 onAlbumItemOpened = {

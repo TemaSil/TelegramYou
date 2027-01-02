@@ -1,5 +1,6 @@
 package com.telegramyou.app.ui.chat
 
+import com.telegramyou.app.telegram.model.VideoContent
 import com.telegramyou.app.i18n.tr
 
 import androidx.compose.foundation.layout.PaddingValues
@@ -158,6 +159,7 @@ internal fun MessageBubble(
     onPhotoVisible: () -> Unit,
     onPhotoOpened: () -> Unit,
     onVideoOpened: () -> Unit,
+    onLinkVideo: (VideoContent) -> Unit = {},
     /** Files in flight, by id — usually empty. See ChatUiState.transfers. */
     transfers: Map<Int, FileTransfer>,
     /** Every media item of this message's album when it leads one; see AlbumGrid. */
@@ -830,7 +832,7 @@ internal fun MessageBubble(
                 }
                 message.linkPreview?.let { preview ->
                     Spacer(Modifier.height(8.dp))
-                    LinkPreviewCard(preview = preview, outgoing = outgoing)
+                    LinkPreviewCard(preview, outgoing, isSelecting, onSelect, onLinkVideo)
                 }
                 if (message.reactions.isNotEmpty()) {
                     Spacer(Modifier.height(6.dp))
@@ -1429,8 +1431,23 @@ private fun QuotedMessage(sender: String?, text: String?, onTint: Color, modifie
  * sees the same card and no site learns who is reading it.
  */
 @Composable
-internal fun LinkPreviewCard(preview: LinkPreview, outgoing: Boolean) {
+internal fun LinkPreviewCard(
+    preview: LinkPreview,
+    outgoing: Boolean,
+    selecting: Boolean,
+    onSelect: () -> Unit,
+    play: (VideoContent) -> Unit
+) {
     val uriHandler = LocalUriHandler.current
+    val open: () -> Unit = {
+        if (selecting) onSelect() else {
+            try {
+                uriHandler.openUri(preview.url)
+            } catch (_: IllegalArgumentException) {
+                // No handler for this URI on the device.
+            }
+        }
+    }
     // Against the bubble it sits in, not against the screen: an outgoing
     // bubble is primary, so the same tone would vanish into one of them.
     val container = if (outgoing) {
@@ -1454,7 +1471,7 @@ internal fun LinkPreviewCard(preview: LinkPreview, outgoing: Boolean) {
         shape = MaterialTheme.shapes.medium,
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { uriHandler.openUri(preview.url) }
+            .clickable(onClick = open)
     ) {
         Row(modifier = Modifier.height(IntrinsicSize.Min)) {
             Box(
@@ -1464,6 +1481,11 @@ internal fun LinkPreviewCard(preview: LinkPreview, outgoing: Boolean) {
                     .background(accent)
             )
             Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                androidx.compose.runtime.key(preview) {
+                    LinkMedia(preview) { video ->
+                        if (selecting) onSelect() else if (video != null) play(video) else open()
+                    }
+                }
                 if (preview.siteName.isNotBlank()) {
                     Text(
                         preview.siteName,

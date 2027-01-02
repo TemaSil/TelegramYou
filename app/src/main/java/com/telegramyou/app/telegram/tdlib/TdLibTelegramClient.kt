@@ -5251,9 +5251,10 @@ class TdLibTelegramClient(
                 val known = messagesByChat[chatId]?.firstOrNull { it.id == messageId }
                 val blocks = richMessageBlocks(newContent)
                 val partial = partialRichMessage(newContent)
+                val preview = linkPreview(newContent)
                 if (partial == null && known != null && known.partialRich == null &&
-                    known.text == text && known.entities == entities && known.richBlocks == blocks) return
-                emitUpdate(MessageUpdate.Edited(chatId, messageId, text, entities, blocks, partial))
+                    known.linkPreview == preview && known.text == text && known.entities == entities && known.richBlocks == blocks) return
+                emitUpdate(MessageUpdate.Edited(chatId, messageId, text, entities, blocks, partial, preview))
             }
             "updateMessageEdited" -> {
                 // Carries the buttons, not the text: a bot paging through a

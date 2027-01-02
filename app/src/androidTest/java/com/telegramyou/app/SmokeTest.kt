@@ -353,6 +353,46 @@ class SmokeTest {
     }
 
     @Test
+    fun linkCardsUseTelegramPostersAndOpenVideo() {
+        fun card(type: String) = com.telegramyou.app.telegram.tdlib.linkPreview(
+            org.json.JSONObject("""{"link_preview":{"url":"https://example.org","type":$type}}""")
+        )
+        val photo = """{"sizes":[{"width":120,"height":80,"photo":{"id":1}},
+            {"width":720,"height":360,"photo":{"id":2}},{"width":1280,"height":640,"photo":{"id":3}}]}"""
+        val article = checkNotNull(card("""{"@type":"linkPreviewTypeArticle","photo":$photo}"""))
+        assertEquals(2, article.photoFileId)
+        assertEquals(2f, article.aspect, .001f)
+        val external = checkNotNull(card("""{"@type":"linkPreviewTypeEmbeddedVideoPlayer","thumbnail":$photo}"""))
+        assertTrue(external.externalVideo)
+        assertNull(external.video)
+        val direct = checkNotNull(card("""{"@type":"linkPreviewTypeVideo","video":{"video":{"id":42},
+            "duration":8,"thumbnail":{"file":{"id":9}}}}"""))
+        assertEquals(42, direct.video?.fileId)
+        assertEquals(9, direct.photoFileId)
+        assertEquals(8, direct.duration)
+        assertNull(card("""{"@type":"linkPreviewTypeArticle"}"""))
+
+        signIn()
+        waitFor(By.text("Material Design"), "the chat list")
+        scrollChatsTo(By.text(GROUP_CHAT))
+        tap(By.text(GROUP_CHAT))
+        waitFor(GROUP_OPEN, "the group")
+        tap(By.desc("Search in chat"))
+        val field = By.clazz("android.widget.EditText").focused(true)
+        waitFor(field, "the search field")
+        device.findObject(field).text = "motion spec"
+        waitFor(By.text("1 of 1"), "the link")
+        tap(By.desc("Close search"))
+        waitFor(By.desc("Video preview"), "the video poster")
+        device.waitForIdle(IDLE_TIMEOUT)
+        screenshot("28c-video-link")
+        tap(By.desc("Video preview"))
+        waitFor(By.desc("Pause"), "the linked video playing")
+        device.pressBack()
+        waitFor(GROUP_OPEN, "return to the group")
+    }
+
+    @Test
     fun senderFilterNarrowsGroupSearchAndCanBeCleared() {
         signIn()
         waitFor(By.text("Material Design"), "the chat list")

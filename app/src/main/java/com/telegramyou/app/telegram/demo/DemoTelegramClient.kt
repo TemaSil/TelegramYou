@@ -3244,6 +3244,8 @@ class DemoTelegramClient(
                 linkPreview = LinkPreview(
                     url = "https://m3.material.io/blog/building-with-m3-expressive",
                     siteName = "Material Design",
+                    photoPath = "file:///android_asset/avatars/design.jpg",
+                    aspect = 1f,
                     title = "Building with M3 Expressive",
                     description = "Motion physics, emphasized type, a shape " +
                         "library and more vivid colour — what the update " +
@@ -3405,7 +3407,10 @@ class DemoTelegramClient(
             // Older than the rest, so the chat reads as it always did, and
             // enough of each kind for the shared media tabs to have rows.
             demoMessage(1901, 3, "Expressive-guidelines.pdf", false, now - 3 * day, "Noor", contentType = MessageContentType.Document, fileName = "Expressive-guidelines.pdf", fileSizeLabel = "2.1 MB").copy(documentFileId = DEMO_GUIDE_FILE_ID, mimeType = "application/pdf"),
-            demoMessage(1902, 3, "@telegramyou the motion spec, if anyone wants it: m3.material.io/styles/motion", false, now - 3 * day + 120, "Noor"),
+            demoMessage(1902, 3, "@telegramyou the motion spec, if anyone wants it: m3.material.io/styles/motion", false, now - 3 * day + 120, "Noor",
+                linkPreview = LinkPreview(url = "https://m3.material.io/styles/motion", title = "Motion",
+                    siteName = "Material Design", photoPath = DEMO_VIDEO_POSTER, duration = 4,
+                    video = VideoContent(durationSeconds = 4, path = DEMO_VIDEO, thumbPath = DEMO_VIDEO_POSTER))),
             demoMessage(1903, 3, "release-notes.txt", true, now - 3 * day + 240, isRead = true, contentType = MessageContentType.Document, fileName = "release-notes.txt", fileSizeLabel = "1 KB").copy(documentFileId = DEMO_NOTES_FILE_ID, mimeType = "text/plain"),
             demoMessage(20, 3, "Drop assets in the thread", false, now - 2 * day, "Maya"),
             demoMessage(21, 3, "brand-kit.zip", false, now - 2 * day + 30, "Maya", contentType = MessageContentType.Document, fileName = "brand-kit.zip", fileSizeLabel = "4.8 MB").copy(documentFileId = DEMO_KIT_FILE_ID, mimeType = "application/zip"),

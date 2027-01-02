@@ -58,7 +58,8 @@ sealed interface MessageUpdate {
         /** The new text's formatting; an edit can change it with the words. */
         val entities: List<TextEntity> = emptyList(),
         val richBlocks: List<RichBlock> = emptyList(),
-        val partialRich: PartialRichMessage? = null
+        val partialRich: PartialRichMessage? = null,
+        val linkPreview: LinkPreview? = null
     ) : MessageUpdate
 
     /** A message was pinned or unpinned, here or elsewhere. */

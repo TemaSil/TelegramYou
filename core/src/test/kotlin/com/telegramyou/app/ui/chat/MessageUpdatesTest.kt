@@ -12,6 +12,18 @@ import org.junit.Test
 
 class MessageUpdatesTest {
 
+    @Test fun delayedLinkPosterDoesNotTurnTheMessageIntoAnEdit() {
+        val link = com.telegramyou.app.telegram.model.LinkPreview("https://example.org", photoFileId = 12)
+        val rows = listOf(message(1, link.url))
+        val loaded = rows.applying(MessageUpdate.Edited(1, 1, link.url, linkPreview = link))
+        assertEquals(link, loaded.single().linkPreview)
+        assertFalse(loaded.single().isEdited)
+        val replaced = loaded.applying(MessageUpdate.Edited(1, 1, "new text"))
+        assertEquals(null, replaced.single().linkPreview)
+        assertTrue(replaced.single().isEdited)
+    }
+
+
     private fun message(
         id: Long,
         text: String = "m$id",

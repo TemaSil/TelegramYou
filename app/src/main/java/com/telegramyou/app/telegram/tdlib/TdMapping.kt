@@ -296,10 +296,7 @@ internal fun previewText(message: JSONObject?): String {
  * `web_page` from the server, and inventing one here would mean fetching
  * the page from the phone.
  *
- * The image is deliberately left alone. `photo` arrives as a set of sizes
- * whose files are not downloaded yet, and a card that waits for bytes
- * before drawing is worse than one that shows the words immediately —
- * the text is the part that says whether the link is worth opening.
+ * Use the server's photo sizes and poster files. Never resolve a URL here.
  */
 internal fun linkPreview(content: JSONObject?): LinkPreview? {
     // `link_preview` since TDLib renamed webPage; `web_page` kept for an
@@ -307,7 +304,33 @@ internal fun linkPreview(content: JSONObject?): LinkPreview? {
     val page = content?.optJSONObject("link_preview")
         ?: content?.optJSONObject("web_page")
         ?: return null
+    val type = page.optJSONObject("type") ?: page
+    val media = type.optJSONArray("media")?.optJSONObject(0) ?: type
+    val kind = media.optString("@type")
+    val embedded = kind == "linkPreviewTypeEmbeddedVideoPlayer"
+    val video = (media.optJSONObject("video")?.let { mappedVideo(it, "video") }
+        ?: media.optJSONObject("video_note")?.let { mappedVideo(it, "video") }
+        ?: media.optJSONObject("animation")?.let { mappedVideo(it, "animation") })
+        ?.takeIf { it.fileId != null || it.path != null }
+    val photo = media.optJSONObject("cover") ?: media.optJSONObject("photo")
+        ?: media.optJSONObject("thumbnail") ?: page.optJSONObject("photo")
+    val sizes = photo?.optJSONArray("sizes")
+    // Pick the smallest size that fills a bubble, falling back to the largest available.
+    val candidates = (0 until (sizes?.length() ?: 0)).mapNotNull { sizes?.optJSONObject(it) }
+        .filter { (it.optJSONObject("photo")?.optInt("id") ?: 0) != 0 }
+        .sortedBy { it.optInt("width") }
+    val size = candidates.firstOrNull { it.optInt("width") >= 640 } ?: candidates.lastOrNull()
+    val file = size?.optJSONObject("photo")
+    val width = size?.optInt("width") ?: media.optInt("width")
+    val height = size?.optInt("height") ?: media.optInt("height")
     val preview = LinkPreview(
+        photoPath = file?.localPathIfDownloaded() ?: video?.thumbPath,
+        photoFileId = file?.optInt("id") ?: video?.thumbFileId,
+        aspect = if (width > 0 && height > 0) width.toFloat() / height else video?.aspect ?: 16f / 9f,
+        mini = photo?.miniThumbnail() ?: video?.mini,
+        video = video,
+        externalVideo = video == null && (embedded || kind == "linkPreviewTypeVideo"),
+        duration = video?.durationSeconds ?: media.optInt("duration"),
         url = page.optString("url"),
         siteName = page.optString("site_name"),
         title = page.optString("title"),

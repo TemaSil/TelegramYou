@@ -1,5 +1,7 @@
 package com.telegramyou.app.ui.chat
 
+import com.telegramyou.app.telegram.model.LinkPreview
+import com.telegramyou.app.ui.glass.GlassScope
 import com.telegramyou.app.ui.glass.ChatGlassLayer
 import com.telegramyou.app.ui.glass.LocalChatGlass
 import com.telegramyou.app.ui.glass.shadedMediaSurface
@@ -620,22 +622,7 @@ internal fun VideoMessage(
                         // The button is there whether or not the poster is. A video with
                         // no frame yet is still a video, and a bubble showing only a
                         // spinner would look like a photo that failed.
-                        Surface(
-                            shape = CircleShape,
-                            color = if (glass == null) Color.Black.copy(alpha = 0.45f) else Color.Transparent,
-                            contentColor = Color.White,
-                            modifier = Modifier.size(52.dp).shadedMediaSurface(glass, 26.dp)
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Icon(
-                                    Symbols.PlayArrowFilled,
-                                    // Described by the container above, which is what a
-                                    // reader announces and what a finger taps.
-                                    contentDescription = null,
-                                    modifier = Modifier.size(30.dp)
-                                )
-                            }
-                        }
+                        VideoPlayBadge(glass)
                         transfer?.let {
                             TransferOverlay(
                                 transfer = it,
@@ -1245,3 +1232,79 @@ private const val SPOILER_PIXELS = 24
 /** Preserve unusually tall screenshots and panoramas inside fixed grid cells. */
 internal fun photoPreviewScale(aspect: Float): ContentScale =
     if (aspect in 0.6f..1.9f) ContentScale.Crop else ContentScale.Fit
+
+
+@Composable
+private fun VideoPlayBadge(glass: GlassScope?) {
+    Surface(
+        shape = CircleShape,
+        color = if (glass == null) Color.Black.copy(alpha = 0.45f) else Color.Transparent,
+        contentColor = Color.White,
+        modifier = Modifier.size(52.dp).shadedMediaSurface(glass, 26.dp)
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(
+                Symbols.PlayArrowFilled,
+                // Described by the container above, which is what a
+                // reader announces and what a finger taps.
+                contentDescription = null,
+                modifier = Modifier.size(30.dp)
+            )
+        }
+    }
+}
+
+@Composable
+internal fun LinkMedia(preview: LinkPreview, open: (VideoContent?) -> Unit) {
+    val playable = preview.video != null || preview.externalVideo
+    val loader = LocalFileLoader.current
+    val fileId = preview.photoFileId
+    var loading by remember(preview) { mutableStateOf(preview.photoPath == null && fileId != null) }
+    val poster by produceState(preview.photoPath, preview) {
+        value = preview.photoPath
+        if (value == null && fileId != null && loader != null) {
+            value = try {
+                loader(fileId)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                null
+            }
+        }
+        loading = false
+    }
+    if (!loading && !playable && poster == null && preview.mini == null) return
+    val aspect = preview.aspect.coerceIn(.75f, 2f)
+    val action = if (playable) Modifier.clickable(
+        onClickLabel = if (preview.externalVideo) tr("Open video link", "Открыть ссылку на видео")
+            else tr("Play video", "Воспроизвести видео")
+    ) { open(preview.video) }.semantics {
+        contentDescription = tr("Video preview", "Превью видео")
+    } else Modifier
+    val glass = playable && LocalChatStyle.current.materialGlass
+    Box(Modifier.fillMaxWidth().aspectRatio(aspect).clip(MaterialTheme.shapes.small)
+        .background(MaterialTheme.colorScheme.surfaceContainerHighest).then(action)) {
+        ChatGlassLayer(glass) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                preview.mini?.let { BlurredMini(it, Modifier.fillMaxSize(), ContentScale.Fit) }
+                poster?.let { path ->
+                    if (aspect != preview.aspect) MediaPreviewBackdrop(path)
+                    AsyncImage(path, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+                }
+                if (playable) {
+                    VideoPlayBadge(LocalChatGlass.current.takeIf { glass })
+                    if (preview.duration > 0) {
+                        Surface(
+                            modifier = Modifier.align(Alignment.BottomEnd).padding(6.dp),
+                            color = Color.Black.copy(alpha = .64f), contentColor = Color.White, shape = CircleShape
+                        ) {
+                            Text(formatDuration(preview.duration.toLong()), Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                                style = MaterialTheme.typography.labelSmall)
+                        }
+                    }
+                }
+            }
+        }
+    }
+    Spacer(Modifier.height(8.dp))
+}
