@@ -1,0 +1,723 @@
+01-02 13:24:41.160  2395  2415 I TestRunner: started: streamReadsFromSeekPositionAcrossAStaleCacheBoundary(com.telegramyou.app.SmokeTest)
+01-02 13:24:41.168   501  3448 W InputManager-JNI: Input channel object 'ace44a2 com.telegramyou.app.debug/com.telegramyou.app.LauncherTeal (client)' was disposed without first being removed with the input manager!
+01-02 13:24:41.198  2395  2415 D UiDevice: Executing shell command: wm size reset
+01-02 13:24:41.221   501   510 I system_server: NativeAlloc concurrent copying GC freed 357163(13MB) AllocSpace objects, 97(3940KB) LOS objects, 49% free, 19MB/38MB, paused 66us,68us total 447.549ms
+01-02 13:24:41.225   501   511 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.input.InputManagerService$$ExternalSyntheticLambda7
+01-02 13:24:41.226   501   511 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+01-02 13:24:41.275  2395  2415 D UiDevice: Executing shell command: wm density reset
+01-02 13:24:41.299  2395  2415 D UiDevice: Executing shell command: cmd overlay enable-exclusive --user current --category com.android.internal.systemui.navbar.gestural
+01-02 13:24:41.338   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(35)
+01-02 13:24:41.363  7749  7749 I idmap2d : Starting
+01-02 13:24:41.381  2395  2415 D UiDevice: Executing shell command: cmd overlay list --user current
+01-02 13:24:41.403  2395  2415 D UiDevice: Executing shell command: cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME
+01-02 13:24:41.417  2395  2415 D UiDevice: Executing shell command: am force-stop com.android.launcher3
+01-02 13:24:41.445   788   788 W OverviewProxyService: Service disconnected
+01-02 13:24:41.447   788   788 W OverviewProxyService: Binding died of 'ComponentInfo{com.android.launcher3/com.android.quickstep.TouchInteractionService}', try reconnecting
+01-02 13:24:41.448   788   788 W OverviewProxyService: Failed to connect on attempt 1 will try again in 1000ms
+01-02 13:24:41.466   985   985 D CarrierSvcBindHelper: onHandleForceStop: [com.android.launcher3]
+01-02 13:24:41.467   985   985 D CarrierSvcBindHelper: No carrier app for: 0
+01-02 13:24:41.470  2395  2415 D UiDevice: Executing shell command: am start -W -n com.android.launcher3/.uioverrides.QuickstepLauncher -a android.intent.action.MAIN -c android.intent.category.HOME
+01-02 13:24:41.471   501   777 I ImeTracker: com.android.launcher3:f23eba36: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+01-02 13:24:41.471   501   521 E IPCThreadState: Binder transaction failure: 1058612/29189/-3
+01-02 13:24:41.472   501  3951 W InputManager-JNI: Input channel object '5942a68 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher (client)' was disposed without first being removed with the input manager!
+01-02 13:24:41.472   387   387 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+01-02 13:24:41.475   501   777 I ImeTracker: com.android.launcher3:f23eba36: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 13:24:41.476   501  3448 W InputManager-JNI: Input channel object '[Gesture Monitor] swipe-up (client)' was disposed without first being removed with the input manager!
+01-02 13:24:41.477   788   788 D OverviewProxyService: disconnectFromLauncherService bound?: true currentProxy: com.android.systemui.shared.recents.IOverviewProxy$Stub$Proxy@dd2d1b7 disconnectReason: runnable: startConnectionToCurrentUser
+01-02 13:24:41.477   788   788 D OverviewProxyService: java.lang.Throwable
+01-02 13:24:41.477   788   788 D OverviewProxyService: 	at com.android.systemui.recents.OverviewProxyService.disconnectFromLauncherService(go/retraceme bb0c85583bc8cef368173602f8ea06d241ec8a7fed6aca80388046fe2c5dd77a:37)
+01-02 13:24:41.477   788   788 D OverviewProxyService: 	at com.android.systemui.recents.OverviewProxyService.internalConnectToCurrentUser(go/retraceme bb0c85583bc8cef368173602f8ea06d241ec8a7fed6aca80388046fe2c5dd77a:1)
+01-02 13:24:41.477   788   788 D OverviewProxyService: 	at com.android.systemui.recents.OverviewProxyService$$ExternalSyntheticLambda0.run(go/retraceme bb0c85583bc8cef368173602f8ea06d241ec8a7fed6aca80388046fe2c5dd77a:27)
+01-02 13:24:41.477   788   788 D OverviewProxyService: 	at android.os.Handler.handleCallback(Handler.java:958)
+01-02 13:24:41.477   788   788 D OverviewProxyService: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+01-02 13:24:41.477   788   788 D OverviewProxyService: 	at android.os.Looper.loopOnce(Looper.java:205)
+01-02 13:24:41.477   788   788 D OverviewProxyService: 	at android.os.Looper.loop(Looper.java:294)
+01-02 13:24:41.477   788   788 D OverviewProxyService: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+01-02 13:24:41.477   788   788 D OverviewProxyService: 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 13:24:41.477   788   788 D OverviewProxyService: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+01-02 13:24:41.477   788   788 D OverviewProxyService: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+01-02 13:24:41.480   325   325 I Zygote  : Process 7589 exited due to signal 9 (Killed)
+01-02 13:24:41.494   501  4763 W InputManager-JNI: Input channel object 'recents_animation_input_consumer (client)' was disposed without first being removed with the input manager!
+01-02 13:24:41.523   325   325 D Zygote  : Forked child process 7773
+01-02 13:24:41.561  2395  2415 D UiDevice: Executing shell command: settings put global heads_up_notifications_enabled 0
+01-02 13:24:41.575  7773  7773 I droid.launcher3: Using CollectorTypeCC GC.
+01-02 13:24:41.577  7773  7773 W droid.launcher3: Unexpected CPU variant for x86: x86_64.
+01-02 13:24:41.577  7773  7773 W droid.launcher3: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-02 13:24:41.587  7773  7773 E droid.launcher3: Not starting debugger since process cannot load the jdwp agent.
+01-02 13:24:41.596   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(11)
+01-02 13:24:41.603  7773  7773 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10112; state: ENABLED
+01-02 13:24:41.603  7773  7773 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10112; state: ENABLED
+01-02 13:24:41.606  7773  7773 D CompatibilityChangeReporter: Compat change id reported: 3400644; UID 10112; state: ENABLED
+01-02 13:24:41.620  7773  7773 D nativeloader: Configuring clns-shared-6 for other apk /system_ext/priv-app/Launcher3QuickStep/Launcher3QuickStep.apk. target_sdk_version=34, uses_libraries=, library_path=/system_ext/priv-app/Launcher3QuickStep/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.launcher3:/system_ext/priv-app/Launcher3QuickStep:/system/lib64:/system_ext/lib64
+01-02 13:24:41.646  7773  7773 V GraphicsEnvironment: Currently set values for:
+01-02 13:24:41.646  7773  7773 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+01-02 13:24:41.647  7773  7773 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+01-02 13:24:41.647  7773  7773 V GraphicsEnvironment: ANGLE GameManagerService for com.android.launcher3: false
+01-02 13:24:41.648  7773  7773 V GraphicsEnvironment: com.android.launcher3 is not listed in per-application setting
+01-02 13:24:41.648  7773  7773 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+01-02 13:24:41.651  2395  2415 D UiDevice: Executing shell command: cmd uimode night yes
+01-02 13:24:41.655  7773  7773 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10112; state: ENABLED
+01-02 13:24:41.671  2395  2415 D UiDevice: Executing shell command: pm grant com.telegramyou.app.debug android.permission.POST_NOTIFICATIONS
+01-02 13:24:41.671   788   788 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-02 13:24:41.672  2395  2415 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+01-02 13:24:41.687  7773  7807 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+01-02 13:24:41.707  7773  7807 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+01-02 13:24:41.711  7773  7807 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+01-02 13:24:41.717  7773  7773 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+01-02 13:24:41.717  7773  7773 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 13:24:41.720  2395  2415 D UiDevice: Pressing home button.
+01-02 13:24:41.724  7773  7773 D b/283944974: possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1080, 2400), windowInsets=WindowInsets{
+01-02 13:24:41.724  7773  7773 D b/283944974:     statusBars=Insets{left=0, top=63, right=0, bottom=0} max=Insets{left=0, top=63, right=0, bottom=0} vis=true
+01-02 13:24:41.724  7773  7773 D b/283944974:     navigationBars=Insets{left=0, top=0, right=0, bottom=63} max=Insets{left=0, top=0, right=0, bottom=63} vis=true
+01-02 13:24:41.724  7773  7773 D b/283944974:     captionBar=null max=null vis=false
+01-02 13:24:41.724  7773  7773 D b/283944974:     ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+01-02 13:24:41.724  7773  7773 D b/283944974:     systemGestures=Insets{left=78, top=63, right=78, bottom=84} max=Insets{left=78, top=63, right=78, bottom=84} vis=true
+01-02 13:24:41.724  7773  7773 D b/283944974:     mandatorySystemGestures=Insets{left=0, top=63, right=0, bottom=84} max=Insets{left=0, top=63, right=0, bottom=84} vis=true
+01-02 13:24:41.724  7773  7773 D b/283944974:     tappableElement=Insets{left=0, top=63, right=0, bottom=0} max=Insets{left=0, top=63, right=0, bottom=0} vis=true
+01-02 13:24:41.724  7773  7773 D b/283944974:     displayCutout=null max=null vis=false
+01-02 13:24:41.724  7773  7773 D b/283944974:     windowDecor=null max=null vis=false
+01-02 13:24:41.724  7773  7773 D b/283944974:     systemOverlays=null max=null vis=false
+01-02 13:24:41.724  7773  7773 D b/283944974:     
+01-02 13:24:41.724  7773  7773 D b/283944974:     roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=0, center=Point(0, 0)}, RoundedCorner{position=TopRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomLeft, radius=0, center=Point(0, 0)}]}
+01-02 13:24:41.724  7773  7773 D b/283944974:     privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(827, 0 - 1043, 63) rotation=0}
+01-02 13:24:41.724  7773  7773 D b/283944974:     displayShape=DisplayShape{ spec=-1893857183 displayWidth=1080 displayHeight=2400 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+01-02 13:24:41.724  7773  7773 D b/283944974:     suppressScrimTypes=navigationBars
+01-02 13:24:41.724  7773  7773 D b/283944974:     compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+01-02 13:24:41.724  7773  7773 D b/283944974:     compatIgnoreVisibility=false
+01-02 13:24:41.724  7773  7773 D b/283944974:     systemWindowInsetsConsumed=false
+01-02 13:24:41.724  7773  7773 D b/283944974:     stableInsetsConsumed=false
+01-02 13:24:41.724  7773  7773 D b/283944974:     displayCutoutConsumed=false
+01-02 13:24:41.724  7773  7773 D b/283944974:     }, density=2.625}]
+01-02 13:24:41.727  7773  7773 I DisplayController: (CTOR) perDisplayBounds - CachedDisplayInfo{size=Point(1080, 2400), cutout=Rect(0, 0 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1080, 2400), insets=Rect(0, 63 - 0, 63), availableSize=Point(1080, 2274), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 2400, 1080), insets=Rect(0, 63 - 0, 63), availableSize=Point(2400, 954), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1080, 2400), insets=Rect(0, 63 - 0, 63), availableSize=Point(1080, 2274), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 2400, 1080), insets=Rect(0, 63 - 0, 63), availableSize=Point(2400, 954), rotationHint=3}]
+01-02 13:24:41.745  7773  7803 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 13:24:41.756   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-02 13:24:41.756  7773  7803 I Gralloc4: mapper 4.x is not supported
+01-02 13:24:41.767  7773  7803 E OpenGLRenderer: Unable to match the desired swap behavior.
+01-02 13:24:41.975  7773  7803 E FrameEvents: updateAcquireFence: Did not find frame.
+01-02 13:24:41.983  7773  7773 V Launcher: LauncherAppState initiated
+01-02 13:24:41.988  7773  7773 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10112; state: ENABLED
+01-02 13:24:41.993  7773  7773 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10112; state: ENABLED
+01-02 13:24:41.996  7773  7773 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10112; state: ENABLED
+01-02 13:24:41.998  7773  7773 D CompatibilityChangeReporter: Compat change id reported: 147798919; UID 10112; state: ENABLED
+01-02 13:24:42.022  7773  7773 D b/267448330: provider: ComponentInfo{com.android.quicksearchbox/com.android.quicksearchbox.SearchWidgetProvider}, paddedSizes: [382.09525x137.90475, 782.0952x57.142857], getMinMaxSizes: Rect(382, 57 - 782, 137)
+01-02 13:24:42.037  7773  7773 I OverviewComponentObserver: updateOverviewTargets: mIsHomeDisabled=false, isDefaultHomeNull=false, mIsDefaultHome=true
+01-02 13:24:42.046  7773  7812 D LoaderTask: loadWorkspace: loading default favorites
+01-02 13:24:42.047  7773  7773 D TaplTarget: Launcher.onNewIntent: Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=com.android.launcher3/.uioverrides.QuickstepLauncher }
+01-02 13:24:42.050   788   788 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+01-02 13:24:42.050  7773  7773 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10112; state: DISABLED
+01-02 13:24:42.052  7773  7773 W OpenGLRenderer: Unknown dataspace 0
+01-02 13:24:42.089  7773  7773 D b/254119092: TaskbarManager created
+01-02 13:24:42.089  7773  7773 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+01-02 13:24:42.089  7773  7773 D b/254119092: destroyExistingTaskbar: null
+01-02 13:24:42.089  7773  7773 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+01-02 13:24:42.089  7773  7773 D b/254119092: recreateTaskbar: isTaskbarEnabled=false [dp != null (i.e. mUserUnlocked)]=false FLAG_HIDE_NAVBAR_WINDOW=false dp.isTaskbarPresent=null
+01-02 13:24:42.089  7773  7773 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+01-02 13:24:42.093  7773  7773 I OverviewComponentObserver: updateOverviewTargets: mIsHomeDisabled=false, isDefaultHomeNull=false, mIsDefaultHome=true
+01-02 13:24:42.098  7773  7773 D b/254119092: Set mActivity=com.android.launcher3.uioverrides.QuickstepLauncher@652f1b6
+01-02 13:24:42.098  7773  7773 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+01-02 13:24:42.098  7773  7773 D b/254119092: destroyExistingTaskbar: null
+01-02 13:24:42.098  7773  7773 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+01-02 13:24:42.098  7773  7773 D b/254119092: recreateTaskbar: isTaskbarEnabled=false [dp != null (i.e. mUserUnlocked)]=true FLAG_HIDE_NAVBAR_WINDOW=false dp.isTaskbarPresent=false
+01-02 13:24:42.098  7773  7773 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+01-02 13:24:42.098  7773  7773 D TouchInteractionService: disposeEventHandlers: Reason: Initializing input monitor due to: onNavigationModeChanged()
+01-02 13:24:42.104  7773  7773 D TouchInteractionService: Touch service connected: user=0
+01-02 13:24:42.106   788   788 D OverviewProxyService: Overview proxy service connected
+01-02 13:24:42.110   788   788 D OverviewProxyService: OverviewProxyService connected, initializing overview proxy
+01-02 13:24:42.122  7773  7826 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 13:24:42.137  7773  7773 D TouchInteractionService: Touch service connected: user=0
+01-02 13:24:42.170  7773  7809 I ImeTracker: com.android.launcher3:fc25d0be: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+01-02 13:24:42.171  7773  7809 I ImeTracker: com.android.launcher3:fc25d0be: onFailed at PHASE_CLIENT_VIEW_SERVED
+01-02 13:24:42.195  7773  7812 D CompatibilityChangeReporter: Compat change id reported: 247079863; UID 10112; state: ENABLED
+01-02 13:24:42.242  7773  7773 D TouchInteractionService: disposeEventHandlers: Reason: Initializing input monitor due to: TISBinder#onInitialize()
+01-02 13:24:42.243   501  3949 W InputManager-JNI: Input channel object '[Gesture Monitor] swipe-up (client)' was disposed without first being removed with the input manager!
+01-02 13:24:42.245  7773  7773 D TISBindHelper: TIS service connected
+01-02 13:24:42.338   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(39)
+01-02 13:24:42.388  7773  7812 D LoaderTask: loadWorkspace
+01-02 13:24:42.414  7773  7812 D LoaderTask: sanitizeData
+01-02 13:24:42.415  7773  7812 D LoaderTask: bindWorkspace
+01-02 13:24:42.415  7773  7812 D LoaderTask: sendFirstScreenActiveInstallsBroadcast
+01-02 13:24:42.636   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=PLAYING(3), position=2885, buffered position=12000, speed=1.0, updated=2383068, actions=7340027, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:42.637   967   967 D AudioMediaPlayerWrapper: com.telegramyou.app.debug Only Title and Artist info sync for metadata
+01-02 13:24:42.638   967   967 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.telegramyou.app.debug
+01-02 13:24:42.639   967   967 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=2889, buffered position=12000, speed=1.0, updated=2383072, actions=7340027, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:42.639   967   967 D AvrcpTargetJni: sendMediaUpdateNative
+01-02 13:24:42.640   967   967 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+01-02 13:24:42.640   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=PLAYING(3), position=2885, buffered position=12000, speed=1.0, updated=2383068, actions=7340027, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:42.642   967   967 D AudioMediaPlayerWrapper: com.telegramyou.app.debug Only Title and Artist info sync for metadata
+01-02 13:24:42.643   967   967 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.telegramyou.app.debug
+01-02 13:24:42.643   967   967 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=2894, buffered position=12000, speed=1.0, updated=2383077, actions=7340027, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:42.645   967   967 D MediaControlGattService: updatePlayerState: playbackState= PLAYING
+01-02 13:24:42.645   967   967 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 13:24:42.645   967   967 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 13:24:42.645   967   967 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 13:24:42.645   967   967 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+01-02 13:24:42.645   967   967 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+01-02 13:24:42.645   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:42.645   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:42.646   967   967 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 13:24:42.646   967   967 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 13:24:42.646   967   967 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+01-02 13:24:42.646   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:42.646   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:42.646   967   967 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 13:24:42.646   967   967 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 13:24:42.646   967   967 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 13:24:42.789   501   518 I ActivityTaskManager: Displayed com.android.launcher3/.uioverrides.QuickstepLauncher for user 0: +1s327ms
+01-02 13:24:42.831   501  1043 I Process : Sending signal. PID: 7589 SIG: 9
+01-02 13:24:42.853   501  1261 I ImeTracker: com.android.launcher3:a234adc7: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-02 13:24:42.853   501  1261 I ImeTracker: com.android.launcher3:a234adc7: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 13:24:42.856   387   387 E BpTransactionCompletedListener: Failed to transact (-32)
+01-02 13:24:43.053  7773  7812 D LoaderTask: step 1 complete
+01-02 13:24:43.118   788   788 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+01-02 13:24:43.136  7773  7773 D TaplTarget: Launcher.onNewIntent: Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.launcher3/.uioverrides.QuickstepLauncher (has extras) }
+01-02 13:24:43.141   788  1548 D KeyguardService: setOccluded(false)
+01-02 13:24:43.141   788  1548 D KeyguardViewMediator: setOccluded(false)
+01-02 13:24:43.141   788   788 D KeyguardViewMediator: handleSetOccluded(false)
+01-02 13:24:43.158   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(44)
+01-02 13:24:43.172   788   788 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+01-02 13:24:43.172   788   788 D vol.VolumeDialogImpl: dismissH: skipping dismiss because isAnimatingDismiss is true and showingStateInconsistent is false
+01-02 13:24:43.346  7773  7812 D LoaderTask: loadAllApps
+01-02 13:24:43.346  7773  7812 D LoaderTask: bindAllApps
+01-02 13:24:43.357  7773  7812 D LoaderTask: update icon cache
+01-02 13:24:43.357  7773  7812 D LoaderTask: save shortcuts in icon cache
+01-02 13:24:43.357  7773  7812 D LoaderTask: step 2 complete
+01-02 13:24:43.357  7773  7812 D LoaderTask: loadDeepShortcuts
+01-02 13:24:43.359  7773  7812 D LoaderTask: bindDeepShortcuts
+01-02 13:24:43.359  7773  7812 D LoaderTask: save deep shortcuts in icon cache
+01-02 13:24:43.370  7773  7812 D LoaderTask: step 3 complete
+01-02 13:24:43.397  7773  7812 D LoaderTask: load widgets
+01-02 13:24:43.400  7773  7812 D LoaderTask: bindWidgets
+01-02 13:24:43.401  7773  7812 D LoaderTask: save widgets in icon cache
+01-02 13:24:43.405   788   843 D SplashScreenView: Build android.window.SplashScreenView{8d8db31 V.E...... ......ID 0,0-0,0}
+01-02 13:24:43.405   788   843 D SplashScreenView: Icon: view: null drawable: null size: 0
+01-02 13:24:43.405   788   843 D SplashScreenView: Branding: view: android.view.View{47216 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+01-02 13:24:43.418  2395  2415 D UiDevice: Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qcom.telegramyou.app.debug\E']].
+01-02 13:24:43.429  2395  2415 D UiDevice: Searching for node with selector: BySelector [PKG='\Qcom.telegramyou.app.debug\E'].
+01-02 13:24:43.447  7773  7812 D LoaderTask: finish icon update
+01-02 13:24:43.451  7773  7812 D QuickstepModelDelegate: Successfully registered for launcher snapshot logging!
+01-02 13:24:43.457   387   387 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+01-02 13:24:43.470   501  1261 W Binder  : Caught a RuntimeException from the binder stub implementation.
+01-02 13:24:43.470   501  1261 W Binder  : java.lang.SecurityException: Need REGISTER_STATS_PULL_ATOM permission.: Neither user 10112 nor current process has android.permission.REGISTER_STATS_PULL_ATOM.
+01-02 13:24:43.470   501  1261 W Binder  : 	at android.app.ContextImpl.enforce(ContextImpl.java:2332)
+01-02 13:24:43.470   501  1261 W Binder  : 	at android.app.ContextImpl.enforceCallingOrSelfPermission(ContextImpl.java:2360)
+01-02 13:24:43.470   501  1261 W Binder  : 	at com.android.server.stats.StatsManagerService.enforceRegisterStatsPullAtomPermission(StatsManagerService.java:644)
+01-02 13:24:43.470   501  1261 W Binder  : 	at com.android.server.stats.StatsManagerService.registerPullAtomCallback(StatsManagerService.java:212)
+01-02 13:24:43.470   501  1261 W Binder  : 	at android.os.IStatsManagerService$Stub.onTransact(IStatsManagerService.java:418)
+01-02 13:24:43.470   501  1261 W Binder  : 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+01-02 13:24:43.470   501  1261 W Binder  : 	at android.os.Binder.execTransact(Binder.java:1275)
+01-02 13:24:43.488  2395  2395 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@bfe0748 in: PRE_ON_CREATE
+01-02 13:24:43.506  2395  2395 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@bfe0748 in: CREATED
+01-02 13:24:43.508  2395  2395 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@bfe0748 in: STARTED
+01-02 13:24:43.512  2395  2395 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@bfe0748 in: RESUMED
+01-02 13:24:43.707   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(3)
+01-02 13:24:43.752  2395  2415 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@cb12; boundsInParent: Rect(0, 0 - 1034, 166); boundsInScreen: Rect(23, 2127 - 1057, 2293); boundsInWindow: Rect(23, 2127 - 1057, 2293); packageName: com.android.launcher3; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-02 13:24:43.753  2395  2415 W ByMatcher: Skipping null child (0 of 4)
+01-02 13:24:43.754  2395  2415 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@c751; boundsInParent: Rect(0, 0 - 1080, 273); boundsInScreen: Rect(0, 2127 - 1080, 2400); boundsInWindow: Rect(0, 2127 - 1080, 2400); packageName: com.android.launcher3; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.android.launcher3:id/hotseat; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-02 13:24:43.758  2395  2415 W ByMatcher: Skipping null child (1 of 2)
+01-02 13:24:43.764  2395  2415 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@c751; boundsInParent: Rect(0, 0 - 1080, 273); boundsInScreen: Rect(0, 2127 - 1080, 2400); boundsInWindow: Rect(0, 2127 - 1080, 2400); packageName: com.android.launcher3; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.android.launcher3:id/hotseat; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-02 13:24:43.764  2395  2415 W ByMatcher: Skipping null child (1 of 2)
+01-02 13:24:43.792   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(31)
+01-02 13:24:43.906  2395  2395 D AutofillManager: Fill dialog is enabled:false, hints=[]
+01-02 13:24:43.923  2395  2415 D UiDevice: Searching for node with selector: BySelector [PKG='\Qcom.telegramyou.app.debug\E'].
+01-02 13:24:43.983  2395  2395 I ImeTracker: com.telegramyou.app.debug:e00538a7: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+01-02 13:24:43.983  2395  2395 I ImeTracker: com.telegramyou.app.debug:e00538a7: onFailed at PHASE_CLIENT_VIEW_SERVED
+01-02 13:24:43.984  2395  2395 I ImeTracker: com.telegramyou.app.debug:9c4d8cf8: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+01-02 13:24:43.984  2395  2395 I ImeTracker: com.telegramyou.app.debug:9c4d8cf8: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-02 13:24:44.085   501   518 W ziparchive: Unable to open '/data/app/~~g4Kr7aTm3SC1Lb-VOuyCRg==/com.telegramyou.app.debug-zZvBHCYDAKG_JUO2GYxACQ==/base.dm': No such file or directory
+01-02 13:24:44.086   501   518 I ActivityTaskManager: Displayed com.telegramyou.app.debug/com.telegramyou.app.LauncherTeal for user 0: +701ms
+01-02 13:24:44.129   501  1043 W InputManager-JNI: Input channel object '9c49100 Splash Screen com.telegramyou.app.debug (client)' was disposed without first being removed with the input manager!
+01-02 13:24:44.135  7773  7809 I ImeTracker: com.android.launcher3:7e6e1805: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+01-02 13:24:44.136   501  1043 I ImeTracker: com.android.launcher3:7e6e1805: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 13:24:44.217   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(13)
+01-02 13:24:44.398   501  1261 I ImeTracker: com.telegramyou.app.debug:cbb49d1a: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-02 13:24:44.398   501  1261 I ImeTracker: com.telegramyou.app.debug:cbb49d1a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 13:24:44.534   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(15)
+01-02 13:24:44.648   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(6)
+01-02 13:24:44.784   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(26)
+01-02 13:24:44.922   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(38)
+01-02 13:24:45.034   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(8)
+01-02 13:24:45.198   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(10)
+01-02 13:24:45.273   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(11)
+01-02 13:24:45.341   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(24)
+01-02 13:24:45.479  2395  2553 D EGL_emulation: app_time_stats: avg=84.92ms min=54.00ms max=355.26ms count=16
+01-02 13:24:45.528   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(37)
+01-02 13:24:45.659   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(4)
+01-02 13:24:45.707   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(10)
+01-02 13:24:45.741   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=PLAYING(3), position=6106, buffered position=12000, speed=1.0, updated=2386173, actions=7340027, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:45.743   967   967 D AudioMediaPlayerWrapper: com.telegramyou.app.debug Only Title and Artist info sync for metadata
+01-02 13:24:45.743   967   967 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.telegramyou.app.debug
+01-02 13:24:45.743   967   967 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=6110, buffered position=12000, speed=1.0, updated=2386177, actions=7340027, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:45.743   967   967 D AvrcpTargetJni: sendMediaUpdateNative
+01-02 13:24:45.743   967   967 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+01-02 13:24:45.744   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=PLAYING(3), position=6106, buffered position=12000, speed=1.0, updated=2386173, actions=7340027, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:45.744   967   967 D AudioMediaPlayerWrapper: com.telegramyou.app.debug Only Title and Artist info sync for metadata
+01-02 13:24:45.744   967   967 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.telegramyou.app.debug
+01-02 13:24:45.745   967   967 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=6111, buffered position=12000, speed=1.0, updated=2386178, actions=7340027, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:45.745   967   967 D MediaControlGattService: updatePlayerState: playbackState= PLAYING
+01-02 13:24:45.745   967   967 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 13:24:45.745   967   967 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 13:24:45.745   967   967 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 13:24:45.745   967   967 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+01-02 13:24:45.745   967   967 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+01-02 13:24:45.745   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:45.745   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:45.746   967   967 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 13:24:45.746   967   967 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 13:24:45.746   967   967 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+01-02 13:24:45.746   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:45.746   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:45.746   967   967 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 13:24:45.746   967   967 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 13:24:45.746   967   967 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 13:24:45.920   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(11)
+01-02 13:24:45.977   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(27)
+01-02 13:24:46.226   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(20)
+01-02 13:24:46.499  2395  2553 D EGL_emulation: app_time_stats: avg=65.54ms min=46.19ms max=79.92ms count=15
+01-02 13:24:46.621   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(11)
+01-02 13:24:46.671   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(28)
+01-02 13:24:46.851   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(33)
+01-02 13:24:47.343   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(67)
+01-02 13:24:47.373   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(1)
+01-02 13:24:47.537  2395  2553 D EGL_emulation: app_time_stats: avg=67.00ms min=43.62ms max=84.51ms count=15
+01-02 13:24:47.555   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(43)
+01-02 13:24:47.738   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(3)
+01-02 13:24:47.871   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(12)
+01-02 13:24:48.144   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(29)
+01-02 13:24:48.285   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(17)
+01-02 13:24:48.439   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(36)
+01-02 13:24:48.547  2395  2553 D EGL_emulation: app_time_stats: avg=60.43ms min=46.17ms max=75.35ms count=16
+01-02 13:24:48.621   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(32)
+01-02 13:24:48.763   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(38)
+01-02 13:24:48.847   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=PLAYING(3), position=9167, buffered position=12000, speed=1.0, updated=2389279, actions=7340027, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:48.853   967   967 D AudioMediaPlayerWrapper: com.telegramyou.app.debug Only Title and Artist info sync for metadata
+01-02 13:24:48.854   967   967 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.telegramyou.app.debug
+01-02 13:24:48.854   967   967 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=9176, buffered position=12000, speed=1.0, updated=2389288, actions=7340027, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:48.855   967   967 D AvrcpTargetJni: sendMediaUpdateNative
+01-02 13:24:48.856   967   967 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+01-02 13:24:48.856   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=PLAYING(3), position=9167, buffered position=12000, speed=1.0, updated=2389279, actions=7340027, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:48.857   967   967 D AudioMediaPlayerWrapper: com.telegramyou.app.debug Only Title and Artist info sync for metadata
+01-02 13:24:48.857   967   967 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.telegramyou.app.debug
+01-02 13:24:48.857   967   967 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=9179, buffered position=12000, speed=1.0, updated=2389291, actions=7340027, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:48.857   967   967 D MediaControlGattService: updatePlayerState: playbackState= PLAYING
+01-02 13:24:48.857   967   967 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 13:24:48.861   967   967 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 13:24:48.861   967   967 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 13:24:48.861   967   967 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+01-02 13:24:48.861   967   967 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+01-02 13:24:48.861   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:48.861   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:48.862   967   967 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 13:24:48.862   967   967 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 13:24:48.865   967   967 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+01-02 13:24:48.865   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:48.865   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:48.865   967   967 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 13:24:48.865   967   967 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 13:24:48.865   967   967 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 13:24:48.869   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(8)
+01-02 13:24:49.076   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(56)
+01-02 13:24:49.125  2395  2415 D UiDevice: Waiting 20000ms for SearchCondition[gone=BySelector [RES='\Qcom.android.launcher3:id/taskbar_view\E']].
+01-02 13:24:49.126  2395  2415 D UiDevice: Searching for node with selector: BySelector [RES='\Qcom.android.launcher3:id/taskbar_view\E'].
+01-02 13:24:49.355  2395  6272 W Notification: Bubbles work best with icons of TYPE_URI or TYPE_URI_ADAPTIVE_BITMAP. In the future, using an icon of this type will be required.
+01-02 13:24:49.363  1360  1579 D androidtc: Initializing SystemTextClassifier, type = System
+01-02 13:24:49.528   501  1403 I AppSearchIcing: document-store.cc:348: Starting Document Store Recovery with cause=0, and create result { new_file=1, preeisting_file_version=1, data_loss=0} and kCurrentVersion=1
+01-02 13:24:49.556   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(22)
+01-02 13:24:49.563   501   501 D FlashNotifController: requestStartFlashNotification
+01-02 13:24:49.563   501   501 I FlashNotifController: startFlashNotification: type=1, tag=android
+01-02 13:24:49.563   501   501 D FlashNotifController: Flash notification is disabled
+01-02 13:24:49.570  2395  2553 D EGL_emulation: app_time_stats: avg=65.58ms min=42.35ms max=90.24ms count=15
+01-02 13:24:49.573   788   852 D PeopleSpaceWidgetMgr: No app widget ids returned
+01-02 13:24:49.579   447   828 D NuPlayerDriver: NuPlayerDriver(0x7666b50cd310) created, clientPid(788)
+01-02 13:24:49.580   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.media.omx@1.0::IOmx/default in either framework or device VINTF manifest.
+01-02 13:24:49.580   447   828 D MediaPlayerService: OMX service is not available
+01-02 13:24:49.617   788   853 D EGL_emulation: app_time_stats: avg=3274.89ms min=101.88ms max=9521.25ms count=3
+01-02 13:24:49.624   788   852 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+01-02 13:24:49.625   447  7843 D GenericSource: FileSource remote
+01-02 13:24:49.669   788   852 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+01-02 13:24:49.696   501  1261 I MediaFocusControl: requestAudioFocus() from uid/pid 10117/788 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@6ee1357 callingPack=com.android.systemui req=3 flags=0x0 sdk=34
+01-02 13:24:49.706   501  1261 I AS.PlaybackActivityMon: ducking player piid:1127 uid/pid:10141/2395 skip ramp:false
+01-02 13:24:49.710   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(17)
+01-02 13:24:49.716   501  1261 I AudioService.FadeOutManager: unfadeOutUid() uid:10117
+01-02 13:24:49.802   383   488 D AudioMixer: previous float ramp hasn't finished, prev:0.022872  set_to:0.022872
+01-02 13:24:49.819   383   488 D AudioMixer: previous int ramp hasn't finished, prev:6139643  set_to:6094848
+01-02 13:24:49.820   383   488 D AudioMixer: previous float ramp hasn't finished, prev:0.022872  set_to:0.022872
+01-02 13:24:49.821   383   488 D AudioMixer: previous int ramp hasn't finished, prev:6139643  set_to:6094848
+01-02 13:24:49.845   383   488 D AudioMixer: previous float ramp hasn't finished, prev:0.021486  set_to:0.021485
+01-02 13:24:49.848   383   488 D AudioMixer: previous int ramp hasn't finished, prev:5767664  set_to:5767168
+01-02 13:24:49.849   383   488 D AudioMixer: previous float ramp hasn't finished, prev:0.021486  set_to:0.021485
+01-02 13:24:49.849   383   488 D AudioMixer: previous int ramp hasn't finished, prev:5767664  set_to:5767168
+01-02 13:24:49.915   501  1403 W AppSearchIcing: icing-search-engine.cc:1603: Clearing the entire index!
+01-02 13:24:50.016   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(13)
+01-02 13:24:50.084   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(9)
+01-02 13:24:50.152   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(37)
+01-02 13:24:50.220   383   488 D AudioMixer: previous float ramp hasn't finished, prev:0.004807  set_to:0.004807
+01-02 13:24:50.220   383   488 D AudioMixer: previous int ramp hasn't finished, prev:1290361  set_to:1245184
+01-02 13:24:50.220   383   488 D AudioMixer: previous float ramp hasn't finished, prev:0.004807  set_to:0.004807
+01-02 13:24:50.220   383   488 D AudioMixer: previous int ramp hasn't finished, prev:1290361  set_to:1245184
+01-02 13:24:50.222   447  7842 I GenericSource: start
+01-02 13:24:50.228   788   788 D MediaRouter: onRestoreRoute() : route=RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+01-02 13:24:50.228   788   788 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+01-02 13:24:50.245   447  7847 D CCodec  : allocate(c2.android.vorbis.decoder)
+01-02 13:24:50.246   447  7847 I CCodec  : setting up 'default' as default (vendor) store
+01-02 13:24:50.248   447  7847 I CCodec  : Created component [c2.android.vorbis.decoder]
+01-02 13:24:50.248   447  7847 D CCodecConfig: read media type: audio/vorbis
+01-02 13:24:50.248   447  7847 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+01-02 13:24:50.248   447  7847 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+01-02 13:24:50.248   447  7847 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+01-02 13:24:50.248   447  7847 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+01-02 13:24:50.248   447  7847 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+01-02 13:24:50.248   447  7847 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+01-02 13:24:50.248   447  7847 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+01-02 13:24:50.249   447  7847 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+01-02 13:24:50.249   447  7847 D CCodecConfig: c2 config diff is Dict {
+01-02 13:24:50.249   447  7847 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+01-02 13:24:50.249   447  7847 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 32768
+01-02 13:24:50.249   447  7847 D CCodecConfig:   c2::u32 input.delay.value = 0
+01-02 13:24:50.249   447  7847 D CCodecConfig:   string input.media-type.value = "audio/vorbis"
+01-02 13:24:50.249   447  7847 D CCodecConfig:   string output.media-type.value = "audio/raw"
+01-02 13:24:50.249   447  7847 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+01-02 13:24:50.249   447  7847 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+01-02 13:24:50.249   447  7847 D CCodecConfig: }
+01-02 13:24:50.251   447  7847 D MediaCodec: flushMediametrics
+01-02 13:24:50.251   447  7847 D CCodec  : [c2.android.vorbis.decoder] buffers are bound to CCodec for this session
+01-02 13:24:50.251   447  7847 D CCodecConfig: no c2 equivalents for durationUs
+01-02 13:24:50.251   447  7847 D CCodecConfig: no c2 equivalents for csd-1
+01-02 13:24:50.251   447  7847 D CCodecConfig: no c2 equivalents for flags
+01-02 13:24:50.252   447  7847 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 70000
+01-02 13:24:50.252   447  7847 W Codec2Client: query -- param skipped: index = 1107298332.
+01-02 13:24:50.252   447  7847 D CCodec  : encoding statistics level = 0
+01-02 13:24:50.252   447  7847 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+01-02 13:24:50.252   447  7847 D CCodec  :   int32_t bitrate = 70000
+01-02 13:24:50.252   447  7847 D CCodec  :   int32_t channel-count = 1
+01-02 13:24:50.252   447  7847 D CCodec  :   int32_t max-input-size = 32768
+01-02 13:24:50.252   447  7847 D CCodec  :   string mime = "audio/vorbis"
+01-02 13:24:50.252   447  7847 D CCodec  :   int32_t sample-rate = 48000
+01-02 13:24:50.252   447  7847 D CCodec  : }
+01-02 13:24:50.252   447  7847 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+01-02 13:24:50.252   447  7847 D CCodec  :   int32_t channel-count = 1
+01-02 13:24:50.252   447  7847 D CCodec  :   string mime = "audio/raw"
+01-02 13:24:50.252   447  7847 D CCodec  :   int32_t sample-rate = 48000
+01-02 13:24:50.252   447  7847 D CCodec  :   int32_t channel-mask = 1
+01-02 13:24:50.252   447  7847 D CCodec  :   int32_t android._config-pcm-encoding = 2
+01-02 13:24:50.252   447  7847 D CCodec  : }
+01-02 13:24:50.252   447  7847 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+01-02 13:24:50.252   447  7847 I MediaCodec: MediaCodec will operate in async mode
+01-02 13:24:50.252   447  7846 D MediaCodec: keep callback message for reclaim
+01-02 13:24:50.257   447  7847 W Codec2Client: query -- param skipped: index = 1342179345.
+01-02 13:24:50.257   447  7847 W Codec2Client: query -- param skipped: index = 2415921170.
+01-02 13:24:50.261   459   825 D BufferPoolAccessor2.0: bufferpool2 0x7a2af817e438 : 0(0 size) total buffers - 0(0 size) used buffers - 93/97 (recycle/alloc) - 4/96 (fetch/transfer)
+01-02 13:24:50.261   459   825 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7a2af817e438 cached: 0/0M, 0/0% in use; allocs: 97, 96% recycled; transfers: 96, 96% unfetched
+01-02 13:24:50.261   447  7847 D CCodecBufferChannel: [c2.android.vorbis.decoder#735] Created input block pool with allocatorID 16 => poolID 102 - OK (0)
+01-02 13:24:50.261   447  2571 D BufferPoolAccessor2.0: bufferpool2 0x7666750d7508 : 0(0 size) total buffers - 0(0 size) used buffers - 95/103 (recycle/alloc) - 8/198 (fetch/transfer)
+01-02 13:24:50.262   447  2571 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7666750d7508 cached: 0/0M, 0/0% in use; allocs: 103, 92% recycled; transfers: 198, 96% unfetched
+01-02 13:24:50.262   447  7847 I CCodecBufferChannel: [c2.android.vorbis.decoder#735] Created output block pool with allocatorID 16 => poolID 119 - OK
+01-02 13:24:50.262   447  7847 D CCodecBufferChannel: [c2.android.vorbis.decoder#735] Configured output block pool ids 119 => OK
+01-02 13:24:50.262   459  7848 D SimpleC2Component: Using output block pool with poolID 119 => got 119 - 0
+01-02 13:24:50.274   383  6302 D AudioFlinger: Client defaulted notificationFrames to 12512 for frameCount 25024
+01-02 13:24:50.276   383  6302 D AF::TrackHandle: OpPlayAudio: track:187 usage:5 not muted
+01-02 13:24:50.279   383  6302 D audioserver: FGS Logger Transaction failed
+01-02 13:24:50.279   383  6302 D audioserver: -129
+01-02 13:24:50.290   447  7845 D AudioTrack: getTimestamp_l(147): device stall time corrected using current time 2390724064721
+01-02 13:24:50.460   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(1)
+01-02 13:24:50.492   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(1)
+01-02 13:24:50.652  2395  2553 D EGL_emulation: app_time_stats: avg=75.49ms min=48.13ms max=101.67ms count=14
+01-02 13:24:51.151   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(20)
+01-02 13:24:51.530  2395  6955 D AudioTrack: stop(146): called with 96000 frames delivered
+01-02 13:24:51.537   788   788 D MediaRouter: onRestoreRoute() : route=RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+01-02 13:24:51.537   788   788 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+01-02 13:24:51.561   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(17)
+01-02 13:24:51.670   447  7845 D AudioTrack: stop(147): called with 82980 frames delivered
+01-02 13:24:51.673   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(11)
+01-02 13:24:51.705  2395  2553 D EGL_emulation: app_time_stats: avg=60.82ms min=41.93ms max=88.78ms count=16
+01-02 13:24:51.709   788   788 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-02 13:24:51.890   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=PLAYING(3), position=12025, buffered position=12000, speed=1.0, updated=2392319, actions=7340027, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:51.891   967   967 D AudioMediaPlayerWrapper: com.telegramyou.app.debug Only Title and Artist info sync for metadata
+01-02 13:24:51.891   967   967 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.telegramyou.app.debug
+01-02 13:24:51.891   967   967 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=12000, buffered position=12000, speed=1.0, updated=2392325, actions=7340027, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:51.891   967   967 D AvrcpTargetJni: sendMediaUpdateNative
+01-02 13:24:51.891   967   967 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+01-02 13:24:51.892   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=PLAYING(3), position=12025, buffered position=12000, speed=1.0, updated=2392319, actions=7340027, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:51.893   967   967 D AudioMediaPlayerWrapper: com.telegramyou.app.debug Only Title and Artist info sync for metadata
+01-02 13:24:51.893   967   967 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.telegramyou.app.debug
+01-02 13:24:51.893   967   967 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=12000, buffered position=12000, speed=1.0, updated=2392327, actions=7340027, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:51.893   967   967 D MediaControlGattService: updatePlayerState: playbackState= PLAYING
+01-02 13:24:51.893   967   967 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 13:24:51.893   967   967 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 13:24:51.893   967   967 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 13:24:51.894   967   967 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+01-02 13:24:51.894   967   967 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+01-02 13:24:51.894   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:51.894   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:51.894   967   967 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 13:24:51.894   967   967 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 13:24:51.894   967   967 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+01-02 13:24:51.894   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:51.894   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:51.894   967   967 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 13:24:51.894   967   967 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 13:24:51.894   967   967 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 13:24:51.932   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(56)
+01-02 13:24:51.947   383   488 D audioserver: FGS Logger Transaction failed
+01-02 13:24:51.948   383   488 D audioserver: -129
+01-02 13:24:51.973   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(11)
+01-02 13:24:51.982   383  6302 D audioserver: FGS Logger Transaction failed
+01-02 13:24:51.982   383  6302 D audioserver: -129
+01-02 13:24:51.993   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=2392413, actions=7339699, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.000   967   967 D AudioMediaPlayerWrapper: com.telegramyou.app.debug Only Title and Artist info sync for metadata
+01-02 13:24:52.000   967   967 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.telegramyou.app.debug
+01-02 13:24:52.000   967   967 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=2392430, actions=7339699, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.006   967   967 D MediaControlGattService: updatePlayerState: playbackState= PAUSED
+01-02 13:24:52.006   967   967 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 13:24:52.006   967   967 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 13:24:52.006   967   967 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 13:24:52.006   967   967 W MediaControlGattService: Feature PLAYBACK_SPEED_NOTIFY support: true
+01-02 13:24:52.007   967   967 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+01-02 13:24:52.007   967   967 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+01-02 13:24:52.007   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:52.007   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:52.008   788   788 D MediaDataManager: State updated outside of notification
+01-02 13:24:52.008   967   967 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 13:24:52.008   967   967 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 13:24:52.008   967   967 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+01-02 13:24:52.008   967   967 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED_NOTIFY support: true
+01-02 13:24:52.010   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:52.010   967   967 D MediaControlGattService: updateMediaStateChar
+01-02 13:24:52.010   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:52.010   967   967 D MediaControlGattService: updateMediaStateChar setting to state= 2
+01-02 13:24:52.011   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:52.011   967   967 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 13:24:52.011   967   967 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 13:24:52.011   967   967 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 13:24:52.011   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=2392413, actions=7339699, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.013   967   967 D AudioMediaPlayerWrapper: com.telegramyou.app.debug Only Title and Artist info sync for metadata
+01-02 13:24:52.013   967   967 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.telegramyou.app.debug
+01-02 13:24:52.013   967   967 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=2392430, actions=7339699, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.013   967   967 D AvrcpTargetJni: sendMediaUpdateNative
+01-02 13:24:52.013   967   967 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+01-02 13:24:52.014   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=2392426, actions=7339699, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.014   967   967 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.014   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=2392426, actions=7339699, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.014   967   967 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.014   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=2392430, actions=7339699, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.014   967   967 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.015   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=2392430, actions=7339699, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.015   967   967 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.015   967   967 V AudioMediaPlayerWrapper: onQueueChanged(): com.telegramyou.app.debug
+01-02 13:24:52.015   967   967 W AudioMediaPlayerWrapper: onQueueChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.015   967   967 V AudioMediaPlayerWrapper: onQueueChanged(): com.telegramyou.app.debug
+01-02 13:24:52.015   967   967 W AudioMediaPlayerWrapper: onQueueChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.017   788   788 W ConstraintSet: id unknown center_vertical_guideline
+01-02 13:24:52.017   788   788 W ConstraintSet: id unknown action_button_guideline
+01-02 13:24:52.017   788   788 W ConstraintSet: id unknown icon
+01-02 13:24:52.017   788   788 W ConstraintSet: id unknown media_seamless
+01-02 13:24:52.018   788   788 W ConstraintSet: id unknown media_action_barrier_start
+01-02 13:24:52.018   788   788 W ConstraintSet: id unknown media_action_barrier_end
+01-02 13:24:52.018   788   788 W ConstraintSet: id unknown media_action_barrier_top
+01-02 13:24:52.018   788   788 W ConstraintSet: id unknown remove_text
+01-02 13:24:52.018   788   788 W ConstraintSet: id unknown settings
+01-02 13:24:52.018   788   788 W ConstraintSet: id unknown dismiss
+01-02 13:24:52.018   788   788 W ConstraintSet: id unknown cancel
+01-02 13:24:52.031   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(18)
+01-02 13:24:52.035   383  1452 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+01-02 13:24:52.035   383  1452 D AudioFlinger: Client defaulted notificationFrames to 2000 for frameCount 4000
+01-02 13:24:52.039   383  1452 D AF::TrackHandle: OpPlayAudio: track:188 usage:1 not muted
+01-02 13:24:52.042   446   565 D AudioAnalytics: gc(1700, 2000): log size:1700 item map size:23, item map items:1700
+01-02 13:24:52.065   501  1261 I AS.PlaybackActivityMon: ducking player piid:1143 uid/pid:10141/2395 skip ramp:true
+01-02 13:24:52.068   383  1452 D audioserver: FGS Logger Transaction failed
+01-02 13:24:52.068   383  1452 D audioserver: -129
+01-02 13:24:52.080   967   967 D AudioMediaPlayerWrapper: com.telegramyou.app.debug Only Title and Artist info sync for metadata
+01-02 13:24:52.086   967   967 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.telegramyou.app.debug
+01-02 13:24:52.087   967   967 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=2392480, actions=7339699, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.088   967   967 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+01-02 13:24:52.089   967   967 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+01-02 13:24:52.090  2395  6955 D AudioTrack: getTimestamp_l(148): device stall time corrected using current time 2392524244523
+01-02 13:24:52.092   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:52.093   967   967 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 13:24:52.113   788   788 D MediaDataManager: State updated outside of notification
+01-02 13:24:52.116   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(11)
+01-02 13:24:52.117   967   967 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 13:24:52.117   967   967 W MediaControlGattService: Feature TRACK_TITLE(BIT 5) support: true
+01-02 13:24:52.117   967   967 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+01-02 13:24:52.117   967   967 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+01-02 13:24:52.117   967   967 W MediaControlGattService: Feature TRACK_DURATION_NOTIFY support: true
+01-02 13:24:52.118   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:52.118   967   967 W MediaControlGattService: Feature TRACK_CHANGED(BIT 4) support: true
+01-02 13:24:52.124   967   967 E AudioMediaPlayerWrapper: The callback metadata doesn't match controller metadata
+01-02 13:24:52.124   967   967 D AudioMediaPlayerWrapper: com.telegramyou.app.debug Only Title and Artist info sync for metadata
+01-02 13:24:52.124   967   967 V AudioMediaPlayerWrapper: Trying to update with last sent metadata
+01-02 13:24:52.124   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=2392464, actions=7339699, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.124   967   967 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.125   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=2392464, actions=7339699, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.125   967   967 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.125   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=2392472, actions=7339699, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.125   967   967 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.129   501  1261 I MediaFocusControl: abandonAudioFocus() from uid/pid 10117/788 clientId=android.media.AudioManager@6ee1357
+01-02 13:24:52.130   501  1261 I AS.PlaybackActivityMon: unducking piid:1143
+01-02 13:24:52.131   501  1261 I AudioService.FadeOutManager: unfadeOutUid() uid:10141
+01-02 13:24:52.131   788  7840 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+01-02 13:24:52.132   788  7840 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+01-02 13:24:52.132   447  2211 D NuPlayerDriver: reset(0x7666b50cd310) at state 6
+01-02 13:24:52.137   447  7846 D MediaCodec: flushMediametrics
+01-02 13:24:52.138   447  7842 D NuPlayerDriver: notifyResetComplete(0x7666b50cd310)
+01-02 13:24:52.139   447  2211 W AMessage: failed to post message as target looper for handler 0 is gone.
+01-02 13:24:52.140   459   825 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+01-02 13:24:52.140   459   825 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+01-02 13:24:52.140   447  7852 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+01-02 13:24:52.142   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=2392474, actions=7339699, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.142   967   967 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.142   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=2392478, actions=7339699, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.142   967   967 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.142   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=2392472, actions=7339699, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.142   967   967 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.143   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=2392474, actions=7339699, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.143   967   967 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.143   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=2392478, actions=7339699, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.146   788   788 W ConstraintSet: id unknown center_vertical_guideline
+01-02 13:24:52.146   788   788 W ConstraintSet: id unknown action_button_guideline
+01-02 13:24:52.146   788   788 W ConstraintSet: id unknown icon
+01-02 13:24:52.146   788   788 W ConstraintSet: id unknown media_seamless
+01-02 13:24:52.146   788   788 W ConstraintSet: id unknown media_action_barrier_start
+01-02 13:24:52.146   788   788 W ConstraintSet: id unknown media_action_barrier_end
+01-02 13:24:52.146   788   788 W ConstraintSet: id unknown media_action_barrier_top
+01-02 13:24:52.148   967   967 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.150   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=2392480, actions=7339699, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.150   967   967 E AudioMediaPlayerWrapper: The callback playback state doesn't match the current state
+01-02 13:24:52.150   967   967 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.150   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=2392480, actions=7339699, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.151   967   967 E AudioMediaPlayerWrapper: The callback playback state doesn't match the current state
+01-02 13:24:52.151   967   967 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.151   967   967 V AudioMediaPlayerWrapper: onQueueChanged(): com.telegramyou.app.debug
+01-02 13:24:52.152   967   967 W AudioMediaPlayerWrapper: onQueueChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.155   788   788 W ConstraintSet: id unknown remove_text
+01-02 13:24:52.155   788   788 W ConstraintSet: id unknown settings
+01-02 13:24:52.155   788   788 W ConstraintSet: id unknown dismiss
+01-02 13:24:52.155   788   788 W ConstraintSet: id unknown cancel
+01-02 13:24:52.156   967   967 V AudioMediaPlayerWrapper: onQueueChanged(): com.telegramyou.app.debug
+01-02 13:24:52.156   967   967 W AudioMediaPlayerWrapper: onQueueChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.157   967   967 V AudioMediaPlayerWrapper: onQueueChanged(): com.telegramyou.app.debug
+01-02 13:24:52.157   967   967 W AudioMediaPlayerWrapper: onQueueChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.157   967   967 V AudioMediaPlayerWrapper: onQueueChanged(): com.telegramyou.app.debug
+01-02 13:24:52.158   967   967 W AudioMediaPlayerWrapper: onQueueChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.158   967   967 D AudioMediaPlayerWrapper: com.telegramyou.app.debug Only Title and Artist info sync for metadata
+01-02 13:24:52.158   967   967 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.telegramyou.app.debug
+01-02 13:24:52.158   967   967 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=5, buffered position=12000, speed=1.0, updated=2392592, actions=7340027, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.158   967   967 D MediaControlGattService: updatePlayerState: playbackState= PLAYING
+01-02 13:24:52.158   967   967 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 13:24:52.158   967   967 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 13:24:52.158   967   967 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 13:24:52.158   967   967 W MediaControlGattService: Feature PLAYBACK_SPEED_NOTIFY support: true
+01-02 13:24:52.162   967   967 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+01-02 13:24:52.162   967   967 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+01-02 13:24:52.162   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:52.162   967   967 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 13:24:52.162   967   967 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 13:24:52.162   967   967 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+01-02 13:24:52.162   967   967 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED_NOTIFY support: true
+01-02 13:24:52.167   967   967 W MediaControlGattService: Feature TRACK_TITLE(BIT 5) support: true
+01-02 13:24:52.167   967   967 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+01-02 13:24:52.167   967   967 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+01-02 13:24:52.167   967   967 W MediaControlGattService: Feature TRACK_DURATION_NOTIFY support: true
+01-02 13:24:52.168   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:52.168   967   967 D MediaControlGattService: updateMediaStateChar
+01-02 13:24:52.168   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:52.168   967   967 D MediaControlGattService: updateMediaStateChar setting to state= 1
+01-02 13:24:52.169   967   967 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 13:24:52.169   967   967 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 13:24:52.169   967   967 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 13:24:52.169   967   967 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 13:24:52.169   967   967 W MediaControlGattService: Feature TRACK_CHANGED(BIT 4) support: true
+01-02 13:24:52.174   383   488 D audioserver: FGS Logger Transaction failed
+01-02 13:24:52.174   383   488 D audioserver: -129
+01-02 13:24:52.176   967   967 W AudioMediaPlayerWrapper: onMetadataChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.176   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=2392543, actions=7340027, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.177   967   967 E AudioMediaPlayerWrapper: The callback playback state doesn't match the current state
+01-02 13:24:52.178   967   967 D AudioMediaPlayerWrapper: com.telegramyou.app.debug Only Title and Artist info sync for metadata
+01-02 13:24:52.178   967   967 V AudioMediaPlayerWrapper: Trying to update with last sent metadata
+01-02 13:24:52.178   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=2392543, actions=7340027, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.178   967   967 E AudioMediaPlayerWrapper: The callback playback state doesn't match the current state
+01-02 13:24:52.178   967   967 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.178   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=PLAYING(3), position=0, buffered position=12000, speed=1.0, updated=2392578, actions=7340027, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.178   967   967 D AudioMediaPlayerWrapper: com.telegramyou.app.debug Only Title and Artist info sync for metadata
+01-02 13:24:52.179   967   967 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.telegramyou.app.debug
+01-02 13:24:52.179   967   967 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=25, buffered position=12000, speed=1.0, updated=2392612, actions=7340027, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.179   967   967 D AvrcpTargetJni: sendMediaUpdateNative
+01-02 13:24:52.179   967   967 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+01-02 13:24:52.187   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=PLAYING(3), position=0, buffered position=12000, speed=1.0, updated=2392578, actions=7340027, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.187   788   788 D MediaDataManager: State updated outside of notification
+01-02 13:24:52.187   967   967 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.188   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=PLAYING(3), position=0, buffered position=12000, speed=1.0, updated=2392587, actions=7340027, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.188   967   967 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.188   967   967 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug : PlaybackState {state=PLAYING(3), position=0, buffered position=12000, speed=1.0, updated=2392587, actions=7340027, custom actions=[Action:mName='Shuffle off, mIcon=2131231029, mExtras=Bundle[mParcelledData.dataSize=252], Action:mName='Repeat one, mIcon=2131231025, mExtras=Bundle[mParcelledData.dataSize=252]], active item id=0, error=null}
+01-02 13:24:52.188   967   967 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.telegramyou.app.debug tried to update with no new data
+01-02 13:24:52.198   383   488 D audioserver: FGS Logger Transaction failed
+01-02 13:24:52.198   383   488 D audioserver: -129
+01-02 13:24:52.201   788   788 W ConstraintSet: id unknown center_vertical_guideline
+01-02 13:24:52.201   788   788 W ConstraintSet: id unknown action_button_guideline
+01-02 13:24:52.201   788   788 W ConstraintSet: id unknown icon
+01-02 13:24:52.201   788   788 W ConstraintSet: id unknown media_seamless
+01-02 13:24:52.201   788   788 W ConstraintSet: id unknown media_action_barrier_start
+01-02 13:24:52.201   788   788 W ConstraintSet: id unknown media_action_barrier_end
+01-02 13:24:52.201   788   788 W ConstraintSet: id unknown media_action_barrier_top
+01-02 13:24:52.201   788   788 W ConstraintSet: id unknown remove_text
+01-02 13:24:52.201   788   788 W ConstraintSet: id unknown settings
+01-02 13:24:52.201   788   788 W ConstraintSet: id unknown dismiss
+01-02 13:24:52.201   788   788 W ConstraintSet: id unknown cancel
+01-02 13:24:52.372   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(4)
+01-02 13:24:52.393   788   853 D EGL_emulation: app_time_stats: avg=1384.25ms min=329.48ms max=2439.01ms count=2
+01-02 13:24:52.423   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(32)
+01-02 13:24:52.547   788   788 W ConstraintSet: id unknown center_vertical_guideline
+01-02 13:24:52.547   788   788 W ConstraintSet: id unknown action_button_guideline
+01-02 13:24:52.547   788   788 W ConstraintSet: id unknown icon
+01-02 13:24:52.547   788   788 W ConstraintSet: id unknown media_seamless
+01-02 13:24:52.547   788   788 W ConstraintSet: id unknown media_action_barrier_start
+01-02 13:24:52.547   788   788 W ConstraintSet: id unknown media_action_barrier_end
+01-02 13:24:52.547   788   788 W ConstraintSet: id unknown media_action_barrier_top
+01-02 13:24:52.547   788   788 W ConstraintSet: id unknown remove_text
+01-02 13:24:52.547   788   788 W ConstraintSet: id unknown settings
+01-02 13:24:52.552   788   788 W ConstraintSet: id unknown dismiss
+01-02 13:24:52.552   788   788 W ConstraintSet: id unknown cancel
+01-02 13:24:52.555   383   488 D AudioMixer: previous float ramp hasn't finished, prev:0.021774  set_to:0.021775
+01-02 13:24:52.555   383   488 D AudioMixer: previous int ramp hasn't finished, prev:5845028  set_to:5832704
+01-02 13:24:52.556   383   488 D AudioMixer: previous float ramp hasn't finished, prev:0.021774  set_to:0.021775
+01-02 13:24:52.556   383   488 D AudioMixer: previous int ramp hasn't finished, prev:5845028  set_to:5832704
+01-02 13:24:52.600   383   488 D AudioMixer: previous float ramp hasn't finished, prev:0.022955  set_to:0.022956
+01-02 13:24:52.600   383   488 D AudioMixer: previous int ramp hasn't finished, prev:6161957  set_to:6160384
+01-02 13:24:52.600   383   488 D AudioMixer: previous float ramp hasn't finished, prev:0.022955  set_to:0.022956
+01-02 13:24:52.600   383   488 D AudioMixer: previous int ramp hasn't finished, prev:6161957  set_to:6160384
+01-02 13:24:52.642   788   788 W ConstraintSet: id unknown center_vertical_guideline
+01-02 13:24:52.643   788   788 W ConstraintSet: id unknown action_button_guideline
+01-02 13:24:52.647   788   788 W ConstraintSet: id unknown icon
+01-02 13:24:52.649   788   788 W ConstraintSet: id unknown media_seamless
+01-02 13:24:52.649   788   788 W ConstraintSet: id unknown media_action_barrier_start
+01-02 13:24:52.649   788   788 W ConstraintSet: id unknown media_action_barrier_end
+01-02 13:24:52.650   788   788 W ConstraintSet: id unknown media_action_barrier_top
+01-02 13:24:52.650   788   788 W ConstraintSet: id unknown remove_text
+01-02 13:24:52.650   788   788 W ConstraintSet: id unknown settings
+01-02 13:24:52.650   788   788 W ConstraintSet: id unknown dismiss
+01-02 13:24:52.650   788   788 W ConstraintSet: id unknown cancel
+01-02 13:24:52.759  2395  2553 D EGL_emulation: app_time_stats: avg=78.86ms min=50.90ms max=140.55ms count=13
+01-02 13:24:52.788   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(22)
+01-02 13:24:52.839   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(23)
+01-02 13:24:53.267   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(30)
+01-02 13:24:53.435   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(17)
+01-02 13:24:53.805  2395  2553 D EGL_emulation: app_time_stats: avg=66.19ms min=44.72ms max=83.83ms count=15
+01-02 13:24:53.862   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(11)
+01-02 13:24:53.926   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(23)
+01-02 13:24:54.127   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(43)
+01-02 13:24:54.261   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(24)
+01-02 13:24:54.352   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(14)
+01-02 13:24:54.467   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(7)
+01-02 13:24:54.669   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(26)
+01-02 13:24:54.737   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(31)
+01-02 13:24:54.883   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(18)
+01-02 13:24:54.885  2395  2553 D EGL_emulation: app_time_stats: avg=64.84ms min=48.95ms max=79.07ms count=16
+01-02 13:24:54.931   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(11)
+01-02 13:24:54.987   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(33)
+01-02 13:24:55.134   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(10)
+01-02 13:24:55.158   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(8)
+01-02 13:24:55.180  2395  2415 D UiDevice: Executing shell command: settings put global heads_up_notifications_enabled 1
+01-02 13:24:55.228  2395  2415 D UiDevice: Setting orientation to natural.
+01-02 13:24:55.230  2395  2415 D UiDevice: Waiting 2000ms for Condition[displayRotation=0, displayId=0].
+01-02 13:24:55.231  2395  2415 D UiDevice: Unfreezing rotation.
+01-02 13:24:55.232  7773  7773 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10112; state: ENABLED
+01-02 13:24:55.234  2395  2415 I TestRunner: finished: streamReadsFromSeekPositionAcrossAStaleCacheBoundary(com.telegramyou.app.SmokeTest)

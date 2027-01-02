@@ -1,0 +1,1395 @@
+01-02 12:54:50.055  2349  2369 I TestRunner: started: unseenReactionsAndMentionsAreGoneTo(com.telegramyou.app.SmokeTest)
+01-02 12:54:50.060  2349  2369 D UiDevice: Executing shell command: wm size reset
+01-02 12:54:50.077  2349  2349 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.app.Activity$$ExternalSyntheticLambda0@9405461
+01-02 12:54:50.078  2349  2349 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@c7ec72d in: DESTROYED
+01-02 12:54:50.087   501  1266 W InputManager-JNI: Input channel object '3bb6212 com.telegramyou.app.debug/com.telegramyou.app.LauncherTeal (client)' was disposed without first being removed with the input manager!
+01-02 12:54:50.103  2349  2369 D UiDevice: Executing shell command: wm density reset
+01-02 12:54:50.143  2349  2369 D UiDevice: Executing shell command: cmd overlay enable-exclusive --user current --category com.android.internal.systemui.navbar.gestural
+01-02 12:54:50.194  4278  4278 I idmap2d : Starting
+01-02 12:54:50.199  2349  2369 D UiDevice: Executing shell command: cmd overlay list --user current
+01-02 12:54:50.205  2349  2369 D UiDevice: Executing shell command: cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME
+01-02 12:54:50.211  2349  2369 D UiDevice: Executing shell command: am force-stop com.android.launcher3
+01-02 12:54:50.221   788   788 W OverviewProxyService: Service disconnected
+01-02 12:54:50.221   788   788 W OverviewProxyService: Binding died of 'ComponentInfo{com.android.launcher3/com.android.quickstep.TouchInteractionService}', try reconnecting
+01-02 12:54:50.221   788   788 W OverviewProxyService: Failed to connect on attempt 1 will try again in 1000ms
+01-02 12:54:50.230   985   985 D CarrierSvcBindHelper: onHandleForceStop: [com.android.launcher3]
+01-02 12:54:50.231   985   985 D CarrierSvcBindHelper: No carrier app for: 0
+01-02 12:54:50.238  2349  2369 D UiDevice: Executing shell command: am start -W -n com.android.launcher3/.uioverrides.QuickstepLauncher -a android.intent.action.MAIN -c android.intent.category.HOME
+01-02 12:54:50.238   325   325 I Zygote  : Process 4151 exited due to signal 9 (Killed)
+01-02 12:54:50.267   325   325 D Zygote  : Forked child process 4301
+01-02 12:54:50.277   501  2669 I ImeTracker: com.android.launcher3:cee28399: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+01-02 12:54:50.278   501  2669 I ImeTracker: com.android.launcher3:cee28399: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 12:54:50.278  2349  2369 D UiDevice: Executing shell command: settings put global heads_up_notifications_enabled 0
+01-02 12:54:50.280   788   788 D OverviewProxyService: disconnectFromLauncherService bound?: true currentProxy: com.android.systemui.shared.recents.IOverviewProxy$Stub$Proxy@796184b disconnectReason: runnable: startConnectionToCurrentUser
+01-02 12:54:50.280   788   788 D OverviewProxyService: java.lang.Throwable
+01-02 12:54:50.280   788   788 D OverviewProxyService: 	at com.android.systemui.recents.OverviewProxyService.disconnectFromLauncherService(go/retraceme bb0c85583bc8cef368173602f8ea06d241ec8a7fed6aca80388046fe2c5dd77a:37)
+01-02 12:54:50.280   788   788 D OverviewProxyService: 	at com.android.systemui.recents.OverviewProxyService.internalConnectToCurrentUser(go/retraceme bb0c85583bc8cef368173602f8ea06d241ec8a7fed6aca80388046fe2c5dd77a:1)
+01-02 12:54:50.280   788   788 D OverviewProxyService: 	at com.android.systemui.recents.OverviewProxyService$$ExternalSyntheticLambda0.run(go/retraceme bb0c85583bc8cef368173602f8ea06d241ec8a7fed6aca80388046fe2c5dd77a:27)
+01-02 12:54:50.280   788   788 D OverviewProxyService: 	at android.os.Handler.handleCallback(Handler.java:958)
+01-02 12:54:50.280   788   788 D OverviewProxyService: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+01-02 12:54:50.280   788   788 D OverviewProxyService: 	at android.os.Looper.loopOnce(Looper.java:205)
+01-02 12:54:50.280   788   788 D OverviewProxyService: 	at android.os.Looper.loop(Looper.java:294)
+01-02 12:54:50.280   788   788 D OverviewProxyService: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+01-02 12:54:50.280   788   788 D OverviewProxyService: 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 12:54:50.280   788   788 D OverviewProxyService: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+01-02 12:54:50.280   788   788 D OverviewProxyService: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+01-02 12:54:50.280   501  3124 W BinderNative: Uncaught exception from death notification
+01-02 12:54:50.280   501  3124 W BinderNative: java.lang.NullPointerException: connectionToken must not be null
+01-02 12:54:50.280   501  3124 W BinderNative: 	at java.util.Objects.requireNonNull(Objects.java:232)
+01-02 12:54:50.280   501  3124 W BinderNative: 	at com.android.server.input.InputManagerService.removeInputChannel(InputManagerService.java:785)
+01-02 12:54:50.280   501  3124 W BinderNative: 	at com.android.server.input.InputManagerService.removeSpyWindowGestureMonitor(InputManagerService.java:722)
+01-02 12:54:50.280   501  3124 W BinderNative: 	at com.android.server.input.InputManagerService.lambda$createSpyWindowGestureMonitor$0(InputManagerService.java:701)
+01-02 12:54:50.280   501  3124 W BinderNative: 	at com.android.server.input.InputManagerService.$r8$lambda$Mt881tcqqcot9EZ742slGd2gDvI(InputManagerService.java:0)
+01-02 12:54:50.280   501  3124 W BinderNative: 	at com.android.server.input.InputManagerService$$ExternalSyntheticLambda7.binderDied(R8$$SyntheticClass:0)
+01-02 12:54:50.280   501  3124 W BinderNative: 	at android.os.IBinder$DeathRecipient.binderDied(IBinder.java:319)
+01-02 12:54:50.280   501  3124 W BinderNative: 	at android.os.BinderProxy.sendDeathNotice(BinderProxy.java:704)
+01-02 12:54:50.281   501  3124 W InputManager-JNI: Input channel object '[Gesture Monitor] swipe-up (client)' was disposed without first being removed with the input manager!
+01-02 12:54:50.281   501  2817 W InputManager-JNI: Input channel object 'recents_animation_input_consumer (client)' was disposed without first being removed with the input manager!
+01-02 12:54:50.281   501  4009 W InputManager-JNI: Input channel object '80b7f99 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher (client)' was disposed without first being removed with the input manager!
+01-02 12:54:50.289   501   521 E IPCThreadState: Binder transaction failure: 353816/29189/-3
+01-02 12:54:50.289   387   387 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+01-02 12:54:50.316  4301  4301 I droid.launcher3: Using CollectorTypeCC GC.
+01-02 12:54:50.316  4301  4301 W droid.launcher3: Unexpected CPU variant for x86: x86_64.
+01-02 12:54:50.316  4301  4301 W droid.launcher3: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-02 12:54:50.318  4301  4301 E droid.launcher3: Not starting debugger since process cannot load the jdwp agent.
+01-02 12:54:50.335  4301  4301 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10112; state: ENABLED
+01-02 12:54:50.337  4301  4301 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10112; state: ENABLED
+01-02 12:54:50.338  2349  2369 D UiDevice: Executing shell command: cmd uimode night yes
+01-02 12:54:50.340  4301  4301 D CompatibilityChangeReporter: Compat change id reported: 3400644; UID 10112; state: ENABLED
+01-02 12:54:50.345  4301  4301 D nativeloader: Configuring clns-shared-6 for other apk /system_ext/priv-app/Launcher3QuickStep/Launcher3QuickStep.apk. target_sdk_version=34, uses_libraries=, library_path=/system_ext/priv-app/Launcher3QuickStep/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.launcher3:/system_ext/priv-app/Launcher3QuickStep:/system/lib64:/system_ext/lib64
+01-02 12:54:50.352  4301  4301 V GraphicsEnvironment: Currently set values for:
+01-02 12:54:50.352  4301  4301 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+01-02 12:54:50.352  4301  4301 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+01-02 12:54:50.356  4301  4301 V GraphicsEnvironment: ANGLE GameManagerService for com.android.launcher3: false
+01-02 12:54:50.356  4301  4301 V GraphicsEnvironment: com.android.launcher3 is not listed in per-application setting
+01-02 12:54:50.356  4301  4301 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+01-02 12:54:50.362  4301  4301 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10112; state: ENABLED
+01-02 12:54:50.368  2349  2369 D UiDevice: Executing shell command: pm grant com.telegramyou.app.debug android.permission.POST_NOTIFICATIONS
+01-02 12:54:50.369  2349  2369 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+01-02 12:54:50.378  2349  2369 D UiDevice: Pressing home button.
+01-02 12:54:50.384  4301  4340 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+01-02 12:54:50.386  4301  4340 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+01-02 12:54:50.387  4301  4340 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+01-02 12:54:50.389  4301  4301 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+01-02 12:54:50.389  4301  4301 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 12:54:50.392  4301  4301 D b/283944974: possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1080, 2400), windowInsets=WindowInsets{
+01-02 12:54:50.392  4301  4301 D b/283944974:     statusBars=Insets{left=0, top=63, right=0, bottom=0} max=Insets{left=0, top=63, right=0, bottom=0} vis=true
+01-02 12:54:50.392  4301  4301 D b/283944974:     navigationBars=Insets{left=0, top=0, right=0, bottom=63} max=Insets{left=0, top=0, right=0, bottom=63} vis=true
+01-02 12:54:50.392  4301  4301 D b/283944974:     captionBar=null max=null vis=false
+01-02 12:54:50.392  4301  4301 D b/283944974:     ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+01-02 12:54:50.392  4301  4301 D b/283944974:     systemGestures=Insets{left=78, top=63, right=78, bottom=84} max=Insets{left=78, top=63, right=78, bottom=84} vis=true
+01-02 12:54:50.392  4301  4301 D b/283944974:     mandatorySystemGestures=Insets{left=0, top=63, right=0, bottom=84} max=Insets{left=0, top=63, right=0, bottom=84} vis=true
+01-02 12:54:50.392  4301  4301 D b/283944974:     tappableElement=Insets{left=0, top=63, right=0, bottom=0} max=Insets{left=0, top=63, right=0, bottom=0} vis=true
+01-02 12:54:50.392  4301  4301 D b/283944974:     displayCutout=null max=null vis=false
+01-02 12:54:50.392  4301  4301 D b/283944974:     windowDecor=null max=null vis=false
+01-02 12:54:50.392  4301  4301 D b/283944974:     systemOverlays=null max=null vis=false
+01-02 12:54:50.392  4301  4301 D b/283944974:     
+01-02 12:54:50.392  4301  4301 D b/283944974:     roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=0, center=Point(0, 0)}, RoundedCorner{position=TopRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomLeft, radius=0, center=Point(0, 0)}]}
+01-02 12:54:50.392  4301  4301 D b/283944974:     privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(827, 0 - 1043, 63) rotation=0}
+01-02 12:54:50.392  4301  4301 D b/283944974:     displayShape=DisplayShape{ spec=-1893857183 displayWidth=1080 displayHeight=2400 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+01-02 12:54:50.392  4301  4301 D b/283944974:     suppressScrimTypes=navigationBars
+01-02 12:54:50.392  4301  4301 D b/283944974:     compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+01-02 12:54:50.392  4301  4301 D b/283944974:     compatIgnoreVisibility=false
+01-02 12:54:50.392  4301  4301 D b/283944974:     systemWindowInsetsConsumed=false
+01-02 12:54:50.392  4301  4301 D b/283944974:     stableInsetsConsumed=false
+01-02 12:54:50.392  4301  4301 D b/283944974:     displayCutoutConsumed=false
+01-02 12:54:50.392  4301  4301 D b/283944974:     }, density=2.625}]
+01-02 12:54:50.394  4301  4301 I DisplayController: (CTOR) perDisplayBounds - CachedDisplayInfo{size=Point(1080, 2400), cutout=Rect(0, 0 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1080, 2400), insets=Rect(0, 63 - 0, 63), availableSize=Point(1080, 2274), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 2400, 1080), insets=Rect(0, 63 - 0, 63), availableSize=Point(2400, 954), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1080, 2400), insets=Rect(0, 63 - 0, 63), availableSize=Point(1080, 2274), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 2400, 1080), insets=Rect(0, 63 - 0, 63), availableSize=Point(2400, 954), rotationHint=3}]
+01-02 12:54:50.405  4301  4338 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 12:54:50.413   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-02 12:54:50.414  4301  4338 I Gralloc4: mapper 4.x is not supported
+01-02 12:54:50.424  4301  4338 E OpenGLRenderer: Unable to match the desired swap behavior.
+01-02 12:54:50.472   788   788 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-02 12:54:50.540  4301  4338 E FrameEvents: updateAcquireFence: Did not find frame.
+01-02 12:54:50.545  4301  4301 V Launcher: LauncherAppState initiated
+01-02 12:54:50.549  4301  4301 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10112; state: ENABLED
+01-02 12:54:50.552  4301  4301 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10112; state: ENABLED
+01-02 12:54:50.554  4301  4301 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10112; state: ENABLED
+01-02 12:54:50.555  4301  4301 D CompatibilityChangeReporter: Compat change id reported: 147798919; UID 10112; state: ENABLED
+01-02 12:54:50.581  4301  4301 D b/267448330: provider: ComponentInfo{com.android.quicksearchbox/com.android.quicksearchbox.SearchWidgetProvider}, paddedSizes: [382.09525x137.90475, 782.0952x57.142857], getMinMaxSizes: Rect(382, 57 - 782, 137)
+01-02 12:54:50.588  4301  4301 I OverviewComponentObserver: updateOverviewTargets: mIsHomeDisabled=false, isDefaultHomeNull=false, mIsDefaultHome=true
+01-02 12:54:50.592  4301  4342 D LoaderTask: loadWorkspace: loading default favorites
+01-02 12:54:50.597  4301  4301 D TaplTarget: Launcher.onNewIntent: Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=com.android.launcher3/.uioverrides.QuickstepLauncher }
+01-02 12:54:50.599   788   788 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+01-02 12:54:50.600  4301  4301 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10112; state: DISABLED
+01-02 12:54:50.600  4301  4301 W OpenGLRenderer: Unknown dataspace 0
+01-02 12:54:50.603  4301  4301 D b/254119092: TaskbarManager created
+01-02 12:54:50.603  4301  4301 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+01-02 12:54:50.604  4301  4301 D b/254119092: destroyExistingTaskbar: null
+01-02 12:54:50.604  4301  4301 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+01-02 12:54:50.604  4301  4301 D b/254119092: recreateTaskbar: isTaskbarEnabled=false [dp != null (i.e. mUserUnlocked)]=false FLAG_HIDE_NAVBAR_WINDOW=false dp.isTaskbarPresent=null
+01-02 12:54:50.604  4301  4301 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+01-02 12:54:50.604  4301  4301 I OverviewComponentObserver: updateOverviewTargets: mIsHomeDisabled=false, isDefaultHomeNull=false, mIsDefaultHome=true
+01-02 12:54:50.605  4301  4301 D b/254119092: Set mActivity=com.android.launcher3.uioverrides.QuickstepLauncher@652f1b6
+01-02 12:54:50.605  4301  4301 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+01-02 12:54:50.605  4301  4301 D b/254119092: destroyExistingTaskbar: null
+01-02 12:54:50.605  4301  4301 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+01-02 12:54:50.606  4301  4301 D b/254119092: recreateTaskbar: isTaskbarEnabled=false [dp != null (i.e. mUserUnlocked)]=true FLAG_HIDE_NAVBAR_WINDOW=false dp.isTaskbarPresent=false
+01-02 12:54:50.606  4301  4301 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+01-02 12:54:50.606  4301  4301 D TouchInteractionService: disposeEventHandlers: Reason: Initializing input monitor due to: onNavigationModeChanged()
+01-02 12:54:50.620  4301  4356 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 12:54:50.628  4301  4301 D TouchInteractionService: Touch service connected: user=0
+01-02 12:54:50.632   788   788 D OverviewProxyService: Overview proxy service connected
+01-02 12:54:50.632  4301  4301 D TouchInteractionService: Touch service connected: user=0
+01-02 12:54:50.632   788   788 D OverviewProxyService: OverviewProxyService connected, initializing overview proxy
+01-02 12:54:50.646  4301  4341 I ImeTracker: com.android.launcher3:6d9819e0: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+01-02 12:54:50.647  4301  4341 I ImeTracker: com.android.launcher3:6d9819e0: onFailed at PHASE_CLIENT_VIEW_SERVED
+01-02 12:54:50.674  4301  4342 D CompatibilityChangeReporter: Compat change id reported: 247079863; UID 10112; state: ENABLED
+01-02 12:54:50.689  4301  4301 D TISBindHelper: TIS service connected
+01-02 12:54:50.696  4301  4301 D TouchInteractionService: disposeEventHandlers: Reason: Initializing input monitor due to: TISBinder#onInitialize()
+01-02 12:54:50.702   501  3843 W InputManager-JNI: Input channel object '[Gesture Monitor] swipe-up (client)' was disposed without first being removed with the input manager!
+01-02 12:54:50.716  4301  4342 D LoaderTask: loadWorkspace
+01-02 12:54:50.734  4301  4342 D LoaderTask: sanitizeData
+01-02 12:54:50.735  4301  4342 D LoaderTask: bindWorkspace
+01-02 12:54:50.736  4301  4342 D LoaderTask: sendFirstScreenActiveInstallsBroadcast
+01-02 12:54:50.936   501   518 I ActivityTaskManager: Displayed com.android.launcher3/.uioverrides.QuickstepLauncher for user 0: +709ms
+01-02 12:54:50.942   501  3843 I Process : Sending signal. PID: 4151 SIG: 9
+01-02 12:54:50.954  4301  4342 D LoaderTask: step 1 complete
+01-02 12:54:50.955   501  3843 I ImeTracker: com.android.launcher3:17df26a8: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-02 12:54:50.955   501  3843 I ImeTracker: com.android.launcher3:17df26a8: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 12:54:50.973   387   387 E BpTransactionCompletedListener: Failed to transact (-32)
+01-02 12:54:50.999   788   788 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+01-02 12:54:51.042   788   799 D KeyguardService: setOccluded(false)
+01-02 12:54:51.042   788   799 D KeyguardViewMediator: setOccluded(false)
+01-02 12:54:51.042   788   788 D KeyguardViewMediator: handleSetOccluded(false)
+01-02 12:54:51.050  4301  4342 D LoaderTask: loadAllApps
+01-02 12:54:51.051  4301  4342 D LoaderTask: bindAllApps
+01-02 12:54:51.064  4301  4342 D LoaderTask: update icon cache
+01-02 12:54:51.065  4301  4342 D LoaderTask: save shortcuts in icon cache
+01-02 12:54:51.168  4301  4301 D TaplTarget: Launcher.onNewIntent: Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.launcher3/.uioverrides.QuickstepLauncher (has extras) }
+01-02 12:54:51.172   788   788 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+01-02 12:54:51.184  4301  4342 D LoaderTask: step 2 complete
+01-02 12:54:51.185  4301  4342 D LoaderTask: loadDeepShortcuts
+01-02 12:54:51.185  4301  4342 D LoaderTask: bindDeepShortcuts
+01-02 12:54:51.185  4301  4342 D LoaderTask: save deep shortcuts in icon cache
+01-02 12:54:51.292  4301  4342 D LoaderTask: step 3 complete
+01-02 12:54:51.300  4301  4342 D LoaderTask: load widgets
+01-02 12:54:51.302  4301  4342 D LoaderTask: bindWidgets
+01-02 12:54:51.302  4301  4342 D LoaderTask: save widgets in icon cache
+01-02 12:54:51.305  4301  4342 D LoaderTask: finish icon update
+01-02 12:54:51.305   501  3843 W Binder  : Caught a RuntimeException from the binder stub implementation.
+01-02 12:54:51.305   501  3843 W Binder  : java.lang.SecurityException: Need REGISTER_STATS_PULL_ATOM permission.: Neither user 10112 nor current process has android.permission.REGISTER_STATS_PULL_ATOM.
+01-02 12:54:51.305   501  3843 W Binder  : 	at android.app.ContextImpl.enforce(ContextImpl.java:2332)
+01-02 12:54:51.305   501  3843 W Binder  : 	at android.app.ContextImpl.enforceCallingOrSelfPermission(ContextImpl.java:2360)
+01-02 12:54:51.305   501  3843 W Binder  : 	at com.android.server.stats.StatsManagerService.enforceRegisterStatsPullAtomPermission(StatsManagerService.java:644)
+01-02 12:54:51.305   501  3843 W Binder  : 	at com.android.server.stats.StatsManagerService.registerPullAtomCallback(StatsManagerService.java:212)
+01-02 12:54:51.305   501  3843 W Binder  : 	at android.os.IStatsManagerService$Stub.onTransact(IStatsManagerService.java:418)
+01-02 12:54:51.305   501  3843 W Binder  : 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+01-02 12:54:51.305   501  3843 W Binder  : 	at android.os.Binder.execTransact(Binder.java:1275)
+01-02 12:54:51.306  4301  4342 D QuickstepModelDelegate: Successfully registered for launcher snapshot logging!
+01-02 12:54:51.799   788   843 D SplashScreenView: Build android.window.SplashScreenView{de03dcf V.E...... ......ID 0,0-0,0}
+01-02 12:54:51.799   788   843 D SplashScreenView: Icon: view: null drawable: null size: 0
+01-02 12:54:51.799   788   843 D SplashScreenView: Branding: view: android.view.View{869935c G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+01-02 12:54:51.800  2349  2369 D UiDevice: Waiting 30000ms for SearchCondition[hasObject=BySelector [PKG='\Qcom.telegramyou.app.debug\E']].
+01-02 12:54:51.800  2349  2369 D UiDevice: Searching for node with selector: BySelector [PKG='\Qcom.telegramyou.app.debug\E'].
+01-02 12:54:51.815  2349  2349 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@c31f534 in: PRE_ON_CREATE
+01-02 12:54:51.833  2349  2349 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@c31f534 in: CREATED
+01-02 12:54:51.839   387   387 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+01-02 12:54:51.844  2349  2349 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@c31f534 in: STARTED
+01-02 12:54:51.878  2349  2349 D LifecycleMonitor: Lifecycle status change: com.telegramyou.app.MainActivity@c31f534 in: RESUMED
+01-02 12:54:51.998   330  2544 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 8039232
+01-02 12:54:52.014  2349  2369 D UiDevice: Searching for node with selector: BySelector [PKG='\Qcom.telegramyou.app.debug\E'].
+01-02 12:54:52.024  2349  2349 D AutofillManager: Fill dialog is enabled:false, hints=[]
+01-02 12:54:52.042  2349  2369 W UiDevice: Active window root not found.
+01-02 12:54:52.052  2349  2369 W UiDevice: Skipping null root node for window: AccessibilityWindowInfo[title=Home, displayId=0, id=53, taskId=29, type=TYPE_APPLICATION, layer=0, region=SkRegion((0,0,1080,2400)), bounds=Rect(0, 0 - 1080, 2400), focused=true, active=true, pictureInPicture=false, transitionTime=593358, hasParent=false, isAnchored=false, hasChildren=false]
+01-02 12:54:52.118  2349  2349 I ImeTracker: com.telegramyou.app.debug:8710b77b: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+01-02 12:54:52.119  2349  2349 I ImeTracker: com.telegramyou.app.debug:8710b77b: onFailed at PHASE_CLIENT_VIEW_SERVED
+01-02 12:54:52.120  2349  2349 I ImeTracker: com.telegramyou.app.debug:d6ddc886: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+01-02 12:54:52.121  2349  2349 I ImeTracker: com.telegramyou.app.debug:d6ddc886: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-02 12:54:52.154  2349  2369 D UiDevice: Searching for node with selector: BySelector [PKG='\Qcom.telegramyou.app.debug\E'].
+01-02 12:54:52.188   501   518 W ziparchive: Unable to open '/data/app/~~UYe6n2if3_553OZj1cHVVQ==/com.telegramyou.app.debug-Jwj0uC66Sh2BGoyntpEeqQ==/base.dm': No such file or directory
+01-02 12:54:52.196   501   518 I ActivityTaskManager: Displayed com.telegramyou.app.debug/com.telegramyou.app.LauncherTeal for user 0: +389ms
+01-02 12:54:52.202   501  3422 W InputManager-JNI: Input channel object '4758a61 Splash Screen com.telegramyou.app.debug (client)' was disposed without first being removed with the input manager!
+01-02 12:54:52.204  4301  4341 I ImeTracker: com.android.launcher3:a5390269: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+01-02 12:54:52.204   501   708 I ImeTracker: com.android.launcher3:a5390269: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 12:54:52.355   501  3422 I ImeTracker: com.telegramyou.app.debug:afc6de30: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-02 12:54:52.355   501  3422 I ImeTracker: com.telegramyou.app.debug:afc6de30: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 12:54:53.353  2349  2517 D EGL_emulation: app_time_stats: avg=43.04ms min=21.83ms max=168.32ms count=25
+01-02 12:54:54.048  2349  2356 I amyou.app.debug: Background young concurrent copying GC freed 223161(7993KB) AllocSpace objects, 2(44KB) LOS objects, 23% free, 25MB/33MB, paused 4.246ms,17us total 110.242ms
+01-02 12:54:54.363  2349  2517 D EGL_emulation: app_time_stats: avg=37.50ms min=22.41ms max=53.63ms count=24
+01-02 12:54:55.395  2349  2517 D EGL_emulation: app_time_stats: avg=38.19ms min=24.84ms max=60.81ms count=25
+01-02 12:54:56.405  2349  2517 D EGL_emulation: app_time_stats: avg=36.20ms min=21.93ms max=48.61ms count=25
+01-02 12:54:57.056  2349  2369 D UiDevice: Waiting 20000ms for SearchCondition[gone=BySelector [RES='\Qcom.android.launcher3:id/taskbar_view\E']].
+01-02 12:54:57.057  2349  2369 D UiDevice: Searching for node with selector: BySelector [RES='\Qcom.android.launcher3:id/taskbar_view\E'].
+01-02 12:54:57.435  2349  2517 D EGL_emulation: app_time_stats: avg=37.48ms min=25.59ms max=55.76ms count=25
+01-02 12:54:58.444  2349  2517 D EGL_emulation: app_time_stats: avg=38.27ms min=27.11ms max=54.04ms count=24
+01-02 12:54:59.493  2349  2517 D EGL_emulation: app_time_stats: avg=37.57ms min=23.72ms max=54.58ms count=25
+01-02 12:55:00.067  2349  2369 D UiDevice: Executing shell command: pm grant com.telegramyou.app.debug android.permission.POST_NOTIFICATIONS
+01-02 12:55:00.070  2349  2369 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+01-02 12:55:00.132   788   853 D EGL_emulation: app_time_stats: avg=9244.50ms min=114.98ms max=18374.01ms count=2
+01-02 12:55:00.146  2349  2369 D UiDevice: Waiting 4000ms for SearchCondition[hasObject=BySelector [TEXT='\QYour phone\E']].
+01-02 12:55:00.147  2349  2369 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+01-02 12:55:00.493   788   788 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-02 12:55:00.535  2349  2517 D EGL_emulation: app_time_stats: avg=36.00ms min=23.92ms max=58.63ms count=25
+01-02 12:55:01.554  2349  2517 D EGL_emulation: app_time_stats: avg=35.44ms min=19.55ms max=50.20ms count=26
+01-02 12:55:02.579  2349  2517 D EGL_emulation: app_time_stats: avg=36.68ms min=26.08ms max=58.45ms count=25
+01-02 12:55:03.628  2349  2517 D EGL_emulation: app_time_stats: avg=35.82ms min=24.16ms max=55.51ms count=26
+01-02 12:55:04.404  2349  2369 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYour phone\E'].
+01-02 12:55:04.631  2349  2517 D EGL_emulation: app_time_stats: avg=35.89ms min=23.91ms max=54.96ms count=25
+01-02 12:55:05.204  2349  2356 I amyou.app.debug: Background young concurrent copying GC freed 466676(15MB) AllocSpace objects, 0(0B) LOS objects, 48% free, 16MB/32MB, paused 72us,17us total 118.016ms
+01-02 12:55:05.636  2349  2517 D EGL_emulation: app_time_stats: avg=34.98ms min=24.95ms max=51.14ms count=25
+01-02 12:55:06.349  2349  2377 W Notification: Bubbles work best with icons of TYPE_URI or TYPE_URI_ADAPTIVE_BITMAP. In the future, using an icon of this type will be required.
+01-02 12:55:06.357  1360  1579 D androidtc: Initializing SystemTextClassifier, type = System
+01-02 12:55:06.557   501   501 D FlashNotifController: requestStartFlashNotification
+01-02 12:55:06.557   501   501 I FlashNotifController: startFlashNotification: type=1, tag=android
+01-02 12:55:06.557   501   501 D FlashNotifController: Flash notification is disabled
+01-02 12:55:06.571   788   852 D PeopleSpaceWidgetMgr: No app widget ids returned
+01-02 12:55:06.618   788   853 D EGL_emulation: app_time_stats: avg=3243.27ms min=449.17ms max=6037.37ms count=2
+01-02 12:55:06.632   447   447 D NuPlayerDriver: NuPlayerDriver(0x7666b50d4bd0) created, clientPid(788)
+01-02 12:55:06.642   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.media.omx@1.0::IOmx/default in either framework or device VINTF manifest.
+01-02 12:55:06.642   447   447 D MediaPlayerService: OMX service is not available
+01-02 12:55:06.644   788   852 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+01-02 12:55:06.650   447  4379 D GenericSource: FileSource remote
+01-02 12:55:06.652   788   852 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+01-02 12:55:06.668   501  3124 I MediaFocusControl: requestAudioFocus() from uid/pid 10117/788 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@4489b14 callingPack=com.android.systemui req=3 flags=0x0 sdk=34
+01-02 12:55:06.668   501  3124 I AudioService.FadeOutManager: unfadeOutUid() uid:10117
+01-02 12:55:06.689  2349  2517 D EGL_emulation: app_time_stats: avg=39.20ms min=27.60ms max=58.72ms count=24
+01-02 12:55:07.171   447  4378 I GenericSource: start
+01-02 12:55:07.204   447  4383 D CCodec  : allocate(c2.android.vorbis.decoder)
+01-02 12:55:07.205   788   788 D MediaRouter: onRestoreRoute() : route=RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+01-02 12:55:07.205   788   788 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+01-02 12:55:07.214   447  4383 I CCodec  : setting up 'default' as default (vendor) store
+01-02 12:55:07.217   447  4383 I CCodec  : Created component [c2.android.vorbis.decoder]
+01-02 12:55:07.222   447  4383 D CCodecConfig: read media type: audio/vorbis
+01-02 12:55:07.225   447  4383 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+01-02 12:55:07.225   447  4383 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+01-02 12:55:07.226   447  4383 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+01-02 12:55:07.226   447  4383 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+01-02 12:55:07.227   447  4383 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+01-02 12:55:07.227   447  4383 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+01-02 12:55:07.227   447  4383 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+01-02 12:55:07.228   447  4383 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+01-02 12:55:07.228   447  4383 D CCodecConfig: c2 config diff is Dict {
+01-02 12:55:07.228   447  4383 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+01-02 12:55:07.228   447  4383 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 32768
+01-02 12:55:07.228   447  4383 D CCodecConfig:   c2::u32 input.delay.value = 0
+01-02 12:55:07.228   447  4383 D CCodecConfig:   string input.media-type.value = "audio/vorbis"
+01-02 12:55:07.228   447  4383 D CCodecConfig:   string output.media-type.value = "audio/raw"
+01-02 12:55:07.228   447  4383 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+01-02 12:55:07.228   447  4383 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+01-02 12:55:07.228   447  4383 D CCodecConfig: }
+01-02 12:55:07.230   447  4383 D MediaCodec: flushMediametrics
+01-02 12:55:07.230   447  4383 D CCodec  : [c2.android.vorbis.decoder] buffers are bound to CCodec for this session
+01-02 12:55:07.230   447  4383 D CCodecConfig: no c2 equivalents for durationUs
+01-02 12:55:07.230   447  4383 D CCodecConfig: no c2 equivalents for csd-1
+01-02 12:55:07.230   447  4383 D CCodecConfig: no c2 equivalents for flags
+01-02 12:55:07.232   447  4383 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 70000
+01-02 12:55:07.234   447  4383 W Codec2Client: query -- param skipped: index = 1107298332.
+01-02 12:55:07.234   447  4383 D CCodec  : encoding statistics level = 0
+01-02 12:55:07.234   447  4383 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+01-02 12:55:07.234   447  4383 D CCodec  :   int32_t bitrate = 70000
+01-02 12:55:07.234   447  4383 D CCodec  :   int32_t channel-count = 1
+01-02 12:55:07.234   447  4383 D CCodec  :   int32_t max-input-size = 32768
+01-02 12:55:07.234   447  4383 D CCodec  :   string mime = "audio/vorbis"
+01-02 12:55:07.234   447  4383 D CCodec  :   int32_t sample-rate = 48000
+01-02 12:55:07.234   447  4383 D CCodec  : }
+01-02 12:55:07.234   447  4383 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+01-02 12:55:07.234   447  4383 D CCodec  :   int32_t channel-count = 1
+01-02 12:55:07.234   447  4383 D CCodec  :   string mime = "audio/raw"
+01-02 12:55:07.234   447  4383 D CCodec  :   int32_t sample-rate = 48000
+01-02 12:55:07.234   447  4383 D CCodec  :   int32_t channel-mask = 1
+01-02 12:55:07.234   447  4383 D CCodec  :   int32_t android._config-pcm-encoding = 2
+01-02 12:55:07.234   447  4383 D CCodec  : }
+01-02 12:55:07.235   447  4383 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+01-02 12:55:07.235   447  4383 I MediaCodec: MediaCodec will operate in async mode
+01-02 12:55:07.235   447  4382 D MediaCodec: keep callback message for reclaim
+01-02 12:55:07.255   447  4383 W Codec2Client: query -- param skipped: index = 1342179345.
+01-02 12:55:07.255   447  4383 W Codec2Client: query -- param skipped: index = 2415921170.
+01-02 12:55:07.257   459  3711 D BufferPoolAccessor2.0: bufferpool2 0x7a2af8176068 : 0(0 size) total buffers - 0(0 size) used buffers - 94/97 (recycle/alloc) - 3/96 (fetch/transfer)
+01-02 12:55:07.257   459  3711 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7a2af8176068 cached: 0/0M, 0/0% in use; allocs: 97, 97% recycled; transfers: 96, 97% unfetched
+01-02 12:55:07.257   447  4383 D CCodecBufferChannel: [c2.android.vorbis.decoder#31] Created input block pool with allocatorID 16 => poolID 38 - OK (0)
+01-02 12:55:07.257   447  2540 D BufferPoolAccessor2.0: bufferpool2 0x7666750d90c8 : 0(0 size) total buffers - 0(0 size) used buffers - 93/101 (recycle/alloc) - 8/198 (fetch/transfer)
+01-02 12:55:07.257   447  2540 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7666750d90c8 cached: 0/0M, 0/0% in use; allocs: 101, 92% recycled; transfers: 198, 96% unfetched
+01-02 12:55:07.257   447  4383 I CCodecBufferChannel: [c2.android.vorbis.decoder#31] Created output block pool with allocatorID 16 => poolID 46 - OK
+01-02 12:55:07.257   447  4383 D CCodecBufferChannel: [c2.android.vorbis.decoder#31] Configured output block pool ids 46 => OK
+01-02 12:55:07.258   459  4384 D SimpleC2Component: Using output block pool with poolID 46 => got 46 - 0
+01-02 12:55:07.277   383   563 D AudioFlinger: Client defaulted notificationFrames to 12512 for frameCount 25024
+01-02 12:55:07.281   383   563 D AF::TrackHandle: OpPlayAudio: track:76 usage:5 not muted
+01-02 12:55:07.288   383   563 D audioserver: FGS Logger Transaction failed
+01-02 12:55:07.289   383   563 D audioserver: -129
+01-02 12:55:07.293   447  4381 D AudioTrack: getTimestamp_l(36): device stall time corrected using current time 609710434652
+01-02 12:55:07.312   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(44)
+01-02 12:55:07.359   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(33)
+01-02 12:55:07.494   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(8)
+01-02 12:55:07.508  2349  2369 D UiDevice: Waiting 4000ms for SearchCondition[hasObject=BySelector [TEXT='allow']].
+01-02 12:55:07.508  2349  2369 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+01-02 12:55:07.671   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(3)
+01-02 12:55:07.716  2349  2517 D EGL_emulation: app_time_stats: avg=40.67ms min=26.76ms max=57.08ms count=24
+01-02 12:55:07.802   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(42)
+01-02 12:55:07.833   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(1)
+01-02 12:55:08.016   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(7)
+01-02 12:55:08.172   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(29)
+01-02 12:55:08.197   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(9)
+01-02 12:55:08.309   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(3)
+01-02 12:55:08.531   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(49)
+01-02 12:55:08.577   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(6)
+01-02 12:55:08.604   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(6)
+01-02 12:55:08.679   447  4381 D AudioTrack: stop(36): called with 82980 frames delivered
+01-02 12:55:08.739  2349  2517 D EGL_emulation: app_time_stats: avg=36.12ms min=18.07ms max=49.61ms count=26
+01-02 12:55:09.046   501  3422 I MediaFocusControl: abandonAudioFocus() from uid/pid 10117/788 clientId=android.media.AudioManager@4489b14
+01-02 12:55:09.048   788  4376 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+01-02 12:55:09.048   788  4376 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+01-02 12:55:09.048   447   482 D NuPlayerDriver: reset(0x7666b50d4bd0) at state 6
+01-02 12:55:09.059   447  4378 D NuPlayerDriver: notifyResetComplete(0x7666b50d4bd0)
+01-02 12:55:09.060   447  4383 D MediaCodec: flushMediametrics
+01-02 12:55:09.064   459   459 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+01-02 12:55:09.064   459   459 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+01-02 12:55:09.064   447  4386 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+01-02 12:55:09.070   447  4382 W AMessage: failed to post message as target looper for handler 0 is gone.
+01-02 12:55:09.126   383   488 D audioserver: FGS Logger Transaction failed
+01-02 12:55:09.126   383   488 D audioserver: -129
+01-02 12:55:09.139   383   488 D audioserver: FGS Logger Transaction failed
+01-02 12:55:09.139   383   488 D audioserver: -129
+01-02 12:55:09.748  2349  2517 D EGL_emulation: app_time_stats: avg=35.55ms min=23.83ms max=53.38ms count=25
+01-02 12:55:10.482   788   788 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-02 12:55:10.750  2349  2517 D EGL_emulation: app_time_stats: avg=34.43ms min=23.19ms max=48.36ms count=26
+01-02 12:55:11.193  2349  2369 D UiDevice: Searching for node with selector: BySelector [TEXT='allow'].
+01-02 12:55:11.750  2349  2517 D EGL_emulation: app_time_stats: avg=36.41ms min=25.72ms max=51.28ms count=25
+01-02 12:55:11.978   330  2544 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 8266624
+01-02 12:55:12.224  2349  2356 I amyou.app.debug: Background concurrent copying GC freed 514224(17MB) AllocSpace objects, 6(140KB) LOS objects, 50% free, 14MB/29MB, paused 28us,18us total 254.776ms
+01-02 12:55:12.288   459   786 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+01-02 12:55:12.288   447  2538 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+01-02 12:55:12.758  2349  2517 D EGL_emulation: app_time_stats: avg=38.19ms min=24.94ms max=57.52ms count=24
+01-02 12:55:13.695  2349  2369 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QMaterial Design\E']].
+01-02 12:55:13.696  2349  2369 D UiDevice: Searching for node with selector: BySelector [TEXT='\QMaterial Design\E'].
+01-02 12:55:13.768  2349  2517 D EGL_emulation: app_time_stats: avg=37.45ms min=24.74ms max=53.86ms count=25
+01-02 12:55:14.289   459   786 D BufferPoolAccessor2.0: bufferpool2 0x7a2af8176068 : 0(0 size) total buffers - 0(0 size) used buffers - 94/97 (recycle/alloc) - 3/96 (fetch/transfer)
+01-02 12:55:14.289   459   786 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+01-02 12:55:14.308   447  2538 D BufferPoolAccessor2.0: bufferpool2 0x7666750dca98 : 0(0 size) total buffers - 0(0 size) used buffers - 93/101 (recycle/alloc) - 8/198 (fetch/transfer)
+01-02 12:55:14.308   447  2538 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+01-02 12:55:14.772  2349  2517 D EGL_emulation: app_time_stats: avg=38.59ms min=25.15ms max=51.35ms count=24
+01-02 12:55:15.667  2349  2369 D UiDevice: Waiting 10000ms for SearchCondition[gone=BySelector [TEXT='reply']].
+01-02 12:55:15.668  2349  2369 D UiDevice: Searching for node with selector: BySelector [TEXT='reply'].
+01-02 12:55:15.776  2349  2517 D EGL_emulation: app_time_stats: avg=38.50ms min=26.39ms max=55.72ms count=24
+01-02 12:55:16.753  2349  2369 D UiDevice: Searching for node with selector: BySelector [TEXT='\QLina Park\E'].
+01-02 12:55:16.805  2349  2517 D EGL_emulation: app_time_stats: avg=38.10ms min=26.29ms max=54.08ms count=24
+01-02 12:55:17.807  2349  2517 D EGL_emulation: app_time_stats: avg=36.55ms min=23.95ms max=46.95ms count=25
+01-02 12:55:18.341  2349  2369 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QLina Park\E']].
+01-02 12:55:18.341  2349  2369 D UiDevice: Searching for node with selector: BySelector [TEXT='\QLina Park\E'].
+01-02 12:55:18.812  2349  2517 D EGL_emulation: app_time_stats: avg=36.98ms min=25.06ms max=59.52ms count=24
+01-02 12:55:19.206   788   852 I QuickAccessWalletTile: QAW service is unavailable, recreating the wallet client.
+01-02 12:55:19.748  2349  2369 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QLina Park\E'].
+01-02 12:55:19.834  2349  2517 D EGL_emulation: app_time_stats: avg=39.27ms min=22.19ms max=63.26ms count=24
+01-02 12:55:20.480   788   788 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-02 12:55:20.870  2349  2517 D EGL_emulation: app_time_stats: avg=36.64ms min=28.25ms max=53.67ms count=25
+01-02 12:55:21.687  2349  2369 D UiObject2: Clicking on (337, 1428).
+01-02 12:55:21.689  2349  2369 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@7f4a6; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(243, 1397 - 432, 1460); boundsInWindow: Rect(243, 1397 - 432, 1460); packageName: com.telegramyou.app.debug; className: android.widget.TextView; text: Lina Park; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+01-02 12:55:21.767  4301  4301 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=337.0, y[0]=1428.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=624107, downTime=624106, deviceId=-1, source=0x1002, displayId=0, eventId=-979081608 }
+01-02 12:55:21.767  4301  4301 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=337.0, y[0]=1428.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=624167, downTime=624106, deviceId=-1, source=0x1002, displayId=0, eventId=-116326630 }
+01-02 12:55:21.781  2349  2369 W GestureController: Gestures took longer than expected (91ms >> 16ms), device might be in a busy state.
+01-02 12:55:21.784  2349  2369 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [DESC='\QUnread reactions\E']].
+01-02 12:55:21.784  2349  2369 D UiDevice: Searching for node with selector: BySelector [DESC='\QUnread reactions\E'].
+01-02 12:55:21.788   383   563 D audioserver: FGS Logger Transaction failed
+01-02 12:55:21.788   383   563 D audioserver: -129
+01-02 12:55:21.841   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(33)
+01-02 12:55:21.898  2349  2517 D EGL_emulation: app_time_stats: avg=37.97ms min=21.76ms max=52.39ms count=25
+01-02 12:55:21.925  2349  2355 I amyou.app.debug: Method exceeds compiler instruction limit: 21725 in void com.telegramyou.app.ui.chat.ChatScreenKt.ChatScreen(com.telegramyou.app.ui.chat.ChatUiState, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function4, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function4, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, com.telegramyou.app.music.NowPlaying, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.F
+01-02 12:55:21.952   383   488 D audioserver: FGS Logger Transaction failed
+01-02 12:55:21.952   383   488 D audioserver: -129
+01-02 12:55:22.031  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@7d50b; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 1080, 2400); boundsInWindow: Rect(0, 0 - 1080, 2400); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+01-02 12:55:22.032  2349  2369 W ByMatcher: Skipping null child (0 of 1)
+01-02 12:55:22.126  2349  2349 I ExoPlayerImpl: Init bedca36 [AndroidXMedia3/1.11.2] [emu64x, Android SDK built for x86_64, unknown, 34]
+01-02 12:55:22.137  2349  2349 I ExoPlayerImpl: Init 810dd60 [AndroidXMedia3/1.11.2] [emu64x, Android SDK built for x86_64, unknown, 34]
+01-02 12:55:22.139  2349  4389 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+01-02 12:55:22.158  2349  4392 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+01-02 12:55:22.159  2349  4392 E EGL_emulation: tid 4392: eglQueryContext(2146): error 0x3004 (EGL_BAD_ATTRIBUTE)
+01-02 12:55:22.159  2349  4389 I DMCodecAdapterFactory: Creating an asynchronous MediaCodec adapter for track type video
+01-02 12:55:22.161  2349  4394 D CCodec  : allocate(c2.goldfish.h264.decoder)
+01-02 12:55:22.161  2349  4394 I CCodec  : setting up 'default' as default (vendor) store
+01-02 12:55:22.162   337  1130 I GoldfishComponentStore: in init
+01-02 12:55:22.162   337  1130 I GoldfishComponentStore: loading dll of path libcodec2_goldfish_avcdec.so
+01-02 12:55:22.162   337  1130 I GoldfishComponentStore: Create()
+01-02 12:55:22.162   337  1130 I GoldfishComponentStore: created interface
+01-02 12:55:22.162   337  1130 I GoldfishComponentStore: created component
+01-02 12:55:22.163  2349  4394 I CCodec  : Created component [c2.goldfish.h264.decoder]
+01-02 12:55:22.163  2349  4394 D CCodecConfig: read media type: video/avc
+01-02 12:55:22.164  2349  4394 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+01-02 12:55:22.164  2349  4394 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+01-02 12:55:22.164  2349  4394 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+01-02 12:55:22.164  2349  4394 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+01-02 12:55:22.165  2349  4394 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+01-02 12:55:22.165  2349  4394 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+01-02 12:55:22.165  2349  4394 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+01-02 12:55:22.166  2349  4394 D ReflectedParamUpdater: ignored struct field coded.color-format.locations
+01-02 12:55:22.166  2349  4394 D CCodecConfig: ignoring local param raw.size (0xd2001800) as it is already supported
+01-02 12:55:22.166  2349  4394 D CCodecConfig: ignoring local param default.color (0x5200180b) as it is already supported
+01-02 12:55:22.167  2349  4394 D ReflectedParamUpdater: ignored struct field raw.hdr-static-info.mastering
+01-02 12:55:22.167  2349  4391 I Surface : Surface::setFrameRate is deprecated, setFrameRate hint is dropped as destination is not SurfaceFlinger
+01-02 12:55:22.167  2349  4394 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+01-02 12:55:22.167  2349  4394 D CCodecConfig: c2 config diff is Dict {
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::u32 coded.pl.level = 20496
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::u32 coded.pl.profile = 20481
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::u32 coded.vui.color.matrix = 0
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::u32 coded.vui.color.primaries = 0
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::u32 coded.vui.color.range = 2
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::u32 coded.vui.color.transfer = 0
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::u32 default.color.matrix = 0
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::u32 default.color.primaries = 0
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::u32 default.color.range = 0
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::u32 default.color.transfer = 0
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 6291456
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::u32 input.delay.value = 0
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   string input.media-type.value = "video/avc"
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::u32 output.delay.value = 8
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   string output.media-type.value = "video/raw"
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::u32 raw.color.matrix = 0
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::u32 raw.color.primaries = 0
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::u32 raw.color.range = 2
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::u32 raw.color.transfer = 0
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::u32 raw.max-size.height = 240
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::u32 raw.max-size.width = 320
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::u32 raw.pixel-format.value = 35
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::i32 raw.rotation.flip = 0
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::i32 raw.rotation.value = 0
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::u32 raw.sar.height = 1
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::u32 raw.sar.width = 1
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::u32 raw.size.height = 240
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2::u32 raw.size.width = 320
+01-02 12:55:22.167  2349  4394 D CCodecConfig:   c2:
+01-02 12:55:22.168  2349  4394 W ColorUtils: expected specified color aspects (2:0:0:0)
+01-02 12:55:22.177  2349  2369 D UiDevice: Searching for node with selector: BySelector [DESC='\QUnread reactions\E'].
+01-02 12:55:22.177  2349  4393 I MediaCodec: MediaCodec will operate in async mode
+01-02 12:55:22.177  2349  4393 D MediaCodec: flushMediametrics
+01-02 12:55:22.177  2349  4393 D SurfaceUtils: connecting to surface 0x7eec7988a4a0, reason connectToSurface
+01-02 12:55:22.177  2349  4393 I MediaCodec: [c2.goldfish.h264.decoder] setting surface generation to 2405380
+01-02 12:55:22.177  2349  4393 D SurfaceUtils: disconnecting from surface 0x7eec7988a4a0, reason connectToSurface(reconnect)
+01-02 12:55:22.177  2349  4393 D SurfaceUtils: connecting to surface 0x7eec7988a4a0, reason connectToSurface(reconnect)
+01-02 12:55:22.177  2349  4394 D CCodec  : [c2.goldfish.h264.decoder] buffers are bound to CCodec for this session
+01-02 12:55:22.177  2349  4394 D CCodecConfig: no c2 equivalents for log-session-id
+01-02 12:55:22.177  2349  4394 D CCodecConfig: no c2 equivalents for csd-1
+01-02 12:55:22.177  2349  4394 D CCodecConfig: no c2 equivalents for native-window
+01-02 12:55:22.177  2349  4394 D CCodecConfig: no c2 equivalents for flags
+01-02 12:55:22.178  2349  4394 D CCodecConfig: config failed => CORRUPTED
+01-02 12:55:22.178  2349  4394 D CCodecConfig: c2 config diff is   c2::u32 raw.max-size.width = 360
+01-02 12:55:22.178  2349  4394 D CCodecConfig:   c2::u32 raw.size.height = 202
+01-02 12:55:22.178  2349  4394 D CCodecConfig:   c2::u32 raw.size.width = 360
+01-02 12:55:22.178  2349  4394 W Codec2Client: query -- param skipped: index = 1107298332.
+01-02 12:55:22.178  2349  4394 D CCodec  : client requested max input size 5127, which is smaller than what component recommended (6291456); overriding with component recommendation.
+01-02 12:55:22.178  2349  4394 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+01-02 12:55:22.178  2349  4394 D CCodec  : encoding statistics level = 0
+01-02 12:55:22.178  2349  4394 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+01-02 12:55:22.178  2349  4394 D CCodec  :   int32_t height = 202
+01-02 12:55:22.178  2349  4394 D CCodec  :   int32_t level = 65536
+01-02 12:55:22.178  2349  4394 D CCodec  :   int32_t max-input-size = 6291456
+01-02 12:55:22.178  2349  4394 D CCodec  :   string mime = "video/avc"
+01-02 12:55:22.178  2349  4394 D CCodec  :   int32_t profile = 65536
+01-02 12:55:22.178  2349  4394 D CCodec  :   int32_t width = 360
+01-02 12:55:22.178  2349  4394 D CCodec  :   Rect crop(0, 0, 359, 201)
+01-02 12:55:22.178  2349  4394 D CCodec  : }
+01-02 12:55:22.178  2349  4394 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+01-02 12:55:22.178  2349  4394 D CCodec  :   int32_t android._color-format = 2135033992
+01-02 12:55:22.178  2349  4394 D CCodec  :   int32_t android._video-scaling = 1
+01-02 12:55:22.178  2349  4394 D CCodec  :   int32_t rotation-degrees = 0
+01-02 12:55:22.178  2349  4394 D CCodec  :   int32_t color-standard = 4
+01-02 12:55:22.178  2349  4394 D CCodec  :   int32_t color-range = 2
+01-02 12:55:22.178  2349  4394 D CCodec  :   int32_t color-transfer = 3
+01-02 12:55:22.178  2349  4394 D CCodec  :   int32_t sar-height = 1
+01-02 12:55:22.178  2349  4394 D CCodec  :   int32_t sar-width = 1
+01-02 12:55:22.178  2349  4394 D CCodec  :   Rect crop(0, 0, 359, 201)
+01-02 12:55:22.178  2349  4394 D CCodec  :   int32_t width = 360
+01-02 12:55:22.178  2349  4394 D CCodec  :   int32_t height = 202
+01-02 12:55:22.178  2349  4394 D CCodec  :   int32_t max-height = 240
+01-02 12:55:22.178  2349  4394 D CCodec  :   int32_t max-width = 360
+01-02 12:55:22.178  2349  4394 D CCodec  :   string mime = "video/raw"
+01-02 12:55:22.178  2349  4394 D CCodec  :   int32_t android._dataspace = 259
+01-02 12:55:22.178  2349  4394 D CCodec  :   int32_t color-format = 2130708361
+01-02 12:55:22.178  2349  4394 D CCodec  : }
+01-02 12:55:22.178  2349  4394 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+01-02 12:55:22.205  2349  4389 D MediaCodec: keep callback message for reclaim
+01-02 12:55:22.205   337  4396 D C2GoldfishAvcDec: calling onInit
+01-02 12:55:22.205  2349  4394 W Codec2Client: query -- param skipped: index = 1342179345.
+01-02 12:55:22.205  2349  4394 W Codec2Client: query -- param skipped: index = 2415921170.
+01-02 12:55:22.205  2349  4394 W Codec2Client: query -- param skipped: index = 1610614798.
+01-02 12:55:22.205  2349  4394 W Codec2Client: query -- param skipped: index = 2684356609.
+01-02 12:55:22.206   459   459 D BufferPoolAccessor2.0: bufferpool2 0x7a2af8179ed8 : 0(0 size) total buffers - 0(0 size) used buffers - 76/81 (recycle/alloc) - 5/81 (fetch/transfer)
+01-02 12:55:22.206   459   459 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7a2af8179ed8 cached: 0/0M, 0/0% in use; allocs: 81, 94% recycled; transfers: 81, 94% unfetched
+01-02 12:55:22.206  2349  4394 D CCodecBufferChannel: [c2.goldfish.h264.decoder#343] Created input block pool with allocatorID 16 => poolID 19 - OK (0)
+01-02 12:55:22.206  2349  4394 D CCodecBufferChannel: [c2.goldfish.h264.decoder#343] Query output surface allocator returned 0 params => BAD_INDEX (6)
+01-02 12:55:22.206  2349  4394 I CCodecBufferChannel: [c2.goldfish.h264.decoder#343] Created output block pool with allocatorID 18 => poolID 18 - OK
+01-02 12:55:22.206  2349  4394 D CCodecBufferChannel: [c2.goldfish.h264.decoder#343] Configured output block pool ids 18 => OK
+01-02 12:55:22.206  2349  4394 D Codec2-OutputBufferQueue: remote graphic buffer migration 0/0
+01-02 12:55:22.206  2349  4394 D Codec2Client: setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+01-02 12:55:22.206  2349  4394 D Codec2Client: setOutputSurface -- generation=2405380 consumer usage=0x900
+01-02 12:55:22.223   501  1403 W AppSearchIcing: icing-search-engine.cc:283: Error: 5, Message: Failed to find DocumentId by key: android$com.telegramyou.app.debug/com.telegramyou.app.debug, chat_2;Key not found 5094479131869706515 in DynamicTrieKeyMapper /data/system_ce/0/appsearch/icing/document_dir/key_mapper_dir/key_mapper.
+01-02 12:55:22.229   337   371 D C2BqBuffer: local generation change 2405380 , bqId: 10088878178328 migrated buffers # 0
+01-02 12:55:22.229  2349  4394 D Codec2Client: Surface configure completed
+01-02 12:55:22.230   447   482 W ResourceManagerService: Ignoring request to add new resource entry with value <= 0
+01-02 12:55:22.230  2349  2919 D BufferPoolAccessor2.0: bufferpool2 0x7eed5987b948 : 0(0 size) total buffers - 0(0 size) used buffers - 91/96 (recycle/alloc) - 6/91 (fetch/transfer)
+01-02 12:55:22.231  2349  2919 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7eed5987b948 cached: 0/0M, 0/0% in use; allocs: 96, 95% recycled; transfers: 91, 93% unfetched
+01-02 12:55:22.232   337  4396 D SimpleC2Component: Using output block pool with poolID 18 => got 18 - 0
+01-02 12:55:22.232  2349  4389 I DMCodecAdapterFactory: Creating an asynchronous MediaCodec adapter for track type audio
+01-02 12:55:22.245  2349  4391 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+01-02 12:55:22.252  2349  4391 I DMCodecAdapterFactory: Creating an asynchronous MediaCodec adapter for track type video
+01-02 12:55:22.265  2349  4399 D CCodec  : allocate(c2.android.aac.decoder)
+01-02 12:55:22.266  2349  4399 I CCodec  : setting up 'default' as default (vendor) store
+01-02 12:55:22.267  2349  4399 I CCodec  : Created component [c2.android.aac.decoder]
+01-02 12:55:22.267  2349  4399 D CCodecConfig: read media type: audio/mp4a-latm
+01-02 12:55:22.268  2349  4399 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+01-02 12:55:22.269  2349  4402 D CCodec  : allocate(c2.goldfish.h264.decoder)
+01-02 12:55:22.269  2349  4399 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+01-02 12:55:22.269  2349  4399 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+01-02 12:55:22.269  2349  4399 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+01-02 12:55:22.269  2349  4399 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+01-02 12:55:22.269  2349  4399 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+01-02 12:55:22.269  2349  4399 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+01-02 12:55:22.270  2349  4402 I CCodec  : setting up 'default' as default (vendor) store
+01-02 12:55:22.270  2349  4399 I CCodecConfig: query failed after returning 20 values (BAD_INDEX)
+01-02 12:55:22.270  2349  4399 D CCodecConfig: c2 config diff is Dict {
+01-02 12:55:22.270  2349  4399 D CCodecConfig:   c2::u32 coded.aac-packaging.value = 0
+01-02 12:55:22.270  2349  4399 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+01-02 12:55:22.270  2349  4399 D CCodecConfig:   c2::u32 coded.pl.level = 0
+01-02 12:55:22.270  2349  4399 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
+01-02 12:55:22.270  2349  4399 D CCodecConfig:   c2::i32 coding.drc.album-mode.value = 0
+01-02 12:55:22.270  2349  4399 D CCodecConfig:   c2::float coding.drc.attenuation-factor.value = 1
+01-02 12:55:22.270  2349  4399 D CCodecConfig:   c2::float coding.drc.boost-factor.value = 1
+01-02 12:55:22.270  2349  4399 D CCodecConfig:   c2::i32 coding.drc.compression-mode.value = 3
+01-02 12:55:22.270  2349  4399 D CCodecConfig:   c2::i32 coding.drc.effect-type.value = 3
+01-02 12:55:22.270  2349  4399 D CCodecConfig:   c2::float coding.drc.encoded-level.value = 0.25
+01-02 12:55:22.270  2349  4399 D CCodecConfig:   c2::float coding.drc.reference-level.value = -16
+01-02 12:55:22.270  2349  4399 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+01-02 12:55:22.270  2349  4399 D CCodecConfig:   c2::u32 input.delay.value = 0
+01-02 12:55:22.270  2349  4399 D CCodecConfig:   string input.media-type.value = "audio/mp4a-latm"
+01-02 12:55:22.270  2349  4399 D CCodecConfig:   c2::u32 output.delay.value = 2
+01-02 12:55:22.270  2349  4399 D CCodecConfig:   c2::float output.drc.output-loudness.value = 0.25
+01-02 12:55:22.270  2349  4399 D CCodecConfig:   string output.media-type.value = "audio/raw"
+01-02 12:55:22.270  2349  4399 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+01-02 12:55:22.270  2349  4399 D CCodecConfig:   c2::u32 raw.channel-mask.value = 0
+01-02 12:55:22.270  2349  4399 D CCodecConfig:   c2::u32 raw.max-channel-count.value = 8
+01-02 12:55:22.270  2349  4399 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+01-02 12:55:22.270  2349  4399 D CCodecConfig: }
+01-02 12:55:22.270   337  4403 I GoldfishComponentStore: created component
+01-02 12:55:22.270  2349  4402 I CCodec  : Created component [c2.goldfish.h264.decoder]
+01-02 12:55:22.271  2349  4402 D CCodecConfig: read media type: video/avc
+01-02 12:55:22.272  2349  4402 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+01-02 12:55:22.272  2349  4402 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+01-02 12:55:22.272  2349  4402 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+01-02 12:55:22.272  2349  4402 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+01-02 12:55:22.273  2349  4402 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+01-02 12:55:22.273  2349  4402 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+01-02 12:55:22.273  2349  4402 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+01-02 12:55:22.276  2349  4402 D ReflectedParamUpdater: ignored struct field coded.color-format.locations
+01-02 12:55:22.276  2349  4402 D CCodecConfig: ignoring local param raw.size (0xd2001800) as it is already supported
+01-02 12:55:22.276  2349  4402 D CCodecConfig: ignoring local param default.color (0x5200180b) as it is already supported
+01-02 12:55:22.276  2349  4402 D ReflectedParamUpdater: ignored struct field raw.hdr-static-info.mastering
+01-02 12:55:22.277  2349  4402 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+01-02 12:55:22.277  2349  4402 D CCodecConfig: c2 config diff is Dict {
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::u32 coded.pl.level = 20496
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::u32 coded.pl.profile = 20481
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::u32 coded.vui.color.matrix = 0
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::u32 coded.vui.color.primaries = 0
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::u32 coded.vui.color.range = 2
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::u32 coded.vui.color.transfer = 0
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::u32 default.color.matrix = 0
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::u32 default.color.primaries = 0
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::u32 default.color.range = 0
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::u32 default.color.transfer = 0
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 6291456
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::u32 input.delay.value = 0
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   string input.media-type.value = "video/avc"
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::u32 output.delay.value = 8
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   string output.media-type.value = "video/raw"
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::u32 raw.color.matrix = 0
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::u32 raw.color.primaries = 0
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::u32 raw.color.range = 2
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::u32 raw.color.transfer = 0
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::u32 raw.max-size.height = 240
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::u32 raw.max-size.width = 320
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::u32 raw.pixel-format.value = 35
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::i32 raw.rotation.flip = 0
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::i32 raw.rotation.value = 0
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::u32 raw.sar.height = 1
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::u32 raw.sar.width = 1
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::u32 raw.size.height = 240
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2::u32 raw.size.width = 320
+01-02 12:55:22.277  2349  4402 D CCodecConfig:   c2:
+01-02 12:55:22.277  2349  4402 W ColorUtils: expected specified color aspects (2:0:0:0)
+01-02 12:55:22.281  2349  4399 I MediaCodec: MediaCodec will operate in async mode
+01-02 12:55:22.282  2349  4399 D MediaCodec: flushMediametrics
+01-02 12:55:22.282  2349  4399 D CCodec  : [c2.android.aac.decoder] buffers are bound to CCodec for this session
+01-02 12:55:22.282  2349  4399 D CCodecConfig: no c2 equivalents for log-session-id
+01-02 12:55:22.282  2349  4399 D CCodecConfig: no c2 equivalents for flags
+01-02 12:55:22.282  2349  4399 D CCodecConfig: config failed => CORRUPTED
+01-02 12:55:22.282  2349  4401 I MediaCodec: MediaCodec will operate in async mode
+01-02 12:55:22.283  2349  4399 W Codec2Client: query -- param skipped: index = 1107298332.
+01-02 12:55:22.283  2349  4399 D CCodec  : client requested max input size 184, which is smaller than what component recommended (8192); overriding with component recommendation.
+01-02 12:55:22.283  2349  4399 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+01-02 12:55:22.283  2349  4399 D CCodec  : encoding statistics level = 0
+01-02 12:55:22.283  2349  4399 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t aac-drc-album-mode = 0
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t aac-drc-boost-level = 127
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t aac-drc-cut-level = 127
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t aac-drc-effect-type = 3
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t aac-encoded-target-level = -1
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t aac-max-output-channel_count = 8
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t aac-target-ref-level = 64
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t bitrate = 64000
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t channel-count = 1
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t channel-mask = 0
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t level = 0
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t max-input-size = 8192
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t max-output-channel-count = 8
+01-02 12:55:22.283  2349  4399 D CCodec  :   string mime = "audio/mp4a-latm"
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t profile = 2
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t sample-rate = 44100
+01-02 12:55:22.283  2349  4399 D CCodec  : }
+01-02 12:55:22.283  2349  4399 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t aac-drc-album-mode = 0
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t aac-drc-boost-level = 127
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t aac-drc-cut-level = 127
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t aac-drc-effect-type = 3
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t aac-drc-output-loudness = -1
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t aac-encoded-target-level = -1
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t aac-max-output-channel_count = 8
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t aac-target-ref-level = 64
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t channel-count = 1
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t channel-mask = 0
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t max-output-channel-count = 8
+01-02 12:55:22.283  2349  4399 D CCodec  :   string mime = "audio/raw"
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t sample-rate = 44100
+01-02 12:55:22.283  2349  4399 D CCodec  :   int32_t android._config-pcm-encoding = 2
+01-02 12:55:22.283  2349  4399 D CCodec  : }
+01-02 12:55:22.283  2349  4401 D MediaCodec: flushMediametrics
+01-02 12:55:22.283  2349  4399 I CCodecConfig: query failed after returning 20 values (BAD_INDEX)
+01-02 12:55:22.283  2349  4401 D SurfaceUtils: connecting to surface 0x7eec79897100, reason connectToSurface
+01-02 12:55:22.283  2349  4389 D MediaCodec: keep callback message for reclaim
+01-02 12:55:22.283  2349  4401 I MediaCodec: [c2.goldfish.h264.decoder] setting surface generation to 2405381
+01-02 12:55:22.284  2349  4401 D SurfaceUtils: disconnecting from surface 0x7eec79897100, reason connectToSurface(reconnect)
+01-02 12:55:22.284  2349  4401 D SurfaceUtils: connecting to surface 0x7eec79897100, reason connectToSurface(reconnect)
+01-02 12:55:22.284  2349  4399 W Codec2Client: query -- param skipped: index = 1342179345.
+01-02 12:55:22.284  2349  4399 W Codec2Client: query -- param skipped: index = 2415921170.
+01-02 12:55:22.284  2349  4399 W Codec2Client: query -- param skipped: index = 1610614798.
+01-02 12:55:22.284  2349  4399 D CCodecBufferChannel: [c2.android.aac.decoder#40] Created input block pool with allocatorID 16 => poolID 20 - OK (0)
+01-02 12:55:22.284  2349  4402 D CCodec  : [c2.goldfish.h264.decoder] buffers are bound to CCodec for this session
+01-02 12:55:22.284  2349  4402 D CCodecConfig: no c2 equivalents for log-session-id
+01-02 12:55:22.284  2349  4402 D CCodecConfig: no c2 equivalents for csd-1
+01-02 12:55:22.284  2349  4402 D CCodecConfig: no c2 equivalents for native-window
+01-02 12:55:22.284  2349  4402 D CCodecConfig: no c2 equivalents for flags
+01-02 12:55:22.285  2349  4402 D CCodecConfig: config failed => CORRUPTED
+01-02 12:55:22.285  2349  4402 D CCodecConfig: c2 config diff is   c2::u32 raw.max-size.width = 360
+01-02 12:55:22.285  2349  4402 D CCodecConfig:   c2::u32 raw.size.height = 202
+01-02 12:55:22.285  2349  4402 D CCodecConfig:   c2::u32 raw.size.width = 360
+01-02 12:55:22.285  2349  4402 W Codec2Client: query -- param skipped: index = 1107298332.
+01-02 12:55:22.285  2349  4402 D CCodec  : client requested max input size 5127, which is smaller than what component recommended (6291456); overriding with component recommendation.
+01-02 12:55:22.285  2349  4402 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+01-02 12:55:22.285  2349  4402 D CCodec  : encoding statistics level = 0
+01-02 12:55:22.285  2349  4402 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+01-02 12:55:22.285  2349  4402 D CCodec  :   int32_t height = 202
+01-02 12:55:22.285  2349  4402 D CCodec  :   int32_t level = 65536
+01-02 12:55:22.285  2349  4402 D CCodec  :   int32_t max-input-size = 6291456
+01-02 12:55:22.285  2349  4402 D CCodec  :   string mime = "video/avc"
+01-02 12:55:22.285  2349  4402 D CCodec  :   int32_t profile = 65536
+01-02 12:55:22.285  2349  4402 D CCodec  :   int32_t width = 360
+01-02 12:55:22.285  2349  4402 D CCodec  :   Rect crop(0, 0, 359, 201)
+01-02 12:55:22.285  2349  4402 D CCodec  : }
+01-02 12:55:22.285  2349  4402 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+01-02 12:55:22.285  2349  4402 D CCodec  :   int32_t android._color-format = 2135033992
+01-02 12:55:22.285  2349  4402 D CCodec  :   int32_t android._video-scaling = 1
+01-02 12:55:22.285  2349  4402 D CCodec  :   int32_t rotation-degrees = 0
+01-02 12:55:22.285  2349  4402 D CCodec  :   int32_t color-standard = 4
+01-02 12:55:22.285  2349  4402 D CCodec  :   int32_t color-range = 2
+01-02 12:55:22.285  2349  4402 D CCodec  :   int32_t color-transfer = 3
+01-02 12:55:22.285  2349  4402 D CCodec  :   int32_t sar-height = 1
+01-02 12:55:22.285  2349  4402 D CCodec  :   int32_t sar-width = 1
+01-02 12:55:22.285  2349  4402 D CCodec  :   Rect crop(0, 0, 359, 201)
+01-02 12:55:22.285  2349  4402 D CCodec  :   int32_t width = 360
+01-02 12:55:22.285  2349  4402 D CCodec  :   int32_t height = 202
+01-02 12:55:22.285  2349  4402 D CCodec  :   int32_t max-height = 240
+01-02 12:55:22.285  2349  4402 D CCodec  :   int32_t max-width = 360
+01-02 12:55:22.285  2349  4402 D CCodec  :   string mime = "video/raw"
+01-02 12:55:22.285  2349  4402 D CCodec  :   int32_t android._dataspace = 259
+01-02 12:55:22.285  2349  4402 D CCodec  :   int32_t color-format = 2130708361
+01-02 12:55:22.285  2349  4402 D CCodec  : }
+01-02 12:55:22.286   447  2529 D BufferPoolAccessor2.0: bufferpool2 0x7666750dca98 : 0(0 size) total buffers - 0(0 size) used buffers - 93/101 (recycle/alloc) - 8/198 (fetch/transfer)
+01-02 12:55:22.286   447  2529 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7666750dca98 cached: 0/0M, 0/0% in use; allocs: 101, 92% recycled; transfers: 198, 96% unfetched
+01-02 12:55:22.286  2349  4402 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+01-02 12:55:22.286  2349  4399 I CCodecBufferChannel: [c2.android.aac.decoder#40] Created output block pool with allocatorID 16 => poolID 47 - OK
+01-02 12:55:22.286  2349  4399 D CCodecBufferChannel: [c2.android.aac.decoder#40] Configured output block pool ids 47 => OK
+01-02 12:55:22.287  2349  4391 D MediaCodec: keep callback message for reclaim
+01-02 12:55:22.288   337  4405 D C2GoldfishAvcDec: calling onInit
+01-02 12:55:22.299   459  4404 D SimpleC2Component: Using output block pool with poolID 47 => got 47 - 0
+01-02 12:55:22.302  2349  4389 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+01-02 12:55:22.307  2349  4389 I Surface : Surface::setFrameRate is deprecated, setFrameRate hint is dropped as destination is not SurfaceFlinger
+01-02 12:55:22.339  2349  4394 D CCodecConfig: c2 config diff is   c2::u32 raw.crop.height = 202
+01-02 12:55:22.339  2349  4394 D CCodecConfig:   c2::u32 raw.crop.left = 0
+01-02 12:55:22.339  2349  4394 D CCodecConfig:   c2::u32 raw.crop.top = 0
+01-02 12:55:22.339  2349  4394 D CCodecConfig:   c2::u32 raw.crop.width = 360
+01-02 12:55:22.341  2349  4402 W Codec2Client: query -- param skipped: index = 1342179345.
+01-02 12:55:22.341  2349  4402 W Codec2Client: query -- param skipped: index = 2415921170.
+01-02 12:55:22.341  2349  4402 W Codec2Client: query -- param skipped: index = 1610614798.
+01-02 12:55:22.341  2349  4402 W Codec2Client: query -- param skipped: index = 2684356609.
+01-02 12:55:22.341  2349  4402 D CCodecBufferChannel: [c2.goldfish.h264.decoder#919] Created input block pool with allocatorID 16 => poolID 21 - OK (0)
+01-02 12:55:22.341  2349  4402 D CCodecBufferChannel: [c2.goldfish.h264.decoder#919] Query output surface allocator returned 0 params => BAD_INDEX (6)
+01-02 12:55:22.341  2349  4402 I CCodecBufferChannel: [c2.goldfish.h264.decoder#919] Created output block pool with allocatorID 18 => poolID 19 - OK
+01-02 12:55:22.341  2349  4402 D CCodecBufferChannel: [c2.goldfish.h264.decoder#919] Configured output block pool ids 19 => OK
+01-02 12:55:22.341  2349  4402 D Codec2-OutputBufferQueue: remote graphic buffer migration 0/0
+01-02 12:55:22.341  2349  4402 D Codec2Client: setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+01-02 12:55:22.341  2349  4402 D Codec2Client: setOutputSurface -- generation=2405381 consumer usage=0x900
+01-02 12:55:22.342   337   337 D C2BqBuffer: local generation change 2405381 , bqId: 10088878178330 migrated buffers # 0
+01-02 12:55:22.342  2349  4402 D Codec2Client: Surface configure completed
+01-02 12:55:22.343  2349  4393 D SurfaceUtils: connecting to surface 0x7eec7987b630, reason connectToSurface
+01-02 12:55:22.343  2349  4393 I MediaCodec: [c2.goldfish.h264.decoder] setting surface generation to 2405382
+01-02 12:55:22.343  2349  4393 D SurfaceUtils: disconnecting from surface 0x7eec7987b630, reason connectToSurface(reconnect)
+01-02 12:55:22.343  2349  4393 D SurfaceUtils: connecting to surface 0x7eec7987b630, reason connectToSurface(reconnect)
+01-02 12:55:22.343  2349  4393 D Codec2-OutputBufferQueue: remote graphic buffer migration 1/1
+01-02 12:55:22.343  2349  4393 D Codec2Client: setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+01-02 12:55:22.343  2349  4393 D Codec2Client: setOutputSurface -- generation=2405382 consumer usage=0x900
+01-02 12:55:22.344   337   337 D C2BqBuffer: local generation change 2405382 , bqId: 10088878178329 migrated buffers # 0
+01-02 12:55:22.344  2349  4393 D Codec2Client: Surface configure completed
+01-02 12:55:22.344  2349  4393 D SurfaceUtils: disconnecting from surface 0x7eec7988a4a0, reason disconnectFromSurface
+01-02 12:55:22.352   447   482 W ResourceManagerService: Ignoring request to add new resource entry with value <= 0
+01-02 12:55:22.366   459  4404 I C2SoftAacDec: Reconfiguring decoder: 0->44100 Hz, 0->1 channels
+01-02 12:55:22.413  2349  4399 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-mask.value = 4
+01-02 12:55:22.413  2349  4399 D CCodecBuffers: [c2.android.aac.decoder#40:Output[N]] popFromStashAndRegister: at 1000000000000us, output format changed to AMessage(what = 0x00000000) = {
+01-02 12:55:22.413  2349  4399 D CCodecBuffers:   int32_t aac-drc-album-mode = 0
+01-02 12:55:22.413  2349  4399 D CCodecBuffers:   int32_t aac-drc-boost-level = 127
+01-02 12:55:22.413  2349  4399 D CCodecBuffers:   int32_t aac-drc-cut-level = 127
+01-02 12:55:22.413  2349  4399 D CCodecBuffers:   int32_t aac-drc-effect-type = 3
+01-02 12:55:22.413  2349  4399 D CCodecBuffers:   int32_t aac-drc-output-loudness = -1
+01-02 12:55:22.413  2349  4399 D CCodecBuffers:   int32_t aac-encoded-target-level = -1
+01-02 12:55:22.413  2349  4399 D CCodecBuffers:   int32_t aac-max-output-channel_count = 8
+01-02 12:55:22.413  2349  4399 D CCodecBuffers:   int32_t aac-target-ref-level = 64
+01-02 12:55:22.413  2349  4399 D CCodecBuffers:   int32_t channel-count = 1
+01-02 12:55:22.413  2349  4399 D CCodecBuffers:   int32_t channel-mask = 4
+01-02 12:55:22.413  2349  4399 D CCodecBuffers:   int32_t max-output-channel-count = 8
+01-02 12:55:22.413  2349  4399 D CCodecBuffers:   string mime = "audio/raw"
+01-02 12:55:22.413  2349  4399 D CCodecBuffers:   int32_t sample-rate = 44100
+01-02 12:55:22.413  2349  4399 D CCodecBuffers:   int32_t android._config-pcm-encoding = 2
+01-02 12:55:22.413  2349  4399 D CCodecBuffers: }
+01-02 12:55:22.415   383  1452 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+01-02 12:55:22.415   383  1452 D AudioFlinger: Client defaulted notificationFrames to 11025 for frameCount 22050
+01-02 12:55:22.431   337  4405 D SimpleC2Component: Using output block pool with poolID 19 => got 19 - 0
+01-02 12:55:22.432   383  1452 D AF::TrackHandle: OpPlayAudio: track:77 usage:1 not muted
+01-02 12:55:22.434  2349  4391 I DMCodecAdapterFactory: Creating an asynchronous MediaCodec adapter for track type audio
+01-02 12:55:22.435  2349  4411 D CCodec  : allocate(c2.android.aac.decoder)
+01-02 12:55:22.435  2349  4411 I CCodec  : setting up 'default' as default (vendor) store
+01-02 12:55:22.436  2349  4411 I CCodec  : Created component [c2.android.aac.decoder]
+01-02 12:55:22.436  2349  4411 D CCodecConfig: read media type: audio/mp4a-latm
+01-02 12:55:22.494  2349  2919 D CCodecBufferChannel: [c2.goldfish.h264.decoder#919] Ignoring stale input buffer done callback: last flush index = 0, frameIndex = 0
+01-02 12:55:22.524  2349  4411 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+01-02 12:55:22.548  2349  4411 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+01-02 12:55:22.548  2349  4411 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+01-02 12:55:22.548  2349  4411 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+01-02 12:55:22.550  2349  4411 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+01-02 12:55:22.550  2349  4411 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+01-02 12:55:22.550  2349  4411 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+01-02 12:55:22.551  2349  4411 I CCodecConfig: query failed after returning 20 values (BAD_INDEX)
+01-02 12:55:22.551  2349  4411 D CCodecConfig: c2 config diff is Dict {
+01-02 12:55:22.551  2349  4411 D CCodecConfig:   c2::u32 coded.aac-packaging.value = 0
+01-02 12:55:22.551  2349  4411 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+01-02 12:55:22.551  2349  4411 D CCodecConfig:   c2::u32 coded.pl.level = 0
+01-02 12:55:22.551  2349  4411 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
+01-02 12:55:22.551  2349  4411 D CCodecConfig:   c2::i32 coding.drc.album-mode.value = 0
+01-02 12:55:22.551  2349  4411 D CCodecConfig:   c2::float coding.drc.attenuation-factor.value = 1
+01-02 12:55:22.551  2349  4411 D CCodecConfig:   c2::float coding.drc.boost-factor.value = 1
+01-02 12:55:22.551  2349  4411 D CCodecConfig:   c2::i32 coding.drc.compression-mode.value = 3
+01-02 12:55:22.551  2349  4411 D CCodecConfig:   c2::i32 coding.drc.effect-type.value = 3
+01-02 12:55:22.551  2349  4411 D CCodecConfig:   c2::float coding.drc.encoded-level.value = 0.25
+01-02 12:55:22.551  2349  4411 D CCodecConfig:   c2::float coding.drc.reference-level.value = -16
+01-02 12:55:22.551  2349  4411 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+01-02 12:55:22.551  2349  4411 D CCodecConfig:   c2::u32 input.delay.value = 0
+01-02 12:55:22.551  2349  4411 D CCodecConfig:   string input.media-type.value = "audio/mp4a-latm"
+01-02 12:55:22.551  2349  4411 D CCodecConfig:   c2::u32 output.delay.value = 2
+01-02 12:55:22.551  2349  4411 D CCodecConfig:   c2::float output.drc.output-loudness.value = 0.25
+01-02 12:55:22.551  2349  4411 D CCodecConfig:   string output.media-type.value = "audio/raw"
+01-02 12:55:22.551  2349  4411 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+01-02 12:55:22.551  2349  4411 D CCodecConfig:   c2::u32 raw.channel-mask.value = 0
+01-02 12:55:22.551  2349  4411 D CCodecConfig:   c2::u32 raw.max-channel-count.value = 8
+01-02 12:55:22.551  2349  4411 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+01-02 12:55:22.551  2349  4411 D CCodecConfig: }
+01-02 12:55:22.594  2349  4411 I MediaCodec: MediaCodec will operate in async mode
+01-02 12:55:22.621  2349  4411 D MediaCodec: flushMediametrics
+01-02 12:55:22.621  2349  4411 D CCodec  : [c2.android.aac.decoder] buffers are bound to CCodec for this session
+01-02 12:55:22.621  2349  4411 D CCodecConfig: no c2 equivalents for log-session-id
+01-02 12:55:22.621  2349  4411 D CCodecConfig: no c2 equivalents for flags
+01-02 12:55:22.622  2349  4411 D CCodecConfig: config failed => CORRUPTED
+01-02 12:55:22.622  2349  4411 W Codec2Client: query -- param skipped: index = 1107298332.
+01-02 12:55:22.622  2349  4411 D CCodec  : client requested max input size 184, which is smaller than what component recommended (8192); overriding with component recommendation.
+01-02 12:55:22.622  2349  4411 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+01-02 12:55:22.622  2349  4411 D CCodec  : encoding statistics level = 0
+01-02 12:55:22.622  2349  4411 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t aac-drc-album-mode = 0
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t aac-drc-boost-level = 127
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t aac-drc-cut-level = 127
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t aac-drc-effect-type = 3
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t aac-encoded-target-level = -1
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t aac-max-output-channel_count = 8
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t aac-target-ref-level = 64
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t bitrate = 64000
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t channel-count = 1
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t channel-mask = 0
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t level = 0
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t max-input-size = 8192
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t max-output-channel-count = 8
+01-02 12:55:22.622  2349  4411 D CCodec  :   string mime = "audio/mp4a-latm"
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t profile = 2
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t sample-rate = 44100
+01-02 12:55:22.622  2349  4411 D CCodec  : }
+01-02 12:55:22.622  2349  4411 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t aac-drc-album-mode = 0
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t aac-drc-boost-level = 127
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t aac-drc-cut-level = 127
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t aac-drc-effect-type = 3
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t aac-drc-output-loudness = -1
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t aac-encoded-target-level = -1
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t aac-max-output-channel_count = 8
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t aac-target-ref-level = 64
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t channel-count = 1
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t channel-mask = 0
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t max-output-channel-count = 8
+01-02 12:55:22.622  2349  4411 D CCodec  :   string mime = "audio/raw"
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t sample-rate = 44100
+01-02 12:55:22.622  2349  4411 D CCodec  :   int32_t android._config-pcm-encoding = 2
+01-02 12:55:22.622  2349  4411 D CCodec  : }
+01-02 12:55:22.622  2349  4411 I CCodecConfig: query failed after returning 20 values (BAD_INDEX)
+01-02 12:55:22.673  2349  4391 D MediaCodec: keep callback message for reclaim
+01-02 12:55:22.678  2349  4411 W Codec2Client: query -- param skipped: index = 1342179345.
+01-02 12:55:22.679  2349  4411 W Codec2Client: query -- param skipped: index = 2415921170.
+01-02 12:55:22.679  2349  4411 W Codec2Client: query -- param skipped: index = 1610614798.
+01-02 12:55:22.751  2349  4411 D CCodecBufferChannel: [c2.android.aac.decoder#884] Created input block pool with allocatorID 16 => poolID 22 - OK (0)
+01-02 12:55:22.818  2349  4411 I CCodecBufferChannel: [c2.android.aac.decoder#884] Created output block pool with allocatorID 16 => poolID 48 - OK
+01-02 12:55:22.877  2349  4411 D CCodecBufferChannel: [c2.android.aac.decoder#884] Configured output block pool ids 48 => OK
+01-02 12:55:22.878   459  4412 D SimpleC2Component: Using output block pool with poolID 48 => got 48 - 0
+01-02 12:55:22.879  2349  4391 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+01-02 12:55:22.890   459  4412 I C2SoftAacDec: Reconfiguring decoder: 0->44100 Hz, 0->1 channels
+01-02 12:55:22.891  2349  4411 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-mask.value = 4
+01-02 12:55:22.892  2349  4411 D CCodecBuffers: [c2.android.aac.decoder#884:Output[N]] popFromStashAndRegister: at 1000000000000us, output format changed to AMessage(what = 0x00000000) = {
+01-02 12:55:22.892  2349  4411 D CCodecBuffers:   int32_t aac-drc-album-mode = 0
+01-02 12:55:22.892  2349  4411 D CCodecBuffers:   int32_t aac-drc-boost-level = 127
+01-02 12:55:22.892  2349  4411 D CCodecBuffers:   int32_t aac-drc-cut-level = 127
+01-02 12:55:22.892  2349  4411 D CCodecBuffers:   int32_t aac-drc-effect-type = 3
+01-02 12:55:22.892  2349  4411 D CCodecBuffers:   int32_t aac-drc-output-loudness = -1
+01-02 12:55:22.892  2349  4411 D CCodecBuffers:   int32_t aac-encoded-target-level = -1
+01-02 12:55:22.892  2349  4411 D CCodecBuffers:   int32_t aac-max-output-channel_count = 8
+01-02 12:55:22.892  2349  4411 D CCodecBuffers:   int32_t aac-target-ref-level = 64
+01-02 12:55:22.892  2349  4411 D CCodecBuffers:   int32_t channel-count = 1
+01-02 12:55:22.892  2349  4411 D CCodecBuffers:   int32_t channel-mask = 4
+01-02 12:55:22.892  2349  4411 D CCodecBuffers:   int32_t max-output-channel-count = 8
+01-02 12:55:22.892  2349  4411 D CCodecBuffers:   string mime = "audio/raw"
+01-02 12:55:22.892  2349  4411 D CCodecBuffers:   int32_t sample-rate = 44100
+01-02 12:55:22.892  2349  4411 D CCodecBuffers:   int32_t android._config-pcm-encoding = 2
+01-02 12:55:22.892  2349  4411 D CCodecBuffers: }
+01-02 12:55:22.893   383  1452 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+01-02 12:55:22.893   383  1452 D AudioFlinger: Client defaulted notificationFrames to 11025 for frameCount 22050
+01-02 12:55:22.894   383  1452 D AF::TrackHandle: OpPlayAudio: track:78 usage:1 not muted
+01-02 12:55:23.015  2349  2517 D EGL_emulation: app_time_stats: avg=133.41ms min=11.10ms max=352.13ms count=8
+01-02 12:55:23.139  2349  4402 D CCodecConfig: c2 config diff is   c2::u32 raw.crop.height = 202
+01-02 12:55:23.139  2349  4402 D CCodecConfig:   c2::u32 raw.crop.left = 0
+01-02 12:55:23.139  2349  4402 D CCodecConfig:   c2::u32 raw.crop.top = 0
+01-02 12:55:23.139  2349  4402 D CCodecConfig:   c2::u32 raw.crop.width = 360
+01-02 12:55:23.178  2349  4391 I Surface : Surface::setFrameRate is deprecated, setFrameRate hint is dropped as destination is not SurfaceFlinger
+01-02 12:55:23.207   383  1452 D audioserver: FGS Logger Transaction failed
+01-02 12:55:23.207   383  1452 D audioserver: -129
+01-02 12:55:23.223  2349  4391 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+01-02 12:55:23.249   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(1)
+01-02 12:55:23.347   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(7)
+01-02 12:55:23.690  2349  2355 I amyou.app.debug: Method exceeds compiler instruction limit: 21725 in void com.telegramyou.app.ui.chat.ChatScreenKt.ChatScreen(com.telegramyou.app.ui.chat.ChatUiState, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function4, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function4, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, com.telegramyou.app.music.NowPlaying, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.F
+01-02 12:55:23.749  2349  2356 I amyou.app.debug: Background young concurrent copying GC freed 295001(10MB) AllocSpace objects, 13(356KB) LOS objects, 29% free, 20MB/29MB, paused 33us,49us total 494.208ms
+01-02 12:55:23.754   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(153)
+01-02 12:55:23.935   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(15)
+01-02 12:55:24.004   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(5)
+01-02 12:55:24.045  2349  2517 D EGL_emulation: app_time_stats: avg=99.93ms min=27.46ms max=445.05ms count=9
+01-02 12:55:24.071   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(4)
+01-02 12:55:24.256   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(4)
+01-02 12:55:24.343   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(1)
+01-02 12:55:24.480   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(6)
+01-02 12:55:24.553  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@81aac; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 231 - 1080, 369); boundsInWindow: Rect(0, 231 - 1080, 369); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+01-02 12:55:24.553  2349  2369 W ByMatcher: Skipping null child (0 of 1)
+01-02 12:55:24.666  2336  2345 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+01-02 12:55:24.666  2336  2345 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+01-02 12:55:24.666  2336  2345 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+01-02 12:55:24.666  2336  2345 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+01-02 12:55:24.666  2336  2345 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+01-02 12:55:24.666  2336  2345 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+01-02 12:55:24.666  2336  2345 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+01-02 12:55:24.666  2336  2345 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+01-02 12:55:24.666  2336  2345 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+01-02 12:55:24.666  2336  2345 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+01-02 12:55:24.683   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(1)
+01-02 12:55:25.002   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(10)
+01-02 12:55:25.082  2349  2517 D EGL_emulation: app_time_stats: avg=43.07ms min=22.92ms max=72.10ms count=22
+01-02 12:55:25.157   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(2)
+01-02 12:55:25.210   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(7)
+01-02 12:55:25.250   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(15)
+01-02 12:55:25.404  2336  2345 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+01-02 12:55:25.404  2336  2345 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+01-02 12:55:25.404  2336  2345 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+01-02 12:55:25.404  2336  2345 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+01-02 12:55:25.404  2336  2345 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+01-02 12:55:25.404  2336  2345 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+01-02 12:55:25.404  2336  2345 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+01-02 12:55:25.404  2336  2345 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+01-02 12:55:25.404  2336  2345 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+01-02 12:55:25.404  2336  2345 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+01-02 12:55:25.408   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(9)
+01-02 12:55:25.628   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(4)
+01-02 12:55:25.660   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(5)
+01-02 12:55:26.047   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(3)
+01-02 12:55:26.102  2349  2517 D EGL_emulation: app_time_stats: avg=41.53ms min=28.69ms max=67.76ms count=22
+01-02 12:55:26.170  2336  2345 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+01-02 12:55:26.170  2336  2345 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+01-02 12:55:26.170  2336  2345 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+01-02 12:55:26.170  2336  2345 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+01-02 12:55:26.170  2336  2345 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+01-02 12:55:26.170  2336  2345 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+01-02 12:55:26.170  2336  2345 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+01-02 12:55:26.170  2336  2345 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+01-02 12:55:26.170  2336  2345 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+01-02 12:55:26.170  2336  2345 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+01-02 12:55:26.317   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(45)
+01-02 12:55:26.433   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(9)
+01-02 12:55:26.485   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(16)
+01-02 12:55:26.610   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(4)
+01-02 12:55:26.678   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(1)
+01-02 12:55:26.707  2349  4391 D MediaCodec: keep callback message for reclaim
+01-02 12:55:26.707  2349  4411 I CCodecConfig: query failed after returning 20 values (BAD_INDEX)
+01-02 12:55:26.708  2349  4411 W Codec2Client: query -- param skipped: index = 1342179345.
+01-02 12:55:26.708  2349  4411 W Codec2Client: query -- param skipped: index = 2415921170.
+01-02 12:55:26.708  2349  4411 W Codec2Client: query -- param skipped: index = 1610614798.
+01-02 12:55:27.016   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(6)
+01-02 12:55:27.041  2336  2343 I app_process: NativeAlloc concurrent copying GC freed 191(48KB) AllocSpace objects, 0(0B) LOS objects, 91% free, 149KB/1685KB, paused 8.783ms,7us total 18.065ms
+01-02 12:55:27.042  2336  2345 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+01-02 12:55:27.042  2336  2345 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+01-02 12:55:27.042  2336  2345 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+01-02 12:55:27.042  2336  2345 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+01-02 12:55:27.042  2336  2345 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+01-02 12:55:27.042  2336  2345 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+01-02 12:55:27.042  2336  2345 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+01-02 12:55:27.042  2336  2345 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+01-02 12:55:27.042  2336  2345 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+01-02 12:55:27.042  2336  2345 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+01-02 12:55:27.064   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(8)
+01-02 12:55:27.127  2349  2517 D EGL_emulation: app_time_stats: avg=45.09ms min=27.66ms max=92.11ms count=21
+01-02 12:55:27.199   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(24)
+01-02 12:55:27.221  2349  2918 D BufferPoolAccessor2.0: bufferpool2 0x7eed5989a388 : 5(31457280 size) total buffers - 4(25165824 size) used buffers - 16/22 (recycle/alloc) - 6/22 (fetch/transfer)
+01-02 12:55:27.221  2349  2918 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+01-02 12:55:27.230   459   786 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+01-02 12:55:27.285   337  4396 W C2BqBuffer: last successful dequeue was 4326791 us ago, 246 consecutive failures
+01-02 12:55:27.294   447  2538 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+01-02 12:55:27.299   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(11)
+01-02 12:55:27.507   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(37)
+01-02 12:55:27.539   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(2)
+01-02 12:55:27.629  2349  4402 D BufferPoolAccessor2.0: bufferpool2 0x7eed5988def8 : 5(31457280 size) total buffers - 4(25165824 size) used buffers - 81/87 (recycle/alloc) - 6/86 (fetch/transfer)
+01-02 12:55:27.660   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(7)
+01-02 12:55:27.743   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(15)
+01-02 12:55:27.775  2349  4411 D BufferPoolAccessor2.0: bufferpool2 0x7eed598a1bc8 : 5(40960 size) total buffers - 4(32768 size) used buffers - 234/239 (recycle/alloc) - 5/231 (fetch/transfer)
+01-02 12:55:27.829  2336  2345 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+01-02 12:55:27.829  2336  2345 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+01-02 12:55:27.829  2336  2345 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+01-02 12:55:27.829  2336  2345 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+01-02 12:55:27.829  2336  2345 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+01-02 12:55:27.829  2336  2345 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+01-02 12:55:27.829  2336  2345 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+01-02 12:55:27.829  2336  2345 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+01-02 12:55:27.829  2336  2345 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+01-02 12:55:27.829  2336  2345 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+01-02 12:55:27.862  2576  2589 I AbstractFileContentProvider: file '/storage/emulated/0/googletest/test_outputfiles/147-unread-reactions.png': found
+01-02 12:55:27.948   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(8)
+01-02 12:55:28.130  2349  2517 D EGL_emulation: app_time_stats: avg=45.46ms min=23.45ms max=72.15ms count=21
+01-02 12:55:28.222  2349  2918 D BufferPoolAccessor2.0: bufferpool2 0x7eed59884408 : 0(0 size) total buffers - 0(0 size) used buffers - 30/36 (recycle/alloc) - 6/36 (fetch/transfer)
+01-02 12:55:28.225  2349  2918 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 1
+01-02 12:55:28.230   459   786 D BufferPoolAccessor2.0: bufferpool2 0x7a2af817a818 : 3(6144 size) total buffers - 3(6144 size) used buffers - 29/32 (recycle/alloc) - 3/32 (fetch/transfer)
+01-02 12:55:28.230   459   786 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+01-02 12:55:28.261   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(8)
+01-02 12:55:28.269  2349  2369 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [DESC='\QUnread reactions\E']].
+01-02 12:55:28.269  2349  2369 D UiDevice: Searching for node with selector: BySelector [DESC='\QUnread reactions\E'].
+01-02 12:55:28.287   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(8)
+01-02 12:55:28.288   459  4412 D BufferPoolAccessor2.0: bufferpool2 0x7a2af8179c88 : 4(8192 size) total buffers - 1(2048 size) used buffers - 246/250 (recycle/alloc) - 4/249 (fetch/transfer)
+01-02 12:55:28.514   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(11)
+01-02 12:55:28.927   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(11)
+01-02 12:55:29.080   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(17)
+01-02 12:55:29.168  2349  2517 D EGL_emulation: app_time_stats: avg=42.13ms min=28.05ms max=56.70ms count=23
+01-02 12:55:29.534   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(99)
+01-02 12:55:29.693   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(3)
+01-02 12:55:29.811  2349  2369 D UiDevice: Retrieving node with selector: BySelector [DESC='\QUnread reactions\E'].
+01-02 12:55:29.814   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(17)
+01-02 12:55:29.874   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(2)
+01-02 12:55:29.965   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(4)
+01-02 12:55:30.013  2349  2369 D UiObject2: Clicking on (975, 2064).
+01-02 12:55:30.017  2349  2369 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@80e71; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(944, 2033 - 1007, 2096); boundsInWindow: Rect(944, 2033 - 1007, 2096); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: Unread reactions; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+01-02 12:55:30.026  4301  4301 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=975.0, y[0]=2064.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=632434, downTime=632434, deviceId=-1, source=0x1002, displayId=0, eventId=-540936175 }
+01-02 12:55:30.037  4301  4301 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=975.0, y[0]=2064.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=632453, downTime=632434, deviceId=-1, source=0x1002, displayId=0, eventId=-818964708 }
+01-02 12:55:30.085  2349  2369 W GestureController: Gestures took longer than expected (67ms >> 16ms), device might be in a busy state.
+01-02 12:55:30.086  2349  2369 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QYes — and the split send button feels great.\E']].
+01-02 12:55:30.086  2349  2369 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYes — and the split send button feels great.\E'].
+01-02 12:55:30.092   383  1452 D audioserver: FGS Logger Transaction failed
+01-02 12:55:30.092   383  1452 D audioserver: -129
+01-02 12:55:30.190  2349  2349 W PhoneNumberUtil: Invalid or missing region code (ZZ) provided.
+01-02 12:55:30.191  2349  2517 D EGL_emulation: app_time_stats: avg=42.31ms min=28.70ms max=69.34ms count=22
+01-02 12:55:30.204  2349  4393 D SurfaceUtils: connecting to surface 0x7eec79899310, reason connectToSurface
+01-02 12:55:30.204  2349  4393 I MediaCodec: [c2.goldfish.h264.decoder] setting surface generation to 2405383
+01-02 12:55:30.204  2349  4393 D SurfaceUtils: disconnecting from surface 0x7eec79899310, reason connectToSurface(reconnect)
+01-02 12:55:30.204  2349  4393 D SurfaceUtils: connecting to surface 0x7eec79899310, reason connectToSurface(reconnect)
+01-02 12:55:30.204  2349  4393 D Codec2-OutputBufferQueue: remote graphic buffer migration 15/15
+01-02 12:55:30.205  2349  4393 D Codec2Client: setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+01-02 12:55:30.205  2349  4393 D Codec2Client: setOutputSurface -- generation=2405383 consumer usage=0x900
+01-02 12:55:30.211   337   337 D C2BqBuffer: local generation change 2405383 , bqId: 10088878178328 migrated buffers # 0
+01-02 12:55:30.213  2349  4393 D Codec2Client: Surface configure completed
+01-02 12:55:30.213  2349  4393 D SurfaceUtils: disconnecting from surface 0x7eec7987b630, reason disconnectFromSurface
+01-02 12:55:30.214   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(17)
+01-02 12:55:30.241  2349  2349 I ExoPlayerImpl: Release bedca36 [AndroidXMedia3/1.11.2] [emu64x, Android SDK built for x86_64, unknown, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+01-02 12:55:30.253  2349  4389 D MediaCodec: keep callback message for reclaim
+01-02 12:55:30.253  2349  4393 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+01-02 12:55:30.254  2349  4393 W Codec2Client: query -- param skipped: index = 1342179345.
+01-02 12:55:30.254  2349  4393 W Codec2Client: query -- param skipped: index = 2415921170.
+01-02 12:55:30.254  2349  4393 W Codec2Client: query -- param skipped: index = 1610614798.
+01-02 12:55:30.255  2349  4399 D CCodecBuffers: [c2.android.aac.decoder#40:1D-Output.Impl[N]] Client returned a buffer it does not own according to our record: 0
+01-02 12:55:30.255  2349  4399 D CCodecBuffers: [c2.android.aac.decoder#40:1D-Output.Impl[N]] Client returned a buffer it does not own according to our record: 1
+01-02 12:55:30.255  2349  4399 D CCodecBuffers: [c2.android.aac.decoder#40:1D-Output.Impl[N]] Client returned a buffer it does not own according to our record: 2
+01-02 12:55:30.255  2349  4389 D MediaCodec: keep callback message for reclaim
+01-02 12:55:30.256  2349  4399 I CCodecConfig: query failed after returning 20 values (BAD_INDEX)
+01-02 12:55:30.256  2349  4399 W Codec2Client: query -- param skipped: index = 1342179345.
+01-02 12:55:30.256  2349  4399 W Codec2Client: query -- param skipped: index = 2415921170.
+01-02 12:55:30.256  2349  4399 W Codec2Client: query -- param skipped: index = 1610614798.
+01-02 12:55:30.256  2349  4393 D SurfaceUtils: connecting to surface 0x7eec7987b630, reason connectToSurface
+01-02 12:55:30.256  2349  4393 I MediaCodec: [c2.goldfish.h264.decoder] setting surface generation to 2405384
+01-02 12:55:30.256  2349  4393 D SurfaceUtils: disconnecting from surface 0x7eec7987b630, reason connectToSurface(reconnect)
+01-02 12:55:30.257  2349  4393 D SurfaceUtils: connecting to surface 0x7eec7987b630, reason connectToSurface(reconnect)
+01-02 12:55:30.257  2349  4393 D Codec2-OutputBufferQueue: remote graphic buffer migration 0/0
+01-02 12:55:30.257  2349  4393 D Codec2Client: setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+01-02 12:55:30.257  2349  4393 D Codec2Client: setOutputSurface -- generation=2405384 consumer usage=0x900
+01-02 12:55:30.258   337   337 D C2BqBuffer: local generation change 2405384 , bqId: 10088878178331 migrated buffers # 0
+01-02 12:55:30.258  2349  4393 D Codec2Client: Surface configure completed
+01-02 12:55:30.258  2349  4393 D SurfaceUtils: disconnecting from surface 0x7eec79899310, reason disconnectFromSurface
+01-02 12:55:30.260  2349  4393 D CCodecBufferChannel: [c2.goldfish.h264.decoder#343] MediaCodec discarded an unknown buffer
+01-02 12:55:30.260  2349  4393 D CCodecBufferChannel: [c2.goldfish.h264.decoder#343] MediaCodec discarded an unknown buffer
+01-02 12:55:30.260  2349  4393 D CCodecBufferChannel: [c2.goldfish.h264.decoder#343] MediaCodec discarded an unknown buffer
+01-02 12:55:30.260  2349  4393 D CCodecBufferChannel: [c2.goldfish.h264.decoder#343] MediaCodec discarded an unknown buffer
+01-02 12:55:30.261  2349  4399 D CCodecBufferChannel: [c2.android.aac.decoder#40] MediaCodec discarded an unknown buffer
+01-02 12:55:30.261  2349  4399 D CCodecBufferChannel: [c2.android.aac.decoder#40] MediaCodec discarded an unknown buffer
+01-02 12:55:30.261  2349  4399 D CCodecBufferChannel: [c2.android.aac.decoder#40] MediaCodec discarded an unknown buffer
+01-02 12:55:30.261  2349  4399 D CCodecBufferChannel: [c2.android.aac.decoder#40] MediaCodec discarded an unknown buffer
+01-02 12:55:30.293   337  4396 D SimpleC2Component: work form old generation: was 1 now 0
+01-02 12:55:30.293   337   337 D C2BqBuffer: configuring null producer: igbp_information(0)
+01-02 12:55:30.293   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(2)
+01-02 12:55:30.295  2349  4394 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+01-02 12:55:30.295   337   337 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+01-02 12:55:30.296  2349  4393 D SurfaceUtils: disconnecting from surface 0x7eec7987b630, reason disconnectFromSurface
+01-02 12:55:30.298  2349  4393 D MediaCodec: flushMediametrics
+01-02 12:55:30.299  2349  4393 D MediaCodec: flushMediametrics
+01-02 12:55:30.299  2349  4393 W MediaCodec: no metrics handle found
+01-02 12:55:30.300  2349  4391 I Surface : Surface::setFrameRate is deprecated, setFrameRate hint is dropped as destination is not SurfaceFlinger
+01-02 12:55:30.301   459  3710 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+01-02 12:55:30.302   383  1452 D audioserver: FGS Logger Transaction failed
+01-02 12:55:30.302   383  1452 D audioserver: -129
+01-02 12:55:30.303  2349  4431 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+01-02 12:55:30.305  2349  4399 D MediaCodec: flushMediametrics
+01-02 12:55:30.305  2349  4399 D MediaCodec: flushMediametrics
+01-02 12:55:30.305  2349  4399 W MediaCodec: no metrics handle found
+01-02 12:55:30.308  2349  4432 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+01-02 12:55:30.308  2349  4432 E EGL_emulation: tid 4432: eglQueryContext(2146): error 0x3004 (EGL_BAD_ATTRIBUTE)
+01-02 12:55:30.308  2349  4401 D SurfaceUtils: connecting to surface 0x7eec79881c60, reason connectToSurface
+01-02 12:55:30.308  2349  4401 I MediaCodec: [c2.goldfish.h264.decoder] setting surface generation to 2405385
+01-02 12:55:30.308  2349  4401 D SurfaceUtils: disconnecting from surface 0x7eec79881c60, reason connectToSurface(reconnect)
+01-02 12:55:30.308  2349  4401 D SurfaceUtils: connecting to surface 0x7eec79881c60, reason connectToSurface(reconnect)
+01-02 12:55:30.308  2349  4401 D Codec2-OutputBufferQueue: remote graphic buffer migration 13/13
+01-02 12:55:30.308  2349  4401 D Codec2Client: setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+01-02 12:55:30.308  2349  4401 D Codec2Client: setOutputSurface -- generation=2405385 consumer usage=0x900
+01-02 12:55:30.309   337   371 D C2BqBuffer: local generation change 2405385 , bqId: 10088878178332 migrated buffers # 0
+01-02 12:55:30.309  2349  4401 D Codec2Client: Surface configure completed
+01-02 12:55:30.309  2349  4401 D SurfaceUtils: disconnecting from surface 0x7eec79897100, reason disconnectFromSurface
+01-02 12:55:30.311  2349  2349 I ExoPlayerImpl: Release 810dd60 [AndroidXMedia3/1.11.2] [emu64x, Android SDK built for x86_64, unknown, 34] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+01-02 12:55:30.313  2349  4401 D CCodecBufferChannel: [c2.goldfish.h264.decoder#919] MediaCodec discarded an unknown buffer
+01-02 12:55:30.313  2349  4401 D CCodecBufferChannel: [c2.goldfish.h264.decoder#919] MediaCodec discarded an unknown buffer
+01-02 12:55:30.313  2349  4401 D CCodecBufferChannel: [c2.goldfish.h264.decoder#919] MediaCodec discarded an unknown buffer
+01-02 12:55:30.313  2349  4401 D CCodecBufferChannel: [c2.goldfish.h264.decoder#919] MediaCodec discarded an unknown buffer
+01-02 12:55:30.314  2349  4391 D MediaCodec: keep callback message for reclaim
+01-02 12:55:30.314  2349  4401 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+01-02 12:55:30.315  2349  4401 W Codec2Client: query -- param skipped: index = 1342179345.
+01-02 12:55:30.315  2349  4401 W Codec2Client: query -- param skipped: index = 2415921170.
+01-02 12:55:30.315  2349  4401 W Codec2Client: query -- param skipped: index = 1610614798.
+01-02 12:55:30.316  2349  4411 D CCodecBuffers: [c2.android.aac.decoder#884:1D-Output.Impl[N]] Client returned a buffer it does not own according to our record: 0
+01-02 12:55:30.316  2349  4411 D CCodecBuffers: [c2.android.aac.decoder#884:1D-Output.Impl[N]] Client returned a buffer it does not own according to our record: 1
+01-02 12:55:30.316  2349  4391 D MediaCodec: keep callback message for reclaim
+01-02 12:55:30.316  2349  4411 I CCodecConfig: query failed after returning 20 values (BAD_INDEX)
+01-02 12:55:30.316  2349  4411 W Codec2Client: query -- param skipped: index = 1342179345.
+01-02 12:55:30.316  2349  4411 W Codec2Client: query -- param skipped: index = 2415921170.
+01-02 12:55:30.316  2349  4411 W Codec2Client: query -- param skipped: index = 1610614798.
+01-02 12:55:30.317  2349  4401 D SurfaceUtils: connecting to surface 0x7eec79886080, reason connectToSurface
+01-02 12:55:30.317  2349  4401 I MediaCodec: [c2.goldfish.h264.decoder] setting surface generation to 2405386
+01-02 12:55:30.317  2349  4401 D SurfaceUtils: disconnecting from surface 0x7eec79886080, reason connectToSurface(reconnect)
+01-02 12:55:30.317  2349  4401 D SurfaceUtils: connecting to surface 0x7eec79886080, reason connectToSurface(reconnect)
+01-02 12:55:30.317  2349  4401 D Codec2-OutputBufferQueue: remote graphic buffer migration 0/0
+01-02 12:55:30.317  2349  4401 D Codec2Client: setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+01-02 12:55:30.317  2349  4401 D Codec2Client: setOutputSurface -- generation=2405386 consumer usage=0x900
+01-02 12:55:30.318   337   371 D C2BqBuffer: local generation change 2405386 , bqId: 10088878178333 migrated buffers # 0
+01-02 12:55:30.318  2349  4401 D Codec2Client: Surface configure completed
+01-02 12:55:30.318  2349  4401 D SurfaceUtils: disconnecting from surface 0x7eec79881c60, reason disconnectFromSurface
+01-02 12:55:30.320  2349  4401 D CCodecBufferChannel: [c2.goldfish.h264.decoder#919] MediaCodec discarded an unknown buffer
+01-02 12:55:30.320  2349  4401 D CCodecBufferChannel: [c2.goldfish.h264.decoder#919] MediaCodec discarded an unknown buffer
+01-02 12:55:30.320  2349  4401 D CCodecBufferChannel: [c2.goldfish.h264.decoder#919] MediaCodec discarded an unknown buffer
+01-02 12:55:30.320  2349  4401 D CCodecBufferChannel: [c2.goldfish.h264.decoder#919] MediaCodec discarded an unknown buffer
+01-02 12:55:30.321   337   371 D C2BqBuffer: configuring null producer: igbp_information(0)
+01-02 12:55:30.321  2349  4402 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+01-02 12:55:30.321   337   371 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+01-02 12:55:30.321  2349  4401 D SurfaceUtils: disconnecting from surface 0x7eec79886080, reason disconnectFromSurface
+01-02 12:55:30.322   337   371 I GoldfishComponentStore: in ~ComponentModule
+01-02 12:55:30.322   337   371 I GoldfishComponentStore: unloading dll
+01-02 12:55:30.322  2349  4401 D MediaCodec: flushMediametrics
+01-02 12:55:30.323  2349  4411 D CCodecBufferChannel: [c2.android.aac.decoder#884] MediaCodec discarded an unknown buffer
+01-02 12:55:30.323  2349  4411 D CCodecBufferChannel: [c2.android.aac.decoder#884] MediaCodec discarded an unknown buffer
+01-02 12:55:30.323  2349  4411 D CCodecBufferChannel: [c2.android.aac.decoder#884] MediaCodec discarded an unknown buffer
+01-02 12:55:30.323  2349  4411 D CCodecBufferChannel: [c2.android.aac.decoder#884] MediaCodec discarded an unknown buffer
+01-02 12:55:30.325  2349  4435 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+01-02 12:55:30.325   459   833 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+01-02 12:55:30.325   459   833 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+01-02 12:55:30.325  2349  4411 D MediaCodec: flushMediametrics
+01-02 12:55:30.325  2349  4391 D MediaCodec: flushMediametrics
+01-02 12:55:30.325  2349  4391 W MediaCodec: no metrics handle found
+01-02 12:55:30.327   383   488 D audioserver: FGS Logger Transaction failed
+01-02 12:55:30.327   383   488 D audioserver: -129
+01-02 12:55:30.328  2349  4401 D MediaCodec: flushMediametrics
+01-02 12:55:30.328  2349  4401 W MediaCodec: no metrics handle found
+01-02 12:55:30.445  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@814fb; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(63, 646 - 147, 698); boundsInWindow: Rect(63, 646 - 147, 698); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+01-02 12:55:30.446  2349  2369 W ByMatcher: Skipping null child (0 of 1)
+01-02 12:55:30.469   383   488 D audioserver: FGS Logger Transaction failed
+01-02 12:55:30.469   383   488 D audioserver: -129
+01-02 12:55:30.476   788   788 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-02 12:55:30.494  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@81539; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(750, 1023 - 861, 1075); boundsInWindow: Rect(750, 1023 - 861, 1075); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+01-02 12:55:30.494  2349  2369 W ByMatcher: Skipping null child (0 of 1)
+01-02 12:55:30.498   383   488 D audioserver: FGS Logger Transaction failed
+01-02 12:55:30.498   383   488 D audioserver: -129
+01-02 12:55:30.533   788   853 D EGL_emulation: app_time_stats: avg=11957.46ms min=73.97ms max=23840.94ms count=2
+01-02 12:55:30.545  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@815b5; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(42, 431 - 1038, 620); boundsInWindow: Rect(42, 431 - 1038, 620); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+01-02 12:55:30.545  2349  2369 W ByMatcher: Skipping null child (0 of 1)
+01-02 12:55:30.664  2349  2355 I amyou.app.debug: Method exceeds compiler instruction limit: 21725 in void com.telegramyou.app.ui.chat.ChatScreenKt.ChatScreen(com.telegramyou.app.ui.chat.ChatUiState, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function4, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function4, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, com.telegramyou.app.music.NowPlaying, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.F
+01-02 12:55:30.917  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@80db7; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(912, 1980 - 1038, 2127); boundsInWindow: Rect(912, 1980 - 1038, 2127); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+01-02 12:55:30.917  2349  2369 W ByMatcher: Skipping null child (0 of 2)
+01-02 12:55:30.954  2349  2369 W ByMatcher: Skipping null child (1 of 2)
+01-02 12:55:31.213  2349  2517 D EGL_emulation: app_time_stats: avg=39.95ms min=21.33ms max=181.75ms count=24
+01-02 12:55:31.391  2349  2377 W Notification: Bubbles work best with icons of TYPE_URI or TYPE_URI_ADAPTIVE_BITMAP. In the future, using an icon of this type will be required.
+01-02 12:55:31.399  1360  1579 D androidtc: Initializing SystemTextClassifier, type = System
+01-02 12:55:31.603   501   501 D FlashNotifController: requestStartFlashNotification
+01-02 12:55:31.605   501   501 I FlashNotifController: startFlashNotification: type=1, tag=android
+01-02 12:55:31.605   501   501 D FlashNotifController: Flash notification is disabled
+01-02 12:55:31.640   788   852 D PeopleSpaceWidgetMgr: No app widget ids returned
+01-02 12:55:31.640   447   482 D NuPlayerDriver: NuPlayerDriver(0x7666b50d5810) created, clientPid(788)
+01-02 12:55:31.644  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@814fb; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(63, 646 - 147, 698); boundsInWindow: Rect(63, 646 - 147, 698); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+01-02 12:55:31.645  2349  2369 W ByMatcher: Skipping null child (0 of 1)
+01-02 12:55:31.650  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@81539; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(750, 1023 - 861, 1075); boundsInWindow: Rect(750, 1023 - 861, 1075); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+01-02 12:55:31.653  2349  2369 W ByMatcher: Skipping null child (0 of 1)
+01-02 12:55:31.656   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.media.omx@1.0::IOmx/default in either framework or device VINTF manifest.
+01-02 12:55:31.656   447   482 D MediaPlayerService: OMX service is not available
+01-02 12:55:31.686  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@815b5; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(42, 431 - 1038, 620); boundsInWindow: Rect(42, 431 - 1038, 620); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+01-02 12:55:31.690  2349  2369 W ByMatcher: Skipping null child (0 of 1)
+01-02 12:55:31.715  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@80db7; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(912, 1980 - 1038, 2127); boundsInWindow: Rect(912, 1980 - 1038, 2127); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+01-02 12:55:31.715  2349  2369 W ByMatcher: Skipping null child (0 of 2)
+01-02 12:55:31.765  2349  2369 W ByMatcher: Skipping null child (1 of 2)
+01-02 12:55:31.770   447  4440 D GenericSource: FileSource remote
+01-02 12:55:31.771   788   853 D EGL_emulation: app_time_stats: avg=1237.26ms min=1237.26ms max=1237.26ms count=1
+01-02 12:55:31.821   788   852 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+01-02 12:55:31.831   788   852 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+01-02 12:55:31.959   501  3124 I MediaFocusControl: requestAudioFocus() from uid/pid 10117/788 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@a99254f callingPack=com.android.systemui req=3 flags=0x0 sdk=34
+01-02 12:55:31.959   501  3124 I AudioService.FadeOutManager: unfadeOutUid() uid:10117
+01-02 12:55:31.960  2349  2369 D UiDevice: Searching for node with selector: BySelector [TEXT='\QYes — and the split send button feels great.\E'].
+01-02 12:55:32.232  2349  2517 D EGL_emulation: app_time_stats: avg=32.92ms min=17.88ms max=54.07ms count=28
+01-02 12:55:32.464   788   788 D MediaRouter: onRestoreRoute() : route=RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+01-02 12:55:32.464   788   788 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+01-02 12:55:32.469   447  4439 I GenericSource: start
+01-02 12:55:32.489   447  4444 D CCodec  : allocate(c2.android.vorbis.decoder)
+01-02 12:55:32.495   447  4444 I CCodec  : setting up 'default' as default (vendor) store
+01-02 12:55:32.571   447  4444 I CCodec  : Created component [c2.android.vorbis.decoder]
+01-02 12:55:32.571   447  4444 D CCodecConfig: read media type: audio/vorbis
+01-02 12:55:32.571   447  4444 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+01-02 12:55:32.571   447  4444 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+01-02 12:55:32.572   447  4444 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+01-02 12:55:32.572   447  4444 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+01-02 12:55:32.572   447  4444 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+01-02 12:55:32.572   447  4444 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+01-02 12:55:32.572   447  4444 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+01-02 12:55:32.573   447  4444 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+01-02 12:55:32.573   447  4444 D CCodecConfig: c2 config diff is Dict {
+01-02 12:55:32.573   447  4444 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+01-02 12:55:32.573   447  4444 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 32768
+01-02 12:55:32.573   447  4444 D CCodecConfig:   c2::u32 input.delay.value = 0
+01-02 12:55:32.573   447  4444 D CCodecConfig:   string input.media-type.value = "audio/vorbis"
+01-02 12:55:32.573   447  4444 D CCodecConfig:   string output.media-type.value = "audio/raw"
+01-02 12:55:32.573   447  4444 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+01-02 12:55:32.573   447  4444 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+01-02 12:55:32.573   447  4444 D CCodecConfig: }
+01-02 12:55:32.579   447  4444 D MediaCodec: flushMediametrics
+01-02 12:55:32.579   447  4444 D CCodec  : [c2.android.vorbis.decoder] buffers are bound to CCodec for this session
+01-02 12:55:32.579   447  4444 D CCodecConfig: no c2 equivalents for durationUs
+01-02 12:55:32.579   447  4444 D CCodecConfig: no c2 equivalents for csd-1
+01-02 12:55:32.579   447  4444 D CCodecConfig: no c2 equivalents for flags
+01-02 12:55:32.579   447  4444 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 70000
+01-02 12:55:32.580   447  4444 W Codec2Client: query -- param skipped: index = 1107298332.
+01-02 12:55:32.580   447  4444 D CCodec  : encoding statistics level = 0
+01-02 12:55:32.580   447  4444 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+01-02 12:55:32.580   447  4444 D CCodec  :   int32_t bitrate = 70000
+01-02 12:55:32.580   447  4444 D CCodec  :   int32_t channel-count = 1
+01-02 12:55:32.580   447  4444 D CCodec  :   int32_t max-input-size = 32768
+01-02 12:55:32.580   447  4444 D CCodec  :   string mime = "audio/vorbis"
+01-02 12:55:32.580   447  4444 D CCodec  :   int32_t sample-rate = 48000
+01-02 12:55:32.580   447  4444 D CCodec  : }
+01-02 12:55:32.580   447  4444 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+01-02 12:55:32.580   447  4444 D CCodec  :   int32_t channel-count = 1
+01-02 12:55:32.580   447  4444 D CCodec  :   string mime = "audio/raw"
+01-02 12:55:32.580   447  4444 D CCodec  :   int32_t sample-rate = 48000
+01-02 12:55:32.580   447  4444 D CCodec  :   int32_t channel-mask = 1
+01-02 12:55:32.580   447  4444 D CCodec  :   int32_t android._config-pcm-encoding = 2
+01-02 12:55:32.580   447  4444 D CCodec  : }
+01-02 12:55:32.580   447  4444 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+01-02 12:55:32.580   447  4444 I MediaCodec: MediaCodec will operate in async mode
+01-02 12:55:32.580   447  4443 D MediaCodec: keep callback message for reclaim
+01-02 12:55:32.580   447  4444 W Codec2Client: query -- param skipped: index = 1342179345.
+01-02 12:55:32.580   447  4444 W Codec2Client: query -- param skipped: index = 2415921170.
+01-02 12:55:32.580   459   833 D BufferPoolAccessor2.0: bufferpool2 0x7a2af8176068 : 0(0 size) total buffers - 0(0 size) used buffers - 94/97 (recycle/alloc) - 3/96 (fetch/transfer)
+01-02 12:55:32.580   459   833 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7a2af8176068 cached: 0/0M, 0/0% in use; allocs: 97, 97% recycled; transfers: 96, 97% unfetched
+01-02 12:55:32.580   447  4444 D CCodecBufferChannel: [c2.android.vorbis.decoder#495] Created input block pool with allocatorID 16 => poolID 39 - OK (0)
+01-02 12:55:32.581   447  4444 I CCodecBufferChannel: [c2.android.vorbis.decoder#495] Created output block pool with allocatorID 16 => poolID 49 - OK
+01-02 12:55:32.581   447  4444 D CCodecBufferChannel: [c2.android.vorbis.decoder#495] Configured output block pool ids 49 => OK
+01-02 12:55:32.582   459  4445 D SimpleC2Component: Using output block pool with poolID 49 => got 49 - 0
+01-02 12:55:32.582  2349  2919 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7eed59884408 cached: 0/0M, 0/0% in use; allocs: 41, 73% recycled; transfers: 36, 83% unfetched
+01-02 12:55:32.586   383  1452 D AudioFlinger: Client defaulted notificationFrames to 12512 for frameCount 25024
+01-02 12:55:32.586   383  1452 D AF::TrackHandle: OpPlayAudio: track:79 usage:5 not muted
+01-02 12:55:32.597   383  1452 D audioserver: FGS Logger Transaction failed
+01-02 12:55:32.598   383  1452 D audioserver: -129
+01-02 12:55:32.633   447  4442 D AudioTrack: getTimestamp_l(39): device stall time corrected using current time 635050457222
+01-02 12:55:32.728  2349  2369 D UiDevice: Waiting 20000ms for SearchCondition[gone=BySelector [DESC='\QUnread reactions\E']].
+01-02 12:55:32.729  2349  2369 D UiDevice: Searching for node with selector: BySelector [DESC='\QUnread reactions\E'].
+01-02 12:55:32.895   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(20)
+01-02 12:55:33.146   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(5)
+01-02 12:55:33.257  2349  2517 D EGL_emulation: app_time_stats: avg=31.04ms min=18.87ms max=44.44ms count=29
+01-02 12:55:33.564  2349  2369 D UiDevice: Waiting 2000ms for SearchCondition[hasObject=BySelector [TEXT='\QMaterial Design\E']].
+01-02 12:55:33.565  2349  2369 D UiDevice: Searching for node with selector: BySelector [TEXT='\QMaterial Design\E'].
+01-02 12:55:33.621   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(3)
+01-02 12:55:33.698  2349  2369 D UiDevice: Searching for node with selector: BySelector [TEXT='\QMaterial Design\E'].
+01-02 12:55:33.861   447  4444 D CCodecBufferChannel: [c2.android.vorbis.decoder#495] buffers after EOS ignored (0 us)
+01-02 12:55:33.892  2349  2369 D UiDevice: Searching for node with selector: BySelector [TEXT='\QMaterial Design\E'].
+01-02 12:55:34.052   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(12)
+01-02 12:55:34.054  2349  2369 D UiDevice: Searching for node with selector: BySelector [TEXT='\QMaterial Design\E'].
+01-02 12:55:34.133   447  4442 D AudioTrack: stop(39): called with 82980 frames delivered
+01-02 12:55:34.290  2349  2517 D EGL_emulation: app_time_stats: avg=30.23ms min=19.07ms max=46.66ms count=30
+01-02 12:55:34.301   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(14)
+01-02 12:55:34.491   501  1916 I MediaFocusControl: abandonAudioFocus() from uid/pid 10117/788 clientId=android.media.AudioManager@a99254f
+01-02 12:55:34.491   788  4437 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+01-02 12:55:34.491   788  4437 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+01-02 12:55:34.491   447   447 D NuPlayerDriver: reset(0x7666b50d5810) at state 6
+01-02 12:55:34.505   447  4444 D MediaCodec: flushMediametrics
+01-02 12:55:34.505   447  4439 D NuPlayerDriver: notifyResetComplete(0x7666b50d5810)
+01-02 12:55:34.505   447   447 W AMessage: failed to post message as target looper for handler 0 is gone.
+01-02 12:55:34.508   459   833 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+01-02 12:55:34.508   459   833 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+01-02 12:55:34.509   447  4446 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+01-02 12:55:34.550   383   488 D audioserver: FGS Logger Transaction failed
+01-02 12:55:34.550   383   488 D audioserver: -129
+01-02 12:55:34.608   383   488 D audioserver: FGS Logger Transaction failed
+01-02 12:55:34.608   383   488 D audioserver: -129
+01-02 12:55:35.263  2349  2918 D BufferPoolAccessor2.0: bufferpool2 0x7eed5989a388 : 0(0 size) total buffers - 0(0 size) used buffers - 20/27 (recycle/alloc) - 6/26 (fetch/transfer)
+01-02 12:55:35.263  2349  2918 D BufferPoolAccessor2.0: bufferpool2 0x7eed598a1bc8 : 0(0 size) total buffers - 0(0 size) used buffers - 347/352 (recycle/alloc) - 5/342 (fetch/transfer)
+01-02 12:55:35.263  2349  2918 D BufferPoolAccessor2.0: bufferpool2 0x7eed5988def8 : 0(0 size) total buffers - 0(0 size) used buffers - 124/130 (recycle/alloc) - 6/122 (fetch/transfer)
+01-02 12:55:35.263  2349  2918 D BufferPoolAccessor2.0: evictor expired: 3, evicted: 3
+01-02 12:55:35.264   459   786 D BufferPoolAccessor2.0: bufferpool2 0x7a2af8179c88 : 0(0 size) total buffers - 0(0 size) used buffers - 333/338 (recycle/alloc) - 5/338 (fetch/transfer)
+01-02 12:55:35.264   459   786 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+01-02 12:55:35.297  2349  2517 D EGL_emulation: app_time_stats: avg=30.73ms min=18.55ms max=50.63ms count=29
+01-02 12:55:35.590  2349  2369 D UiDevice: Pressing back button.
+01-02 12:55:35.707  2349  2349 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@73826ed
+01-02 12:55:35.872  2349  2369 D UiDevice: Waiting 2000ms for SearchCondition[hasObject=BySelector [TEXT='\QMaterial Design\E']].
+01-02 12:55:35.873  2349  2369 D UiDevice: Searching for node with selector: BySelector [TEXT='\QMaterial Design\E'].
+01-02 12:55:36.264   459   786 D BufferPoolAccessor2.0: bufferpool2 0x7a2af817a818 : 0(0 size) total buffers - 0(0 size) used buffers - 29/32 (recycle/alloc) - 3/32 (fetch/transfer)
+01-02 12:55:36.264   459   786 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+01-02 12:55:36.332  2349  2517 D EGL_emulation: app_time_stats: avg=36.67ms min=18.09ms max=113.30ms count=25
+01-02 12:55:37.355  2349  2517 D EGL_emulation: app_time_stats: avg=36.91ms min=25.79ms max=52.76ms count=25
+01-02 12:55:37.428   330  2544 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 9012992
+01-02 12:55:37.637  2349  2369 D UiDevice: Searching for node with selector: BySelector [TEXT='\QDesign Circle\E'].
+01-02 12:55:38.264  2349  2918 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+01-02 12:55:38.265   459   786 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+01-02 12:55:38.297  2349  2369 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\QDesign Circle\E']].
+01-02 12:55:38.297  2349  2369 D UiDevice: Searching for node with selector: BySelector [TEXT='\QDesign Circle\E'].
+01-02 12:55:38.373  2349  2517 D EGL_emulation: app_time_stats: avg=37.90ms min=21.93ms max=53.24ms count=24
+01-02 12:55:38.634   447  2538 D BufferPoolAccessor2.0: bufferpool2 0x7666750dd628 : 0(0 size) total buffers - 0(0 size) used buffers - 94/102 (recycle/alloc) - 8/198 (fetch/transfer)
+01-02 12:55:38.634   447  2538 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+01-02 12:55:39.265   459   786 D BufferPoolAccessor2.0: bufferpool2 0x7a2af8176068 : 0(0 size) total buffers - 0(0 size) used buffers - 93/97 (recycle/alloc) - 4/96 (fetch/transfer)
+01-02 12:55:39.265   459   786 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+01-02 12:55:39.393  2349  2517 D EGL_emulation: app_time_stats: avg=38.31ms min=24.80ms max=51.32ms count=24
+01-02 12:55:39.405  2349  2369 D UiDevice: Retrieving node with selector: BySelector [TEXT='\QDesign Circle\E'].
+01-02 12:55:40.414  2349  2517 D EGL_emulation: app_time_stats: avg=36.63ms min=23.20ms max=60.11ms count=25
+01-02 12:55:40.491   788   788 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-02 12:55:41.464  2349  2517 D EGL_emulation: app_time_stats: avg=37.20ms min=23.25ms max=51.24ms count=25
+01-02 12:55:41.719  2349  2369 D UiObject2: Clicking on (377, 1622).
+01-02 12:55:41.720  2349  2369 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@84bd6; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(243, 1591 - 511, 1654); boundsInWindow: Rect(243, 1591 - 511, 1654); packageName: com.telegramyou.app.debug; className: android.widget.TextView; text: Design Circle; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+01-02 12:55:41.766  4301  4301 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=377.0, y[0]=1622.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=644137, downTime=644137, deviceId=-1, source=0x1002, displayId=0, eventId=-1003047174 }
+01-02 12:55:41.811  4301  4301 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=377.0, y[0]=1622.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=644216, downTime=644137, deviceId=-1, source=0x1002, displayId=0, eventId=-147842085 }
+01-02 12:55:41.848   383  3263 D audioserver: FGS Logger Transaction failed
+01-02 12:55:41.848   383  3263 D audioserver: -129
+01-02 12:55:41.886  2349  2369 W GestureController: Gestures took longer than expected (135ms >> 16ms), device might be in a busy state.
+01-02 12:55:41.887  2349  2369 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='\Q42 members\E']].
+01-02 12:55:41.887  2349  2369 D UiDevice: Searching for node with selector: BySelector [TEXT='\Q42 members\E'].
+01-02 12:55:41.900   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(11)
+01-02 12:55:42.014   383   488 D audioserver: FGS Logger Transaction failed
+01-02 12:55:42.014   383   488 D audioserver: -129
+01-02 12:55:42.033  2349  2355 I amyou.app.debug: Method exceeds compiler instruction limit: 21725 in void com.telegramyou.app.ui.chat.ChatScreenKt.ChatScreen(com.telegramyou.app.ui.chat.ChatUiState, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function4, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function4, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, com.telegramyou.app.music.NowPlaying, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.F
+01-02 12:55:42.146  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@82ffc; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 1080, 2127); boundsInWindow: Rect(0, 0 - 1080, 2127); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+01-02 12:55:42.146  2349  2369 W ByMatcher: Skipping null child (0 of 2)
+01-02 12:55:42.155  2349  2369 W ByMatcher: Skipping null child (1 of 2)
+01-02 12:55:42.180  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@82a4b; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 2127 - 1080, 2400); boundsInWindow: Rect(0, 2127 - 1080, 2400); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+01-02 12:55:42.180  2349  2369 W ByMatcher: Skipping null child (0 of 1)
+01-02 12:55:42.191  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@82ffc; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 1080, 2127); boundsInWindow: Rect(0, 0 - 1080, 2127); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+01-02 12:55:42.192  2349  2369 W ByMatcher: Skipping null child (0 of 2)
+01-02 12:55:42.193  2349  2369 W ByMatcher: Skipping null child (1 of 2)
+01-02 12:55:42.194  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@82a4b; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 2127 - 1080, 2400); boundsInWindow: Rect(0, 2127 - 1080, 2400); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+01-02 12:55:42.195  2349  2369 W ByMatcher: Skipping null child (0 of 1)
+01-02 12:55:42.314  2349  2369 D UiDevice: Searching for node with selector: BySelector [TEXT='\Q42 members\E'].
+01-02 12:55:42.443  2349  2369 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [DESC='\QUnread mentions\E']].
+01-02 12:55:42.443  2349  2369 D UiDevice: Searching for node with selector: BySelector [DESC='\QUnread mentions\E'].
+01-02 12:55:42.461  2349  2369 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [DESC='\QUnread mentions\E']].
+01-02 12:55:42.461  2349  2369 D UiDevice: Searching for node with selector: BySelector [DESC='\QUnread mentions\E'].
+01-02 12:55:42.478  2349  2369 D UiDevice: Retrieving node with selector: BySelector [DESC='\QUnread mentions\E'].
+01-02 12:55:42.482  2349  2369 D UiObject2: Clicking on (975, 2064).
+01-02 12:55:42.482  2349  2369 W UiObject2: Clicking on non-clickable object: android.view.accessibility.AccessibilityNodeInfo@85c10; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(944, 2033 - 1007, 2096); boundsInWindow: Rect(944, 2033 - 1007, 2096); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: Unread mentions; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null]; isTextSelectable: false
+01-02 12:55:42.507  4301  4301 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=975.0, y[0]=2064.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=644899, downTime=644899, deviceId=-1, source=0x1002, displayId=0, eventId=-444682412 }
+01-02 12:55:42.521  2349  2517 D EGL_emulation: app_time_stats: avg=47.79ms min=22.72ms max=120.36ms count=21
+01-02 12:55:42.539   501   511 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.input.InputManagerService$$ExternalSyntheticLambda7
+01-02 12:55:42.541   501   511 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+01-02 12:55:42.545  4301  4301 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=975.0, y[0]=2064.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=644938, downTime=644899, deviceId=-1, source=0x1002, displayId=0, eventId=-865077806 }
+01-02 12:55:42.567   383  1617 D audioserver: FGS Logger Transaction failed
+01-02 12:55:42.567   383  1617 D audioserver: -129
+01-02 12:55:42.573  2349  2369 W GestureController: Gestures took longer than expected (90ms >> 16ms), device might be in a busy state.
+01-02 12:55:42.573  2349  2369 D UiDevice: Waiting 1000ms for SearchCondition[hasObject=BySelector [TEXT='^.*\Qthe motion spec\E.*$']].
+01-02 12:55:42.573  2349  2369 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\Qthe motion spec\E.*$'].
+01-02 12:55:42.581   383   488 D AudioFlinger: mixer(0x73ca82605930) throttle end: throttle time(21)
+01-02 12:55:42.652  2349  2355 I amyou.app.debug: Method exceeds compiler instruction limit: 21725 in void com.telegramyou.app.ui.chat.ChatScreenKt.ChatScreen(com.telegramyou.app.ui.chat.ChatUiState, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function4, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function4, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, com.telegramyou.app.music.NowPlaying, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.F
+01-02 12:55:42.661  2349  2355 I amyou.app.debug: Compiler allocated 5850KB to compile kotlin.Unit com.telegramyou.app.ui.chat.ChatScreenKt.ChatScreen$lambda$260(boolean, com.telegramyou.app.ui.chat.ChatUiState, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, com.telegramyou.app.telegram.model.ChatDetail, float, float, float, float, androidx.compose.runtime.MutableIntState, androidx.compose.foundation.layout.WindowInsets, boolean, kotlin.jvm.functions.Function3, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, java.util.List, androidx.compose.foundation.lazy.LazyListState, androidx.compose.runtime.MutableState, androidx.compose.runtime.MutableState, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, androidx.compose.ui.platform.SoftwareKeyboardController, boolean, kotlin.jvm.functions.Function0, float, kotlin.jvm.functions.Function1, java.util.Map, kotlin.jvm.functions.Function1, boolean, androidx.compose.runtime.MutableState, com.telegramyou.app.ui.chat.ChatScreenKt$ChatScreen$keyboardBack$1$1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, com.telegramyou.app.music.NowPlaying, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function4, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function3, java.util.Map, java.util.Set, boolean, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, androidx.compose.runtime.MutableState, java.util.List, kotlinx.coroutines.CoroutineScope, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.ui.platform.UriHandler, com.telegramyou.app.telegram.model.WebAppTheme, long, androidx.compose.runtime.MutableState, androidx.compose.material3.SnackbarHostState, androidx.compose.ui.focus.FocusRequester, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, com.telegramyou.app.telegram.model.ReplyKeyboard, boolean, kotlin.jvm.functions.Function1, androidx.compose.runtime.MutableState, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.runtime.MutableIntState, kotlin.jvm.functions.Function1, boolean, androidx.compose.runtime.snapshots.SnapshotStateList, kotlin.jvm.functions.Function0, androidx.compose.runtime.MutableIntState, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, androidx.compose.runtime.MutableState, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.MutableState, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.MutableIntState, androidx.compose.runtime.MutableIntState, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, androidx.compose.runtime.MutableState, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, com.telegramyou.app.ui.ch
+01-02 12:55:42.765  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@86525; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(206, 1180 - 338, 1265); boundsInWindow: Rect(206, 1180 - 338, 1265); packageName: com.telegramyou.app.debug; className: android.widget.HorizontalScrollView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+01-02 12:55:42.765  2349  2369 W ByMatcher: Skipping null child (0 of 1)
+01-02 12:55:42.786   383   488 D audioserver: FGS Logger Transaction failed
+01-02 12:55:42.786   383   488 D audioserver: -129
+01-02 12:55:42.793  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@8644c; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(169, 965 - 1009, 1344); boundsInWindow: Rect(169, 965 - 1009, 1344); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null]; isTextSelectable: false
+01-02 12:55:42.793  2349  2369 W ByMatcher: Skipping null child (3 of 4)
+01-02 12:55:42.794  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@8663c; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(42, 544 - 1038, 960); boundsInWindow: Rect(42, 544 - 1038, 960); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+01-02 12:55:42.796  2349  2369 W ByMatcher: Skipping null child (0 of 3)
+01-02 12:55:42.797  2349  2369 W ByMatcher: Skipping null child (1 of 3)
+01-02 12:55:42.798  2349  2369 W ByMatcher: Skipping null child (2 of 3)
+01-02 12:55:42.799  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@868c7; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(42, 308 - 1038, 539); boundsInWindow: Rect(42, 308 - 1038, 539); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+01-02 12:55:42.799  2349  2369 W ByMatcher: Skipping null child (0 of 2)
+01-02 12:55:42.800  2349  2369 W ByMatcher: Skipping null child (1 of 2)
+01-02 12:55:42.800  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@86b71; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(42, 177 - 1038, 303); boundsInWindow: Rect(42, 177 - 1038, 303); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+01-02 12:55:42.801  2349  2369 W ByMatcher: Skipping null child (0 of 1)
+01-02 12:55:42.806  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@85b56; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(912, 1980 - 1038, 2127); boundsInWindow: Rect(912, 1980 - 1038, 2127); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+01-02 12:55:42.807  2349  2369 W ByMatcher: Skipping null child (0 of 2)
+01-02 12:55:42.807  2349  2369 W ByMatcher: Skipping null child (1 of 2)
+01-02 12:55:42.829  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@86525; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(206, 1180 - 338, 1265); boundsInWindow: Rect(206, 1180 - 338, 1265); packageName: com.telegramyou.app.debug; className: android.widget.HorizontalScrollView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+01-02 12:55:42.831  2349  2369 W ByMatcher: Skipping null child (0 of 1)
+01-02 12:55:42.831  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@8644c; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(169, 965 - 1009, 1344); boundsInWindow: Rect(169, 965 - 1009, 1344); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null]; isTextSelectable: false
+01-02 12:55:42.832  2349  2369 W ByMatcher: Skipping null child (3 of 4)
+01-02 12:55:42.833  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@8663c; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(42, 544 - 1038, 960); boundsInWindow: Rect(42, 544 - 1038, 960); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+01-02 12:55:42.833  2349  2369 W ByMatcher: Skipping null child (0 of 3)
+01-02 12:55:42.834  2349  2369 W ByMatcher: Skipping null child (1 of 3)
+01-02 12:55:42.834  2349  2369 W ByMatcher: Skipping null child (2 of 3)
+01-02 12:55:42.834  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@868c7; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(42, 308 - 1038, 539); boundsInWindow: Rect(42, 308 - 1038, 539); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+01-02 12:55:42.835  2349  2369 W ByMatcher: Skipping null child (0 of 2)
+01-02 12:55:42.835  2349  2369 W ByMatcher: Skipping null child (1 of 2)
+01-02 12:55:42.835  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@86b71; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(42, 177 - 1038, 303); boundsInWindow: Rect(42, 177 - 1038, 303); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+01-02 12:55:42.835  2349  2369 W ByMatcher: Skipping null child (0 of 1)
+01-02 12:55:42.839  2349  2369 W ByMatcher: Node returned null child: android.view.accessibility.AccessibilityNodeInfo@85b56; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(912, 1980 - 1038, 2127); boundsInWindow: Rect(912, 1980 - 1038, 2127); packageName: com.telegramyou.app.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+01-02 12:55:42.839  2349  2369 W ByMatcher: Skipping null child (0 of 2)
+01-02 12:55:42.839  2349  2369 W ByMatcher: Skipping null child (1 of 2)
+01-02 12:55:42.949  2349  2369 D UiDevice: Searching for node with selector: BySelector [TEXT='^.*\Qthe motion spec\E.*$'].
+01-02 12:55:42.959  2349  2369 D UiDevice: Waiting 20000ms for SearchCondition[gone=BySelector [DESC='\QUnread mentions\E']].
+01-02 12:55:42.960  2349  2369 D UiDevice: Searching for node with selector: BySelector [DESC='\QUnread mentions\E'].
+01-02 12:55:42.983  2349  2369 D UiDevice: Executing shell command: settings put global heads_up_notifications_enabled 1
+01-02 12:55:42.994  2349  2369 D UiDevice: Setting orientation to natural.
+01-02 12:55:42.995  4301  4301 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10112; state: ENABLED
+01-02 12:55:42.997  2349  2369 D UiDevice: Waiting 2000ms for Condition[displayRotation=0, displayId=0].
+01-02 12:55:42.997  2349  2369 D UiDevice: Unfreezing rotation.
+01-02 12:55:42.998  2349  2369 I TestRunner: finished: unseenReactionsAndMentionsAreGoneTo(com.telegramyou.app.SmokeTest)
