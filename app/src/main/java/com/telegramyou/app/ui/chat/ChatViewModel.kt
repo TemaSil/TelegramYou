@@ -1,5 +1,6 @@
 package com.telegramyou.app.ui.chat
 
+import com.telegramyou.app.telegram.model.ChatSearchRequest
 import com.telegramyou.app.telegram.model.ReactionSenders
 
 import com.telegramyou.app.i18n.tr
@@ -88,6 +89,9 @@ data class ChatSearchState(
     val query: String = "",
     val results: List<ChatMessage> = emptyList(),
     val isSearching: Boolean = false,
+    val sender: TelegramUser? = null,
+    val next: Long = 0L,
+    val failed: Boolean = false,
     /**
      * The hits as a list, rather than gone through in the conversation
      * (2.9.1): Telegram shows the newest at once, with "1 of 22" and arrows
@@ -98,7 +102,8 @@ data class ChatSearchState(
     val current: Int = 0
 ) {
     /** A query that found nothing, as opposed to one not yet typed. */
-    val isEmpty: Boolean get() = query.isNotBlank() && !isSearching && results.isEmpty()
+    val active: Boolean get() = query.isNotBlank() || sender != null
+    val isEmpty: Boolean get() = active && !failed && !isSearching && results.isEmpty() && next == 0L
 }
 
 /**
@@ -543,7 +548,9 @@ class ChatViewModel(
             olderMessages = state.olderMessages.applying(update, appendNew = false),
             // New messages belong to the latest window, not to a stretch of
             // the past; edits and deletions reach wherever the message is.
-            detachedWindow = state.detachedWindow?.applying(update, appendNew = false)
+            detachedWindow = state.detachedWindow?.applying(update, appendNew = false),
+            taggedMessages = state.taggedMessages?.applying(update, appendNew = false),
+            threadPost = state.threadPost.applying(update, appendNew = false)
         )
         when (update) {
             is MessageUpdate.Deleted -> patched.copy(
@@ -2414,33 +2421,94 @@ class ChatViewModel(
         _uiState.update { it.copy(search = ChatSearchState(isOpen = open)) }
     }
 
-    fun onSearchQueryChange(query: String) {
-        cancelSearch()
-        // The arrows must never navigate the previous query during the debounce.
-        val active = query.isNotBlank()
-        _uiState.update {
-            it.copy(search = it.search.copy(query = query, results = emptyList(),
-                current = 0, isSearching = active, asList = active && it.search.asList))
+    suspend fun findSenders(query: String): List<TelegramUser> {
+        val recent = _uiState.value.messages.asReversed().asSequence().mapNotNull { msg ->
+            val id = msg.senderId?.takeIf { it != 0L } ?: return@mapNotNull null
+            val name = msg.senderName ?: return@mapNotNull null
+            if (name.contains(query, ignoreCase = true)) TelegramUser(id, name) else null
         }
-        if (!active) return
-        searchJob = viewModelScope.launch {
-            // Long enough that typing a word is one request rather than five,
-            // short enough that it does not feel like waiting. Same figure as
-            // the chat list's search, for the same reason.
-            delay(SEARCH_DEBOUNCE_MS)
-            val hits = repository.searchChatMessages(chatId, query)
+        val members = repository.searchGroupMembers(chatId, query).map { it.user }
+        return (members.asSequence() + recent).distinctBy { it.id }.take(50).toList()
+    }
+
+    suspend fun expandRich(message: ChatMessage): Boolean {
+        val revision = message.partialRich ?: return true
+        val full = try {
+            repository.fullRichMessage(message.chatId, message.id)
+        } catch (e: Exception) {
             currentCoroutineContext().ensureActive()
-            _uiState.update {
-                it.copy(search = it.search.copy(results = hits, isSearching = false, current = 0))
+            null
+        } ?: return false
+        currentCoroutineContext().ensureActive()
+        _uiState.update { state ->
+            fun expand(old: ChatMessage) = if (old.partialRich !== revision) old else old.copy(
+                text = full.text.ifBlank { old.text }, richBlocks = full.blocks, partialRich = null
+            )
+            state.mapMessage(message.id, ::expand).copy(
+                threadPost = state.threadPost.map(::expand),
+                taggedMessages = state.taggedMessages?.map(::expand)
+            )
+        }
+        return true
+    }
+
+    fun onSearchQueryChange(query: String) = startSearch(query, _uiState.value.search.sender)
+
+    fun onSenderChange(sender: TelegramUser?) = startSearch(_uiState.value.search.query, sender)
+
+    private fun startSearch(query: String, sender: TelegramUser?) {
+        cancelSearch()
+        val active = query.isNotBlank() || sender != null
+        _uiState.update {
+            it.copy(search = ChatSearchState(isOpen = true, query = query, sender = sender,
+                isSearching = active, asList = active && it.search.asList))
+        }
+        if (active) loadSearchPage(debounce = true)
+    }
+
+    fun onSearchMore() {
+        val search = _uiState.value.search
+        if (!search.isSearching && (search.failed || search.next != 0L)) loadSearchPage()
+    }
+
+    private fun loadSearchPage(debounce: Boolean = false) {
+        val start = _uiState.value.search
+        _uiState.update { it.copy(search = it.search.copy(isSearching = true, failed = false)) }
+        searchJob = viewModelScope.launch {
+            if (debounce) delay(SEARCH_DEBOUNCE_MS)
+            val hits = start.results.toMutableList()
+            val ids = hits.mapTo(mutableSetOf()) { it.id }
+            val visited = mutableSetOf<Long>()
+            var cursor = start.next
+            try {
+                do {
+                    visited.add(cursor)
+                    val page = repository.searchChatMessages(ChatSearchRequest(
+                        chatId, start.query, topicId, threadId, savedTopicId, start.sender?.id, cursor
+                    ))
+                    currentCoroutineContext().ensureActive()
+                    page.hits.filterTo(hits) { ids.add(it.id) }
+                    cursor = page.next.takeUnless { it in visited } ?: 0L
+                } while (cursor != 0L && hits.size == start.results.size)
+            } catch (e: Exception) {
+                currentCoroutineContext().ensureActive()
+                _uiState.update { it.copy(search = it.search.copy(isSearching = false, failed = true)) }
+                return@launch
             }
-            // The newest hit, in the conversation, as Telegram shows it.
-            if (!_uiState.value.search.asList && hits.isNotEmpty()) openSearchHit(0)
+            val current = _uiState.value.search
+            _uiState.update { it.copy(search = it.search.copy(results = hits, next = cursor, isSearching = false)) }
+            if (!start.asList && !current.asList && current.current == start.current && hits.size > start.results.size) {
+                openSearchHit(start.results.size)
+            }
         }
     }
 
-    /** The next hit older, or newer, in the conversation (2.9.1). */
     fun onSearchStep(older: Boolean) {
         val search = _uiState.value.search
+        if (older && search.current == search.results.lastIndex && search.next != 0L) {
+            onSearchMore()
+            return
+        }
         val next = searchStep(search.current, search.results.size, older)
         if (next != search.current) openSearchHit(next)
     }

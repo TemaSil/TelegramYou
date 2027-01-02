@@ -1,5 +1,8 @@
 package com.telegramyou.app.telegram.messages
 
+import com.telegramyou.app.telegram.model.ChatSearchRequest
+import com.telegramyou.app.telegram.model.ChatSearchPage
+import com.telegramyou.app.telegram.model.FullRichMessage
 import com.telegramyou.app.telegram.model.ReactionSenders
 
 import com.telegramyou.app.ui.chat.OwnActivity
@@ -421,17 +424,15 @@ interface TelegramMessages : NewsSource {
     suspend fun availableReactions(chatId: Long): List<String>
 
     /**
-     * Messages matching [query] inside one conversation, newest first.
+     * Messages matching [request] inside one conversation, newest first.
      *
      * Separate from [searchMessages] rather than a chat id on it: Telegram
      * serves the two from different calls, and a global search narrowed
      * afterwards would page through every chat to fill one.
      */
-    suspend fun searchChatMessages(
-        chatId: Long,
-        query: String,
-        limit: Int = 50
-    ): List<ChatMessage>
+    suspend fun searchChatMessages(request: ChatSearchRequest): ChatSearchPage
+
+    suspend fun fullRichMessage(chatId: Long, messageId: Long): FullRichMessage? = null
 
     /**
      * Messages matching [query] across every conversation, newest first.

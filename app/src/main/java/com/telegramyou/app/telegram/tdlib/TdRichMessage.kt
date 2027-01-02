@@ -1,5 +1,6 @@
 package com.telegramyou.app.telegram.tdlib
 
+import com.telegramyou.app.telegram.model.PartialRichMessage
 import com.telegramyou.app.i18n.tr
 import com.telegramyou.app.telegram.model.RichBlock
 import com.telegramyou.app.telegram.model.RichFile
@@ -175,3 +176,8 @@ private fun richText(text: JSONObject?, depth: Int): String {
 
 private fun JSONArray?.objects(): Sequence<JSONObject> = if (this == null) emptySequence()
     else (0 until length()).asSequence().mapNotNull(::optJSONObject)
+
+internal fun partialRichMessage(content: JSONObject?): PartialRichMessage? =
+    if (content?.optString("@type") == "messageRichMessage" &&
+        content.optJSONObject("message")?.optBoolean("is_full") == false
+    ) PartialRichMessage() else null

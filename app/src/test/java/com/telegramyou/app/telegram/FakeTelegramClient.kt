@@ -1,5 +1,8 @@
 package com.telegramyou.app.telegram
 
+import com.telegramyou.app.telegram.model.FullRichMessage
+import com.telegramyou.app.telegram.model.ChatSearchRequest
+import com.telegramyou.app.telegram.model.ChatSearchPage
 import com.telegramyou.app.notifications.ChatNotificationSettings
 import com.telegramyou.app.telegram.model.ActiveSession
 import com.telegramyou.app.telegram.model.AttachmentDraft
@@ -500,6 +503,10 @@ class FakeTelegramClient(
         return searchableMessages.filter { it.message.text.contains(query, ignoreCase = true) }
     }
 
+    var searchPage: ((ChatSearchRequest) -> ChatSearchPage)? = null
+    var richResponse: (suspend () -> FullRichMessage?)? = null
+    override suspend fun fullRichMessage(chatId: Long, messageId: Long) = richResponse?.invoke()
+
     var chatSearchCount = 0
         private set
 
@@ -507,14 +514,9 @@ class FakeTelegramClient(
      * Matches against the window, which is enough: the state holder's job is
      * to debounce, not to search.
      */
-    override suspend fun searchChatMessages(
-        chatId: Long,
-        query: String,
-        limit: Int
-    ): List<ChatMessage> {
+    override suspend fun searchChatMessages(request: ChatSearchRequest): ChatSearchPage {
         chatSearchCount++
-        if (query.isBlank()) return emptyList()
-        return window.filter { it.text.contains(query, ignoreCase = true) }.takeLast(limit).asReversed()
+        return searchPage?.invoke(request) ?: request.page(window)
     }
 
     /** The one forward that was asked for, as (from, ids, to). */

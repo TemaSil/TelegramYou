@@ -150,6 +150,7 @@ internal fun MessageBubble(
     /** A file tapped: opened in whichever app reads it. */
     onDocumentOpen: () -> Unit = {},
     onRichFile: (RichFile) -> Unit = {},
+    expandRich: suspend (ChatMessage) -> Boolean = { false },
     /** The file is being fetched before it can be opened. */
     documentOpening: Boolean = false,
     documentPaused: Boolean = false,
@@ -804,6 +805,16 @@ internal fun MessageBubble(
                         onMention = onMention,
                         onHashtag = onHashtag
                     )
+                }
+                message.partialRich?.let { revision ->
+                    var retry by remember(revision) { mutableStateOf(false) }
+                    if (retry) {
+                        TextButton(onClick = { retry = false }) {
+                            Text(tr("Load full message", "Загрузить целиком"))
+                        }
+                    } else {
+                        LaunchedEffect(revision) { retry = !expandRich(message) }
+                    }
                 }
                 if (frameless) {
                     Surface(

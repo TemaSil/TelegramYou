@@ -1,5 +1,7 @@
 package com.telegramyou.app.telegram.demo
 
+import com.telegramyou.app.telegram.model.ChatSearchRequest
+import com.telegramyou.app.telegram.model.ChatSearchPage
 import com.telegramyou.app.telegram.messages.NewsAccess
 import com.telegramyou.app.telegram.messages.NewsPosition
 import com.telegramyou.app.telegram.messages.NewsPost
@@ -385,6 +387,7 @@ class DemoTelegramClient(
             timeLabel = demoTimeFormat.format(Date()),
             date = System.currentTimeMillis() / 1000,
             senderName = senderName,
+            senderId = demoSenderId(senderName),
             isRead = false,
             contentType = MessageContentType.Text
         )
@@ -1521,6 +1524,9 @@ class DemoTelegramClient(
      * not the list of who has been talking, and a demo where the two happen to
      * match would hide the difference this was built to fix.
      */
+    private fun demoSenderId(name: String): Long =
+        demoMembers.firstOrNull { it.displayName == name || it.firstName == name }?.id ?: name.hashCode().toLong()
+
     private val demoMembers = listOf(
         TelegramUser(id = 11, firstName = "Lina", lastName = "Park"),
         TelegramUser(id = 12, firstName = "Artem", lastName = "S"),
@@ -1689,16 +1695,9 @@ class DemoTelegramClient(
         return sorted.drop(start).take(limit)
     }
 
-    override suspend fun searchChatMessages(
-        chatId: Long,
-        query: String,
-        limit: Int
-    ): List<ChatMessage> {
+    override suspend fun searchChatMessages(request: ChatSearchRequest): ChatSearchPage {
         delay(120)
-        if (query.isBlank()) return emptyList()
-        return chatMessages[chatId].orEmpty()
-            .filter { it.text.contains(query, ignoreCase = true) }
-            .takeLast(limit).asReversed()
+        return request.page(chatMessages[request.chatId].orEmpty())
     }
 
     /** Messages waiting to go, by chat; see scheduledMessages. */
@@ -3641,7 +3640,7 @@ class DemoTelegramClient(
         timeLabel = demoTimeFormat.format(Date(date * 1000L)),
         date = date,
         senderName = senderName,
-        senderId = senderName?.hashCode()?.toLong(),
+        senderId = if (isOutgoing) demoMe().id else senderName?.let(::demoSenderId),
         canBeEdited = isOutgoing,
         // A channel one only reads has nothing one may delete, as Telegram
         // says of a real one.

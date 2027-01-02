@@ -437,18 +437,20 @@ internal fun ChatSearchField(
 @Composable
 internal fun ChatSearchResults(
     search: ChatSearchState,
+    onMore: () -> Unit,
     modifier: Modifier = Modifier,
     onOpen: (ChatMessage) -> Unit
 ) {
     Box(modifier = modifier.fillMaxWidth()) {
         when {
-            search.isSearching -> CircularProgressIndicator(
+            search.isSearching && search.results.isEmpty() -> CircularProgressIndicator(
                 modifier = Modifier
                     .align(Alignment.TopCenter)
                     .padding(top = 32.dp)
             )
             search.isEmpty -> Text(
-                tr("Nothing in this chat matches “${search.query}”.", "В этом чате ничего не нашлось по «${search.query}»."),
+                if (search.sender != null) tr("No matching messages", "Подходящих сообщений нет")
+                else tr("Nothing in this chat matches “${search.query}”.", "В этом чате ничего не нашлось по «${search.query}»."),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
@@ -457,7 +459,7 @@ internal fun ChatSearchResults(
             )
             else -> LazyColumn(modifier = Modifier.fillMaxSize()) {
                 items(search.results, key = { it.id }) { hit ->
-                    val line = remember(hit.id, search.query) {
+                    val line = remember(hit.text, search.query) {
                         snippet(hit.text, search.query)
                     }
                     ListItem(
@@ -483,6 +485,16 @@ internal fun ChatSearchResults(
                         trailingContent = { Text(hit.timeLabel) },
                         modifier = Modifier.clickable { onOpen(hit) }
                     )
+                }
+                if (search.failed || search.next != 0L) item {
+                    Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
+                        if (search.failed) {
+                            TextButton(onClick = onMore) { Text(tr("Retry search", "Повторить поиск")) }
+                        } else {
+                            LaunchedEffect(search.next) { onMore() }
+                            CircularProgressIndicator()
+                        }
+                    }
                 }
             }
         }
@@ -725,3 +737,51 @@ internal fun DeleteMessageDialog(
 
 /** Room for two digits, so the toolbar does not grow as the count does. */
 private val COUNT_MIN_WIDTH = 28.dp
+
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun SearchSenderPicker(
+    sender: TelegramUser?,
+    find: suspend (String) -> List<TelegramUser>,
+    select: (TelegramUser?) -> Unit
+) {
+    var open by remember { mutableStateOf(false) }
+    if (sender == null) {
+        IconButton(onClick = { open = true }) {
+            Icon(Symbols.Person, tr("Search by sender", "Поиск по автору"))
+        }
+    } else {
+        TextButton(onClick = { select(null) }, modifier = Modifier.widthIn(max = 112.dp)) {
+            Text(sender.displayName, Modifier.weight(1f, fill = false), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Icon(Symbols.Close, tr("Clear sender", "Сбросить автора"))
+        }
+    }
+    if (!open) return
+    var query by remember { mutableStateOf("") }
+    var matches by remember(query) { mutableStateOf<List<TelegramUser>?>(null) }
+    LaunchedEffect(query) {
+        if (query.isNotBlank()) kotlinx.coroutines.delay(250)
+        matches = find(query)
+    }
+    ModalBottomSheet(onDismissRequest = { open = false }) {
+        TextField(
+            value = query, onValueChange = { query = it }, singleLine = true,
+            label = { Text(tr("Search by sender", "Поиск по автору")) },
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+        )
+        LazyColumn(Modifier.fillMaxWidth().heightIn(max = 360.dp)) {
+            val users = matches
+            when {
+                users == null -> item { CircularProgressIndicator(Modifier.padding(16.dp)) }
+                users.isEmpty() -> item { Text(tr("No matches", "Ничего не найдено"), Modifier.padding(16.dp)) }
+                else -> items(users, key = { it.id }) { user ->
+                    ListItem(
+                        headlineContent = { Text(user.displayName) },
+                        modifier = Modifier.clickable { open = false; select(user) }
+                    )
+                }
+            }
+        }
+    }
+}

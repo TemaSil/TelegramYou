@@ -1,5 +1,10 @@
 package com.telegramyou.app.ui.chat
 
+import com.telegramyou.app.telegram.model.ChatSearchPage
+import com.telegramyou.app.telegram.model.ChatSearchRequest
+import com.telegramyou.app.telegram.model.FullRichMessage
+import com.telegramyou.app.telegram.model.PartialRichMessage
+import com.telegramyou.app.telegram.model.TelegramUser
 import com.telegramyou.app.telegram.model.VideoContent
 import com.telegramyou.app.telegram.model.GifItem
 import androidx.lifecycle.SavedStateHandle
@@ -556,6 +561,84 @@ class ChatViewModelTest {
         val edited = vm.uiState.value.messages.first { it.id == 9L }
         assertEquals("fixed", edited.text)
         assertTrue(edited.isEdited)
+    }
+
+    @Test
+    fun `search crosses page boundaries by arrow and by list`() = runTest(mainDispatcher.scheduler) {
+        val (vm, client) = viewModel((1L..125L).map { message(it, "hit") })
+        vm.onSearchOpenChange(true)
+        vm.onSearchQueryChange("hit")
+        advanceUntilIdle()
+        assertEquals(50, vm.uiState.value.search.results.size)
+        vm.onSearchHit(76L)
+        vm.onSearchStep(true)
+        advanceUntilIdle()
+        assertEquals(75L, vm.uiState.value.scrollTarget)
+        vm.onSearchAsList(true)
+        vm.onSearchMore()
+        advanceUntilIdle()
+        vm.onSearchMore()
+        assertEquals(3, client.chatSearchCount)
+        assertEquals((125L downTo 1L).toList(), vm.uiState.value.search.results.map { it.id })
+        assertEquals(0L, vm.uiState.value.search.next)
+        assertTrue(vm.uiState.value.search.asList)
+    }
+
+    @Test
+    fun `sender alone can search a specific forum topic`() = runTest(mainDispatcher.scheduler) {
+        val rows = listOf(message(1).copy(topicId = 3, senderId = 5),
+            message(2).copy(topicId = 4, senderId = 5), message(3).copy(topicId = 3, senderId = 6))
+        val vm = ChatViewModel(TelegramRepository(FakeTelegramClient(rows)),
+            SavedStateHandle(mapOf<String, Any>(Route.Chat.ARG_CHAT_ID to CHAT_ID, Route.Chat.ARG_TOPIC_ID to 3)))
+        vm.onSearchOpenChange(true)
+        vm.onSenderChange(TelegramUser(5L, "A"))
+        advanceUntilIdle()
+        assertEquals(listOf(1L), vm.uiState.value.search.results.map { it.id })
+        vm.onSenderChange(null)
+        assertFalse(vm.uiState.value.search.active)
+        val q = ChatSearchRequest(CHAT_ID, "m")
+        assertEquals(1L, q.copy(threadId = 9).page(listOf(rows[0].copy(threadId = 9), rows[1])).hits.single().id)
+        assertEquals(2L, q.copy(savedTopicId = 7).page(listOf(rows[0], rows[1].copy(savedTopicId = 7))).hits.single().id)
+        assertEquals(0L, q.page((1L..50L).map { message(it) }).next)
+    }
+
+    @Test
+    fun `failed page can retry and overlapping hits and stuck cursor terminate`() = runTest(mainDispatcher.scheduler) {
+        val (vm, client) = viewModel(listOf(message(1), message(2)))
+        client.searchPage = { if (it.cursor == 0L) ChatSearchPage(listOf(message(2)), 1L) else error("offline") }
+        vm.onSearchOpenChange(true)
+        vm.onSearchQueryChange("m")
+        advanceUntilIdle()
+        vm.onSearchStep(true)
+        advanceUntilIdle()
+        assertTrue(vm.uiState.value.search.failed)
+        assertFalse(vm.uiState.value.search.isEmpty)
+        client.searchPage = { ChatSearchPage(listOf(message(2), message(1)), 1L) }
+        vm.onSearchMore()
+        advanceUntilIdle()
+        assertEquals(listOf(2L, 1L), vm.uiState.value.search.results.map { it.id })
+        assertEquals(0L, vm.uiState.value.search.next)
+        assertFalse(vm.uiState.value.search.failed)
+    }
+
+    @Test
+    fun `a rich edit with the same prefix invalidates the previous load`() = runTest(mainDispatcher.scheduler) {
+        val original = message(7, "begin").copy(partialRich = PartialRichMessage())
+        val (vm, client) = viewModel(listOf(original))
+        assertFalse(vm.expandRich(original))
+        assertEquals("begin", vm.uiState.value.messages.single().text)
+        client.richResponse = {
+            client.announce(MessageUpdate.Edited(CHAT_ID, 7L, "begin", partialRich = PartialRichMessage()))
+            FullRichMessage("outdated", emptyList())
+        }
+        vm.expandRich(original)
+        val edited = vm.uiState.value.messages.single()
+        assertEquals("begin", edited.text)
+        assertTrue(edited.partialRich !== original.partialRich)
+        client.richResponse = { FullRichMessage("complete", emptyList()) }
+        assertTrue(vm.expandRich(edited))
+        assertEquals("complete", vm.uiState.value.messages.single().text)
+        assertNull(vm.uiState.value.messages.single().partialRich)
     }
 
     @Test

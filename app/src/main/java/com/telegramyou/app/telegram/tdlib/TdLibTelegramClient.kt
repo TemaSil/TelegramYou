@@ -1,5 +1,8 @@
 package com.telegramyou.app.telegram.tdlib
 
+import com.telegramyou.app.telegram.model.ChatSearchRequest
+import com.telegramyou.app.telegram.model.ChatSearchPage
+import com.telegramyou.app.telegram.model.FullRichMessage
 import androidx.core.net.toUri
 import com.telegramyou.app.telegram.messages.NewsAccess
 import com.telegramyou.app.telegram.messages.NewsPosition
@@ -753,31 +756,39 @@ class TdLibTelegramClient(
         )
     }
 
-    override suspend fun searchChatMessages(
-        chatId: Long,
-        query: String,
-        limit: Int
-    ): List<ChatMessage> {
-        if (query.isBlank()) return emptyList()
+    override suspend fun searchChatMessages(request: ChatSearchRequest): ChatSearchPage {
         awaitReady()
-        val found = try {
-            requireEngine().send(
-                JSONObject()
-                    .put("@type", "searchChatMessages")
-                    .put("chat_id", chatId)
-                    .put("query", query)
-                    .put("limit", limit)
-                    // Paging fields TDLib requires even for a first page.
-                    // from_message_id 0 means "from the newest".
-                    .put("from_message_id", 0)
-                    .put("offset", 0)
-            )
-        } catch (e: TdLibException) {
-            Log.w(TAG, "searchChatMessages: ${e.message}")
-            return emptyList()
+        val params = JSONObject().put("@type", "searchChatMessages")
+            .put("chat_id", request.chatId)
+            .put("query", request.query)
+            .put("limit", request.limit)
+            .put("from_message_id", request.cursor)
+            .put("offset", 0)
+        when {
+            request.savedTopicId != 0L -> params.put("topic_id", JSONObject()
+                .put("@type", "messageTopicSavedMessages").put("saved_messages_topic_id", request.savedTopicId))
+            request.threadId != 0L -> params.put("topic_id", commentTopic(request.threadId))
+            request.topicId != 0 -> params.put("topic_id", forumTopic(request.topicId))
         }
-        // Resolve replies in conversation order, then restore TDLib's newest-first search order.
-        return parseMessages(chatId, found.optJSONArray("messages")).asReversed()
+        request.senderId?.let {
+            params.put("sender_id", JSONObject().put("@type", "messageSenderUser").put("user_id", it))
+        }
+        val found = requireEngine().send(params)
+        return ChatSearchPage(
+            parseMessages(request.chatId, found.optJSONArray("messages")).asReversed(),
+            found.optLong("next_from_message_id")
+        )
+    }
+
+    override suspend fun fullRichMessage(chatId: Long, messageId: Long): FullRichMessage? {
+        awaitReady()
+        val full = requireEngine().send(JSONObject().put("@type", "getFullRichMessage")
+            .put("chat_id", chatId).put("message_id", messageId))
+        if (!full.optBoolean("is_full")) return null
+        val content = JSONObject().put("@type", "messageRichMessage").put("message", full)
+        val text = richMessageText(content)
+        val blocks = richMessageBlocks(content)
+        return if (text.isBlank() && blocks.isEmpty()) null else FullRichMessage(text, blocks)
     }
 
     override suspend fun chatMedia(chatId: Long, limit: Int): List<ChatMessage> {
@@ -5239,8 +5250,10 @@ class TdLibTelegramClient(
                 val entities = entitiesOf(formattedOf(newContent), text)
                 val known = messagesByChat[chatId]?.firstOrNull { it.id == messageId }
                 val blocks = richMessageBlocks(newContent)
-                if (known != null && known.text == text && known.entities == entities && known.richBlocks == blocks) return
-                emitUpdate(MessageUpdate.Edited(chatId, messageId, text, entities, blocks))
+                val partial = partialRichMessage(newContent)
+                if (partial == null && known != null && known.partialRich == null &&
+                    known.text == text && known.entities == entities && known.richBlocks == blocks) return
+                emitUpdate(MessageUpdate.Edited(chatId, messageId, text, entities, blocks, partial))
             }
             "updateMessageEdited" -> {
                 // Carries the buttons, not the text: a bot paging through a
@@ -6045,6 +6058,7 @@ class TdLibTelegramClient(
             chatId = chatId,
             text = text,
             richBlocks = richMessageBlocks(content),
+            partialRich = partialRichMessage(content),
             replyToChatId = message.optJSONObject("reply_to")?.optLong("chat_id")?.takeIf { it != 0L && it != chatId },
             isOutgoing = message.optBoolean("is_outgoing"),
             timeLabel = formatTime(message.optInt("date")),

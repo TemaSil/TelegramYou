@@ -35,8 +35,8 @@ fun List<ChatMessage>.applying(
         else filterNot { it.id in update.messageIds }
 
     is MessageUpdate.Edited -> mapMessage(update.messageId) {
-        if (it.text == update.text && it.entities == update.entities && it.richBlocks == update.richBlocks && it.isEdited) it
-        else it.copy(text = update.text, entities = update.entities, richBlocks = update.richBlocks, isEdited = true)
+        if (it.text == update.text && it.entities == update.entities && it.richBlocks == update.richBlocks && it.partialRich == update.partialRich && it.isEdited) it
+        else it.copy(text = update.text, entities = update.entities, richBlocks = update.richBlocks, partialRich = update.partialRich, isEdited = true)
     }
 
     is MessageUpdate.PinChanged -> mapMessage(update.messageId) {

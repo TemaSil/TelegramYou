@@ -647,6 +647,7 @@ data class ChatMessage(
      */
     val hasSpoiler: Boolean = false,
     val richBlocks: List<RichBlock> = emptyList(),
+    val partialRich: PartialRichMessage? = null,
     val replyToChatId: Long? = null
 )
 

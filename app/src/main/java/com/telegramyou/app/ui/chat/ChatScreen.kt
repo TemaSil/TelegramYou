@@ -280,6 +280,10 @@ fun ChatScreen(
     onOpenDiscussion: (Long) -> Unit = {},
     /** In-chat search (2.9.1): a hit older (true) or newer, and the hits as a list or not. */
     onSearchStep: (Boolean) -> Unit = {},
+    onSearchMore: () -> Unit = {},
+    findSenders: suspend (String) -> List<TelegramUser> = { emptyList() },
+    onSenderChange: (TelegramUser?) -> Unit = {},
+    expandRich: suspend (ChatMessage) -> Boolean = { false },
     onSearchAsList: (Boolean) -> Unit = {},
     onSearchHit: (Long) -> Unit = onJumpToMessage,
     /** The oldest unseen mention, or with true the oldest unseen reaction (2.9.1). */
@@ -1207,7 +1211,9 @@ fun ChatScreen(
                     // Beside search rather than behind an overflow: both are
                     // ways of finding something in a long conversation, and a
                     // bar with two actions has room for two.
-                    IconButton(onClick = onOpenMedia) {
+                    if (state.search.isOpen && detail?.chat?.isGroup == true) {
+                        SearchSenderPicker(state.search.sender, findSenders, onSenderChange)
+                    } else IconButton(onClick = onOpenMedia) {
                         Icon(
                             Symbols.PhotoLibrary,
                             contentDescription = tr("Photos in this chat", "Фото в этом чате")
@@ -1306,13 +1312,14 @@ fun ChatScreen(
             // The list fills the Box now and the composer sits on top, so what
             // shows behind and around the capsule is the conversation.
             Box(modifier = Modifier.fillMaxWidth()) {
-            if (state.search.isOpen && state.search.query.isNotBlank() && state.search.asList) {
+            if (state.search.isOpen && state.search.active && state.search.asList) {
                 // Results take the conversation's place rather than covering
                 // it. A panel over the messages would put two scrollable lists
                 // one on top of the other, and the one underneath is not what
                 // the finger is on.
                 ChatSearchResults(
                     search = state.search,
+                    onMore = onSearchMore,
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(top = messageUnderlap, bottom = composerLift),
@@ -1470,6 +1477,7 @@ fun ChatScreen(
                         // the tone chosen in Appearance; see StyledMessage.
                         StyledMessage(outgoing = message.isOutgoing) {
                             MessageBubble(
+                                expandRich = expandRich,
                                 // Translated, when the chat's Translate
                                 // messages is on: the words swapped, the
                                 // formatting dropped, since its offsets were
@@ -1715,7 +1723,7 @@ fun ChatScreen(
                 // Rising out of the composer and sinking back into it (2.9.2)
                 // rather than blinking in and out; the last state stays on it
                 // while it goes, so it does not empty itself on the way.
-                val searchShown = state.search.isOpen && state.search.query.isNotBlank() && !state.search.asList
+                val searchShown = state.search.isOpen && state.search.active && !state.search.asList
                 var lastSearch by remember { mutableStateOf(state.search) }
                 if (searchShown) lastSearch = state.search
                 AnimatedVisibility(
@@ -1728,6 +1736,7 @@ fun ChatScreen(
                     ChatSearchBar(
                         search = lastSearch,
                         onStep = onSearchStep,
+                        onMore = onSearchMore,
                         onAsList = { keyboardController?.hide(); onSearchAsList(true) }
                     )
                 }
@@ -2776,7 +2785,7 @@ private fun UnreadJump(
  * on screen, the arrows to the older and the newer, and the list on asking.
  */
 @Composable
-private fun ChatSearchBar(search: ChatSearchState, onStep: (Boolean) -> Unit, onAsList: () -> Unit) {
+private fun ChatSearchBar(search: ChatSearchState, onMore: () -> Unit, onStep: (Boolean) -> Unit, onAsList: () -> Unit) {
     val glass = LocalChatGlass.current
     val fill = MaterialTheme.colorScheme.surfaceContainerHigh
     Surface(
@@ -2790,7 +2799,7 @@ private fun ChatSearchBar(search: ChatSearchState, onStep: (Boolean) -> Unit, on
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 4.dp)) {
             val count = search.results.size
-            IconButton(onClick = { onStep(true) }, enabled = search.current < count - 1) {
+            IconButton(onClick = { onStep(true) }, enabled = search.current < count - 1 || (search.next != 0L && !search.isSearching)) {
                 Icon(Symbols.KeyboardArrowUp, contentDescription = tr("Older match", "Более раннее"))
             }
             IconButton(onClick = { onStep(false) }, enabled = search.current > 0) {
@@ -2798,16 +2807,20 @@ private fun ChatSearchBar(search: ChatSearchState, onStep: (Boolean) -> Unit, on
             }
             Text(
                 when {
+                    search.failed -> tr("Search failed", "Ошибка поиска")
                     search.isSearching -> tr("Searching…", "Поиск…")
                     count == 0 -> tr("Nothing found", "Ничего не найдено")
-                    else -> tr("${search.current + 1} of $count", "${search.current + 1} из $count")
+                    else -> tr("${search.current + 1} of $count", "${search.current + 1} из $count") +
+                        if (search.next != 0L) "+" else ""
                 },
                 style = MaterialTheme.typography.labelLarge,
                 modifier = Modifier
                     .weight(1f)
                     .padding(horizontal = 8.dp)
             )
-            if (count > 0) {
+            if (search.failed) {
+                TextButton(onClick = onMore) { Text(tr("Retry", "Повторить")) }
+            } else if (count > 0) {
                 TextButton(onClick = onAsList) { Text(tr("Show as list", "Списком")) }
             }
         }
